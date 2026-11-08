@@ -1,0 +1,225 @@
+$ python test_cpshift.py
+PASS test_check_probs_and_cache_roundtrip (0.0s)
+    50k x 1000: score matrix 5.0s, 0.08s per split
+PASS test_large_pool_speed (6.9s)
+PASS test_quantile_matches_bruteforce (0.0s)
+PASS test_scores_match_bruteforce (0.0s)
+PASS test_set_membership_and_aps_monotone (0.0s)
+PASS test_synthetic_bayes_classifier (0.3s)
+PASS test_theory_matches_simulation (3.3s)
+PASS test_ties_make_lac_conservative_and_randomization_fixes_it (0.2s)
+all 8 tests passed
+$ python test_e3.py
+  covshift__bayes.npz: 9 configurations
+  labelshift__bayes.npz: 9 configurations
+  noshift__bayes.npz: 9 configurations
+   dataset model score  alpha  mean_cov  theory_mean  sd_cov  theory_sd  mean_size status
+  covshift bayes   lac 0.1000    0.9009       0.9001  0.0113     0.0109     1.1805   PASS
+  covshift bayes   lac 0.0500    0.9515       0.9500  0.0088     0.0080     1.3580   PASS
+  covshift bayes   lac 0.2000    0.8007       0.8001  0.0153     0.0146     0.9572   PASS
+  covshift bayes   aps 0.1000    0.9022       0.9001  0.0098     0.0109     1.3731   PASS
+  covshift bayes   aps 0.0500    0.9503       0.9500  0.0075     0.0080     1.5337   PASS
+  covshift bayes   aps 0.2000    0.8035       0.8001  0.0136     0.0146     1.1456   PASS
+  covshift bayes  raps 0.1000    0.9019       0.9001  0.0099     0.0109     1.3620   PASS
+  covshift bayes  raps 0.0500    0.9504       0.9500  0.0078     0.0080     1.5109   PASS
+  covshift bayes  raps 0.2000    0.8034       0.8001  0.0131     0.0146     1.1375   PASS
+labelshift bayes   lac 0.1000    0.8995       0.9001  0.0109     0.0109     1.1833   PASS
+labelshift bayes   lac 0.0500    0.9500       0.9500  0.0079     0.0080     1.3540   PASS
+labelshift bayes   lac 0.2000    0.8012       0.8001  0.0140     0.0146     0.9744   PASS
+labelshift bayes   aps 0.1000    0.9017       0.9001  0.0104     0.0109     1.3708   PASS
+labelshift bayes   aps 0.0500    0.9514       0.9500  0.0068     0.0080     1.5237   PASS
+labelshift bayes   aps 0.2000    0.8005       0.8001  0.0145     0.0146     1.1365   PASS
+labelshift bayes  raps 0.1000    0.9013       0.9001  0.0105     0.0109     1.3595   PASS
+labelshift bayes  raps 0.0500    0.9513       0.9500  0.0064     0.0080     1.5016   PASS
+labelshift bayes  raps 0.2000    0.8003       0.8001  0.0140     0.0146     1.1306   PASS
+   noshift bayes   lac 0.1000    0.8978       0.9001  0.0114     0.0109     1.1905   PASS
+   noshift bayes   lac 0.0500    0.9485       0.9500  0.0079     0.0080     1.3574   PASS
+   noshift bayes   lac 0.2000    0.7970       0.8001  0.0163     0.0146     0.9734   PASS
+   noshift bayes   aps 0.1000    0.8996       0.9001  0.0118     0.0109     1.3644   PASS
+   noshift bayes   aps 0.0500    0.9498       0.9500  0.0090     0.0080     1.5285   PASS
+   noshift bayes   aps 0.2000    0.7994       0.8001  0.0146     0.0146     1.1306   PASS
+   noshift bayes  raps 0.1000    0.9001       0.9001  0.0123     0.0109     1.3499   PASS
+   noshift bayes  raps 0.0500    0.9497       0.9500  0.0087     0.0080     1.5030   PASS
+   noshift bayes  raps 0.2000    0.7993       0.8001  0.0149     0.0146     1.1243   PASS
+
+E1 finished in 3s: PASS 27  WARN 0  FAIL 0  -> /tmp/tmpsb8b5tqn/e1
+  covshift__bayes.npz: 9 configurations
+  labelshift__bayes.npz: 9 configurations
+  noshift__bayes.npz: 9 configurations
+===== E3 RESULTS =====
+E3 shift damage | 27 configurations | 100 calibration splits | runtime 3s
+Effects (exact test, Holm 5%): no significant change 16  under-coverage 11
+E1 consistency: source coverage vs E1 over 27 configurations: max |diff| = 1.1e-16 (identical)
+
+alpha=0.1 | source cov -> target cov (full cal) [no-shift 95% range] | drop | p_holm | effect | set size src->tgt | worst-class cov tgt | class-mix / within-class part of gap
+covshift  bayes lac  0.9009 -> 0.7143 [0.884,0.915] | +0.1857 | 2.2e-75 | under-coverage | 1.18->1.14 | 0.533 | -0.0014 / +0.1877
+covshift  bayes aps  0.9022 -> 0.7820 [0.884,0.915] | +0.1180 | 3.2e-35 | under-coverage | 1.37->1.42 | 0.691 | -0.0010 / +0.1186
+covshift  bayes raps 0.9019 -> 0.7823 [0.884,0.915] | +0.1177 | 4.4e-35 | under-coverage | 1.36->1.40 | 0.683 | -0.0011 / +0.1207
+labelshift bayes lac  0.8995 -> 0.8400 [0.884,0.915] | +0.0600 | 6.6e-11 | under-coverage | 1.18->1.33 | 0.778 | +0.0535 / +0.0056
+labelshift bayes aps  0.9017 -> 0.9040 [0.884,0.915] | -0.0040 | 1 | no significant change | 1.37->1.64 | 0.883 | +0.0047 / -0.0091
+labelshift bayes raps 0.9013 -> 0.9033 [0.884,0.915] | -0.0033 | 1 | no significant change | 1.36->1.62 | 0.882 | +0.0067 / -0.0089
+noshift   bayes lac  0.8978 -> 0.9057 [0.884,0.915] | -0.0056 | 1 | no significant change | 1.19->1.19 | 0.805 | -0.0011 / -0.0050
+noshift   bayes aps  0.8996 -> 0.9010 [0.884,0.915] | -0.0010 | 1 | no significant change | 1.36->1.34 | 0.876 | -0.0003 / -0.0001
+noshift   bayes raps 0.9001 -> 0.8967 [0.884,0.915] | +0.0034 | 1 | no significant change | 1.35->1.33 | 0.867 | -0.0004 / +0.0026
+
+alpha=0.05 | target cov (full cal) | drop | effect
+covshift  bayes lac  0.7727 | +0.1773 | under-coverage
+covshift  bayes aps  0.8480 | +0.1020 | under-coverage
+covshift  bayes raps 0.8450 | +0.1050 | under-coverage
+labelshift bayes lac  0.9343 | +0.0157 | no significant change
+labelshift bayes aps  0.9473 | +0.0027 | no significant change
+labelshift bayes raps 0.9420 | +0.0080 | no significant change
+noshift   bayes lac  0.9523 | -0.0023 | no significant change
+noshift   bayes aps  0.9567 | -0.0067 | no significant change
+noshift   bayes raps 0.9523 | -0.0023 | no significant change
+
+alpha=0.2 | target cov (full cal) | drop | effect
+covshift  bayes lac  0.6357 | +0.1644 | under-coverage
+covshift  bayes aps  0.6663 | +0.1337 | under-coverage
+covshift  bayes raps 0.6627 | +0.1374 | under-coverage
+labelshift bayes lac  0.6910 | +0.1091 | under-coverage
+labelshift bayes aps  0.8010 | -0.0009 | no significant change
+labelshift bayes raps 0.7970 | +0.0031 | no significant change
+noshift   bayes lac  0.8100 | -0.0099 | no significant change
+noshift   bayes aps  0.8063 | -0.0063 | no significant change
+noshift   bayes raps 0.8107 | -0.0106 | no significant change
+
+ACCURACY holdout -> target
+covshift  bayes 0.8230 -> 0.6540
+labelshift bayes 0.8140 -> 0.7073
+noshift   bayes 0.8110 -> 0.8240
+===== END E3 RESULTS =====
+PASS test_e3_known_shifts (5.8s)
+PASS test_holm_and_exact_test (7.8s)
+  img__m.npz: 6 configurations
+===== E3 RESULTS =====
+E3 shift damage | 6 configurations | 20 calibration splits | runtime 1s
+Effects (exact test, Holm 5%): under-coverage 3  no significant change 3
+E1 consistency: E1 summary not provided
+
+alpha=0.1 | source cov -> target cov (full cal) [no-shift 95% range] | drop | p_holm | effect | set size src->tgt | worst-class cov tgt | class-mix / within-class part of gap
+img/c5    m     lac  0.9031 -> 0.6710 [0.877,0.922] | +0.2290 | 1.4e-50 | under-coverage | 1.19->1.15 | 0.470 | -0.0006 / +0.2287
+img/c5    m     aps  0.8985 -> 0.7390 [0.877,0.922] | +0.1610 | 1.6e-28 | under-coverage | 1.35->1.41 | 0.597 | +0.0006 / +0.1612
+img/c5    m     raps 0.8995 -> 0.7330 [0.877,0.922] | +0.1670 | 3.5e-30 | under-coverage | 1.34->1.39 | 0.588 | +0.0007 / +0.1659
+img/v2    m     lac  0.9031 -> 0.8930 [0.877,0.922] | +0.0070 | 1 | no significant change | 1.19->1.20 | 0.766 | +0.0004 / +0.0070
+img/v2    m     aps  0.8985 -> 0.9010 [0.877,0.922] | -0.0010 | 1 | no significant change | 1.35->1.37 | 0.873 | +0.0003 / -0.0024
+img/v2    m     raps 0.8995 -> 0.8980 [0.877,0.922] | +0.0020 | 1 | no significant change | 1.34->1.35 | 0.878 | +0.0005 / -0.0001
+
+ACCURACY holdout -> target
+img/c5    m     0.8130 -> 0.6070
+img/v2    m     0.8130 -> 0.8100
+===== END E3 RESULTS =====
+PASS test_multiple_targets_in_one_cache (0.7s)
+$ python e3_shift_damage.py --cache-dir /kaggle/input/notebooks/muhammaduzzam6/e1-sanity-check/caches --out-dir results/e3 --e1-summary /kaggle/input/notebooks/muhammaduzzam6/e1-sanity-check/results/e1/e1_summary.csv
+  har__lgbm.npz: 9 configurations
+  har__mlp.npz: 9 configurations
+  har__xgb.npz: 9 configurations
+  isolet__lgbm.npz: 9 configurations
+  isolet__mlp.npz: 9 configurations
+  isolet__xgb.npz: 9 configurations
+  shoppers__lgbm.npz: 9 configurations
+  shoppers__mlp.npz: 9 configurations
+  shoppers__xgb.npz: 9 configurations
+===== E3 RESULTS =====
+E3 shift damage | 81 configurations | 100 calibration splits | runtime 9s
+Effects (exact test, Holm 5%): no significant change 45  under-coverage 33  over-coverage 3
+E1 consistency: source coverage vs E1 over 81 configurations: max |diff| = 1.1e-16 (identical)
+
+alpha=0.1 | source cov -> target cov (full cal) [no-shift 95% range] | drop | p_holm | effect | set size src->tgt | worst-class cov tgt | class-mix / within-class part of gap
+har       lgbm  lac  0.9011 -> 0.8286 [0.883,0.916] | +0.0714 | 7.8e-12 | under-coverage | 0.95->0.88 | 0.696 | -0.0011 / +0.0713
+har       lgbm  aps  0.8993 -> 0.9165 [0.883,0.916] | -0.0165 | 1 | no significant change | 1.05->1.23 | 0.843 | -0.0011 / -0.0161
+har       lgbm  raps 0.8993 -> 0.9128 [0.883,0.916] | -0.0127 | 1 | no significant change | 1.03->1.18 | 0.840 | -0.0011 / -0.0133
+har       mlp   lac  0.9013 -> 0.8690 [0.883,0.916] | +0.0310 | 0.027 | under-coverage | 0.94->0.92 | 0.764 | -0.0023 / +0.0325
+har       mlp   aps  0.8993 -> 0.8982 [0.883,0.916] | +0.0018 | 1 | no significant change | 0.98->1.01 | 0.862 | -0.0010 / +0.0021
+har       mlp   raps 0.8995 -> 0.9016 [0.883,0.916] | -0.0015 | 1 | no significant change | 0.98->1.01 | 0.862 | -0.0010 / +0.0016
+har       xgb   lac  0.9015 -> 0.8385 [0.883,0.916] | +0.0616 | 5.1e-09 | under-coverage | 0.94->0.88 | 0.706 | -0.0012 / +0.0627
+har       xgb   aps  0.8990 -> 0.9135 [0.883,0.916] | -0.0134 | 1 | no significant change | 0.99->1.09 | 0.837 | -0.0010 / -0.0131
+har       xgb   raps 0.8991 -> 0.9108 [0.883,0.916] | -0.0107 | 1 | no significant change | 0.99->1.07 | 0.831 | -0.0010 / -0.0098
+isolet    lgbm  lac  0.9007 -> 0.9019 [0.879,0.920] | -0.0017 | 1 | no significant change | 0.93->0.92 | 0.706 | -0.0002 / -0.0034
+isolet    lgbm  aps  0.9019 -> 0.9230 [0.879,0.920] | -0.0229 | 0.9 | no significant change | 1.37->1.37 | 0.832 | +0.0001 / -0.0232
+isolet    lgbm  raps 0.9021 -> 0.9243 [0.879,0.920] | -0.0242 | 0.63 | no significant change | 1.19->1.19 | 0.836 | +0.0001 / -0.0228
+isolet    mlp   lac  0.9012 -> 0.9108 [0.879,0.920] | -0.0107 | 1 | no significant change | 0.92->0.94 | 0.716 | -0.0001 / -0.0084
+isolet    mlp   aps  0.9019 -> 0.9102 [0.879,0.920] | -0.0100 | 1 | no significant change | 1.09->1.09 | 0.820 | +0.0001 / -0.0091
+isolet    mlp   raps 0.9023 -> 0.9083 [0.879,0.920] | -0.0081 | 1 | no significant change | 1.07->1.07 | 0.813 | +0.0001 / -0.0095
+isolet    xgb   lac  0.8999 -> 0.9057 [0.879,0.920] | -0.0055 | 1 | no significant change | 0.93->0.93 | 0.734 | -0.0002 / -0.0081
+isolet    xgb   aps  0.9020 -> 0.9115 [0.879,0.920] | -0.0113 | 1 | no significant change | 1.44->1.40 | 0.824 | +0.0001 / -0.0110
+isolet    xgb   raps 0.9017 -> 0.9121 [0.879,0.920] | -0.0120 | 1 | no significant change | 1.25->1.24 | 0.826 | +0.0001 / -0.0119
+shoppers  lgbm  lac  0.8985 -> 0.8250 [0.885,0.915] | +0.0752 | 1.3e-15 | under-coverage | 0.96->0.96 | 0.328 | +0.0368 / +0.0390
+shoppers  lgbm  aps  0.8987 -> 0.8514 [0.885,0.915] | +0.0487 | 4.4e-07 | under-coverage | 1.06->1.07 | 0.554 | +0.0115 / +0.0365
+shoppers  lgbm  raps 0.8984 -> 0.8510 [0.885,0.915] | +0.0491 | 3.5e-07 | under-coverage | 1.05->1.07 | 0.545 | +0.0129 / +0.0357
+shoppers  mlp   lac  0.8985 -> 0.8235 [0.885,0.915] | +0.0766 | 3.8e-16 | under-coverage | 0.97->0.97 | 0.314 | +0.0429 / +0.0338
+shoppers  mlp   aps  0.8988 -> 0.8506 [0.885,0.915] | +0.0495 | 2.7e-07 | under-coverage | 1.05->1.08 | 0.514 | +0.0210 / +0.0285
+shoppers  mlp   raps 0.8986 -> 0.8476 [0.885,0.915] | +0.0525 | 4e-08 | under-coverage | 1.04->1.07 | 0.501 | +0.0214 / +0.0305
+shoppers  xgb   lac  0.8982 -> 0.8220 [0.885,0.915] | +0.0781 | 1e-16 | under-coverage | 0.96->0.95 | 0.319 | +0.0378 / +0.0395
+shoppers  xgb   aps  0.8987 -> 0.8550 [0.885,0.915] | +0.0451 | 4e-06 | under-coverage | 1.06->1.08 | 0.567 | +0.0122 / +0.0323
+shoppers  xgb   raps 0.8988 -> 0.8540 [0.885,0.915] | +0.0462 | 2.1e-06 | under-coverage | 1.05->1.07 | 0.557 | +0.0133 / +0.0328
+
+alpha=0.05 | target cov (full cal) | drop | effect
+har       lgbm  lac  0.9308 | +0.0192 | no significant change
+har       lgbm  aps  0.9691 | -0.0191 | over-coverage
+har       lgbm  raps 0.9684 | -0.0184 | over-coverage
+har       mlp   lac  0.9328 | +0.0172 | no significant change
+har       mlp   aps  0.9460 | +0.0040 | no significant change
+har       mlp   raps 0.9427 | +0.0074 | no significant change
+har       xgb   lac  0.9410 | +0.0091 | no significant change
+har       xgb   aps  0.9691 | -0.0191 | over-coverage
+har       xgb   raps 0.9650 | -0.0150 | no significant change
+isolet    lgbm  lac  0.9557 | -0.0054 | no significant change
+isolet    lgbm  aps  0.9609 | -0.0105 | no significant change
+isolet    lgbm  raps 0.9602 | -0.0099 | no significant change
+isolet    mlp   lac  0.9538 | -0.0035 | no significant change
+isolet    mlp   aps  0.9596 | -0.0092 | no significant change
+isolet    mlp   raps 0.9583 | -0.0080 | no significant change
+isolet    xgb   lac  0.9525 | -0.0022 | no significant change
+isolet    xgb   aps  0.9570 | -0.0067 | no significant change
+isolet    xgb   raps 0.9532 | -0.0028 | no significant change
+shoppers  lgbm  lac  0.8802 | +0.0699 | under-coverage
+shoppers  lgbm  aps  0.8995 | +0.0506 | under-coverage
+shoppers  lgbm  raps 0.8974 | +0.0527 | under-coverage
+shoppers  mlp   lac  0.8834 | +0.0667 | under-coverage
+shoppers  mlp   aps  0.9001 | +0.0500 | under-coverage
+shoppers  mlp   raps 0.8971 | +0.0529 | under-coverage
+shoppers  xgb   lac  0.8815 | +0.0686 | under-coverage
+shoppers  xgb   aps  0.9037 | +0.0464 | under-coverage
+shoppers  xgb   raps 0.8988 | +0.0512 | under-coverage
+
+alpha=0.2 | target cov (full cal) | drop | effect
+har       lgbm  lac  0.6916 | +0.1085 | under-coverage
+har       lgbm  aps  0.8103 | -0.0102 | no significant change
+har       lgbm  raps 0.8086 | -0.0085 | no significant change
+har       mlp   lac  0.7513 | +0.0488 | under-coverage
+har       mlp   aps  0.7920 | +0.0081 | no significant change
+har       mlp   raps 0.7920 | +0.0081 | no significant change
+har       xgb   lac  0.7011 | +0.0990 | under-coverage
+har       xgb   aps  0.8062 | -0.0062 | no significant change
+har       xgb   raps 0.8049 | -0.0048 | no significant change
+isolet    lgbm  lac  0.8056 | -0.0053 | no significant change
+isolet    lgbm  aps  0.8114 | -0.0111 | no significant change
+isolet    lgbm  raps 0.8101 | -0.0098 | no significant change
+isolet    mlp   lac  0.7979 | +0.0024 | no significant change
+isolet    mlp   aps  0.7896 | +0.0107 | no significant change
+isolet    mlp   raps 0.7903 | +0.0101 | no significant change
+isolet    xgb   lac  0.8108 | -0.0105 | no significant change
+isolet    xgb   aps  0.8012 | -0.0008 | no significant change
+isolet    xgb   raps 0.8018 | -0.0015 | no significant change
+shoppers  lgbm  lac  0.7333 | +0.0669 | under-coverage
+shoppers  lgbm  aps  0.7342 | +0.0661 | under-coverage
+shoppers  lgbm  raps 0.7342 | +0.0661 | under-coverage
+shoppers  mlp   lac  0.7130 | +0.0872 | under-coverage
+shoppers  mlp   aps  0.7268 | +0.0735 | under-coverage
+shoppers  mlp   raps 0.7266 | +0.0737 | under-coverage
+shoppers  xgb   lac  0.7314 | +0.0688 | under-coverage
+shoppers  xgb   aps  0.7333 | +0.0669 | under-coverage
+shoppers  xgb   raps 0.7319 | +0.0684 | under-coverage
+
+ACCURACY holdout -> target
+har       lgbm  0.9410 -> 0.9009
+har       mlp   0.9333 -> 0.9162
+har       xgb   0.9446 -> 0.9111
+isolet    lgbm  0.9402 -> 0.9423
+isolet    mlp   0.9428 -> 0.9487
+isolet    xgb   0.9466 -> 0.9423
+shoppers  lgbm  0.9220 -> 0.8438
+shoppers  mlp   0.9163 -> 0.8379
+shoppers  xgb   0.9202 -> 0.8430
+===== END E3 RESULTS =====

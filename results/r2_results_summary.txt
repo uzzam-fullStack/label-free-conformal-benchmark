@@ -1,0 +1,227 @@
+===== R2 RESULTS =====
+runtime 56 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu128 | torchvision 0.26.0+cu128 | open_clip 3.3.0
+
+TOP-1 ACCURACY (%)  (ImageNet-R/-A: within their 200 classes)
+model            clip_vit_b16  convnext_tiny  resnet50  vit_b_16
+dataset                                                         
+imagenet_val            68.34          82.51     76.14     81.07
+imagenet_v2             61.97          71.48     63.20     69.57
+imagenet_sketch         48.24          30.77     24.09     29.41
+imagenet_r              77.68          45.07     36.16     44.07
+imagenet_a              49.91          22.79      0.03     20.76
+
+ImageNet val vs published: clip_vit_b16 68.34 vs 68.3 (ok); convnext_tiny 82.51 vs 82.52 (ok); resnet50 76.14 vs 76.13 (ok); vit_b_16 81.07 vs 81.07 (ok)
+Images per dataset: imagenet_val 50000, imagenet_v2 10000, imagenet_sketch 50889, imagenet_r 30000, imagenet_a 7500
+
+E1 IMAGES: PASS 108
+  imagenet-a clip_vit_b16  lac  alpha=0.1: mean cov 0.9001 (theory 0.9000), size 0.96
+  imagenet-a clip_vit_b16  aps  alpha=0.1: mean cov 0.8990 (theory 0.9000), size 2.42
+  imagenet-a clip_vit_b16  raps alpha=0.1: mean cov 0.8993 (theory 0.9000), size 1.70
+  imagenet-a convnext_tiny lac  alpha=0.1: mean cov 0.9003 (theory 0.9000), size 0.91
+  imagenet-a convnext_tiny aps  alpha=0.1: mean cov 0.8980 (theory 0.9000), size 7.45
+  imagenet-a convnext_tiny raps alpha=0.1: mean cov 0.8982 (theory 0.9000), size 2.60
+  imagenet-a resnet50      lac  alpha=0.1: mean cov 0.9009 (theory 0.9000), size 0.95
+  imagenet-a resnet50      aps  alpha=0.1: mean cov 0.8991 (theory 0.9000), size 2.11
+  imagenet-a resnet50      raps alpha=0.1: mean cov 0.8996 (theory 0.9000), size 1.54
+  imagenet-a vit_b_16      lac  alpha=0.1: mean cov 0.9007 (theory 0.9000), size 0.92
+  imagenet-a vit_b_16      aps  alpha=0.1: mean cov 0.8987 (theory 0.9000), size 8.56
+  imagenet-a vit_b_16      raps alpha=0.1: mean cov 0.8985 (theory 0.9000), size 2.71
+  imagenet-r clip_vit_b16  lac  alpha=0.1: mean cov 0.9009 (theory 0.9000), size 0.95
+  imagenet-r clip_vit_b16  aps  alpha=0.1: mean cov 0.9002 (theory 0.9000), size 2.08
+  imagenet-r clip_vit_b16  raps alpha=0.1: mean cov 0.9002 (theory 0.9000), size 1.55
+  imagenet-r convnext_tiny lac  alpha=0.1: mean cov 0.8999 (theory 0.9000), size 0.92
+  imagenet-r convnext_tiny aps  alpha=0.1: mean cov 0.8998 (theory 0.9000), size 7.24
+  imagenet-r convnext_tiny raps alpha=0.1: mean cov 0.8996 (theory 0.9000), size 2.52
+  imagenet-r resnet50      lac  alpha=0.1: mean cov 0.9011 (theory 0.9000), size 0.94
+  imagenet-r resnet50      aps  alpha=0.1: mean cov 0.8996 (theory 0.9000), size 1.98
+  imagenet-r resnet50      raps alpha=0.1: mean cov 0.8998 (theory 0.9000), size 1.47
+  imagenet-r vit_b_16      lac  alpha=0.1: mean cov 0.8997 (theory 0.9000), size 0.92
+  imagenet-r vit_b_16      aps  alpha=0.1: mean cov 0.8994 (theory 0.9000), size 7.97
+  imagenet-r vit_b_16      raps alpha=0.1: mean cov 0.8994 (theory 0.9000), size 2.57
+  imagenet   clip_vit_b16  lac  alpha=0.1: mean cov 0.8999 (theory 0.9000), size 2.89
+  imagenet   clip_vit_b16  aps  alpha=0.1: mean cov 0.8998 (theory 0.9000), size 10.59
+  imagenet   clip_vit_b16  raps alpha=0.1: mean cov 0.8998 (theory 0.9000), size 4.55
+  imagenet   convnext_tiny lac  alpha=0.1: mean cov 0.9003 (theory 0.9000), size 1.33
+  imagenet   convnext_tiny aps  alpha=0.1: mean cov 0.8998 (theory 0.9000), size 32.32
+  imagenet   convnext_tiny raps alpha=0.1: mean cov 0.8999 (theory 0.9000), size 4.41
+  imagenet   resnet50      lac  alpha=0.1: mean cov 0.9000 (theory 0.9000), size 2.06
+  imagenet   resnet50      aps  alpha=0.1: mean cov 0.9000 (theory 0.9000), size 9.00
+  imagenet   resnet50      raps alpha=0.1: mean cov 0.9000 (theory 0.9000), size 3.42
+  imagenet   vit_b_16      lac  alpha=0.1: mean cov 0.9002 (theory 0.9000), size 1.46
+  imagenet   vit_b_16      aps  alpha=0.1: mean cov 0.8998 (theory 0.9000), size 14.42
+  imagenet   vit_b_16      raps alpha=0.1: mean cov 0.9000 (theory 0.9000), size 2.83
+
+===== E3 RESULTS =====
+E3 shift damage | 144 configurations | 100 calibration splits | runtime 1020s
+Effects (exact test, Holm 5%): under-coverage 140  no significant change 4
+E1 consistency: source coverage vs E1 over 108 configurations: max |diff| = 1.1e-16 (identical)
+
+alpha=0.1 | source cov -> target cov (full cal) [no-shift 95% range] | drop | p_holm | effect | set size src->tgt | worst-class cov tgt | class-mix / within-class part of gap
+imagenet-a clip_vit_b16 lac  0.9001 -> 0.4340 [0.891,0.909] | +0.4660 | 0 | under-coverage | 0.96->0.71 | 0.061 | -0.0048 / +0.4702
+imagenet-a clip_vit_b16 aps  0.8990 -> 0.8240 [0.891,0.909] | +0.0760 | 1.2e-46 | under-coverage | 2.42->9.55 | 0.385 | +0.0012 / +0.0748
+imagenet-a clip_vit_b16 raps 0.8993 -> 0.7760 [0.891,0.909] | +0.1240 | 7.3e-110 | under-coverage | 1.70->5.21 | 0.385 | +0.0003 / +0.1233
+imagenet-a convnext_tiny lac  0.9003 -> 0.0740 [0.891,0.909] | +0.8260 | 0 | under-coverage | 0.91->0.24 | 0.000 | -0.0052 / +0.8314
+imagenet-a convnext_tiny aps  0.8980 -> 0.8035 [0.891,0.909] | +0.0965 | 4.1e-71 | under-coverage | 7.45->42.78 | 0.393 | -0.0040 / +0.1000
+imagenet-a convnext_tiny raps 0.8982 -> 0.6833 [0.891,0.909] | +0.2167 | 8e-282 | under-coverage | 2.60->13.37 | 0.245 | -0.0045 / +0.2201
+imagenet-a resnet50 lac  0.9009 -> 0.0000 [0.891,0.909] | +0.9000 | 0 | under-coverage | 0.95->0.56 | 0.000 | -0.0080 / +0.9089
+imagenet-a resnet50 aps  0.8991 -> 0.1495 [0.891,0.909] | +0.7505 | 0 | under-coverage | 2.11->12.99 | 0.000 | -0.0003 / +0.7508
+imagenet-a resnet50 raps 0.8996 -> 0.0533 [0.891,0.909] | +0.8467 | 0 | under-coverage | 1.54->6.30 | 0.000 | -0.0014 / +0.8478
+imagenet-a vit_b_16 lac  0.9007 -> 0.0933 [0.891,0.909] | +0.8067 | 0 | under-coverage | 0.92->0.32 | 0.000 | -0.0070 / +0.8142
+imagenet-a vit_b_16 aps  0.8987 -> 0.7567 [0.891,0.909] | +0.1433 | 9.3e-141 | under-coverage | 8.56->52.37 | 0.455 | +0.0016 / +0.1417
+imagenet-a vit_b_16 raps 0.8985 -> 0.6168 [0.891,0.909] | +0.2832 | 0 | under-coverage | 2.71->13.90 | 0.273 | +0.0012 / +0.2807
+imagenet-r clip_vit_b16 lac  0.9009 -> 0.7119 [0.893,0.907] | +0.1881 | 0 | under-coverage | 0.95->0.81 | 0.277 | -0.0066 / +0.1959
+imagenet-r clip_vit_b16 aps  0.9002 -> 0.9002 [0.893,0.907] | -0.0002 | 0.97 | no significant change | 2.08->5.82 | 0.720 | -0.0009 / +0.0011
+imagenet-r clip_vit_b16 raps 0.9002 -> 0.8837 [0.893,0.907] | +0.0163 | 4.7e-05 | under-coverage | 1.55->3.35 | 0.686 | -0.0008 / +0.0174
+imagenet-r convnext_tiny lac  0.8999 -> 0.3080 [0.893,0.907] | +0.5920 | 0 | under-coverage | 0.92->0.37 | 0.005 | -0.0045 / +0.5964
+imagenet-r convnext_tiny aps  0.8998 -> 0.8505 [0.893,0.907] | +0.0495 | 3.4e-36 | under-coverage | 7.24->53.64 | 0.415 | -0.0030 / +0.0523
+imagenet-r convnext_tiny raps 0.8996 -> 0.7195 [0.893,0.907] | +0.1805 | 0 | under-coverage | 2.52->16.09 | 0.173 | -0.0028 / +0.1832
+imagenet-r resnet50 lac  0.9011 -> 0.2926 [0.893,0.907] | +0.6074 | 0 | under-coverage | 0.94->0.46 | 0.008 | -0.0047 / +0.6124
+imagenet-r resnet50 aps  0.8996 -> 0.6717 [0.893,0.907] | +0.2283 | 0 | under-coverage | 1.98->21.30 | 0.132 | -0.0019 / +0.2293
+imagenet-r resnet50 raps 0.8998 -> 0.5704 [0.893,0.907] | +0.3296 | 0 | under-coverage | 1.47->8.53 | 0.081 | -0.0025 / +0.3321
+imagenet-r vit_b_16 lac  0.8997 -> 0.3249 [0.893,0.907] | +0.5751 | 0 | under-coverage | 0.92->0.39 | 0.027 | -0.0046 / +0.5793
+imagenet-r vit_b_16 aps  0.8994 -> 0.8623 [0.893,0.907] | +0.0377 | 3.4e-22 | under-coverage | 7.97->69.14 | 0.595 | -0.0008 / +0.0382
+imagenet-r vit_b_16 raps 0.8994 -> 0.7014 [0.893,0.907] | +0.1986 | 0 | under-coverage | 2.57->18.40 | 0.211 | -0.0010 / +0.1990
+imagenet/sketch clip_vit_b16 lac  0.8999 -> 0.7591 [0.896,0.904] | +0.1409 | 0 | under-coverage | 2.89->3.86 | 0.000 | -0.0000 / +0.1408
+imagenet/sketch clip_vit_b16 aps  0.8998 -> 0.8585 [0.896,0.904] | +0.0415 | 8.2e-90 | under-coverage | 10.59->26.22 | 0.000 | -0.0000 / +0.0412
+imagenet/sketch clip_vit_b16 raps 0.8998 -> 0.8091 [0.896,0.904] | +0.0909 | 0 | under-coverage | 4.55->8.28 | 0.000 | -0.0000 / +0.0908
+imagenet/v2 clip_vit_b16 lac  0.8999 -> 0.8560 [0.893,0.906] | +0.0440 | 1.8e-34 | under-coverage | 2.89->3.14 | 0.000 | -0.0000 / +0.0439
+imagenet/v2 clip_vit_b16 aps  0.8998 -> 0.8864 [0.893,0.906] | +0.0136 | 0.00032 | under-coverage | 10.59->15.37 | 0.300 | -0.0000 / +0.0134
+imagenet/v2 clip_vit_b16 raps 0.8998 -> 0.8765 [0.893,0.906] | +0.0235 | 7.9e-11 | under-coverage | 4.55->5.67 | 0.100 | -0.0000 / +0.0234
+imagenet/sketch convnext_tiny lac  0.9003 -> 0.3737 [0.896,0.904] | +0.5263 | 0 | under-coverage | 1.33->1.42 | 0.000 | -0.0000 / +0.5265
+imagenet/sketch convnext_tiny aps  0.8998 -> 0.6751 [0.896,0.904] | +0.2249 | 0 | under-coverage | 32.32->67.43 | 0.000 | +0.0000 / +0.2247
+imagenet/sketch convnext_tiny raps 0.8999 -> 0.5486 [0.896,0.904] | +0.3514 | 0 | under-coverage | 4.41->13.13 | 0.000 | +0.0000 / +0.3514
+imagenet/v2 convnext_tiny lac  0.9003 -> 0.8059 [0.893,0.906] | +0.0941 | 7.4e-139 | under-coverage | 1.33->1.43 | 0.100 | -0.0000 / +0.0943
+imagenet/v2 convnext_tiny aps  0.8998 -> 0.8788 [0.893,0.906] | +0.0212 | 5.3e-09 | under-coverage | 32.32->40.93 | 0.400 | +0.0000 / +0.0211
+imagenet/v2 convnext_tiny raps 0.8999 -> 0.8634 [0.893,0.906] | +0.0366 | 1.8e-24 | under-coverage | 4.41->5.89 | 0.300 | +0.0000 / +0.0364
+imagenet/sketch resnet50 lac  0.9000 -> 0.3797 [0.896,0.904] | +0.5203 | 0 | under-coverage | 2.06->3.36 | 0.000 | +0.0000 / +0.5203
+imagenet/sketch resnet50 aps  0.9000 -> 0.6355 [0.896,0.904] | +0.2645 | 0 | under-coverage | 9.00->77.96 | 0.000 | +0.0000 / +0.2643
+imagenet/sketch resnet50 raps 0.9000 -> 0.4805 [0.896,0.904] | +0.4195 | 0 | under-coverage | 3.42->13.89 | 0.000 | +0.0000 / +0.4193
+imagenet/v2 resnet50 lac  0.9000 -> 0.8097 [0.893,0.906] | +0.0903 | 6.1e-129 | under-coverage | 2.06->2.46 | 0.198 | +0.0000 / +0.0906
+imagenet/v2 resnet50 aps  0.9000 -> 0.8651 [0.893,0.906] | +0.0349 | 2.1e-22 | under-coverage | 9.00->15.86 | 0.400 | +0.0000 / +0.0352
+imagenet/v2 resnet50 raps 0.9000 -> 0.8414 [0.893,0.906] | +0.0586 | 1.3e-58 | under-coverage | 3.42->4.95 | 0.300 | +0.0000 / +0.0584
+imagenet/sketch vit_b_16 lac  0.9002 -> 0.3880 [0.896,0.904] | +0.5120 | 0 | under-coverage | 1.46->1.91 | 0.000 | +0.0000 / +0.5116
+imagenet/sketch vit_b_16 aps  0.8998 -> 0.6944 [0.896,0.904] | +0.2056 | 0 | under-coverage | 14.42->104.69 | 0.000 | +0.0000 / +0.2055
+imagenet/sketch vit_b_16 raps 0.9000 -> 0.5257 [0.896,0.904] | +0.3743 | 0 | under-coverage | 2.83->13.15 | 0.000 | +0.0000 / +0.3743
+imagenet/v2 vit_b_16 lac  0.9002 -> 0.8092 [0.893,0.906] | +0.0908 | 3.2e-130 | under-coverage | 1.46->1.61 | 0.160 | -0.0000 / +0.0906
+imagenet/v2 vit_b_16 aps  0.8998 -> 0.8678 [0.893,0.906] | +0.0322 | 2.3e-19 | under-coverage | 14.42->23.13 | 0.300 | +0.0000 / +0.0322
+imagenet/v2 vit_b_16 raps 0.9000 -> 0.8486 [0.893,0.906] | +0.0514 | 5.3e-46 | under-coverage | 2.83->3.99 | 0.300 | +0.0000 / +0.0515
+
+alpha=0.05 | target cov (full cal) | drop | effect
+imagenet-a clip_vit_b16 lac  0.6065 | +0.3435 | under-coverage
+imagenet-a clip_vit_b16 aps  0.8907 | +0.0593 | under-coverage
+imagenet-a clip_vit_b16 raps 0.8252 | +0.1248 | under-coverage
+imagenet-a convnext_tiny lac  0.1952 | +0.7548 | under-coverage
+imagenet-a convnext_tiny aps  0.8803 | +0.0697 | under-coverage
+imagenet-a convnext_tiny raps 0.7381 | +0.2119 | under-coverage
+imagenet-a resnet50 lac  0.0064 | +0.9436 | under-coverage
+imagenet-a resnet50 aps  0.2895 | +0.6605 | under-coverage
+imagenet-a resnet50 raps 0.0801 | +0.8699 | under-coverage
+imagenet-a vit_b_16 lac  0.2176 | +0.7324 | under-coverage
+imagenet-a vit_b_16 aps  0.8427 | +0.1073 | under-coverage
+imagenet-a vit_b_16 raps 0.6779 | +0.2721 | under-coverage
+imagenet-r clip_vit_b16 lac  0.8206 | +0.1294 | under-coverage
+imagenet-r clip_vit_b16 aps  0.9530 | -0.0030 | no significant change
+imagenet-r clip_vit_b16 raps 0.9293 | +0.0207 | under-coverage
+imagenet-r convnext_tiny lac  0.4061 | +0.5439 | under-coverage
+imagenet-r convnext_tiny aps  0.9023 | +0.0477 | under-coverage
+imagenet-r convnext_tiny raps 0.7526 | +0.1974 | under-coverage
+imagenet-r resnet50 lac  0.4016 | +0.5484 | under-coverage
+imagenet-r resnet50 aps  0.7602 | +0.1898 | under-coverage
+imagenet-r resnet50 raps 0.6095 | +0.3405 | under-coverage
+imagenet-r vit_b_16 lac  0.4231 | +0.5269 | under-coverage
+imagenet-r vit_b_16 aps  0.9181 | +0.0319 | under-coverage
+imagenet-r vit_b_16 raps 0.7354 | +0.2146 | under-coverage
+imagenet/sketch clip_vit_b16 lac  0.8591 | +0.0909 | under-coverage
+imagenet/sketch clip_vit_b16 aps  0.9265 | +0.0235 | under-coverage
+imagenet/sketch clip_vit_b16 raps 0.8626 | +0.0874 | under-coverage
+imagenet/v2 clip_vit_b16 lac  0.9222 | +0.0278 | under-coverage
+imagenet/v2 clip_vit_b16 aps  0.9418 | +0.0082 | under-coverage
+imagenet/v2 clip_vit_b16 raps 0.9258 | +0.0242 | under-coverage
+imagenet/sketch convnext_tiny lac  0.4814 | +0.4686 | under-coverage
+imagenet/sketch convnext_tiny aps  0.7604 | +0.1896 | under-coverage
+imagenet/sketch convnext_tiny raps 0.5905 | +0.3595 | under-coverage
+imagenet/v2 convnext_tiny lac  0.8835 | +0.0665 | under-coverage
+imagenet/v2 convnext_tiny aps  0.9364 | +0.0136 | under-coverage
+imagenet/v2 convnext_tiny raps 0.9171 | +0.0329 | under-coverage
+imagenet/sketch resnet50 lac  0.5083 | +0.4417 | under-coverage
+imagenet/sketch resnet50 aps  0.7572 | +0.1928 | under-coverage
+imagenet/sketch resnet50 raps 0.5212 | +0.4288 | under-coverage
+imagenet/v2 resnet50 lac  0.8961 | +0.0539 | under-coverage
+imagenet/v2 resnet50 aps  0.9268 | +0.0232 | under-coverage
+imagenet/v2 resnet50 raps 0.8948 | +0.0552 | under-coverage
+imagenet/sketch vit_b_16 lac  0.5063 | +0.4437 | under-coverage
+imagenet/sketch vit_b_16 aps  0.7726 | +0.1774 | under-coverage
+imagenet/sketch vit_b_16 raps 0.5679 | +0.3821 | under-coverage
+imagenet/v2 vit_b_16 lac  0.8899 | +0.0601 | under-coverage
+imagenet/v2 vit_b_16 aps  0.9247 | +0.0253 | under-coverage
+imagenet/v2 vit_b_16 raps 0.9006 | +0.0494 | under-coverage
+
+alpha=0.2 | target cov (full cal) | drop | effect
+imagenet-a clip_vit_b16 lac  0.2396 | +0.5604 | under-coverage
+imagenet-a clip_vit_b16 aps  0.7115 | +0.0886 | under-coverage
+imagenet-a clip_vit_b16 raps 0.6828 | +0.1172 | under-coverage
+imagenet-a convnext_tiny lac  0.0204 | +0.7796 | under-coverage
+imagenet-a convnext_tiny aps  0.6833 | +0.1167 | under-coverage
+imagenet-a convnext_tiny raps 0.5977 | +0.2023 | under-coverage
+imagenet-a resnet50 lac  0.0000 | +0.8000 | under-coverage
+imagenet-a resnet50 aps  0.0487 | +0.7514 | under-coverage
+imagenet-a resnet50 raps 0.0252 | +0.7748 | under-coverage
+imagenet-a vit_b_16 lac  0.0323 | +0.7678 | under-coverage
+imagenet-a vit_b_16 aps  0.6315 | +0.1686 | under-coverage
+imagenet-a vit_b_16 raps 0.5243 | +0.2758 | under-coverage
+imagenet-r clip_vit_b16 lac  0.5499 | +0.2501 | under-coverage
+imagenet-r clip_vit_b16 aps  0.8038 | -0.0038 | no significant change
+imagenet-r clip_vit_b16 raps 0.7927 | +0.0074 | no significant change
+imagenet-r convnext_tiny lac  0.2032 | +0.5968 | under-coverage
+imagenet-r convnext_tiny aps  0.7540 | +0.0461 | under-coverage
+imagenet-r convnext_tiny raps 0.6538 | +0.1462 | under-coverage
+imagenet-r resnet50 lac  0.1889 | +0.6111 | under-coverage
+imagenet-r resnet50 aps  0.5490 | +0.2510 | under-coverage
+imagenet-r resnet50 raps 0.4980 | +0.3020 | under-coverage
+imagenet-r vit_b_16 lac  0.2278 | +0.5723 | under-coverage
+imagenet-r vit_b_16 aps  0.7665 | +0.0335 | under-coverage
+imagenet-r vit_b_16 raps 0.6365 | +0.1635 | under-coverage
+imagenet/sketch clip_vit_b16 lac  0.5969 | +0.2031 | under-coverage
+imagenet/sketch clip_vit_b16 aps  0.7406 | +0.0594 | under-coverage
+imagenet/sketch clip_vit_b16 raps 0.7091 | +0.0909 | under-coverage
+imagenet/v2 clip_vit_b16 lac  0.7351 | +0.0649 | under-coverage
+imagenet/v2 clip_vit_b16 aps  0.7803 | +0.0197 | under-coverage
+imagenet/v2 clip_vit_b16 raps 0.7706 | +0.0294 | under-coverage
+imagenet/sketch convnext_tiny lac  0.2504 | +0.5496 | under-coverage
+imagenet/sketch convnext_tiny aps  0.5537 | +0.2463 | under-coverage
+imagenet/sketch convnext_tiny raps 0.4760 | +0.3240 | under-coverage
+imagenet/v2 convnext_tiny lac  0.6734 | +0.1266 | under-coverage
+imagenet/v2 convnext_tiny aps  0.7781 | +0.0219 | under-coverage
+imagenet/v2 convnext_tiny raps 0.7653 | +0.0347 | under-coverage
+imagenet/sketch resnet50 lac  0.2521 | +0.5479 | under-coverage
+imagenet/sketch resnet50 aps  0.4925 | +0.3075 | under-coverage
+imagenet/sketch resnet50 raps 0.4124 | +0.3876 | under-coverage
+imagenet/v2 resnet50 lac  0.6729 | +0.1271 | under-coverage
+imagenet/v2 resnet50 aps  0.7488 | +0.0512 | under-coverage
+imagenet/v2 resnet50 raps 0.7342 | +0.0658 | under-coverage
+imagenet/sketch vit_b_16 lac  0.2614 | +0.5386 | under-coverage
+imagenet/sketch vit_b_16 aps  0.5588 | +0.2412 | under-coverage
+imagenet/sketch vit_b_16 raps 0.4538 | +0.3462 | under-coverage
+imagenet/v2 vit_b_16 lac  0.6773 | +0.1227 | under-coverage
+imagenet/v2 vit_b_16 aps  0.7575 | +0.0425 | under-coverage
+imagenet/v2 vit_b_16 raps 0.7444 | +0.0556 | under-coverage
+
+ACCURACY holdout -> target
+imagenet-a clip_vit_b16 0.9129 -> 0.4991
+imagenet-a convnext_tiny 0.9578 -> 0.2279
+imagenet-a resnet50 0.9190 -> 0.0003
+imagenet-a vit_b_16 0.9494 -> 0.2076
+imagenet-r clip_vit_b16 0.9204 -> 0.7768
+imagenet-r convnext_tiny 0.9524 -> 0.4507
+imagenet-r resnet50 0.9214 -> 0.3616
+imagenet-r vit_b_16 0.9440 -> 0.4407
+imagenet/sketch clip_vit_b16 0.6834 -> 0.4824
+imagenet/v2 clip_vit_b16 0.6834 -> 0.6197
+imagenet/sketch convnext_tiny 0.8251 -> 0.3077
+imagenet/v2 convnext_tiny 0.8251 -> 0.7148
+imagenet/sketch resnet50 0.7614 -> 0.2409
+imagenet/v2 resnet50 0.7614 -> 0.6320
+imagenet/sketch vit_b_16 0.8107 -> 0.2941
+imagenet/v2 vit_b_16 0.8107 -> 0.6957
+===== END E3 RESULTS =====
+===== END R2 RESULTS =====

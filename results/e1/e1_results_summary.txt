@@ -1,0 +1,62 @@
+===== E1 RESULTS =====
+E1 results | runtime 5 min | python 3.13.15, numpy 2.1.3, scipy 1.16.3, pandas 2.3.3, sklearn 1.6.1, xgboost 3.4.1, lightgbm 4.6.0
+Status: PASS 81
+
+DATA (rows: train / val / holdout / target)
+har: 4179 / 719 / 2220 / 2947 | features 561 | classes 6 | sha256 c00b803081a5 | contiguous blocks of <= 25 windows, stratified by activity; 234 boundary windows purged
+isolet: 3711 / 655 / 1872 / 1559 | features 617 | classes 26 | sha256 fe2e0d45f105 | stratified random rows
+shoppers: 4524 / 799 / 2282 / 4725 | features 64 | classes 2 | sha256 2972e6184d3a | stratified random rows
+
+MODEL ACCURACY (holdout -> target, drop)
+har       lgbm  0.9410 -> 0.9009  drop +0.0401  (15s)
+har       mlp   0.9333 -> 0.9162  drop +0.0171  (4s)
+har       xgb   0.9446 -> 0.9111  drop +0.0335  (25s)
+isolet    lgbm  0.9402 -> 0.9423  drop -0.0021  (83s)
+isolet    mlp   0.9428 -> 0.9487  drop -0.0058  (2s)
+isolet    xgb   0.9466 -> 0.9423  drop +0.0043  (123s)
+shoppers  lgbm  0.9220 -> 0.8438  drop +0.0782  (0s)
+shoppers  mlp   0.9163 -> 0.8379  drop +0.0784  (1s)
+shoppers  xgb   0.9202 -> 0.8430  drop +0.0773  (0s)
+
+E1 COVERAGE, alpha=0.1 (mean over splits | theory | SD | theory SD | mean set size | empty sets | ties | status)
+har       lgbm  lac  0.9011 | 0.9001 | 0.0126 | 0.0127 | 0.945 | 0.055 | 0.0 | PASS
+har       lgbm  aps  0.8993 | 0.9001 | 0.0118 | 0.0127 | 1.049 | 0.060 | 0.0 | PASS
+har       lgbm  raps 0.8993 | 0.9001 | 0.0115 | 0.0127 | 1.029 | 0.060 | 0.0 | PASS
+har       mlp   lac  0.9013 | 0.9001 | 0.0134 | 0.0127 | 0.940 | 0.060 | 0.0 | PASS
+har       mlp   aps  0.8993 | 0.9001 | 0.0111 | 0.0127 | 0.984 | 0.055 | 0.0 | PASS
+har       mlp   raps 0.8995 | 0.9001 | 0.0115 | 0.0127 | 0.982 | 0.053 | 0.0 | PASS
+har       xgb   lac  0.9015 | 0.9001 | 0.0122 | 0.0127 | 0.941 | 0.059 | 0.0 | PASS
+har       xgb   aps  0.8990 | 0.9001 | 0.0123 | 0.0127 | 0.992 | 0.059 | 0.0 | PASS
+har       xgb   raps 0.8991 | 0.9001 | 0.0123 | 0.0127 | 0.986 | 0.058 | 0.0 | PASS
+isolet    lgbm  lac  0.9007 | 0.9007 | 0.0142 | 0.0138 | 0.927 | 0.073 | 0.0 | PASS
+isolet    lgbm  aps  0.9019 | 0.9007 | 0.0136 | 0.0138 | 1.373 | 0.068 | 0.0 | PASS
+isolet    lgbm  raps 0.9021 | 0.9007 | 0.0137 | 0.0138 | 1.191 | 0.065 | 0.0 | PASS
+isolet    mlp   lac  0.9012 | 0.9007 | 0.0147 | 0.0138 | 0.924 | 0.076 | 0.0 | PASS
+isolet    mlp   aps  0.9019 | 0.9007 | 0.0126 | 0.0138 | 1.090 | 0.072 | 0.0 | PASS
+isolet    mlp   raps 0.9023 | 0.9007 | 0.0130 | 0.0138 | 1.074 | 0.069 | 0.0 | PASS
+isolet    xgb   lac  0.8999 | 0.9007 | 0.0143 | 0.0138 | 0.927 | 0.073 | 0.0 | PASS
+isolet    xgb   aps  0.9020 | 0.9007 | 0.0129 | 0.0138 | 1.442 | 0.075 | 0.0 | PASS
+isolet    xgb   raps 0.9017 | 0.9007 | 0.0129 | 0.0138 | 1.254 | 0.072 | 0.0 | PASS
+shoppers  lgbm  lac  0.8985 | 0.9002 | 0.0122 | 0.0125 | 0.962 | 0.038 | 0.0 | PASS
+shoppers  lgbm  aps  0.8987 | 0.9002 | 0.0120 | 0.0125 | 1.057 | 0.062 | 0.0 | PASS
+shoppers  lgbm  raps 0.8984 | 0.9002 | 0.0117 | 0.0125 | 1.050 | 0.059 | 0.0 | PASS
+shoppers  mlp   lac  0.8985 | 0.9002 | 0.0120 | 0.0125 | 0.970 | 0.030 | 0.0 | PASS
+shoppers  mlp   aps  0.8988 | 0.9002 | 0.0128 | 0.0125 | 1.051 | 0.054 | 0.0 | PASS
+shoppers  mlp   raps 0.8986 | 0.9002 | 0.0125 | 0.0125 | 1.045 | 0.052 | 0.0 | PASS
+shoppers  xgb   lac  0.8982 | 0.9002 | 0.0119 | 0.0125 | 0.957 | 0.043 | 0.0 | PASS
+shoppers  xgb   aps  0.8987 | 0.9002 | 0.0118 | 0.0125 | 1.061 | 0.061 | 0.0 | PASS
+shoppers  xgb   raps 0.8988 | 0.9002 | 0.0116 | 0.0125 | 1.054 | 0.059 | 0.0 | PASS
+
+E1 alpha=0.05 and 0.2: mean coverage minus theory, in SDs of the mean (|z| > 3.8 is significant)
+har       lgbm  lac@0.05:+1.0  lac@0.2:+1.5  aps@0.05:-1.3  aps@0.2:-0.5  raps@0.05:-0.8  raps@0.2:-0.5
+har       mlp   lac@0.05:+0.5  lac@0.2:+0.2  aps@0.05:-0.5  aps@0.2:-1.3  raps@0.05:-0.1  raps@0.2:-1.3
+har       xgb   lac@0.05:+0.8  lac@0.2:+1.5  aps@0.05:-1.2  aps@0.2:-1.0  raps@0.05:-1.1  raps@0.2:-1.2
+isolet    lgbm  lac@0.05:-1.5  lac@0.2:+0.2  aps@0.05:-0.1  aps@0.2:-0.1  raps@0.05:-0.1  raps@0.2:-0.1
+isolet    mlp   lac@0.05:-0.1  lac@0.2:-1.1  aps@0.05:+1.2  aps@0.2:+0.3  raps@0.05:+1.6  raps@0.2:+0.3
+isolet    xgb   lac@0.05:-1.0  lac@0.2:+0.8  aps@0.05:+0.2  aps@0.2:+0.7  raps@0.05:+0.9  raps@0.2:+0.7
+shoppers  lgbm  lac@0.05:-1.8  lac@0.2:-1.9  aps@0.05:-1.3  aps@0.2:-0.3  raps@0.05:-1.1  raps@0.2:-0.4
+shoppers  mlp   lac@0.05:-0.8  lac@0.2:-1.0  aps@0.05:-1.3  aps@0.2:+0.0  raps@0.05:-0.8  raps@0.2:+0.0
+shoppers  xgb   lac@0.05:-1.2  lac@0.2:-1.8  aps@0.05:-1.3  aps@0.2:+0.6  raps@0.05:-1.4  raps@0.2:+0.4
+
+NOT PASS (0)
+===== END E1 RESULTS =====

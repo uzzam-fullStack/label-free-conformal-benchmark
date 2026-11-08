@@ -1,0 +1,146 @@
+$ python test_cpshift.py
+PASS test_check_probs_and_cache_roundtrip (0.0s)
+    50k x 1000: score matrix 3.9s, 0.04s per split
+PASS test_large_pool_speed (5.0s)
+PASS test_quantile_matches_bruteforce (0.0s)
+PASS test_scores_match_bruteforce (0.0s)
+PASS test_set_membership_and_aps_monotone (0.0s)
+PASS test_synthetic_bayes_classifier (0.3s)
+PASS test_theory_matches_simulation (2.2s)
+PASS test_ties_make_lac_conservative_and_randomization_fixes_it (0.2s)
+all 8 tests passed
+$ python build_tabular_cache.py --raw-dir /tmp/cpshift_raw --cache-dir caches 
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/kaggle/working/data_tabular.py:277: UserWarning: HAR rows look shuffled (mean activity run 26.3 windows); blocked splitting may not prevent overlap leakage
+  warnings.warn(f"HAR rows look shuffled (mean activity run {run_len:.1f} windows); "
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+versions: {"python": "3.13.15", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "scipy": "1.16.3", "pandas": "2.3.3", "sklearn": "1.6.1", "xgboost": "3.4.1", "lightgbm": "4.6.0"}
+[isolet] loading data ...
+  downloaded isolet: 10.1 MB
+[isolet] train 3711  val 655  holdout 1872  target 1559  features 617  classes 26
+[isolet/xgb] holdout acc 0.947  target acc 0.942  (122.7s)
+[isolet/lgbm] holdout acc 0.940  target acc 0.942  (82.9s)
+[isolet/mlp] holdout acc 0.943  target acc 0.949  (1.7s)
+[har] loading data ...
+  downloaded har: 61.0 MB
+[har] train 4179  val 719  holdout 2220  target 2947  features 561  classes 6
+[har/xgb] holdout acc 0.945  target acc 0.911  (24.6s)
+[har/lgbm] holdout acc 0.941  target acc 0.901  (14.7s)
+[har/mlp] holdout acc 0.933  target acc 0.916  (4.5s)
+[shoppers] loading data ...
+  downloaded shoppers: 1.1 MB
+[shoppers] train 4524  val 799  holdout 2282  target 4725  features 64  classes 2
+[shoppers/xgb] holdout acc 0.920  target acc 0.843  (0.2s)
+[shoppers/lgbm] holdout acc 0.922  target acc 0.844  (0.2s)
+[shoppers/mlp] holdout acc 0.916  target acc 0.838  (1.0s)
+done in 4.4 min
+$ python e1_sanity.py --cache-dir caches --out-dir results/e1
+  har__lgbm.npz: 9 configurations
+  har__mlp.npz: 9 configurations
+  har__xgb.npz: 9 configurations
+  isolet__lgbm.npz: 9 configurations
+  isolet__mlp.npz: 9 configurations
+  isolet__xgb.npz: 9 configurations
+  shoppers__lgbm.npz: 9 configurations
+  shoppers__mlp.npz: 9 configurations
+  shoppers__xgb.npz: 9 configurations
+ dataset model score  alpha  mean_cov  theory_mean  sd_cov  theory_sd  mean_size status
+     har  lgbm   lac 0.1000    0.9011       0.9001  0.0126     0.0127     0.9451   PASS
+     har  lgbm   lac 0.0500    0.9514       0.9505  0.0091     0.0092     1.0394   PASS
+     har  lgbm   lac 0.2000    0.8027       0.8002  0.0171     0.0170     0.8337   PASS
+     har  lgbm   aps 0.1000    0.8993       0.9001  0.0118     0.0127     1.0486   PASS
+     har  lgbm   aps 0.0500    0.9493       0.9505  0.0086     0.0092     1.3112   PASS
+     har  lgbm   aps 0.2000    0.7993       0.8002  0.0181     0.0170     0.8812   PASS
+     har  lgbm  raps 0.1000    0.8993       0.9001  0.0115     0.0127     1.0291   PASS
+     har  lgbm  raps 0.0500    0.9497       0.9505  0.0089     0.0092     1.1955   PASS
+     har  lgbm  raps 0.2000    0.7993       0.8002  0.0181     0.0170     0.8785   PASS
+     har   mlp   lac 0.1000    0.9013       0.9001  0.0134     0.0127     0.9402   PASS
+     har   mlp   lac 0.0500    0.9510       0.9505  0.0091     0.0092     1.0328   PASS
+     har   mlp   lac 0.2000    0.8006       0.8002  0.0176     0.0170     0.8149   PASS
+     har   mlp   aps 0.1000    0.8993       0.9001  0.0111     0.0127     0.9845   PASS
+     har   mlp   aps 0.0500    0.9500       0.9505  0.0091     0.0092     1.0633   PASS
+     har   mlp   aps 0.2000    0.7980       0.8002  0.0174     0.0170     0.8634   PASS
+     har   mlp  raps 0.1000    0.8995       0.9001  0.0115     0.0127     0.9821   PASS
+     har   mlp  raps 0.0500    0.9504       0.9505  0.0093     0.0092     1.0556   PASS
+     har   mlp  raps 0.2000    0.7980       0.8002  0.0174     0.0170     0.8633   PASS
+     har   xgb   lac 0.1000    0.9015       0.9001  0.0122     0.0127     0.9415   PASS
+     har   xgb   lac 0.0500    0.9512       0.9505  0.0092     0.0092     1.0252   PASS
+     har   xgb   lac 0.2000    0.8027       0.8002  0.0163     0.0170     0.8257   PASS
+     har   xgb   aps 0.1000    0.8990       0.9001  0.0123     0.0127     0.9918   PASS
+     har   xgb   aps 0.0500    0.9494       0.9505  0.0091     0.0092     1.1262   PASS
+     har   xgb   aps 0.2000    0.7985       0.8002  0.0177     0.0170     0.8604   PASS
+     har   xgb  raps 0.1000    0.8991       0.9001  0.0123     0.0127     0.9860   PASS
+     har   xgb  raps 0.0500    0.9495       0.9505  0.0091     0.0092     1.0858   PASS
+     har   xgb  raps 0.2000    0.7981       0.8002  0.0177     0.0170     0.8588   PASS
+  isolet  lgbm   lac 0.1000    0.9007       0.9007  0.0142     0.0138     0.9271   PASS
+  isolet  lgbm   lac 0.0500    0.9495       0.9509  0.0100     0.0100     1.0184   PASS
+  isolet  lgbm   lac 0.2000    0.8009       0.8004  0.0184     0.0185     0.8119   PASS
+  isolet  lgbm   aps 0.1000    0.9019       0.9007  0.0136     0.0138     1.3727   PASS
+  isolet  lgbm   aps 0.0500    0.9508       0.9509  0.0098     0.0100     1.8212   PASS
+  isolet  lgbm   aps 0.2000    0.8003       0.8004  0.0159     0.0185     1.0213   PASS
+  isolet  lgbm  raps 0.1000    0.9021       0.9007  0.0137     0.0138     1.1908   PASS
+  isolet  lgbm  raps 0.0500    0.9508       0.9509  0.0097     0.0100     1.3622   PASS
+  isolet  lgbm  raps 0.2000    0.8003       0.8004  0.0158     0.0185     0.9653   PASS
+  isolet   mlp   lac 0.1000    0.9012       0.9007  0.0147     0.0138     0.9241   PASS
+  isolet   mlp   lac 0.0500    0.9508       0.9509  0.0095     0.0100     1.0164   PASS
+  isolet   mlp   lac 0.2000    0.7983       0.8004  0.0183     0.0185     0.8065   PASS
+  isolet   mlp   aps 0.1000    0.9019       0.9007  0.0126     0.0138     1.0900   PASS
+  isolet   mlp   aps 0.0500    0.9521       0.9509  0.0089     0.0100     1.2637   PASS
+  isolet   mlp   aps 0.2000    0.8009       0.8004  0.0153     0.0185     0.9067   PASS
+  isolet   mlp  raps 0.1000    0.9023       0.9007  0.0130     0.0138     1.0745   PASS
+  isolet   mlp  raps 0.0500    0.9525       0.9509  0.0094     0.0100     1.2113   PASS
+  isolet   mlp  raps 0.2000    0.8010       0.8004  0.0153     0.0185     0.9019   PASS
+  isolet   xgb   lac 0.1000    0.8999       0.9007  0.0143     0.0138     0.9266   PASS
+  isolet   xgb   lac 0.0500    0.9499       0.9509  0.0097     0.0100     1.0160   PASS
+  isolet   xgb   lac 0.2000    0.8019       0.8004  0.0205     0.0185     0.8102   PASS
+  isolet   xgb   aps 0.1000    0.9020       0.9007  0.0129     0.0138     1.4417   PASS
+  isolet   xgb   aps 0.0500    0.9511       0.9509  0.0091     0.0100     2.0210   PASS
+  isolet   xgb   aps 0.2000    0.8018       0.8004  0.0167     0.0185     1.0402   PASS
+  isolet   xgb  raps 0.1000    0.9017       0.9007  0.0129     0.0138     1.2543   PASS
+  isolet   xgb  raps 0.0500    0.9518       0.9509  0.0096     0.0100     1.5097   PASS
+  isolet   xgb  raps 0.2000    0.8017       0.8004  0.0165     0.0185     0.9951   PASS
+shoppers  lgbm   lac 0.1000    0.8985       0.9002  0.0122     0.0125     0.9623   PASS
+shoppers  lgbm   lac 0.0500    0.9484       0.9501  0.0094     0.0091     1.0673   PASS
+shoppers  lgbm   lac 0.2000    0.7972       0.8004  0.0152     0.0167     0.8164   PASS
+shoppers  lgbm   aps 0.1000    0.8987       0.9002  0.0120     0.0125     1.0569   PASS
+shoppers  lgbm   aps 0.0500    0.9489       0.9501  0.0095     0.0091     1.1583   PASS
+shoppers  lgbm   aps 0.2000    0.7999       0.8004  0.0155     0.0167     0.9075   PASS
+shoppers  lgbm  raps 0.1000    0.8984       0.9002  0.0117     0.0125     1.0498   PASS
+shoppers  lgbm  raps 0.0500    0.9491       0.9501  0.0094     0.0091     1.1461   PASS
+shoppers  lgbm  raps 0.2000    0.7996       0.8004  0.0157     0.0167     0.9036   PASS
+shoppers   mlp   lac 0.1000    0.8985       0.9002  0.0120     0.0125     0.9696   PASS
+shoppers   mlp   lac 0.0500    0.9494       0.9501  0.0087     0.0091     1.0867   PASS
+shoppers   mlp   lac 0.2000    0.7987       0.8004  0.0160     0.0167     0.8270   PASS
+shoppers   mlp   aps 0.1000    0.8988       0.9002  0.0128     0.0125     1.0513   PASS
+shoppers   mlp   aps 0.0500    0.9489       0.9501  0.0096     0.0091     1.1588   PASS
+shoppers   mlp   aps 0.2000    0.8004       0.8004  0.0153     0.0167     0.9021   PASS
+shoppers   mlp  raps 0.1000    0.8986       0.9002  0.0125     0.0125     1.0448   PASS
+shoppers   mlp  raps 0.0500    0.9494       0.9501  0.0098     0.0091     1.1480   PASS
+shoppers   mlp  raps 0.2000    0.8004       0.8004  0.0152     0.0167     0.9001   PASS
+shoppers   xgb   lac 0.1000    0.8982       0.9002  0.0119     0.0125     0.9570   PASS
+shoppers   xgb   lac 0.0500    0.9490       0.9501  0.0092     0.0091     1.0675   PASS
+shoppers   xgb   lac 0.2000    0.7973       0.8004  0.0157     0.0167     0.8163   PASS
+shoppers   xgb   aps 0.1000    0.8987       0.9002  0.0118     0.0125     1.0606   PASS
+shoppers   xgb   aps 0.0500    0.9489       0.9501  0.0096     0.0091     1.1611   PASS
+shoppers   xgb   aps 0.2000    0.8013       0.8004  0.0153     0.0167     0.9074   PASS
+shoppers   xgb  raps 0.1000    0.8988       0.9002  0.0116     0.0125     1.0544   PASS
+shoppers   xgb  raps 0.0500    0.9488       0.9501  0.0097     0.0091     1.1448   PASS
+shoppers   xgb  raps 0.2000    0.8009       0.8004  0.0155     0.0167     0.9044   PASS
+
+E1 finished in 6s: PASS 81  WARN 0  FAIL 0  -> results/e1

@@ -1,0 +1,22 @@
+{
+  "cache_dir": "caches",
+  "out_dir": "results/e1",
+  "pattern": "*__*.npz",
+  "alphas": [
+    0.1,
+    0.05,
+    0.2
+  ],
+  "scores": [
+    "lac",
+    "aps",
+    "raps"
+  ],
+  "n_trials": 100,
+  "cal_frac": 0.5,
+  "raps_lambda": 0.01,
+  "raps_kreg": 1,
+  "null_sims": 20000,
+  "seed": 0,
+  "strict": false
+}

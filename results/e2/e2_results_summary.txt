@@ -1,0 +1,49 @@
+===== E2 RESULTS =====
+E2 reproduction gates | ResNet-50 | alpha 0.1 | 100 calibration splits of 50% of ImageNet val | runtime 212s
+Gates: PASS 22  (tolerance: coverage +/-0.02, set size +/-15%)
+E3 consistency: uncorrected coverage vs E3 over 8 settings: max |diff| = 1.1e-16 (identical)
+
+paper  location target  score method protocol | published -> ours (sd) | size published -> ours | status
+QTC    Fig. 2   v2      lac   split  1000     | 0.81 -> 0.809 (0.002) | - -> 2.5 | PASS
+QTC    Fig. 2   v2      lac   qtc_t  1000     | 0.89 -> 0.892 (0.002) | - -> 6.0 | PASS
+QTC    Fig. 2   v2      lac   qtc_s  1000     | 0.88 -> 0.877 (0.002) | - -> 4.9 | PASS
+QTC    Fig. 2   v2      lac   qtc    1000     | 0.89 -> 0.892 (0.002) | - -> 6.0 | PASS
+QTC    Fig. 2   sketch  lac   split  1000     | 0.38 -> 0.380 (0.002) | - -> 3.4 | PASS
+QTC    Fig. 2   sketch  lac   qtc_t  1000     | 0.84 -> 0.841 (0.010) | - -> 224.3 | PASS
+QTC    Fig. 2   sketch  lac   qtc_s  1000     | 0.80 -> 0.800 (0.008) | - -> 167.7 | PASS
+QTC    Fig. 2   sketch  lac   qtc    1000     | 0.84 -> 0.841 (0.010) | - -> 224.3 | PASS
+QTC    Fig. 2   r       lac   split  1000     | 0.34 -> 0.344 (0.002) | - -> 3.4 | PASS
+QTC    Fig. 2   r       lac   qtc_t  1000     | 0.73 -> 0.729 (0.010) | - -> 182.0 | PASS
+QTC    Fig. 2   r       lac   qtc_s  1000     | 0.75 -> 0.748 (0.007) | - -> 207.3 | PASS
+QTC    Fig. 2   r       lac   qtc    1000     | 0.75 -> 0.748 (0.007) | - -> 207.3 | PASS
+QTC    Sec. 3   sketch  aps   split  1000     | 0.64 -> 0.636 (0.003) | - -> 78.0 | PASS
+ECP    Table 1  v2      lac   split  1000     | 0.81 -> 0.809 (0.002) | 2.5 -> 2.5 | PASS
+ECP    Table 1  v2      lac   ecp1   1000     | 0.86 -> 0.864 (0.002) | 4.2 -> 4.3 | PASS
+ECP    Table 1  v2      lac   ecp2   1000     | 0.91 -> 0.908 (0.001) | 7.6 -> 7.8 | PASS
+ECP    Table 1  r       lac   split  1000cal  | 0.50 -> 0.504 (0.003) | 3.4 -> 3.4 | PASS
+ECP    Table 1  r       lac   ecp1   1000cal  | 0.61 -> 0.612 (0.003) | 9.1 -> 9.3 | PASS
+ECP    Table 1  r       lac   ecp2   1000cal  | 0.72 -> 0.725 (0.003) | 23.3 -> 23.4 | PASS
+ECP    Table 1  a       lac   split  1000cal  | 0.03 -> 0.030 (0.001) | 3.4 -> 3.4 | PASS
+ECP    Table 1  a       lac   ecp1   1000cal  | 0.10 -> 0.092 (0.003) | 7.4 -> 7.3 | PASS
+ECP    Table 1  a       lac   ecp2   1000cal  | 0.27 -> 0.270 (0.007) | 15.1 -> 15.2 | PASS
+
+ALL PROTOCOLS (LAC, mean coverage / mean set size over splits)
+a       1000     split 0.004/3.7  qtc_t 0.588/167.0  qtc_s 0.919/570.5  qtc 0.919/570.5  ecp1 0.030/10.8  ecp2 0.127/30.0
+a       1000cal  split 0.030/3.4  qtc_t 0.475/27.3  qtc_s 0.948/118.1  qtc 0.948/118.1  ecp1 0.092/7.3  ecp2 0.270/15.2
+a       200      split 0.000/0.6  qtc_t 0.422/23.9  qtc_s 1.000/200.0  qtc 1.000/200.0  ecp1 0.003/1.4  ecp2 0.023/3.0
+r       1000     split 0.344/3.4  qtc_t 0.729/182.0  qtc_s 0.748/207.3  qtc 0.748/207.3  ecp1 0.429/10.5  ecp2 0.523/31.1
+r       1000cal  split 0.504/3.4  qtc_t 0.894/76.3  qtc_s 0.774/33.5  qtc 0.894/76.3  ecp1 0.612/9.3  ecp2 0.725/23.4
+r       200      split 0.293/0.5  qtc_t 0.880/70.1  qtc_s 0.800/40.5  qtc 0.880/70.1  ecp1 0.405/1.2  ecp2 0.504/3.4
+sketch  1000     split 0.380/3.4  qtc_t 0.841/224.3  qtc_s 0.800/167.7  qtc 0.841/224.3  ecp1 0.484/10.6  ecp2 0.600/33.4
+v2      1000     split 0.809/2.5  qtc_t 0.892/6.0  qtc_s 0.877/4.9  qtc 0.892/6.0  ecp1 0.864/4.3  ecp2 0.908/7.8
+
+APS / RAPS (mean coverage / set size): split and QTC
+a       1000     aps  qtc 0.958/737.5  qtc_s 0.958/737.5  qtc_t 0.830/442.3  split 0.176/58.8
+a       1000cal  aps  qtc 0.956/131.8  qtc_s 0.956/131.8  qtc_t 0.611/49.9  split 0.203/16.2
+a       200      aps  qtc 1.000/200.0  qtc_s 1.000/200.0  qtc_t 0.723/65.6  split 0.149/13.0
+r       1000     aps  qtc 0.900/525.6  qtc_s 0.900/525.5  qtc_t 0.890/498.9  split 0.563/67.8
+r       1000cal  aps  qtc 0.933/100.9  qtc_s 0.870/67.9  qtc_t 0.933/100.9  split 0.711/26.6
+r       200      aps  qtc 0.963/124.6  qtc_s 0.929/98.7  qtc_t 0.963/124.6  split 0.672/21.3
+sketch  1000     aps  qtc 0.957/536.9  qtc_s 0.942/478.5  qtc_t 0.957/536.9  split 0.636/78.0
+v2      1000     aps  qtc 0.923/33.4  qtc_s 0.914/28.9  qtc_t 0.923/33.4  split 0.865/15.9
+===== END E2 RESULTS =====

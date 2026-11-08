@@ -1,0 +1,18 @@
+{
+  "raw_dir": "/kaggle/input/notebooks/muhammaduzzam6/e1-sanity-check/raw_logits",
+  "out_dir": "results/e2",
+  "model": "resnet50",
+  "alpha": 0.1,
+  "scores": [
+    "lac",
+    "aps"
+  ],
+  "n_trials": 100,
+  "cal_frac": 0.5,
+  "raps_lambda": 0.01,
+  "raps_kreg": 1,
+  "seed": 0,
+  "e3_summary": "/kaggle/input/notebooks/muhammaduzzam6/e1-sanity-check/results/e3_images/e3_summary.csv",
+  "cov_tol": 0.02,
+  "size_rtol": 0.15
+}

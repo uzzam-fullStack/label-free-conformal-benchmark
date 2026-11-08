@@ -1,0 +1,210 @@
+$ python test_cpshift.py
+PASS test_check_probs_and_cache_roundtrip (0.0s)
+    50k x 1000: score matrix 4.6s, 0.08s per split
+PASS test_large_pool_speed (6.2s)
+PASS test_quantile_matches_bruteforce (0.0s)
+PASS test_scores_match_bruteforce (0.0s)
+PASS test_set_membership_and_aps_monotone (0.0s)
+PASS test_synthetic_bayes_classifier (0.4s)
+PASS test_theory_matches_simulation (3.7s)
+PASS test_ties_make_lac_conservative_and_randomization_fixes_it (0.2s)
+all 8 tests passed
+$ python test_methods.py
+PASS test_domain_classifier_recovers_ratio (1.4s)
+PASS test_ecp_matches_paper_rule_and_contains_split_sets (0.1s)
+PASS test_margin_scores_and_hard_pseudo_calibration (0.0s)
+PASS test_qtc_no_shift_and_shift (0.4s)
+PASS test_qtc_quantile_matches_definition (0.1s)
+PASS test_source_tuned_reaches_target_level_without_shift (0.5s)
+PASS test_weighted_cp_true_weights_restore_coverage (0.6s)
+PASS test_weighted_unit_weights_equal_split_cp (0.0s)
+$ python test_e2.py
+  imagenet-a__resnet50.npz: 9 configurations
+  imagenet-r__resnet50.npz: 9 configurations
+  imagenet__resnet50.npz: 18 configurations
+===== E3 RESULTS =====
+E3 shift damage | 36 configurations | 10 calibration splits | runtime 7s
+Effects (exact test, Holm 5%): under-coverage 36
+E1 consistency: E1 summary not provided
+
+alpha=0.1 | source cov -> target cov (full cal) [no-shift 95% range] | drop | p_holm | effect | set size src->tgt | worst-class cov tgt | class-mix / within-class part of gap
+imagenet-a resnet50 lac  0.9000 -> 0.0663 [0.870,0.929] | +0.8342 | 6.6e-287 | under-coverage | 1.16->0.69 | 0.130 | +nan / +nan
+imagenet-a resnet50 aps  0.9042 -> 0.4650 [0.870,0.929] | +0.4355 | 3e-83 | under-coverage | 6.55->18.10 | 0.740 | +nan / +nan
+imagenet-a resnet50 raps 0.9039 -> 0.3837 [0.870,0.929] | +0.5167 | 3.6e-111 | under-coverage | 4.67->11.52 | 0.420 | +nan / +nan
+imagenet-r resnet50 lac  0.8924 -> 0.2792 [0.873,0.926] | +0.6213 | 1.3e-179 | under-coverage | 1.09->0.71 | 0.000 | +nan / +nan
+imagenet-r resnet50 aps  0.8960 -> 0.7883 [0.873,0.926] | +0.1122 | 9e-11 | under-coverage | 4.96->12.70 | 0.300 | +nan / +nan
+imagenet-r resnet50 raps 0.8937 -> 0.7100 [0.873,0.926] | +0.1905 | 4.6e-25 | under-coverage | 3.69->8.59 | 0.300 | +nan / +nan
+imagenet/sketch resnet50 lac  0.8987 -> 0.2245 [0.883,0.915] | +0.6755 | 0 | under-coverage | 2.75->2.89 | inf | +nan / +nan
+imagenet/sketch resnet50 aps  0.9006 -> 0.4970 [0.883,0.915] | +0.4030 | 7.7e-253 | under-coverage | 10.38->20.50 | inf | +nan / +nan
+imagenet/sketch resnet50 raps 0.9014 -> 0.3950 [0.883,0.915] | +0.5050 | 0 | under-coverage | 6.42->11.15 | inf | +nan / +nan
+imagenet/v2 resnet50 lac  0.8987 -> 0.7127 [0.882,0.917] | +0.1874 | 1.3e-59 | under-coverage | 2.75->2.97 | inf | +nan / +nan
+imagenet/v2 resnet50 aps  0.9006 -> 0.8587 [0.882,0.917] | +0.0414 | 6.8e-05 | under-coverage | 10.38->15.10 | inf | +nan / +nan
+imagenet/v2 resnet50 raps 0.9014 -> 0.8233 [0.882,0.917] | +0.0767 | 4.9e-13 | under-coverage | 6.42->8.74 | inf | +nan / +nan
+
+alpha=0.05 | target cov (full cal) | drop | effect
+imagenet-a resnet50 lac  0.1638 | +0.7871 | under-coverage
+imagenet-a resnet50 aps  0.5988 | +0.3521 | under-coverage
+imagenet-a resnet50 raps 0.4600 | +0.4909 | under-coverage
+imagenet-r resnet50 lac  0.4533 | +0.4975 | under-coverage
+imagenet-r resnet50 aps  0.8675 | +0.0834 | under-coverage
+imagenet-r resnet50 raps 0.7958 | +0.1550 | under-coverage
+imagenet/sketch resnet50 lac  0.3535 | +0.5965 | under-coverage
+imagenet/sketch resnet50 aps  0.6145 | +0.3355 | under-coverage
+imagenet/sketch resnet50 raps 0.4830 | +0.4670 | under-coverage
+imagenet/v2 resnet50 lac  0.8300 | +0.1200 | under-coverage
+imagenet/v2 resnet50 aps  0.9207 | +0.0293 | under-coverage
+imagenet/v2 resnet50 raps 0.8773 | +0.0727 | under-coverage
+
+alpha=0.2 | target cov (full cal) | drop | effect
+imagenet-a resnet50 lac  0.0338 | +0.7672 | under-coverage
+imagenet-a resnet50 aps  0.3513 | +0.4497 | under-coverage
+imagenet-a resnet50 raps 0.2950 | +0.5060 | under-coverage
+imagenet-r resnet50 lac  0.1708 | +0.6302 | under-coverage
+imagenet-r resnet50 aps  0.6708 | +0.1302 | under-coverage
+imagenet-r resnet50 raps 0.6208 | +0.1802 | under-coverage
+imagenet/sketch resnet50 lac  0.1190 | +0.6810 | under-coverage
+imagenet/sketch resnet50 aps  0.3660 | +0.4340 | under-coverage
+imagenet/sketch resnet50 raps 0.3115 | +0.4885 | under-coverage
+imagenet/v2 resnet50 lac  0.5440 | +0.2560 | under-coverage
+imagenet/v2 resnet50 aps  0.7593 | +0.0407 | under-coverage
+imagenet/v2 resnet50 raps 0.7247 | +0.0754 | under-coverage
+
+ACCURACY holdout -> target
+imagenet-a resnet50 0.8758 -> 0.0825
+imagenet-r resnet50 0.8953 -> 0.3150
+imagenet/sketch resnet50 0.7770 -> 0.1215
+imagenet/v2 resnet50 0.7770 -> 0.5240
+===== END E3 RESULTS =====
+  v2     1000    lac  done
+  v2     1000    aps  done
+  sketch 1000    lac  done
+  sketch 1000    aps  done
+  r      1000    lac  done
+  r      1000    aps  done
+  r      200     lac  done
+  r      200     aps  done
+  r      1000cal lac  done
+  r      1000cal aps  done
+  a      1000    lac  done
+  a      1000    aps  done
+  a      200     lac  done
+  a      200     aps  done
+  a      1000cal lac  done
+  a      1000cal aps  done
+===== E2 RESULTS =====
+E2 reproduction gates | ResNet-50 | alpha 0.1 | 10 calibration splits of 50% of ImageNet val | runtime 4s
+Gates: FAIL 21  PASS 1  (tolerance: coverage +/-0.02, set size +/-15%)
+E3 consistency: uncorrected coverage vs E3 over 8 settings: max |diff| = 5.6e-17 (identical)
+
+paper  location target  score method protocol | published -> ours (sd) | size published -> ours | status
+QTC    Fig. 2   v2      lac   split  1000     | 0.81 -> 0.709 (0.006) | - -> 3.0 | FAIL (coverage)
+QTC    Fig. 2   v2      lac   qtc_t  1000     | 0.89 -> 0.843 (0.006) | - -> 8.9 | FAIL (coverage)
+QTC    Fig. 2   v2      lac   qtc_s  1000     | 0.88 -> 0.861 (0.007) | - -> 10.9 | PASS
+QTC    Fig. 2   v2      lac   qtc    1000     | 0.89 -> 0.861 (0.007) | - -> 10.9 | FAIL (coverage)
+QTC    Fig. 2   sketch  lac   split  1000     | 0.38 -> 0.222 (0.006) | - -> 2.9 | FAIL (coverage)
+QTC    Fig. 2   sketch  lac   qtc_t  1000     | 0.84 -> 0.568 (0.035) | - -> 30.0 | FAIL (coverage)
+QTC    Fig. 2   sketch  lac   qtc_s  1000     | 0.80 -> 0.890 (0.029) | - -> 215.9 | FAIL (coverage)
+QTC    Fig. 2   sketch  lac   qtc    1000     | 0.84 -> 0.890 (0.029) | - -> 215.9 | FAIL (coverage)
+QTC    Fig. 2   r       lac   split  1000     | 0.34 -> 0.293 (0.006) | - -> 2.9 | FAIL (coverage)
+QTC    Fig. 2   r       lac   qtc_t  1000     | 0.73 -> 0.656 (0.034) | - -> 29.6 | FAIL (coverage)
+QTC    Fig. 2   r       lac   qtc_s  1000     | 0.75 -> 1.000 (0.000) | - -> 1000.0 | FAIL (coverage)
+QTC    Fig. 2   r       lac   qtc    1000     | 0.75 -> 1.000 (0.000) | - -> 1000.0 | FAIL (coverage)
+QTC    Sec. 3   sketch  aps   split  1000     | 0.64 -> 0.498 (0.010) | - -> 20.5 | FAIL (coverage)
+ECP    Table 1  v2      lac   split  1000     | 0.81 -> 0.709 (0.006) | 2.5 -> 3.0 | FAIL (coverage set size)
+ECP    Table 1  v2      lac   ecp1   1000     | 0.86 -> 0.959 (0.001) | 4.2 -> 49.8 | FAIL (coverage set size)
+ECP    Table 1  v2      lac   ecp2   1000     | 0.91 -> 0.998 (0.000) | 7.6 -> 316.1 | FAIL (coverage set size)
+ECP    Table 1  r       lac   split  1000     | 0.50 -> 0.293 (0.006) | 3.4 -> 2.9 | FAIL (coverage set size)
+ECP    Table 1  r       lac   ecp1   1000     | 0.61 -> 0.756 (0.006) | 9.1 -> 56.0 | FAIL (coverage set size)
+ECP    Table 1  r       lac   ecp2   1000     | 0.72 -> 0.970 (0.002) | 23.3 -> 341.8 | FAIL (coverage set size)
+ECP    Table 1  a       lac   split  1000     | 0.03 -> 0.064 (0.002) | 3.4 -> 2.8 | FAIL (coverage set size)
+ECP    Table 1  a       lac   ecp1   1000     | 0.10 -> 0.391 (0.008) | 7.4 -> 56.9 | FAIL (coverage set size)
+ECP    Table 1  a       lac   ecp2   1000     | 0.27 -> 0.830 (0.002) | 15.1 -> 346.9 | FAIL (coverage set size)
+
+ALL PROTOCOLS (LAC, mean coverage / mean set size over splits)
+a       1000     split 0.064/2.8  qtc_t 0.317/37.9  qtc_s 1.000/1000.0  qtc 1.000/1000.0  ecp1 0.391/56.9  ecp2 0.830/346.9
+a       1000cal  split 0.344/9.2  qtc_t 0.183/2.8  qtc_s 0.945/119.1  qtc 0.945/119.1  ecp1 0.744/49.1  ecp2 0.956/123.6
+a       200      split 0.071/0.7  qtc_t 0.591/41.6  qtc_s 1.000/200.0  qtc 1.000/200.0  ecp1 0.351/9.5  ecp2 0.750/50.1
+r       1000     split 0.293/2.9  qtc_t 0.656/29.6  qtc_s 1.000/1000.0  qtc 1.000/1000.0  ecp1 0.756/56.0  ecp2 0.970/341.8
+r       1000cal  split 0.722/8.7  qtc_t 0.478/2.2  qtc_s 0.891/27.5  qtc 0.891/27.5  ecp1 0.941/46.0  ecp2 0.996/118.5
+r       200      split 0.278/0.7  qtc_t 0.758/11.3  qtc_s 1.000/200.0  qtc 1.000/200.0  ecp1 0.695/7.5  ecp2 0.932/42.0
+sketch  1000     split 0.222/2.9  qtc_t 0.568/30.0  qtc_s 0.890/215.9  qtc 0.890/215.9  ecp1 0.676/56.3  ecp2 0.941/343.2
+v2      1000     split 0.709/3.0  qtc_t 0.843/8.9  qtc_s 0.861/10.9  qtc 0.861/10.9  ecp1 0.959/49.8  ecp2 0.998/316.1
+
+APS / RAPS (mean coverage / set size): split and QTC
+a       1000     aps  qtc 1.000/1000.0  qtc_s 1.000/1000.0  qtc_t 0.496/94.2  split 0.234/21.3
+a       1000cal  aps  qtc 0.753/52.5  qtc_s 0.753/52.5  qtc_t 0.131/2.3  split 0.237/5.0
+a       200      aps  qtc 1.000/200.0  qtc_s 1.000/200.0  qtc_t 0.871/93.1  split 0.474/18.1
+r       1000     aps  qtc 1.000/1000.0  qtc_s 1.000/1000.0  qtc_t 0.815/80.5  split 0.595/20.0
+r       1000cal  aps  qtc 0.766/11.6  qtc_s 0.766/11.6  qtc_t 0.325/1.6  split 0.549/4.2
+r       200      aps  qtc 1.000/200.0  qtc_s 1.000/200.0  qtc_t 0.933/45.0  split 0.781/12.7
+sketch  1000     aps  qtc 0.917/267.7  qtc_s 0.917/267.7  qtc_t 0.740/81.3  split 0.498/20.5
+v2      1000     aps  qtc 0.940/40.6  qtc_s 0.940/40.6  qtc_t 0.930/34.7  split 0.860/15.1
+===== END E2 RESULTS =====
+PASS test_e2_runs_and_matches_e3 (11.9s)
+PASS test_gate_list_is_complete (0.0s)
+$ python e2_reproduction.py --raw-dir /kaggle/input/notebooks/muhammaduzzam6/e1-sanity-check/raw_logits --out-dir results/e2 --e3-summary /kaggle/input/notebooks/muhammaduzzam6/e1-sanity-check/results/e3_images/e3_summary.csv
+  v2     1000    lac  done
+  v2     1000    aps  done
+  sketch 1000    lac  done
+  sketch 1000    aps  done
+  r      1000    lac  done
+  r      1000    aps  done
+  r      200     lac  done
+  r      200     aps  done
+  r      1000cal lac  done
+  r      1000cal aps  done
+  a      1000    lac  done
+  a      1000    aps  done
+  a      200     lac  done
+  a      200     aps  done
+  a      1000cal lac  done
+  a      1000cal aps  done
+===== E2 RESULTS =====
+E2 reproduction gates | ResNet-50 | alpha 0.1 | 100 calibration splits of 50% of ImageNet val | runtime 212s
+Gates: PASS 22  (tolerance: coverage +/-0.02, set size +/-15%)
+E3 consistency: uncorrected coverage vs E3 over 8 settings: max |diff| = 1.1e-16 (identical)
+
+paper  location target  score method protocol | published -> ours (sd) | size published -> ours | status
+QTC    Fig. 2   v2      lac   split  1000     | 0.81 -> 0.809 (0.002) | - -> 2.5 | PASS
+QTC    Fig. 2   v2      lac   qtc_t  1000     | 0.89 -> 0.892 (0.002) | - -> 6.0 | PASS
+QTC    Fig. 2   v2      lac   qtc_s  1000     | 0.88 -> 0.877 (0.002) | - -> 4.9 | PASS
+QTC    Fig. 2   v2      lac   qtc    1000     | 0.89 -> 0.892 (0.002) | - -> 6.0 | PASS
+QTC    Fig. 2   sketch  lac   split  1000     | 0.38 -> 0.380 (0.002) | - -> 3.4 | PASS
+QTC    Fig. 2   sketch  lac   qtc_t  1000     | 0.84 -> 0.841 (0.010) | - -> 224.3 | PASS
+QTC    Fig. 2   sketch  lac   qtc_s  1000     | 0.80 -> 0.800 (0.008) | - -> 167.7 | PASS
+QTC    Fig. 2   sketch  lac   qtc    1000     | 0.84 -> 0.841 (0.010) | - -> 224.3 | PASS
+QTC    Fig. 2   r       lac   split  1000     | 0.34 -> 0.344 (0.002) | - -> 3.4 | PASS
+QTC    Fig. 2   r       lac   qtc_t  1000     | 0.73 -> 0.729 (0.010) | - -> 182.0 | PASS
+QTC    Fig. 2   r       lac   qtc_s  1000     | 0.75 -> 0.748 (0.007) | - -> 207.3 | PASS
+QTC    Fig. 2   r       lac   qtc    1000     | 0.75 -> 0.748 (0.007) | - -> 207.3 | PASS
+QTC    Sec. 3   sketch  aps   split  1000     | 0.64 -> 0.636 (0.003) | - -> 78.0 | PASS
+ECP    Table 1  v2      lac   split  1000     | 0.81 -> 0.809 (0.002) | 2.5 -> 2.5 | PASS
+ECP    Table 1  v2      lac   ecp1   1000     | 0.86 -> 0.864 (0.002) | 4.2 -> 4.3 | PASS
+ECP    Table 1  v2      lac   ecp2   1000     | 0.91 -> 0.908 (0.001) | 7.6 -> 7.8 | PASS
+ECP    Table 1  r       lac   split  1000cal  | 0.50 -> 0.504 (0.003) | 3.4 -> 3.4 | PASS
+ECP    Table 1  r       lac   ecp1   1000cal  | 0.61 -> 0.612 (0.003) | 9.1 -> 9.3 | PASS
+ECP    Table 1  r       lac   ecp2   1000cal  | 0.72 -> 0.725 (0.003) | 23.3 -> 23.4 | PASS
+ECP    Table 1  a       lac   split  1000cal  | 0.03 -> 0.030 (0.001) | 3.4 -> 3.4 | PASS
+ECP    Table 1  a       lac   ecp1   1000cal  | 0.10 -> 0.092 (0.003) | 7.4 -> 7.3 | PASS
+ECP    Table 1  a       lac   ecp2   1000cal  | 0.27 -> 0.270 (0.007) | 15.1 -> 15.2 | PASS
+
+ALL PROTOCOLS (LAC, mean coverage / mean set size over splits)
+a       1000     split 0.004/3.7  qtc_t 0.588/167.0  qtc_s 0.919/570.5  qtc 0.919/570.5  ecp1 0.030/10.8  ecp2 0.127/30.0
+a       1000cal  split 0.030/3.4  qtc_t 0.475/27.3  qtc_s 0.948/118.1  qtc 0.948/118.1  ecp1 0.092/7.3  ecp2 0.270/15.2
+a       200      split 0.000/0.6  qtc_t 0.422/23.9  qtc_s 1.000/200.0  qtc 1.000/200.0  ecp1 0.003/1.4  ecp2 0.023/3.0
+r       1000     split 0.344/3.4  qtc_t 0.729/182.0  qtc_s 0.748/207.3  qtc 0.748/207.3  ecp1 0.429/10.5  ecp2 0.523/31.1
+r       1000cal  split 0.504/3.4  qtc_t 0.894/76.3  qtc_s 0.774/33.5  qtc 0.894/76.3  ecp1 0.612/9.3  ecp2 0.725/23.4
+r       200      split 0.293/0.5  qtc_t 0.880/70.1  qtc_s 0.800/40.5  qtc 0.880/70.1  ecp1 0.405/1.2  ecp2 0.504/3.4
+sketch  1000     split 0.380/3.4  qtc_t 0.841/224.3  qtc_s 0.800/167.7  qtc 0.841/224.3  ecp1 0.484/10.6  ecp2 0.600/33.4
+v2      1000     split 0.809/2.5  qtc_t 0.892/6.0  qtc_s 0.877/4.9  qtc 0.892/6.0  ecp1 0.864/4.3  ecp2 0.908/7.8
+
+APS / RAPS (mean coverage / set size): split and QTC
+a       1000     aps  qtc 0.958/737.5  qtc_s 0.958/737.5  qtc_t 0.830/442.3  split 0.176/58.8
+a       1000cal  aps  qtc 0.956/131.8  qtc_s 0.956/131.8  qtc_t 0.611/49.9  split 0.203/16.2
+a       200      aps  qtc 1.000/200.0  qtc_s 1.000/200.0  qtc_t 0.723/65.6  split 0.149/13.0
+r       1000     aps  qtc 0.900/525.6  qtc_s 0.900/525.5  qtc_t 0.890/498.9  split 0.563/67.8
+r       1000cal  aps  qtc 0.933/100.9  qtc_s 0.870/67.9  qtc_t 0.933/100.9  split 0.711/26.6
+r       200      aps  qtc 0.963/124.6  qtc_s 0.929/98.7  qtc_t 0.963/124.6  split 0.672/21.3
+sketch  1000     aps  qtc 0.957/536.9  qtc_s 0.942/478.5  qtc_t 0.957/536.9  split 0.636/78.0
+v2      1000     aps  qtc 0.923/33.4  qtc_s 0.914/28.9  qtc_t 0.923/33.4  split 0.865/15.9
+===== END E2 RESULTS =====

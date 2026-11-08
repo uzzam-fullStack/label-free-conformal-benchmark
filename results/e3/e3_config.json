@@ -1,0 +1,21 @@
+{
+  "cache_dir": "/kaggle/input/notebooks/muhammaduzzam6/e1-sanity-check/caches",
+  "out_dir": "results/e3",
+  "pattern": "*__*.npz",
+  "e1_summary": "/kaggle/input/notebooks/muhammaduzzam6/e1-sanity-check/results/e1/e1_summary.csv",
+  "alphas": [
+    0.1,
+    0.05,
+    0.2
+  ],
+  "scores": [
+    "lac",
+    "aps",
+    "raps"
+  ],
+  "n_trials": 100,
+  "cal_frac": 0.5,
+  "raps_lambda": 0.01,
+  "raps_kreg": 1,
+  "seed": 0
+}
