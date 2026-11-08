@@ -1,7 +1,5 @@
 # label-free-conformal-benchmark
 
-# label-free-conformal-benchmark
-
 **When does label-free conformal recalibration work? A cross-modality stress test under distribution shift.**
 
 Conformal prediction promises that its prediction sets contain the true label with a chosen probability
