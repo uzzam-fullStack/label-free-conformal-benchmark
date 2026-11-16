@@ -83,8 +83,9 @@ def qtc_thresholds(cal_scores, conf_src, conf_tgt, alpha: float) -> dict:
 
 
 # -------------------------------------------------------------------------------- ECP
-def ecp_factor(probs_tgt, alpha: float, power: int = 1) -> float:
-    u = float(np.quantile(entropy(probs_tgt), 1.0 - alpha))
+def ecp_factor(probs_tgt, alpha: float, power: int = 1, ent=None) -> float:
+    """ent: the target entropies, if already computed (same result, faster)."""
+    u = float(np.quantile(entropy(probs_tgt) if ent is None else ent, 1.0 - alpha))
     return max(1.0, u) ** power
 
 
@@ -108,30 +109,34 @@ def margin_scores(probs, eps: float = 1e-12) -> np.ndarray:
     return other - M
 
 
-def pseudo_labels(probs, ent, u: float, rand_labels) -> np.ndarray:
-    """Argmax where entropy <= u, else the pre-drawn uniform random label."""
-    return np.where(ent <= u, np.argmax(probs, axis=1), rand_labels)
+def pseudo_labels(probs, ent, u: float, rand_labels, top=None) -> np.ndarray:
+    """Argmax where entropy <= u, else the pre-drawn uniform random label.
+    top: the argmax labels, if already computed (same result, faster)."""
+    return np.where(ent <= u, np.argmax(probs, axis=1) if top is None else top, rand_labels)
 
 
 def pseudo_threshold(S, labels, alpha: float) -> float:
     return cp.conformal_quantile(cp.true_label_scores(S, labels), alpha)
 
 
-def source_tuned_u(S_src, y_src, probs_src, alpha: float, rng, grid_size: int = 101) -> tuple[float, float]:
+def source_tuned_u(S_src, y_src, probs_src, alpha: float, rng, grid_size: int = 101, ent=None,
+                   top=None) -> tuple[float, float]:
     """Algorithm 1: largest u on a grid whose pseudo-calibrated coverage on labelled source data
-    is >= 1 - alpha. Returns (u, source coverage at u)."""
-    ent = entropy(probs_src)
+    is >= 1 - alpha. Returns (u, source coverage at u). ent, top: source entropies and argmax
+    labels, if already computed (same result, faster)."""
+    ent = entropy(probs_src) if ent is None else ent
+    top = np.argmax(probs_src, axis=1) if top is None else top
     rand = rng.integers(0, probs_src.shape[1], size=len(ent))
     s_true = cp.true_label_scores(S_src, y_src)
     grid = np.unique(np.quantile(ent, np.linspace(0.0, 1.0, grid_size)))
     best_u, best_cov = float(grid[0]), None
     for u in grid:                                                 # increasing u = fewer random labels
-        q = pseudo_threshold(S_src, pseudo_labels(probs_src, ent, u, rand), alpha)
+        q = pseudo_threshold(S_src, pseudo_labels(probs_src, ent, u, rand, top), alpha)
         cov = float(np.mean(s_true <= q))
         if cov >= 1.0 - alpha:
             best_u, best_cov = float(u), cov
     if best_cov is None:
-        q = pseudo_threshold(S_src, pseudo_labels(probs_src, ent, best_u, rand), alpha)
+        q = pseudo_threshold(S_src, pseudo_labels(probs_src, ent, best_u, rand, top), alpha)
         best_cov = float(np.mean(s_true <= q))
     return best_u, best_cov
 

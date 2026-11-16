@@ -1,0 +1,9 @@
+{
+  "source": "muhammaduzzam6/e1-sanity-check",
+  "mode": "http",
+  "out_dir": ".",
+  "report_dir": "results/predictions",
+  "max_version": 25,
+  "r1_version": 1,
+  "r2_version": 4
+}

@@ -1,0 +1,11 @@
+===== PREDICTIONS RESULTS =====
+source notebook muhammaduzzam6/e1-sanity-check | mode http | versions looked at 4 | 200s
+R1 = version 1: 9 tabular models reproduce the verified holdout and target accuracy (max |diff| 0)
+R2 = version 4: 4 image models x 5 image sets reproduce the verified top-1 accuracy (max |diff| 0)
+copied (every file re-hashed after copying; SHA-256 in manifest.csv):
+  r1/caches       12 files      26.4 MB
+  r1/results       2 files       0.0 MB
+  r2/raw_logits   20 files    1258.3 MB
+  r2/caches       12 files    1061.4 MB
+  r2/results       3 files       0.1 MB
+===== END PREDICTIONS RESULTS =====

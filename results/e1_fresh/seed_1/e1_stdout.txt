@@ -1,0 +1,123 @@
+  imagenet-a__clip_vit_b16.npz: 9 configurations
+  imagenet-a__convnext_tiny.npz: 9 configurations
+  imagenet-a__resnet50.npz: 9 configurations
+  imagenet-a__vit_b_16.npz: 9 configurations
+  imagenet-r__clip_vit_b16.npz: 9 configurations
+  imagenet-r__convnext_tiny.npz: 9 configurations
+  imagenet-r__resnet50.npz: 9 configurations
+  imagenet-r__vit_b_16.npz: 9 configurations
+  imagenet__clip_vit_b16.npz: 9 configurations
+  imagenet__convnext_tiny.npz: 9 configurations
+  imagenet__resnet50.npz: 9 configurations
+  imagenet__vit_b_16.npz: 9 configurations
+   dataset         model score  alpha  mean_cov  theory_mean  sd_cov  theory_sd  mean_size status
+imagenet-a  clip_vit_b16   lac 0.1000    0.9007       0.9000  0.0052     0.0060     0.9644   PASS
+imagenet-a  clip_vit_b16   lac 0.0500    0.9507       0.9500  0.0039     0.0044     1.1496   PASS
+imagenet-a  clip_vit_b16   lac 0.2000    0.8006       0.8000  0.0080     0.0080     0.8162   PASS
+imagenet-a  clip_vit_b16   aps 0.1000    0.9013       0.9000  0.0055     0.0060     2.3373   PASS
+imagenet-a  clip_vit_b16   aps 0.0500    0.9507       0.9500  0.0042     0.0044     3.8546   PASS
+imagenet-a  clip_vit_b16   aps 0.2000    0.8014       0.8000  0.0074     0.0080     1.4382   PASS
+imagenet-a  clip_vit_b16  raps 0.1000    0.9010       0.9000  0.0053     0.0060     1.6685   PASS
+imagenet-a  clip_vit_b16  raps 0.0500    0.9508       0.9500  0.0042     0.0044     2.1128   PASS
+imagenet-a  clip_vit_b16  raps 0.2000    0.8013       0.8000  0.0074     0.0080     1.2430   PASS
+imagenet-a convnext_tiny   lac 0.1000    0.8995       0.9000  0.0057     0.0060     0.9112   PASS
+imagenet-a convnext_tiny   lac 0.0500    0.9501       0.9500  0.0040     0.0044     0.9920   PASS
+imagenet-a convnext_tiny   lac 0.2000    0.8000       0.8000  0.0085     0.0080     0.8044   PASS
+imagenet-a convnext_tiny   aps 0.1000    0.9006       0.9000  0.0061     0.0060     7.3854   PASS
+imagenet-a convnext_tiny   aps 0.0500    0.9506       0.9500  0.0041     0.0044    12.4538   PASS
+imagenet-a convnext_tiny   aps 0.2000    0.8006       0.8000  0.0080     0.0080     3.8846   PASS
+imagenet-a convnext_tiny  raps 0.1000    0.9011       0.9000  0.0059     0.0060     2.5933   PASS
+imagenet-a convnext_tiny  raps 0.0500    0.9507       0.9500  0.0042     0.0044     3.3601   PASS
+imagenet-a convnext_tiny  raps 0.2000    0.8007       0.8000  0.0080     0.0080     1.8198   PASS
+imagenet-a      resnet50   lac 0.1000    0.9004       0.9000  0.0058     0.0060     0.9456   PASS
+imagenet-a      resnet50   lac 0.0500    0.9506       0.9500  0.0044     0.0044     1.1514   PASS
+imagenet-a      resnet50   lac 0.2000    0.7997       0.8000  0.0076     0.0080     0.8095   PASS
+imagenet-a      resnet50   aps 0.1000    0.9007       0.9000  0.0062     0.0060     2.0549   PASS
+imagenet-a      resnet50   aps 0.0500    0.9506       0.9500  0.0044     0.0044     3.3701   PASS
+imagenet-a      resnet50   aps 0.2000    0.8007       0.8000  0.0074     0.0080     1.3256   PASS
+imagenet-a      resnet50  raps 0.1000    0.9007       0.9000  0.0060     0.0060     1.5289   PASS
+imagenet-a      resnet50  raps 0.0500    0.9504       0.9500  0.0043     0.0044     1.8706   PASS
+imagenet-a      resnet50  raps 0.2000    0.8008       0.8000  0.0075     0.0080     1.1758   PASS
+imagenet-a      vit_b_16   lac 0.1000    0.8997       0.9000  0.0059     0.0060     0.9175   PASS
+imagenet-a      vit_b_16   lac 0.0500    0.9500       0.9500  0.0043     0.0044     1.0122   PASS
+imagenet-a      vit_b_16   lac 0.2000    0.7995       0.8000  0.0077     0.0080     0.8042   PASS
+imagenet-a      vit_b_16   aps 0.1000    0.9007       0.9000  0.0065     0.0060     8.2634   PASS
+imagenet-a      vit_b_16   aps 0.0500    0.9505       0.9500  0.0048     0.0044    12.7412   PASS
+imagenet-a      vit_b_16   aps 0.2000    0.8010       0.8000  0.0084     0.0080     4.6110   PASS
+imagenet-a      vit_b_16  raps 0.1000    0.9006       0.9000  0.0063     0.0060     2.6727   PASS
+imagenet-a      vit_b_16  raps 0.0500    0.9505       0.9500  0.0045     0.0044     3.2456   PASS
+imagenet-a      vit_b_16  raps 0.2000    0.8008       0.8000  0.0083     0.0080     1.9653   PASS
+imagenet-r  clip_vit_b16   lac 0.1000    0.9002       0.9000  0.0061     0.0060     0.9538   PASS
+imagenet-r  clip_vit_b16   lac 0.0500    0.9501       0.9500  0.0040     0.0044     1.1079   PASS
+imagenet-r  clip_vit_b16   lac 0.2000    0.7995       0.8000  0.0077     0.0080     0.8154   PASS
+imagenet-r  clip_vit_b16   aps 0.1000    0.9002       0.9000  0.0052     0.0060     2.1392   PASS
+imagenet-r  clip_vit_b16   aps 0.0500    0.9501       0.9500  0.0039     0.0044     3.2436   PASS
+imagenet-r  clip_vit_b16   aps 0.2000    0.7998       0.8000  0.0070     0.0080     1.3579   PASS
+imagenet-r  clip_vit_b16  raps 0.1000    0.9005       0.9000  0.0054     0.0060     1.5697   PASS
+imagenet-r  clip_vit_b16  raps 0.0500    0.9499       0.9500  0.0042     0.0044     1.9227   PASS
+imagenet-r  clip_vit_b16  raps 0.2000    0.7999       0.8000  0.0070     0.0080     1.1814   PASS
+imagenet-r convnext_tiny   lac 0.1000    0.9000       0.9000  0.0061     0.0060     0.9191   PASS
+imagenet-r convnext_tiny   lac 0.0500    0.9497       0.9500  0.0047     0.0044     1.0039   PASS
+imagenet-r convnext_tiny   lac 0.2000    0.8008       0.8000  0.0082     0.0080     0.8083   PASS
+imagenet-r convnext_tiny   aps 0.1000    0.9002       0.9000  0.0055     0.0060     7.2972   PASS
+imagenet-r convnext_tiny   aps 0.0500    0.9499       0.9500  0.0043     0.0044    12.6335   PASS
+imagenet-r convnext_tiny   aps 0.2000    0.7997       0.8000  0.0072     0.0080     3.8324   PASS
+imagenet-r convnext_tiny  raps 0.1000    0.9002       0.9000  0.0056     0.0060     2.5281   PASS
+imagenet-r convnext_tiny  raps 0.0500    0.9497       0.9500  0.0041     0.0044     3.2957   PASS
+imagenet-r convnext_tiny  raps 0.2000    0.7999       0.8000  0.0071     0.0080     1.7819   PASS
+imagenet-r      resnet50   lac 0.1000    0.9011       0.9000  0.0065     0.0060     0.9449   PASS
+imagenet-r      resnet50   lac 0.0500    0.9505       0.9500  0.0045     0.0044     1.1066   PASS
+imagenet-r      resnet50   lac 0.2000    0.8005       0.8000  0.0094     0.0080     0.8114   PASS
+imagenet-r      resnet50   aps 0.1000    0.9010       0.9000  0.0059     0.0060     2.0015   PASS
+imagenet-r      resnet50   aps 0.0500    0.9504       0.9500  0.0043     0.0044     3.0961   PASS
+imagenet-r      resnet50   aps 0.2000    0.8003       0.8000  0.0071     0.0080     1.2965   PASS
+imagenet-r      resnet50  raps 0.1000    0.9011       0.9000  0.0058     0.0060     1.4702   PASS
+imagenet-r      resnet50  raps 0.0500    0.9504       0.9500  0.0041     0.0044     1.7528   PASS
+imagenet-r      resnet50  raps 0.2000    0.8004       0.8000  0.0071     0.0080     1.1473   PASS
+imagenet-r      vit_b_16   lac 0.1000    0.8995       0.9000  0.0055     0.0060     0.9220   PASS
+imagenet-r      vit_b_16   lac 0.0500    0.9499       0.9500  0.0042     0.0044     1.0241   PASS
+imagenet-r      vit_b_16   lac 0.2000    0.8001       0.8000  0.0085     0.0080     0.8074   PASS
+imagenet-r      vit_b_16   aps 0.1000    0.9006       0.9000  0.0056     0.0060     8.1149   PASS
+imagenet-r      vit_b_16   aps 0.0500    0.9503       0.9500  0.0041     0.0044    11.9771   PASS
+imagenet-r      vit_b_16   aps 0.2000    0.8002       0.8000  0.0073     0.0080     4.6813   PASS
+imagenet-r      vit_b_16  raps 0.1000    0.9006       0.9000  0.0055     0.0060     2.5809   PASS
+imagenet-r      vit_b_16  raps 0.0500    0.9502       0.9500  0.0041     0.0044     3.0557   PASS
+imagenet-r      vit_b_16  raps 0.2000    0.8004       0.8000  0.0070     0.0080     1.9402   PASS
+  imagenet  clip_vit_b16   lac 0.1000    0.9002       0.9000  0.0026     0.0027     2.8953   PASS
+  imagenet  clip_vit_b16   lac 0.0500    0.9503       0.9500  0.0018     0.0019     5.7500   PASS
+  imagenet  clip_vit_b16   lac 0.2000    0.8001       0.8000  0.0034     0.0036     1.4914   PASS
+  imagenet  clip_vit_b16   aps 0.1000    0.9001       0.9000  0.0025     0.0027    10.5373   PASS
+  imagenet  clip_vit_b16   aps 0.0500    0.9505       0.9500  0.0018     0.0019    22.1382   PASS
+  imagenet  clip_vit_b16   aps 0.2000    0.8003       0.8000  0.0037     0.0036     4.6521   PASS
+  imagenet  clip_vit_b16  raps 0.1000    0.9004       0.9000  0.0024     0.0027     4.5635   PASS
+  imagenet  clip_vit_b16  raps 0.0500    0.9503       0.9500  0.0018     0.0019     6.7165   PASS
+  imagenet  clip_vit_b16  raps 0.2000    0.8002       0.8000  0.0036     0.0036     2.8950   PASS
+  imagenet convnext_tiny   lac 0.1000    0.9005       0.9000  0.0028     0.0027     1.3327   PASS
+  imagenet convnext_tiny   lac 0.0500    0.9503       0.9500  0.0019     0.0019     2.1503   PASS
+  imagenet convnext_tiny   lac 0.2000    0.8003       0.8000  0.0037     0.0036     0.9287   PASS
+  imagenet convnext_tiny   aps 0.1000    0.8999       0.9000  0.0026     0.0027    33.0513   PASS
+  imagenet convnext_tiny   aps 0.0500    0.9501       0.9500  0.0019     0.0019    79.0469   PASS
+  imagenet convnext_tiny   aps 0.2000    0.8002       0.8000  0.0035     0.0036     8.2708   PASS
+  imagenet convnext_tiny  raps 0.1000    0.9001       0.9000  0.0026     0.0027     4.4537   PASS
+  imagenet convnext_tiny  raps 0.0500    0.9502       0.9500  0.0020     0.0019     7.5277   PASS
+  imagenet convnext_tiny  raps 0.2000    0.8003       0.8000  0.0036     0.0036     2.2318   PASS
+  imagenet      resnet50   lac 0.1000    0.9005       0.9000  0.0030     0.0027     2.0699   PASS
+  imagenet      resnet50   lac 0.0500    0.9503       0.9500  0.0021     0.0019     4.6879   PASS
+  imagenet      resnet50   lac 0.2000    0.8006       0.8000  0.0043     0.0036     1.1117   PASS
+  imagenet      resnet50   aps 0.1000    0.8998       0.9000  0.0027     0.0027     9.0149   PASS
+  imagenet      resnet50   aps 0.0500    0.9501       0.9500  0.0017     0.0019    20.2552   PASS
+  imagenet      resnet50   aps 0.2000    0.8005       0.8000  0.0037     0.0036     3.8493   PASS
+  imagenet      resnet50  raps 0.1000    0.9002       0.9000  0.0029     0.0027     3.4079   PASS
+  imagenet      resnet50  raps 0.0500    0.9502       0.9500  0.0021     0.0019     5.0953   PASS
+  imagenet      resnet50  raps 0.2000    0.8005       0.8000  0.0038     0.0036     2.3139   PASS
+  imagenet      vit_b_16   lac 0.1000    0.9005       0.9000  0.0027     0.0027     1.4610   PASS
+  imagenet      vit_b_16   lac 0.0500    0.9504       0.9500  0.0020     0.0019     2.6048   PASS
+  imagenet      vit_b_16   lac 0.2000    0.8008       0.8000  0.0036     0.0036     0.9524   PASS
+  imagenet      vit_b_16   aps 0.1000    0.9002       0.9000  0.0026     0.0027    14.6368   PASS
+  imagenet      vit_b_16   aps 0.0500    0.9503       0.9500  0.0019     0.0019    37.3930   PASS
+  imagenet      vit_b_16   aps 0.2000    0.8007       0.8000  0.0035     0.0036     4.4658   PASS
+  imagenet      vit_b_16  raps 0.1000    0.9004       0.9000  0.0024     0.0027     2.8474   PASS
+  imagenet      vit_b_16  raps 0.0500    0.9505       0.9500  0.0019     0.0019     4.3304   PASS
+  imagenet      vit_b_16  raps 0.2000    0.8008       0.8000  0.0037     0.0036     1.8520   PASS
+
+E1 finished in 340s: PASS 108  WARN 0  FAIL 0  -> results/e1_fresh/seed_1

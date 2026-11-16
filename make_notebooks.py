@@ -1,7 +1,7 @@
 """make_notebooks.py - build the experiment notebooks from the tested source files, so every
 notebook contains exactly the code in this repository.
 
-    python make_notebooks.py            # writes e1_sanity_check.ipynb and e3_shift_damage.ipynb
+    python make_notebooks.py            # writes every experiment notebook (BUILDERS at the end)
 """
 from __future__ import annotations
 
@@ -339,8 +339,204 @@ download_links("e2_results.zip")'''),
     return notebook(cells)
 
 
+# --------------------------------------------------------------------- E1b fresh splits
+FIND_IMAGE_CACHES = '''# Image prediction caches and the original image E1 results of run R2 (attached input: the notebook
+# "Predictions of runs R1 and R2", or the output of run R2 itself)
+MODELS = ("resnet50", "vit_b_16", "convnext_tiny", "clip_vit_b16")
+expected = {f"{d}__{m}.npz" for d in ("imagenet", "imagenet-r", "imagenet-a") for m in MODELS}
+
+
+def input_tree(root="/kaggle/input", depth=4, limit=60):
+    """Folders under the input root (large data folders pruned), shown when an input is missing."""
+    root = Path(root)
+    if not root.exists():
+        return f"{root} does not exist"
+    lines = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        rel = Path(dirpath).relative_to(root)
+        dirnames[:] = [] if len(rel.parts) >= depth else sorted(d for d in dirnames if d != "ILSVRC")
+        lines.append("  " * len(rel.parts) + f"{rel.name or str(root)}/ ({len(filenames)} files)")
+    return "\\n".join(lines[:limit])
+
+
+hits = find_paths("imagenet-a__resnet50.npz")
+if hits:
+    CACHE_DIR = str(hits[0].parent)
+else:
+    raw = find_paths("imagenet_val__resnet50.npz")
+    if not raw:
+        print("Inputs found:\\n" + input_tree())
+        raise FileNotFoundError("run R2 output not found under /kaggle/input: neither caches/imagenet-a__resnet50.npz "
+                                "nor raw_logits/imagenet_val__resnet50.npz")
+    import build_image_cache as bic
+    CACHE_DIR = "caches"
+    print("caches/ is not in the attached R2 output; rebuilding it from the raw logits in", raw[0].parent)
+    print("written:", bic.build_task_caches(raw[0].parent, Path(CACHE_DIR), MODELS))
+missing = sorted(expected - {p.name for p in Path(CACHE_DIR).glob("*.npz")})
+if missing:
+    raise FileNotFoundError(f"image caches missing from {CACHE_DIR}: {missing}")
+e1s = [p for p in find_paths("e1_summary.csv") if p.parent.name == "e1_images"]
+E1_IMAGES = str(e1s[0]) if e1s else ""
+print("image caches:", CACHE_DIR, "|", len(expected), "files")
+print("original image E1 summary:", E1_IMAGES or "not found")'''
+
+
+def build_e1_fresh():
+    cells = [
+        md("""# E1b: E1 repeated with fresh random splits (image models)
+
+In the image E1, APS and RAPS on ImageNet-A sat slightly below the exact theory for all four models (largest
+deviation 3.34 standard errors, limit 3.91). All models share the same 100 calibration splits, so one unusual set
+of splits moves them together. This check re-runs E1 on the R2 prediction caches with seed 0, which must reproduce
+the original exactly, and with five fresh seeds (1-5), each with new splits and new APS/RAPS random draws.
+
+Decision rule, fixed before the run: for each dataset and score family (LAC; APS+RAPS) the group z is the mean
+deviation from theory over models, scores and alphas. A group is systematic if its group z, averaged over the five
+fresh seeds, lies beyond +/-1.0; otherwise the seed-0 value was a fluctuation of the seed-0 splits. The 500 fresh
+splits of each setting are also tested together against the exact law (Bonferroni, family-wise 1%).
+
+1. Project code and unit tests
+2. E1 with seeds 0-5
+3. Results
+4. Results summary and archive (`e1_fresh_results.zip`)
+
+Requirements: the output of the notebook "Predictions of runs R1 and R2" (or of run R2) as input data, CPU
+only, about 40 minutes."""),
+        code(COMMON_SETUP),
+        *writefiles(["cpshift.py", "data_images.py", "build_image_cache.py", "e1_sanity.py", "e1_fresh_splits.py",
+                     "test_cpshift.py", "test_e1_fresh.py"]),
+        code(FIND_IMAGE_CACHES),
+        md("## 1. Unit tests"),
+        code('run("python test_cpshift.py")\nrun("python test_e1_fresh.py")'),
+        md("## 2. E1 with seeds 0-5"),
+        code('cmd = (f"python e1_fresh_splits.py --cache-dir {shlex.quote(CACHE_DIR)} --out-dir results/e1_fresh "\n'
+             '       f"--pattern {shlex.quote(\'imagenet*__*.npz\')} --seeds 0 1 2 3 4 5")\n'
+             'if E1_IMAGES:\n    cmd += f" --seed0-summary {shlex.quote(E1_IMAGES)}"\nrun(cmd)'),
+        md("## 3. Results"),
+        code('''import pandas as pd
+display(Image("results/e1_fresh/e1_fresh_groups.png"))
+pd.read_csv("results/e1_fresh/e1_fresh_groups.csv").round(3)'''),
+        md("## 4. Results summary and archive"),
+        code('''zip_results("e1_fresh_results.zip")        # split indices (.npy) are re-creatable from the seeds
+print(Path("results/e1_fresh/e1_fresh_results_summary.txt").read_text())
+download_links("e1_fresh_results.zip")'''),
+    ]
+    return notebook(cells)
+
+
+# --------------------------------------------------------------------- predictions of R1 and R2
+def build_predictions():
+    cells = [
+        md("""# Predictions of runs R1 and R2
+
+Runs R1 (tabular models) and R2 (image models) ran as versions of the notebook `e1-sanity-check`; later versions
+of that notebook no longer carry their prediction files. This notebook reads the earlier versions one by one and
+copies the prediction files of both runs into its own output, so that later experiments read them from one stable
+place. Earlier versions are read through the Kaggle API. Each run's version is identified by content, not by date: its predictions must reproduce the verified
+accuracies exactly (R1: holdout and target accuracy of the 9 tabular models; R2: top-1 accuracy of the 4 image
+models on 5 image sets). Every copied file is re-hashed (SHA-256) and listed in a manifest.
+
+1. Project code and unit tests
+2. Find runs R1 and R2 and copy their predictions (`r1/`, `r2/`)
+3. Results summary and archive (`predictions_results.zip`)
+
+Requirements: CPU, internet access, a Kaggle API token in the notebook secrets (`KAGGLE_API_TOKEN`), about 20 minutes."""),
+        code(COMMON_SETUP),
+        *writefiles(["cpshift.py", "data_images.py", "build_image_cache.py", "fetch_predictions.py",
+                     "test_cpshift.py", "test_fetch_predictions.py"]),
+        md("## 1. Unit tests"),
+        code('run("python test_cpshift.py")\nrun("python test_fetch_predictions.py")'),
+        md("## 2. Find runs R1 and R2 and copy their predictions"),
+        code('''SOURCE = "muhammaduzzam6/e1-sanity-check"     # the notebook whose versions ran R1 and R2
+# Kaggle API token from the notebook secrets (needed to read earlier versions of a private notebook)
+try:
+    from kaggle_secrets import UserSecretsClient
+    for name in ("KAGGLE_API_TOKEN", "KAGGLE_USERNAME", "KAGGLE_KEY"):
+        try:
+            os.environ[name] = UserSecretsClient().get_secret(name).strip()
+        except Exception:
+            pass
+except ImportError:
+    pass
+if not (os.environ.get("KAGGLE_API_TOKEN") or (os.environ.get("KAGGLE_USERNAME") and os.environ.get("KAGGLE_KEY"))):
+    raise RuntimeError("no Kaggle API token found: secret KAGGLE_API_TOKEN (or KAGGLE_USERNAME and KAGGLE_KEY) is not set")
+try:
+    import kagglehub
+    ready = hasattr(kagglehub, "notebook_output_download")
+except ImportError:
+    ready = False
+if not ready:
+    run("pip install -q -U kagglehub")
+run(f"python fetch_predictions.py --source {shlex.quote(SOURCE)} --mode http --out-dir . --report-dir results/predictions")'''),
+        md("## 3. Results summary and archive"),
+        code('''zip_results("predictions_results.zip")     # manifest and summary; the prediction files stay in r1/ and r2/
+print(Path("results/predictions/predictions_summary.txt").read_text())
+download_links("predictions_results.zip")'''),
+    ]
+    return notebook(cells)
+
+
+# --------------------------------------------------------------------- E4
+FIND_PREDICTIONS = '''# Prediction caches of runs R1 and R2 (attached input: the notebook "Predictions of runs R1 and R2")
+def run_dir(probe, run):
+    hits = find_paths(probe)
+    pref = [p for p in hits if p.parent.parent.name == run]
+    if not (pref or hits):
+        raise FileNotFoundError(f"{run}/caches/{probe} not found under /kaggle/input")
+    return (pref or hits)[0].parent
+
+R1_CACHES, R2_CACHES = run_dir("har__xgb.npz", "r1"), run_dir("imagenet-a__resnet50.npz", "r2")
+tab = sorted(p.name for p in R1_CACHES.glob("*__*.npz"))
+img = sorted(p.name for p in R2_CACHES.glob("*__*.npz"))
+feat = sorted(p.name for p in R1_CACHES.glob("features_*.npz"))
+if (len(tab), len(img), len(feat)) != (9, 12, 3):
+    raise FileNotFoundError(f"expected 9 tabular caches, 12 image caches and 3 feature files; found {len(tab)}, {len(img)}, {len(feat)}")
+print("tabular caches:", R1_CACHES, "|", len(tab), "files +", len(feat), "feature files")
+print("image caches:  ", R2_CACHES, "|", len(img), "files")'''
+
+
+def build_e4():
+    cells = [
+        md("""# E4: head-to-head comparison of label-free conformal recalibration
+
+E4 tests whether four published label-free methods (QTC, ECP, pseudo-calibration and weighted conformal prediction)
+restore the coverage of split conformal prediction under distribution shift, using only unlabelled target data. It
+follows the pre-registered plan in `PREREGISTRATION_E4.md` exactly: 25 model-shift settings (3 tabular datasets x 3
+models, 4 ImageNet shifts x 4 models), 100 paired trials per setting, each with a source calibration half and fitting
+half and a target adaptation half (unlabelled, given to the methods) and evaluation half (labelled, used only to
+measure). A labelled-target oracle is the reference. Hypotheses H1-H4 and their tests are computed at the end.
+
+1. Project code and unit tests
+2. E4 on all 25 settings
+3. Results
+4. Results summary and archive (`e4_results.zip`)
+
+Requirements: the output of the notebook "Predictions of runs R1 and R2" as input data, CPU only, about 1-1.5 hours."""),
+        code(COMMON_SETUP),
+        *writefiles(["cpshift.py", "methods.py", "e4_label_free.py", "test_cpshift.py", "test_methods.py", "test_e4.py"]),
+        code(FIND_PREDICTIONS),
+        md("## 1. Unit tests"),
+        code('run("python test_cpshift.py")\nrun("python test_methods.py")\nrun("python test_e4.py")'),
+        md("## 2. E4 on all 25 settings"),
+        code('run(f"python e4_label_free.py --cache-dir {shlex.quote(str(R1_CACHES))} {shlex.quote(str(R2_CACHES))} "\n'
+             '    f"--features-dir {shlex.quote(str(R1_CACHES))} --out-dir results/e4")'),
+        md("## 3. Results"),
+        code('''import pandas as pd
+display(Image("results/e4/e4_coverage.png"))
+display(Image("results/e4/e4_h3_qtc.png"))
+pd.read_csv("results/e4/e4_hypotheses.csv").round(4)'''),
+        md("## 4. Results summary and archive"),
+        code('''zip_results("e4_results.zip")
+print(Path("results/e4/e4_results_summary.txt").read_text())
+download_links("e4_results.zip")'''),
+    ]
+    return notebook(cells)
+
+
 BUILDERS = {"e1_sanity_check.ipynb": build_e1, "e3_shift_damage.ipynb": build_e3,
-            "r2_image_models.ipynb": build_r2, "e2_reproduction.ipynb": build_e2}
+            "r2_image_models.ipynb": build_r2, "e2_reproduction.ipynb": build_e2,
+            "e1_fresh_splits.ipynb": build_e1_fresh, "predictions_r1_r2.ipynb": build_predictions,
+            "e4_label_free.ipynb": build_e4}
 
 if __name__ == "__main__":
     out_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else SRC

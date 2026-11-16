@@ -1,0 +1,16 @@
+{
+  "cache_dir": "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r2/caches",
+  "out_dir": "results/e1_fresh",
+  "pattern": "imagenet*__*.npz",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "n_trials": 100,
+  "null_sims": 20000,
+  "seed0_summary": "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r2/results/e1_images/e1_summary.csv"
+}

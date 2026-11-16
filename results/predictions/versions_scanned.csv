@@ -1,0 +1,5 @@
+version,r1,r2
+1,MATCH (max |diff| 0),absent
+2,-,absent
+3,-,absent
+4,-,MATCH (max |diff| 0)

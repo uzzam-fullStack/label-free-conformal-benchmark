@@ -1,0 +1,19 @@
+{
+  "cache_dir": [
+    "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r1/caches",
+    "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r2/caches"
+  ],
+  "features_dir": "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r1/caches",
+  "out_dir": "results/e4",
+  "n_trials": 100,
+  "alphas": [
+    0.1,
+    0.05,
+    0.2
+  ],
+  "seed": 0,
+  "raps_lambda": 0.01,
+  "raps_kreg": 1,
+  "n_perm": 100000,
+  "expect_settings": 25
+}

@@ -1,0 +1,19 @@
+hypothesis,method,score,n,statistic,value,p,p_holm,supported,ci_low,ci_high
+H1,qtc,lac,22,mean delta coverage,0.3193741162383304,2.384185791015625e-07,1.430511474609375e-06,True,,
+H1,ecp1,lac,22,mean delta coverage,0.07911162209042676,1.52587890625e-05,6.103515625e-05,True,,
+H1,ecp2,lac,22,mean delta coverage,0.15318538941984194,1.52587890625e-05,6.103515625e-05,True,,
+H1,pc_st,margin,22,mean delta coverage,0.3688626467258768,2.384185791015625e-07,1.430511474609375e-06,True,,
+H1,wcp,lac,22,mean delta coverage,0.14325055219669502,3.4332275390625e-05,6.866455078125e-05,True,,
+H3,qtc,lac,25,Spearman rho (QTC coverage error vs delta_cal),0.5161538461538462,0.004089959100408996,0.004089959100408996,True,,
+H2,qtc,lac,12,settings restored,4.0,,,True,0.09924609114958331,0.6511244935811844
+H2,ecp1,lac,12,settings restored,0.0,,,True,0.0,0.26464846939705117
+H2,ecp2,lac,12,settings restored,2.0,,,True,0.02086252546009238,0.48413774868596704
+H2,pc_hard,margin,12,settings restored,0.0,,,True,0.0,0.26464846939705117
+H2,pc_st,margin,12,settings restored,12.0,,,False,0.7353515306029488,1.0
+H2,wcp,lac,12,settings restored,0.0,,,True,0.0,0.26464846939705117
+H4,qtc,lac,3,min coverage / max size ratio vs split,0.9083846153846155,,,True,,1.028136807908423
+H4,ecp1,lac,3,min coverage / max size ratio vs split,0.9037051282051282,,,True,,1.0
+H4,ecp2,lac,3,min coverage / max size ratio vs split,0.9037051282051282,,,True,,1.0
+H4,pc_hard,margin,3,min coverage / max size ratio vs split,0.8782435897435897,,,False,,0.9768161172569454
+H4,pc_st,margin,3,min coverage / max size ratio vs split,0.899051282051282,,,True,,1.184760498230557
+H4,wcp,lac,3,min coverage / max size ratio vs split,0.8941666666666667,,,True,,1.0450077383193208

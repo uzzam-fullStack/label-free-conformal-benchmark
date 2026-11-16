@@ -1,0 +1,257 @@
+$ python test_cpshift.py
+PASS test_check_probs_and_cache_roundtrip (0.0s)
+    50k x 1000: score matrix 4.5s, 0.08s per split
+PASS test_large_pool_speed (6.1s)
+PASS test_quantile_matches_bruteforce (0.0s)
+PASS test_scores_match_bruteforce (0.0s)
+PASS test_set_membership_and_aps_monotone (0.0s)
+PASS test_synthetic_bayes_classifier (0.4s)
+PASS test_theory_matches_simulation (3.3s)
+PASS test_ties_make_lac_conservative_and_randomization_fixes_it (0.2s)
+all 8 tests passed
+$ python test_methods.py
+PASS test_domain_classifier_recovers_ratio (2.0s)
+PASS test_ecp_matches_paper_rule_and_contains_split_sets (0.1s)
+PASS test_margin_scores_and_hard_pseudo_calibration (0.0s)
+PASS test_qtc_no_shift_and_shift (0.4s)
+PASS test_qtc_quantile_matches_definition (0.1s)
+PASS test_source_tuned_reaches_target_level_without_shift (0.2s)
+PASS test_weighted_cp_true_weights_restore_coverage (0.6s)
+PASS test_weighted_unit_weights_equal_split_cp (0.0s)
+$ python test_e4.py
+  har/target/m1: 20 trials | split LAC 0.764 | oracle LAC 0.903 | 1s
+  imagenet-a/target/m1: 20 trials | split LAC 0.340 | oracle LAC 0.904 | 1s
+  isolet/target/m1: 20 trials | split LAC 0.905 | oracle LAC 0.902 | 1s
+===== E4 RESULTS =====
+E4 label-free recalibration | 3 settings (2 damaged, 1 severe) | 20 trials | alphas [0.1, 0.2] | runtime 0 min | numpy 2.1.3
+
+COVERAGE AT 90% (mean over trials; * = restored, i.e. >= 0.88)
+setting                  split  QTC    ECP-1  ECP-2  PC-hd  PC-ST  WCP    oracle
+isolet/m1                0.905* 0.920* 0.915* 0.925* 0.692  0.923* 0.906* 0.902*
+har/m1                   0.764  0.908* 0.802  0.834  0.541  0.879  0.764  0.903*
+a/m1                     0.340  0.939* 0.740  0.941* 0.285  0.937* 0.570  0.904*
+
+SET SIZE AT 90%: mean size and ratio to the labelled-target oracle (same score)
+setting                  split          QTC            WCP            PC-ST(margin)  oracle
+isolet/m1                    1.5 (1.01)     1.6 (1.07)     1.5 (1.02)     1.7 (1.12)     1.5
+har/m1                       1.6 (0.70)     2.3 (1.03)     1.6 (0.70)     2.1 (0.93)     2.2
+a/m1                         1.2 (0.11)    15.0 (1.32)     3.2 (0.28)    13.2 (1.16)    11.3
+
+CONFIRMATORY HYPOTHESES (H1 and H3: Holm over 6 tests; H2 and H4: stated counts)
+H1 QTC      (lac   ) n= 2 mean delta coverage: +0.3711 | p 0.25 | Holm 1 | not supported
+H1 ECP-1    (lac   ) n= 2 mean delta coverage: +0.2184 | p 0.25 | Holm 1 | not supported
+H1 ECP-2    (lac   ) n= 2 mean delta coverage: +0.3351 | p 0.25 | Holm 1 | not supported
+H1 PC-ST    (margin) n= 2 mean delta coverage: +0.3012 | p 0.25 | Holm 1 | not supported
+H1 WCP      (lac   ) n= 2 mean delta coverage: +0.1146 | p 0.5 | Holm 1 | not supported
+H3 QTC      (lac   ) n= 3 Spearman rho (QTC coverage error vs delta_cal): -0.5000 | p 0.83 | Holm 1 | not supported
+H2 QTC      (lac   ) restored in 1 of 1 severe settings (95% CI 0.03-1.00) | consistent with H2
+H2 ECP-1    (lac   ) restored in 0 of 1 severe settings (95% CI 0.00-0.97) | consistent with H2
+H2 ECP-2    (lac   ) restored in 1 of 1 severe settings (95% CI 0.03-1.00) | consistent with H2
+H2 PC-hard  (margin) restored in 0 of 1 severe settings (95% CI 0.00-0.97) | consistent with H2
+H2 PC-ST    (margin) restored in 1 of 1 severe settings (95% CI 0.03-1.00) | consistent with H2
+H2 WCP      (lac   ) restored in 0 of 1 severe settings (95% CI 0.00-0.97) | consistent with H2
+H4 QTC      (lac   ) undamaged: min coverage 0.920, max size ratio vs split 1.06 | consistent with H4
+H4 ECP-1    (lac   ) undamaged: min coverage 0.915, max size ratio vs split 1.04 | consistent with H4
+H4 ECP-2    (lac   ) undamaged: min coverage 0.925, max size ratio vs split 1.08 | consistent with H4
+H4 PC-hard  (margin) undamaged: min coverage 0.692, max size ratio vs split 0.58 | NOT consistent with H4
+H4 PC-ST    (margin) undamaged: min coverage 0.923, max size ratio vs split 1.08 | consistent with H4
+H4 WCP      (lac   ) undamaged: min coverage 0.906, max size ratio vs split 1.00 | consistent with H4
+H2 overall (every method restores at most 5 of the 12 severe settings): SUPPORTED
+H4 overall (no method harms the undamaged settings): NOT supported
+
+SENSITIVITY AND SECONDARY (not confirmatory)
+H1 without ResNet-50 image settings    QTC      lac    alpha 0.1  n= 2: mean delta coverage +0.3711 | p 0.25
+H1 dataset level (sign test)           QTC      lac    alpha 0.1  n= 2: mean delta coverage +0.3711 | p 0.25
+H1 without ResNet-50 image settings    ECP-1    lac    alpha 0.1  n= 2: mean delta coverage +0.2184 | p 0.25
+H1 dataset level (sign test)           ECP-1    lac    alpha 0.1  n= 2: mean delta coverage +0.2184 | p 0.25
+H1 without ResNet-50 image settings    ECP-2    lac    alpha 0.1  n= 2: mean delta coverage +0.3351 | p 0.25
+H1 dataset level (sign test)           ECP-2    lac    alpha 0.1  n= 2: mean delta coverage +0.3351 | p 0.25
+H1 without ResNet-50 image settings    PC-ST    margin alpha 0.1  n= 2: mean delta coverage +0.3012 | p 0.25
+H1 dataset level (sign test)           PC-ST    margin alpha 0.1  n= 2: mean delta coverage +0.3012 | p 0.25
+H1 without ResNet-50 image settings    WCP      lac    alpha 0.1  n= 2: mean delta coverage +0.1146 | p 0.5
+H1 dataset level (sign test)           WCP      lac    alpha 0.1  n= 2: mean delta coverage +0.1146 | p 0.75
+H2 without ResNet-50 image settings    QTC      lac    alpha 0.1  n= 1: restored in 1
+H2 without ResNet-50 image settings    ECP-1    lac    alpha 0.1  n= 1: restored in 0
+H2 without ResNet-50 image settings    ECP-2    lac    alpha 0.1  n= 1: restored in 1
+H2 without ResNet-50 image settings    PC-hard  margin alpha 0.1  n= 1: restored in 0
+H2 without ResNet-50 image settings    PC-ST    margin alpha 0.1  n= 1: restored in 1
+H2 without ResNet-50 image settings    WCP      lac    alpha 0.1  n= 1: restored in 0
+H1 at secondary alpha                  QTC      lac    alpha 0.2  n= 2: mean delta coverage +0.3666 | p 0.25
+H1 at secondary alpha                  ECP-1    lac    alpha 0.2  n= 2: mean delta coverage +0.1973 | p 0.25
+H1 at secondary alpha                  ECP-2    lac    alpha 0.2  n= 2: mean delta coverage +0.3541 | p 0.25
+H1 at secondary alpha                  PC-ST    margin alpha 0.2  n= 2: mean delta coverage +0.4066 | p 0.25
+H1 at secondary alpha                  WCP      lac    alpha 0.2  n= 2: mean delta coverage +0.1089 | p 0.5
+H2 at secondary alpha                  QTC      lac    alpha 0.2  n= 1: restored in 1
+H2 at secondary alpha                  ECP-1    lac    alpha 0.2  n= 1: restored in 0
+H2 at secondary alpha                  ECP-2    lac    alpha 0.2  n= 1: restored in 1
+H2 at secondary alpha                  PC-hard  margin alpha 0.2  n= 1: restored in 0
+H2 at secondary alpha                  PC-ST    margin alpha 0.2  n= 1: restored in 1
+H2 at secondary alpha                  WCP      lac    alpha 0.2  n= 1: restored in 0
+H1 with secondary score                QTC      aps    alpha 0.1  n= 2: mean delta coverage +0.2191 | p 0.25
+H2 with secondary score                QTC      aps    alpha 0.1  n= 1: restored in 1
+H1 with secondary score                WCP      aps    alpha 0.1  n= 2: mean delta coverage -0.0210 | p 0.75
+H2 with secondary score                WCP      aps    alpha 0.1  n= 1: restored in 0
+H1 with secondary score                QTC      raps   alpha 0.1  n= 2: mean delta coverage +0.2233 | p 0.25
+H2 with secondary score                QTC      raps   alpha 0.1  n= 1: restored in 1
+H1 with secondary score                WCP      raps   alpha 0.1  n= 2: mean delta coverage -0.0137 | p 1
+H2 with secondary score                WCP      raps   alpha 0.1  n= 1: restored in 0
+===== END E4 RESULTS =====
+PASS test_e4_end_to_end_properties (4.1s)
+PASS test_sign_flip_exact_matches_brute_force (0.0s)
+PASS test_spearman_perm_and_clopper_pearson (0.0s)
+PASS test_target_halves_partition (0.0s)
+$ python e4_label_free.py --cache-dir /kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r1/caches /kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r2/caches --features-dir /kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r1/caches --out-dir results/e4
+  har/target/lgbm: 100 trials | split LAC 0.831 | oracle LAC 0.901 | 365s
+  har/target/mlp: 100 trials | split LAC 0.872 | oracle LAC 0.901 | 369s
+  har/target/xgb: 100 trials | split LAC 0.840 | oracle LAC 0.901 | 377s
+  isolet/target/lgbm: 100 trials | split LAC 0.904 | oracle LAC 0.899 | 248s
+  isolet/target/mlp: 100 trials | split LAC 0.909 | oracle LAC 0.899 | 248s
+  isolet/target/xgb: 100 trials | split LAC 0.908 | oracle LAC 0.900 | 248s
+  shoppers/target/lgbm: 100 trials | split LAC 0.823 | oracle LAC 0.901 | 8s
+  shoppers/target/mlp: 100 trials | split LAC 0.822 | oracle LAC 0.901 | 9s
+  shoppers/target/xgb: 100 trials | split LAC 0.821 | oracle LAC 0.901 | 8s
+  imagenet-a/target/clip_vit_b16: 100 trials | split LAC 0.435 | oracle LAC 0.899 | 29s
+  imagenet-a/target/convnext_tiny: 100 trials | split LAC 0.074 | oracle LAC 0.900 | 27s
+  imagenet-a/target/resnet50: 100 trials | split LAC 0.000 | oracle LAC 0.900 | 29s
+  imagenet-a/target/vit_b_16: 100 trials | split LAC 0.094 | oracle LAC 0.899 | 27s
+  imagenet-r/target/clip_vit_b16: 100 trials | split LAC 0.712 | oracle LAC 0.900 | 81s
+  imagenet-r/target/convnext_tiny: 100 trials | split LAC 0.308 | oracle LAC 0.901 | 80s
+  imagenet-r/target/resnet50: 100 trials | split LAC 0.294 | oracle LAC 0.900 | 83s
+  imagenet-r/target/vit_b_16: 100 trials | split LAC 0.325 | oracle LAC 0.900 | 80s
+  imagenet/sketch/clip_vit_b16: 100 trials | split LAC 0.759 | oracle LAC 0.900 | 772s
+  imagenet/v2/clip_vit_b16: 100 trials | split LAC 0.856 | oracle LAC 0.900 | 246s
+  imagenet/sketch/convnext_tiny: 100 trials | split LAC 0.374 | oracle LAC 0.900 | 800s
+  imagenet/v2/convnext_tiny: 100 trials | split LAC 0.806 | oracle LAC 0.899 | 243s
+  imagenet/sketch/resnet50: 100 trials | split LAC 0.380 | oracle LAC 0.900 | 795s
+  imagenet/v2/resnet50: 100 trials | split LAC 0.809 | oracle LAC 0.900 | 242s
+  imagenet/sketch/vit_b_16: 100 trials | split LAC 0.389 | oracle LAC 0.900 | 797s
+  imagenet/v2/vit_b_16: 100 trials | split LAC 0.810 | oracle LAC 0.900 | 240s
+===== E4 RESULTS =====
+E4 label-free recalibration | 25 settings (22 damaged, 12 severe) | 100 trials | alphas [0.1, 0.05, 0.2] | runtime 109 min | numpy 2.1.3
+
+COVERAGE AT 90% (mean over trials; * = restored, i.e. >= 0.88)
+setting                  split  QTC    ECP-1  ECP-2  PC-hd  PC-ST  WCP    oracle
+isolet/LGBM              0.904* 0.919* 0.904* 0.904* 0.886* 0.937* 0.894* 0.899*
+isolet/MLP               0.909* 0.923* 0.909* 0.909* 0.878  0.899* 0.903* 0.899*
+isolet/XGB               0.908* 0.908* 0.908* 0.908* 0.884* 0.909* 0.901* 0.900*
+har/LGBM                 0.831  0.948* 0.831  0.831  0.850  0.976* 0.828  0.901*
+har/MLP                  0.872  0.924* 0.872  0.872  0.853  0.949* 0.851  0.901*
+har/XGB                  0.840  0.956* 0.840  0.840  0.858  0.989* 0.830  0.901*
+shoppers/LGBM            0.823  0.852  0.823  0.823  0.792  0.835  0.815  0.901*
+shoppers/MLP             0.822  0.840  0.822  0.822  0.785  0.843  0.816  0.901*
+shoppers/XGB             0.821  0.850  0.821  0.821  0.791  0.835  0.812  0.901*
+v2/CLIP                  0.856  0.903* 0.916* 0.955* 0.590  0.994* 0.877  0.900*
+v2/CNX                   0.806  0.886* 0.886* 0.943* 0.685  0.988* 0.849  0.899*
+v2/RN50                  0.809  0.891* 0.864  0.908* 0.607  0.989* 0.850  0.900*
+v2/ViT                   0.810  0.883* 0.868  0.915* 0.669  0.983* 0.850  0.900*
+a/CLIP                   0.435  0.979* 0.622  0.755  0.479  0.998* 0.757  0.899*
+a/CNX                    0.074  0.866  0.274  0.515  0.213  0.910* 0.522  0.900*
+a/RN50                   0.000  0.997* 0.003  0.023  0.000  0.955* 0.068  0.900*
+a/ViT                    0.094  0.768  0.242  0.426  0.195  0.896* 0.495  0.899*
+r/CLIP                   0.712  0.921* 0.834  0.900* 0.745  0.999* 0.871  0.900*
+r/CNX                    0.308  0.797  0.461  0.592  0.440  0.948* 0.611  0.901*
+r/RN50                   0.294  0.880  0.406  0.504  0.352  0.968* 0.644  0.900*
+r/ViT                    0.325  0.860  0.443  0.556  0.431  0.940* 0.650  0.900*
+sketch/CLIP              0.759  0.917* 0.860  0.924* 0.461  0.996* 0.824  0.900*
+sketch/CNX               0.374  0.843  0.505  0.650  0.298  0.948* 0.609  0.900*
+sketch/RN50              0.380  0.840  0.485  0.600  0.231  0.965* 0.576  0.900*
+sketch/ViT               0.389  0.860  0.497  0.631  0.285  0.944* 0.581  0.900*
+
+SET SIZE AT 90%: mean size and ratio to the labelled-target oracle (same score)
+setting                  split          QTC            WCP            PC-ST(margin)  oracle
+isolet/LGBM                  0.9 (1.01)     0.9 (1.04)     1.0 (1.05)     1.1 (1.19)     0.9
+isolet/MLP                   0.9 (1.02)     1.0 (1.04)     1.0 (1.05)     0.9 (1.01)     0.9
+isolet/XGB                   0.9 (1.01)     0.9 (1.01)     1.0 (1.04)     0.9 (1.03)     0.9
+har/LGBM                     0.9 (0.88)     1.2 (1.20)     1.2 (1.25)     1.6 (1.56)     1.0
+har/MLP                      0.9 (0.95)     1.0 (1.05)     1.7 (1.72)     1.1 (1.14)     1.0
+har/XGB                      0.9 (0.91)     1.1 (1.17)     1.2 (1.23)     1.5 (1.56)     1.0
+shoppers/LGBM                1.0 (0.85)     1.0 (0.91)     1.0 (0.86)     1.0 (0.87)     1.1
+shoppers/MLP                 1.0 (0.85)     1.0 (0.88)     1.0 (0.89)     1.0 (0.88)     1.1
+shoppers/XGB                 1.0 (0.85)     1.0 (0.90)     1.0 (0.85)     1.0 (0.88)     1.1
+v2/CLIP                      3.1 (0.64)     5.1 (1.04)     3.7 (0.76)   108.0 (17.98)     4.9
+v2/CNX                       1.4 (0.45)     2.7 (0.86)     1.9 (0.61)   121.5 (31.78)     3.2
+v2/RN50                      2.5 (0.36)     6.0 (0.88)     3.6 (0.53)   128.9 (14.48)     6.8
+v2/ViT                       1.6 (0.42)     3.1 (0.81)     2.2 (0.57)   100.0 (20.78)     3.8
+a/CLIP                       0.7 (0.07)    44.2 (4.48)     3.2 (0.33)   113.4 (9.36)     9.9
+a/CNX                        0.2 (0.01)    36.8 (0.79)     4.2 (0.09)    81.1 (1.09)    46.5
+a/RN50                       0.6 (0.01)   186.4 (1.96)     6.1 (0.06)   128.8 (1.26)    95.1
+a/ViT                        0.3 (0.00)    28.5 (0.36)     4.7 (0.06)   101.2 (0.98)    79.2
+r/CLIP                       0.8 (0.43)     2.4 (1.27)     1.5 (0.79)    58.0 (28.07)     1.9
+r/CNX                        0.4 (0.01)    27.3 (0.45)     4.2 (0.07)    96.1 (1.37)    61.3
+r/RN50                       0.5 (0.01)    70.1 (0.88)    14.4 (0.18)   128.2 (1.58)    79.2
+r/ViT                        0.4 (0.01)    53.0 (0.78)     7.7 (0.11)    98.2 (1.25)    67.9
+sketch/CLIP                  3.9 (0.27)    18.7 (1.29)     6.5 (0.45)   280.9 (13.22)    14.5
+sketch/CNX                   1.4 (0.00)   176.7 (0.54)    16.4 (0.05)   535.4 (1.57)   325.0
+sketch/RN50                  3.4 (0.01)   223.7 (0.66)    27.3 (0.08)   581.9 (1.60)   337.0
+sketch/ViT                   1.9 (0.01)   217.7 (0.67)    14.6 (0.05)   517.3 (1.38)   323.4
+
+CONFIRMATORY HYPOTHESES (H1 and H3: Holm over 6 tests; H2 and H4: stated counts)
+H1 QTC      (lac   ) n=22 mean delta coverage: +0.3194 | p 2.4e-07 | Holm 1.4e-06 | SUPPORTED
+H1 ECP-1    (lac   ) n=22 mean delta coverage: +0.0791 | p 1.5e-05 | Holm 6.1e-05 | SUPPORTED
+H1 ECP-2    (lac   ) n=22 mean delta coverage: +0.1532 | p 1.5e-05 | Holm 6.1e-05 | SUPPORTED
+H1 PC-ST    (margin) n=22 mean delta coverage: +0.3689 | p 2.4e-07 | Holm 1.4e-06 | SUPPORTED
+H1 WCP      (lac   ) n=22 mean delta coverage: +0.1433 | p 3.4e-05 | Holm 6.9e-05 | SUPPORTED
+H3 QTC      (lac   ) n=25 Spearman rho (QTC coverage error vs delta_cal): +0.5162 | p 0.0041 | Holm 0.0041 | SUPPORTED
+H2 QTC      (lac   ) restored in 4 of 12 severe settings (95% CI 0.10-0.65) | consistent with H2
+H2 ECP-1    (lac   ) restored in 0 of 12 severe settings (95% CI 0.00-0.26) | consistent with H2
+H2 ECP-2    (lac   ) restored in 2 of 12 severe settings (95% CI 0.02-0.48) | consistent with H2
+H2 PC-hard  (margin) restored in 0 of 12 severe settings (95% CI 0.00-0.26) | consistent with H2
+H2 PC-ST    (margin) restored in 12 of 12 severe settings (95% CI 0.74-1.00) | NOT consistent with H2
+H2 WCP      (lac   ) restored in 0 of 12 severe settings (95% CI 0.00-0.26) | consistent with H2
+H4 QTC      (lac   ) undamaged: min coverage 0.908, max size ratio vs split 1.03 | consistent with H4
+H4 ECP-1    (lac   ) undamaged: min coverage 0.904, max size ratio vs split 1.00 | consistent with H4
+H4 ECP-2    (lac   ) undamaged: min coverage 0.904, max size ratio vs split 1.00 | consistent with H4
+H4 PC-hard  (margin) undamaged: min coverage 0.878, max size ratio vs split 0.98 | NOT consistent with H4
+H4 PC-ST    (margin) undamaged: min coverage 0.899, max size ratio vs split 1.18 | consistent with H4
+H4 WCP      (lac   ) undamaged: min coverage 0.894, max size ratio vs split 1.05 | consistent with H4
+H2 overall (every method restores at most 5 of the 12 severe settings): NOT supported
+H4 overall (no method harms the undamaged settings): NOT supported
+
+SENSITIVITY AND SECONDARY (not confirmatory)
+H1 without ResNet-50 image settings    QTC      lac    alpha 0.1  n=18: mean delta coverage +0.2723 | p 3.8e-06
+H1 dataset level (sign test)           QTC      lac    alpha 0.1  n= 6: mean delta coverage +0.2978 | p 0.016
+H1 without ResNet-50 image settings    ECP-1    lac    alpha 0.1  n=18: mean delta coverage +0.0815 | p 0.00024
+H1 dataset level (sign test)           ECP-1    lac    alpha 0.1  n= 6: mean delta coverage +0.0725 | p 0.34
+H1 without ResNet-50 image settings    ECP-2    lac    alpha 0.1  n=18: mean delta coverage +0.1566 | p 0.00024
+H1 dataset level (sign test)           ECP-2    lac    alpha 0.1  n= 6: mean delta coverage +0.1404 | p 0.34
+H1 without ResNet-50 image settings    PC-ST    margin alpha 0.1  n=18: mean delta coverage +0.3217 | p 3.8e-06
+H1 dataset level (sign test)           PC-ST    margin alpha 0.1  n= 6: mean delta coverage +0.3438 | p 0.016
+H1 without ResNet-50 image settings    WCP      lac    alpha 0.1  n=18: mean delta coverage +0.1387 | p 0.0005
+H1 dataset level (sign test)           WCP      lac    alpha 0.1  n= 6: mean delta coverage +0.1305 | p 0.34
+H2 without ResNet-50 image settings    QTC      lac    alpha 0.1  n= 9: restored in 3
+H2 without ResNet-50 image settings    ECP-1    lac    alpha 0.1  n= 9: restored in 0
+H2 without ResNet-50 image settings    ECP-2    lac    alpha 0.1  n= 9: restored in 2
+H2 without ResNet-50 image settings    PC-hard  margin alpha 0.1  n= 9: restored in 0
+H2 without ResNet-50 image settings    PC-ST    margin alpha 0.1  n= 9: restored in 9
+H2 without ResNet-50 image settings    WCP      lac    alpha 0.1  n= 9: restored in 0
+H1 at secondary alpha                  QTC      lac    alpha 0.05 n=22: mean delta coverage +0.2888 | p 2.4e-07
+H1 at secondary alpha                  ECP-1    lac    alpha 0.05 n=22: mean delta coverage +0.0759 | p 1.5e-05
+H1 at secondary alpha                  ECP-2    lac    alpha 0.05 n=22: mean delta coverage +0.1603 | p 1.5e-05
+H1 at secondary alpha                  PC-ST    margin alpha 0.05 n=22: mean delta coverage +0.2831 | p 2.4e-07
+H1 at secondary alpha                  WCP      lac    alpha 0.05 n=22: mean delta coverage +0.1301 | p 0.00022
+H2 at secondary alpha                  QTC      lac    alpha 0.05 n=12: restored in 10
+H2 at secondary alpha                  ECP-1    lac    alpha 0.05 n=12: restored in 0
+H2 at secondary alpha                  ECP-2    lac    alpha 0.05 n=12: restored in 2
+H2 at secondary alpha                  PC-hard  margin alpha 0.05 n=12: restored in 0
+H2 at secondary alpha                  PC-ST    margin alpha 0.05 n=12: restored in 11
+H2 at secondary alpha                  WCP      lac    alpha 0.05 n=12: restored in 0
+H1 at secondary alpha                  QTC      lac    alpha 0.2  n=22: mean delta coverage +0.3258 | p 2.4e-07
+H1 at secondary alpha                  ECP-1    lac    alpha 0.2  n=22: mean delta coverage +0.1015 | p 1.5e-05
+H1 at secondary alpha                  ECP-2    lac    alpha 0.2  n=22: mean delta coverage +0.1723 | p 1.5e-05
+H1 at secondary alpha                  PC-ST    margin alpha 0.2  n=22: mean delta coverage +0.4703 | p 2.4e-07
+H1 at secondary alpha                  WCP      lac    alpha 0.2  n=22: mean delta coverage +0.1656 | p 1.4e-06
+H2 at secondary alpha                  QTC      lac    alpha 0.2  n=12: restored in 4
+H2 at secondary alpha                  ECP-1    lac    alpha 0.2  n=12: restored in 0
+H2 at secondary alpha                  ECP-2    lac    alpha 0.2  n=12: restored in 2
+H2 at secondary alpha                  PC-hard  margin alpha 0.2  n=12: restored in 0
+H2 at secondary alpha                  PC-ST    margin alpha 0.2  n=12: restored in 12
+H2 at secondary alpha                  WCP      lac    alpha 0.2  n=12: restored in 1
+H1 with secondary score                QTC      aps    alpha 0.1  n=22: mean delta coverage +0.1502 | p 2.4e-07
+H2 with secondary score                QTC      aps    alpha 0.1  n=12: restored in 12
+H1 with secondary score                WCP      aps    alpha 0.1  n=22: mean delta coverage -0.0601 | p 1
+H2 with secondary score                WCP      aps    alpha 0.1  n=12: restored in 0
+H1 with secondary score                QTC      raps   alpha 0.1  n=22: mean delta coverage +0.1350 | p 2.4e-07
+H2 with secondary score                QTC      raps   alpha 0.1  n=12: restored in 4
+H1 with secondary score                WCP      raps   alpha 0.1  n=22: mean delta coverage -0.0074 | p 0.73
+H2 with secondary score                WCP      raps   alpha 0.1  n=12: restored in 0
+===== END E4 RESULTS =====

@@ -1,0 +1,22 @@
+{
+  "cache_dir": "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r2/caches",
+  "out_dir": "results/e1_fresh/seed_3",
+  "pattern": "imagenet*__*.npz",
+  "alphas": [
+    0.1,
+    0.05,
+    0.2
+  ],
+  "scores": [
+    "lac",
+    "aps",
+    "raps"
+  ],
+  "n_trials": 100,
+  "cal_frac": 0.5,
+  "raps_lambda": 0.01,
+  "raps_kreg": 1,
+  "null_sims": 20000,
+  "seed": 3,
+  "strict": false
+}

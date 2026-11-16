@@ -1,0 +1,47 @@
+analysis,method,score,alpha,n,value,p
+H1 without ResNet-50 image settings,qtc,lac,0.1,18,0.2722676384920016,3.814697265625e-06
+H1 dataset level (sign test),qtc,lac,0.1,6,0.2977733571444328,0.015625
+H1 without ResNet-50 image settings,ecp1,lac,0.1,18,0.08146946238437297,0.000244140625
+H1 dataset level (sign test),ecp1,lac,0.1,6,0.07251898691622453,0.34375
+H1 without ResNet-50 image settings,ecp2,lac,0.1,18,0.15655556661062717,0.000244140625
+H1 dataset level (sign test),ecp2,lac,0.1,6,0.1404199403015218,0.34375
+H1 without ResNet-50 image settings,pc_st,margin,0.1,18,0.3217438766926746,3.814697265625e-06
+H1 dataset level (sign test),pc_st,margin,0.1,6,0.3438243086191974,0.015625
+H1 without ResNet-50 image settings,wcp,lac,0.1,18,0.13866078006489213,0.000499725341796875
+H1 dataset level (sign test),wcp,lac,0.1,6,0.1305144852077929,0.34375
+H2 without ResNet-50 image settings,qtc,lac,0.1,9,3.0,
+H2 without ResNet-50 image settings,ecp1,lac,0.1,9,0.0,
+H2 without ResNet-50 image settings,ecp2,lac,0.1,9,2.0,
+H2 without ResNet-50 image settings,pc_hard,margin,0.1,9,0.0,
+H2 without ResNet-50 image settings,pc_st,margin,0.1,9,9.0,
+H2 without ResNet-50 image settings,wcp,lac,0.1,9,0.0,
+H1 at secondary alpha,qtc,lac,0.05,22,0.2888465048061944,2.384185791015625e-07
+H1 at secondary alpha,ecp1,lac,0.05,22,0.07586606554243555,1.52587890625e-05
+H1 at secondary alpha,ecp2,lac,0.05,22,0.16029056437235392,1.52587890625e-05
+H1 at secondary alpha,pc_st,margin,0.05,22,0.28305325250413094,2.384185791015625e-07
+H1 at secondary alpha,wcp,lac,0.05,22,0.13013933382752282,0.00021910667419433594
+H2 at secondary alpha,qtc,lac,0.05,12,10.0,
+H2 at secondary alpha,ecp1,lac,0.05,12,0.0,
+H2 at secondary alpha,ecp2,lac,0.05,12,2.0,
+H2 at secondary alpha,pc_hard,margin,0.05,12,0.0,
+H2 at secondary alpha,pc_st,margin,0.05,12,11.0,
+H2 at secondary alpha,wcp,lac,0.05,12,0.0,
+H1 at secondary alpha,qtc,lac,0.2,22,0.32576357636066233,2.384185791015625e-07
+H1 at secondary alpha,ecp1,lac,0.2,22,0.10150750995313716,1.52587890625e-05
+H1 at secondary alpha,ecp2,lac,0.2,22,0.1723121361224745,1.52587890625e-05
+H1 at secondary alpha,pc_st,margin,0.2,22,0.47027037549407447,2.384185791015625e-07
+H1 at secondary alpha,wcp,lac,0.2,22,0.16557000189171545,1.430511474609375e-06
+H2 at secondary alpha,qtc,lac,0.2,12,4.0,
+H2 at secondary alpha,ecp1,lac,0.2,12,0.0,
+H2 at secondary alpha,ecp2,lac,0.2,12,2.0,
+H2 at secondary alpha,pc_hard,margin,0.2,12,0.0,
+H2 at secondary alpha,pc_st,margin,0.2,12,12.0,
+H2 at secondary alpha,wcp,lac,0.2,12,1.0,
+H1 with secondary score,qtc,aps,0.1,22,0.15024929023033892,2.384185791015625e-07
+H2 with secondary score,qtc,aps,0.1,12,12.0,
+H1 with secondary score,wcp,aps,0.1,22,-0.060075801598134054,1.0
+H2 with secondary score,wcp,aps,0.1,12,0.0,
+H1 with secondary score,qtc,raps,0.1,22,0.13495506526665538,2.384185791015625e-07
+H2 with secondary score,qtc,raps,0.1,12,4.0,
+H1 with secondary score,wcp,raps,0.1,22,-0.007367927036563426,0.7306466102600098
+H2 with secondary score,wcp,raps,0.1,12,0.0,
