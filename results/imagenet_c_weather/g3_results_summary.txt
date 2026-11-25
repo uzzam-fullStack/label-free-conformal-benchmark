@@ -1,0 +1,139 @@
+G3 STATUS: COMPLETE | notebook runtime 272 min
+===== IMAGENET-C WEATHER RESULTS =====
+ImageNet-C weather | snow, frost, fog, brightness x severities 1-5 | runtime 125 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+archive: https://zenodo.org/records/2235448/files/weather.tar?download=1 | 12.80 GB in 124 min | reconnects 0 | MD5 33ffea4db4d93fe4a428c40a6ce0c25d (matches Zenodo)
+archive format gzip | tar headers 1020024 | files 1000000 | images used 1000000 | other files 0 | unknown images 0
+
+TOP-1 ACCURACY (%)
+model                resnet50  vit_b_16  convnext_tiny  clip_vit_b16
+corruption severity                                                 
+snow       1            54.28     70.53          67.88         56.04
+           2            31.78     56.08          53.29         44.48
+           3            34.85     59.32          54.33         45.89
+           4            23.71     49.34          45.26         39.18
+           5            16.60     42.37          38.65         34.50
+frost      1            61.10     74.52          71.51         58.15
+           2            43.92     67.62          61.78         47.69
+           3            31.88     60.99          53.52         39.76
+           4            29.64     60.33          51.79         38.12
+           5            23.06     54.96          45.80         32.96
+fog        1            61.39     73.27          72.76         60.53
+           2            55.45     70.02          70.17         58.06
+           3            46.24     64.95          63.35         54.12
+           4            39.87     61.20          51.35         49.62
+           5            23.99     51.19          30.99         39.09
+brightness 1            73.77     79.56          78.34         66.60
+           2            72.15     78.92          77.49         65.63
+           3            69.62     77.60          75.97         63.72
+           4            65.13     75.30          73.52         60.97
+           5            59.13     71.48          70.09         57.36
+
+Mean over this family's sets (top-1 %): clip_vit_b16 50.62; convnext_tiny 60.39; resnet50 45.88; vit_b_16 64.98
+
+MEAN TOP-1 CONFIDENCE (mean largest softmax probability)
+model                resnet50  vit_b_16  convnext_tiny  clip_vit_b16
+corruption severity                                                 
+snow       1            0.625     0.661          0.469         0.549
+           2            0.466     0.559          0.331         0.448
+           3            0.495     0.569          0.330         0.455
+           4            0.417     0.510          0.290         0.391
+           5            0.393     0.483          0.283         0.355
+frost      1            0.657     0.649          0.476         0.583
+           2            0.521     0.539          0.341         0.492
+           3            0.437     0.462          0.271         0.427
+           4            0.429     0.444          0.253         0.416
+           5            0.387     0.397          0.220         0.379
+fog        1            0.662     0.527          0.458         0.582
+           2            0.611     0.414          0.426         0.555
+           3            0.545     0.289          0.325         0.513
+           4            0.511     0.258          0.232         0.478
+           5            0.424     0.212          0.180         0.395
+brightness 1            0.771     0.738          0.613         0.658
+           2            0.757     0.726          0.596         0.648
+           3            0.732     0.710          0.569         0.631
+           4            0.692     0.689          0.534         0.604
+           5            0.637     0.660          0.496         0.570
+
+PROTOCOL CHECK (resnet50, first 10000 validation images of every set; top-1 %, and the change against the main run in points)
+                      main  fp32 (change)  gpu_decode (change)  resize_crop (change)  fast_decoder (change)
+corruption severity                                                                                        
+brightness 1         74.12           0.01                 0.26                 -2.55                   0.27
+           2         72.04           0.03                 0.29                 -2.30                   0.25
+           3         69.77          -0.01                -0.05                 -2.80                  -0.21
+           4         65.55          -0.06                 0.19                 -2.91                   0.09
+           5         59.39          -0.01                 0.08                 -2.91                   0.05
+fog        1         62.09           0.03                 0.30                 -2.91                   0.27
+           2         56.23          -0.01                 0.35                 -3.47                   0.32
+           3         47.21           0.00                 0.36                 -2.88                   0.24
+           4         40.73          -0.06                 0.31                 -2.71                   0.48
+           5         24.60          -0.02                 0.39                 -1.96                   0.48
+frost      1         61.58           0.01                 0.21                 -3.25                   0.22
+           2         44.56           0.00                 0.28                 -3.48                   0.18
+           3         32.19           0.04                 0.39                 -3.11                   0.14
+           4         29.96           0.00                 0.27                 -2.58                   0.11
+           5         23.49           0.03                 0.04                 -2.69                  -0.08
+snow       1         54.62          -0.01                 0.29                 -3.18                  -0.02
+           2         31.86           0.02                 0.31                 -1.65                   0.18
+           3         35.09          -0.06                 0.30                 -2.77                   0.17
+           4         24.06           0.01                 0.39                 -2.47                   0.10
+           5         16.94           0.01                 0.14                 -1.03                   0.00
+Mean change over all sets (points): fp32 -0.00 (agreement with main 0.9976); gpu_decode +0.25 (agreement with main 0.9537); resize_crop -2.68 (agreement with main 0.6662); fast_decoder +0.16 (agreement with main 0.9273)
+Mean absolute pixel difference, gpu_decode against PIL: 0.692 (0-255 scale)
+Mean absolute pixel difference, fast_decoder against PIL: 1.366 (0-255 scale)
+Largest |logit| difference fp32 against fp16 logits: 0.1337
+Per corruption, mean over severities: brightness: main 68.17, fp32 68.17, gpu_decode 68.33, resize_crop 65.48, fast_decoder 68.26 | reference 68 || fog: main 46.17, fp32 46.16, gpu_decode 46.51, resize_crop 43.39, fast_decoder 46.53 | reference 46 || frost: main 38.36, fp32 38.37, gpu_decode 38.59, resize_crop 35.33, fast_decoder 38.47 | reference 38 || snow: main 32.51, fp32 32.51, gpu_decode 32.80, resize_crop 30.29, fast_decoder 32.60 | reference 33
+
+CHECKS
+  ok    archive MD5 and size equal Zenodo: 33ffea4db4d93fe4a428c40a6ce0c25d vs 33ffea4db4d93fe4a428c40a6ce0c25d; 12797438995 vs 12797438995 bytes
+  ok    all corruption-severity sets complete: 20 of 20
+  ok    each set holds every validation image once: duplicates 0, images not in the validation set 0
+  ok    class folders equal validation labels: 0 mismatches
+  ok    every tar header valid: 0 bytes skipped in 0 places (first bytes there: [])
+  ok    no decoding failures: 0 images
+  ok    all images 224 x 224: 0 images resized
+  ok    ResNet-50 snow vs Rusak et al. 2020 (within 1.0): 32.24 vs 33
+  ok    ResNet-50 frost vs Rusak et al. 2020 (within 1.0): 37.92 vs 38
+  ok    ResNet-50 fog vs Rusak et al. 2020 (within 1.0): 45.39 vs 46
+  ok    ResNet-50 brightness vs Rusak et al. 2020 (within 1.0): 67.96 vs 68
+  CHECK accuracy falls with every severity step: 4 increases
+===== END IMAGENET-C WEATHER RESULTS =====
+
+
+===== IMAGENET-C NOISE PROTOCOL CHECK =====
+ImageNet-C noise | protocol check only, no predictions saved | runtime 145 min | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | PIL 13.0.0
+archive: https://zenodo.org/records/2235448/files/noise.tar?download=1 | 22.57 GB in 144 min | reconnects 1 | MD5 e80562d7f6c3f8834afb1ecf27252745 (matches Zenodo)
+archive format gzip | files 750000 | images checked by name 750000 | images decoded 150000
+
+PROTOCOL CHECK (resnet50, first 10000 validation images of every set; top-1 %, and the change against the main run in points)
+                          main  fp32 (change)  gpu_decode (change)  resize_crop (change)  fast_decoder (change)
+corruption     severity                                                                                        
+gaussian_noise 1         60.17           0.04                 0.05                 -0.25                   0.00
+               2         49.07          -0.01                -1.91                 -0.03                  -1.75
+               3         31.95          -0.03                -2.78                  1.64                  -2.60
+               4         14.05           0.01                -2.38                  3.68                  -2.24
+               5          3.15           0.00                -0.57                  2.54                  -0.59
+impulse_noise  1         48.31           0.00                -0.31                 -0.83                  -0.19
+               2         38.52          -0.02                -1.58                  0.44                  -1.51
+               3         29.12           0.00                -2.49                  2.86                  -2.15
+               4         11.19           0.02                -2.62                  6.58                  -2.52
+               5          2.71           0.00                -0.59                  3.71                  -0.52
+shot_noise     1         58.02          -0.01                -0.19                 -0.44                  -0.36
+               2         44.96          -0.01                -1.87                 -0.01                  -1.84
+               3         28.57          -0.02                -2.40                  2.40                  -2.26
+               4         10.16           0.01                -1.47                  3.12                  -1.45
+               5          3.86          -0.01                -0.56                  2.80                  -0.57
+Mean change over all sets (points): fp32 -0.00 (agreement with main 0.9979); gpu_decode -1.44 (agreement with main 0.7546); resize_crop +1.88 (agreement with main 0.4362); fast_decoder -1.37 (agreement with main 0.7581)
+Mean absolute pixel difference, gpu_decode against PIL: 7.892 (0-255 scale)
+Mean absolute pixel difference, fast_decoder against PIL: 7.956 (0-255 scale)
+Largest |logit| difference fp32 against fp16 logits: 0.0725
+Per corruption, mean over severities: gaussian_noise: main 31.68, fp32 31.68, gpu_decode 30.16, resize_crop 33.19, fast_decoder 30.24 | reference 29 || impulse_noise: main 25.97, fp32 25.97, gpu_decode 24.45, resize_crop 28.52, fast_decoder 24.59 | reference 24 || shot_noise: main 29.11, fp32 29.11, gpu_decode 27.82, resize_crop 30.69, fast_decoder 27.82 | reference 27
+
+CHECKS
+  ok    archive MD5 and size equal Zenodo: e80562d7f6c3f8834afb1ecf27252745 vs e80562d7f6c3f8834afb1ecf27252745; 22565673785 vs 22565673785 bytes
+  ok    all corruption-severity sets complete (checked by name): 15 of 15
+  ok    each set holds every validation image once: duplicates 0, images not in the validation set 0
+  ok    class folders equal validation labels: 0 mismatches
+  ok    every tar header valid: 0 bytes skipped
+  ok    no decoding failures (checked images): 0 images
+===== END IMAGENET-C NOISE PROTOCOL CHECK =====
+

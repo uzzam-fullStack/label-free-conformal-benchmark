@@ -1,0 +1,7 @@
+check,result,detail
+archive MD5 and size equal Zenodo,ok,e80562d7f6c3f8834afb1ecf27252745 vs e80562d7f6c3f8834afb1ecf27252745; 22565673785 vs 22565673785 bytes
+all corruption-severity sets complete (checked by name),ok,15 of 15
+each set holds every validation image once,ok,"duplicates 0, images not in the validation set 0"
+class folders equal validation labels,ok,0 mismatches
+every tar header valid,ok,0 bytes skipped
+no decoding failures (checked images),ok,0 images

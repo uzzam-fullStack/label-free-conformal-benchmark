@@ -1,0 +1,2934 @@
+G1: ImageNet-C noise predictions
+ImageNet-C (Hendrycks & Dietterich, ICLR 2019) holds the 50,000 ImageNet validation images under common corruptions at five severities. This run covers the noise family (Gaussian, shot and impulse noise): all 15 sets of 50,000 images, for the four image models of run R2 (ResNet-50, ViT-B/16, ConvNeXt-T, zero-shot CLIP ViT-B/16).
+
+It also runs the clean control: the same 50,000 validation images through the ImageNet-C pipeline without corruption (resize 256, centre crop 224, JPEG quality 85), i.e. severity 0.
+
+The official archive (22.6 GB, Zenodo record 2235448) is read while it downloads; only the predictions are stored. Its MD5 checksum and size must match the published ones, every set must hold each validation image exactly once with its validation label, and ResNet-50 is compared with published ImageNet-C accuracies. Prediction files are kept only if all of this holds.
+
+Project code and unit tests (fake archive, no downloads)
+Run G1: streaming, inference, checks
+Results summary and archive (g1_results.zip)
+Requirements: GPU (2x T4), internet access, and the ImageNet Object Localization Challenge data attached as input (validation images and labels). About 2-3 hours.
+
+import os, sys, platform, subprocess, time, base64, shlex, zipfile
+from pathlib import Path
+from IPython.display import FileLink, HTML, Image, Markdown, display
+
+WORK = "/kaggle/working" if os.path.isdir("/kaggle/working") else os.getcwd()
+os.chdir(WORK)
+os.makedirs("results", exist_ok=True)
+LOG = "results/run_log.txt"
+T_START = time.time()
+
+def run(cmd):
+    """Run a shell command, stream and log its output; raise on failure."""
+    with open(LOG, "a") as log:
+        print("$", cmd, flush=True); log.write(f"$ {cmd}\n")
+        p = subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1,
+                             env={**os.environ, "PYTHONUNBUFFERED": "1"})   # live progress
+        for line in p.stdout:
+            print(line, end="", flush=True); log.write(line)
+        if p.wait() != 0:
+            log.write(f"FAILED with exit code {p.returncode}\n")
+            raise RuntimeError(f"command failed with exit code {p.returncode}: {cmd}")
+
+def download_links(path, max_embed_mb=25):
+    """Download links for a file in the working directory: a regular file link and, for small
+    files, a self-contained link with the file embedded (works without access to the session files)."""
+    size_mb = os.path.getsize(path) / 1e6
+    display(FileLink(path, result_html_prefix=f"Download ({size_mb:.2f} MB): "))
+    if size_mb <= max_embed_mb:
+        b64 = base64.b64encode(open(path, "rb").read()).decode()
+        name = os.path.basename(path)
+        display(HTML(f'<a download="{name}" href="data:application/zip;base64,{b64}">'
+                     f'Download {name} (embedded copy)</a>'))
+
+def zip_results(zip_path, folder="results", skip_suffixes=(".npy",)):
+    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
+        for p in sorted(Path(folder).rglob("*")):
+            if p.is_file() and p.suffix not in skip_suffixes:
+                z.write(p)
+
+def find_paths(pattern, roots=("/kaggle/input", "."), max_depth=6, prune=("ILSVRC",)):
+    """Files matching `pattern` at most `max_depth` levels below the roots (large data folders pruned)."""
+    import fnmatch
+    hits = []
+    for root in map(Path, roots):
+        if not root.exists():
+            continue
+        base = len(root.resolve().parts)
+        for dirpath, dirnames, filenames in os.walk(root.resolve()):
+            hits += [Path(dirpath) / f for f in fnmatch.filter(filenames, pattern)]
+            depth = len(Path(dirpath).parts) - base
+            dirnames[:] = [] if depth >= max_depth else [d for d in dirnames if d not in prune]
+    return sorted(set(hits))
+
+print("working dir:", WORK, "| python", platform.python_version(), "| CPUs:", os.cpu_count())
+
+run("pip install -q open_clip_torch")
+import torch
+GPUS = [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
+print("GPUs:", GPUS or "none")
+if not GPUS:
+    raise RuntimeError("run G1 needs a GPU")
+imagenet = [p.parent for p in find_paths("LOC_val_solution.csv", roots=("/kaggle/input",))]
+if not imagenet:
+    raise FileNotFoundError("ImageNet validation labels (LOC_val_solution.csv) not found under /kaggle/input")
+IMAGENET_ROOT = str(imagenet[0])
+print("ImageNet:", IMAGENET_ROOT)
+working dir: /kaggle/working | python 3.13.16 | CPUs: 4
+$ pip install -q open_clip_torch
+GPUs: ['Tesla T4', 'Tesla T4']
+ImageNet: /kaggle/input/competitions/imagenet-object-localization-challenge
+%%writefile cpshift.py
+"""cpshift.py - split conformal prediction core for the label-free recalibration stress test.
+
+Every experiment (E1-E14) imports this file, so it is small, depends only on
+numpy + scipy, and is unit-tested against brute-force reference code
+(test_cpshift.py).
+
+Conventions
+-----------
+probs  (n, K) predicted class probabilities; rows sum to 1.
+S      (n, K) nonconformity scores. S[i, k] is the score of label k for example i;
+       larger = less plausible. Label k is in the prediction set iff S[i, k] <= qhat.
+qhat   the ceil((n+1)(1-alpha))-th smallest calibration score, or +inf when that
+       index exceeds n (standard split conformal prediction).
+
+Scores
+------
+lac    S = 1 - p_k                                         (Sadinle et al., 2019)
+aps    S = (sum of probs ranked above k) + u * p_k         (Romano et al., 2020)
+raps   S = aps + lam * max(0, rank_k - k_reg), rank 1-based (Angelopoulos et al., 2021)
+u ~ Uniform(0, 1), one draw per example shared by all its labels. u=None gives the
+non-randomized versions (u = 1). Ties in probs are broken by label index.
+
+Finite-sample theory used by E1
+-------------------------------
+For a fixed pool of N = n + m examples with distinct scores, split at random into n
+calibration and m test points, the number of covered test points is exactly
+BetaBinomial(m, a=k, b=n+1-k) with k = ceil((n+1)(1-alpha)). Hence
+    E[coverage]  = k / (n+1)
+    SD[coverage] = sqrt(k (n+1-k) (N+1) / ((n+1)^2 (n+2) m)).
+This holds whatever the model or data, so E1 checks the code, the cache files and the
+effect of tied scores (ties can only push coverage up).
+
+Cache schema (one .npz per dataset x model, written by the R-runs)
+------------------------------------------------------------------
+probs_holdout (N_h, K)  source holdout = calibration pool (same distribution as training)
+y_holdout     (N_h,)
+probs_target  (N_t, K)  shifted target data; several targets as probs_target_<name>
+y_target      (N_t,)
+meta          JSON string: dataset, model, class_names, seed, accuracies, versions ...
+Image caches store logits_<split> (float16) instead of probs_<split>; load_cache turns
+them into probabilities with a float64 softmax.
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+import zlib
+from pathlib import Path
+
+import numpy as np
+from scipy import stats
+
+SCORES = ("lac", "aps", "raps")
+RANDOMIZED = {"lac": False, "aps": True, "raps": True}
+
+
+# ----------------------------------------------------------------------------- utils
+def stable_seed(*parts) -> int:
+    """Deterministic 32-bit seed from strings/ints (does not depend on PYTHONHASHSEED)."""
+    return zlib.crc32("|".join(map(str, parts)).encode()) & 0xFFFFFFFF
+
+
+def check_probs(probs, tol: float = 1e-3) -> np.ndarray:
+    """Validate a probability matrix and return it as float64 with rows renormalized.
+
+    Renormalizing removes float32 round-off (row sums like 0.9999999) so that APS
+    cumulative sums are exact; it is applied identically to every row and split.
+    """
+    p = np.asarray(probs, dtype=np.float64)
+    if p.ndim != 2 or p.shape[1] < 2:
+        raise ValueError(f"probs must be (n, K>=2), got shape {p.shape}")
+    if not np.all(np.isfinite(p)):
+        raise ValueError("probs contain NaN or inf")
+    if p.min() < -1e-7:
+        raise ValueError(f"probs contain negative values (min {p.min():.3g})")
+    p = np.clip(p, 0.0, None)
+    s = p.sum(axis=1)
+    worst = float(np.max(np.abs(s - 1.0)))
+    if worst > tol:
+        raise ValueError(f"rows of probs do not sum to 1 (max deviation {worst:.3g}); "
+                         "did you save logits instead of probabilities?")
+    return p / s[:, None]
+
+
+# ---------------------------------------------------------------------------- scores
+def score_matrix(probs, score: str = "aps", u=None, lam: float = 0.01, k_reg: int = 1) -> np.ndarray:
+    """All-label nonconformity score matrix S (n, K) in the original label order."""
+    p = np.asarray(probs, dtype=np.float64)
+    n, K = p.shape
+    if score == "lac":
+        return 1.0 - p
+    if score not in ("aps", "raps"):
+        raise ValueError(f"unknown score {score!r}; choose from {SCORES}")
+    order = np.argsort(-p, axis=1, kind="stable")              # rank 0 = most likely label
+    p_sorted = np.take_along_axis(p, order, axis=1)
+    above = np.zeros_like(p_sorted)                            # mass of labels ranked above
+    np.cumsum(p_sorted[:, :-1], axis=1, out=above[:, 1:])
+    if u is None:
+        s_sorted = above + p_sorted
+    else:
+        u = np.asarray(u, dtype=np.float64).reshape(-1)
+        if u.shape[0] != n:
+            raise ValueError("u must have one entry per example")
+        s_sorted = above + u[:, None] * p_sorted
+    if score == "raps":
+        rank1 = np.arange(1, K + 1, dtype=np.float64)
+        s_sorted = s_sorted + lam * np.maximum(rank1 - k_reg, 0.0)[None, :]
+    S = np.empty_like(s_sorted)
+    np.put_along_axis(S, order, s_sorted, axis=1)
+    return S
+
+
+def true_label_scores(S, y) -> np.ndarray:
+    y = np.asarray(y, dtype=np.int64)
+    return np.asarray(S)[np.arange(len(y)), y]
+
+
+# ------------------------------------------------------------------------- calibrate
+def k_index(n: int, alpha: float) -> int:
+    """1-based order-statistic index ceil((n+1)(1-alpha)); the tiny epsilon guards
+    against float round-off such as 100 * 0.95 = 94.99999999999999."""
+    return int(math.ceil((n + 1) * (1.0 - alpha) - 1e-9))
+
+
+def conformal_quantile(cal_scores, alpha: float) -> float:
+    s = np.asarray(cal_scores, dtype=np.float64).reshape(-1)
+    n = s.size
+    k = k_index(n, alpha)
+    if k > n:
+        return math.inf
+    if k < 1:                        # alpha >= 1 (possible for estimated levels): empty sets
+        return -math.inf
+    return float(np.partition(s, k - 1)[k - 1])
+
+
+def prediction_sets(S, qhat: float) -> np.ndarray:
+    """Boolean (n, K) membership matrix."""
+    return np.asarray(S) <= qhat
+
+
+# ---------------------------------------------------------------------------- theory
+def coverage_theory(n_cal: int, n_test: int, alpha: float) -> dict:
+    """Exact mean / SD of split-conformal test coverage for random splits of a pool with
+    distinct scores (see module docstring). a, b are the beta-binomial parameters."""
+    k = k_index(n_cal, alpha)
+    if k > n_cal:
+        return {"mean": 1.0, "sd": 0.0, "a": None, "b": None}
+    a, b = k, n_cal + 1 - k
+    var = a * b * (n_cal + 1 + n_test) / ((n_cal + 1) ** 2 * (n_cal + 2) * n_test)
+    return {"mean": a / (n_cal + 1), "sd": math.sqrt(var), "a": a, "b": b}
+
+
+def coverage_theory_quantiles(n_cal: int, n_test: int, alpha: float, qs=(0.05, 0.95)) -> np.ndarray:
+    th = coverage_theory(n_cal, n_test, alpha)
+    if th["a"] is None:
+        return np.ones(len(qs))
+    return stats.betabinom.ppf(np.asarray(qs), n_test, th["a"], th["b"]) / n_test
+
+
+def null_sd_band(n_cal: int, n_test: int, alpha: float, n_trials: int,
+                 sims: int = 20000, seed: int = 0, probs=(0.0005, 0.9995)) -> np.ndarray:
+    """Monte Carlo band for the SD of `n_trials` split coverages under the exact null."""
+    th = coverage_theory(n_cal, n_test, alpha)
+    if th["a"] is None:
+        return np.zeros(len(probs))
+    rng = np.random.default_rng(seed)
+    cov = stats.betabinom.rvs(n_test, th["a"], th["b"], size=(sims, n_trials), random_state=rng) / n_test
+    return np.quantile(cov.std(axis=1, ddof=1), probs)
+
+
+# ---------------------------------------------------------------------------- trials
+def make_splits(N: int, n_trials: int, seed: int) -> np.ndarray:
+    """(n_trials, N) array of random permutations; first n_cal entries of a row = calibration."""
+    rng = np.random.default_rng(seed)
+    dtype = np.int32 if N < 2**31 else np.int64
+    return np.stack([rng.permutation(N).astype(dtype) for _ in range(n_trials)])
+
+
+def split_conformal_trials(S, y, alpha: float, n_cal: int, perms) -> dict:
+    """Run split conformal on many random cal/test splits of one pool.
+
+    Returns per-trial arrays: coverage, mean_size, empty_frac, qhat and ties_at_q
+    (number of *other* pool points whose true-label score equals qhat; 0 means the
+    exact beta-binomial theory applies).
+    """
+    S = np.asarray(S, dtype=np.float64)
+    N = S.shape[0]
+    s_true = true_label_scores(S, y)
+    perms = np.asarray(perms)
+    if not 0 < n_cal < N:
+        raise ValueError("need 0 < n_cal < N")
+    R = perms.shape[0]
+    out = {k: np.empty(R) for k in ("coverage", "mean_size", "empty_frac", "qhat", "ties_at_q")}
+    for r in range(R):
+        cal, test = perms[r, :n_cal], perms[r, n_cal:]
+        q = conformal_quantile(s_true[cal], alpha)
+        sizes = np.count_nonzero(S <= q, axis=1)            # whole pool: avoids copying S[test]
+        st = sizes[test]
+        out["coverage"][r] = np.mean(s_true[test] <= q)
+        out["mean_size"][r] = st.mean()
+        out["empty_frac"][r] = np.mean(st == 0)
+        out["qhat"][r] = q
+        out["ties_at_q"][r] = np.count_nonzero(s_true == q) - 1 if np.isfinite(q) else 0
+    return out
+
+
+# ---------------------------------------------------------------------------- caches
+def save_cache(path, meta: dict, **arrays) -> None:
+    """Atomic .npz write (a crash mid-write never leaves a half file that looks finished)."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp.npz")
+    np.savez(tmp, meta=np.array(json.dumps(meta, default=str)), **arrays)
+    os.replace(tmp, path)
+
+
+def softmax(logits) -> np.ndarray:
+    """Row-wise softmax in float64 (logits may be stored as float16)."""
+    x = np.asarray(logits, dtype=np.float64)
+    x = x - x.max(axis=1, keepdims=True)
+    np.exp(x, out=x)
+    x /= x.sum(axis=1, keepdims=True)
+    return x
+
+
+def load_cache(path, check: bool = True) -> dict:
+    with np.load(path, allow_pickle=False) as f:
+        d = {k: f[k] for k in f.files}
+    d["meta"] = json.loads(str(d["meta"])) if "meta" in d else {}
+    for lk in [k for k in d if k.startswith("logits_")]:   # image caches store float16 logits
+        pk = "probs_" + lk[len("logits_"):]
+        if pk not in d:
+            d[pk] = softmax(d[lk])
+    for pk in [k for k in d if k.startswith("probs_")]:     # holdout, val, target, target_<name>
+        yk = "y_" + pk[len("probs_"):]
+        if yk not in d:
+            raise ValueError(f"{path}: {pk} has no matching {yk}")
+        if check:
+            d[pk] = check_probs(d[pk])
+        d[yk] = d[yk].astype(np.int64)
+        if d[pk].shape[0] != d[yk].shape[0]:
+            raise ValueError(f"{path}: {pk} and {yk} have different lengths")
+        if d[yk].min() < 0 or d[yk].max() >= d[pk].shape[1]:
+            raise ValueError(f"{path}: labels in {yk} outside 0..K-1")
+    return d
+
+
+def target_names(cache: dict) -> list[str]:
+    """Target sets stored in a cache: 'probs_target' -> 'target', 'probs_target_sketch' -> 'sketch'."""
+    names = [k[len("probs_"):] for k in cache if k.startswith("probs_target")]
+    return sorted(n if n == "target" else n[len("target_"):] for n in names)
+
+
+def target_arrays(cache: dict, name: str):
+    key = "target" if name == "target" else f"target_{name}"
+    return cache[f"probs_{key}"], cache[f"y_{key}"]
+
+
+def class_coverage(covered, y, K: int) -> np.ndarray:
+    """Per-class coverage (NaN for classes absent from y)."""
+    y = np.asarray(y, dtype=np.int64)
+    n = np.bincount(y, minlength=K).astype(float)
+    hits = np.bincount(y, weights=np.asarray(covered, dtype=float), minlength=K)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return np.where(n > 0, hits / np.maximum(n, 1), np.nan)
+
+
+def holm(pvals) -> np.ndarray:
+    """Holm-adjusted p-values (valid under any dependence)."""
+    p = np.asarray(pvals, dtype=float)
+    order = np.argsort(p)
+    M = len(p)
+    adj_sorted = np.maximum.accumulate(np.minimum(1.0, (M - np.arange(M)) * p[order]))
+    out = np.empty(M)
+    out[order] = adj_sorted
+    return out
+
+
+def exact_shift_test(n_cal: int, n_target: int, n_covered: int, alpha: float) -> dict:
+    """Exact test of 'target exchangeable with calibration data' from the number of covered
+    target points, calibrating on all n_cal points: under the null it is
+    BetaBinomial(n_target, k, n_cal+1-k)."""
+    th = coverage_theory(n_cal, n_target, alpha)
+    if th["a"] is None:
+        return {"p_under": 1.0, "p_over": 1.0, "p_two": 1.0, "null_lo": 1.0, "null_hi": 1.0,
+                "theory_mean": 1.0}
+    a, b = th["a"], th["b"]
+    p_under = float(stats.betabinom.cdf(n_covered, n_target, a, b))
+    p_over = float(stats.betabinom.sf(n_covered - 1, n_target, a, b))
+    lo, hi = stats.betabinom.ppf([0.025, 0.975], n_target, a, b) / n_target
+    return {"p_under": p_under, "p_over": p_over, "p_two": min(1.0, 2 * min(p_under, p_over)),
+            "null_lo": float(lo), "null_hi": float(hi), "theory_mean": th["mean"]}
+Writing cpshift.py
+%%writefile data_images.py
+"""data_images.py - ImageNet-family data for run R2: locating, downloading and labelling.
+
+  imagenet_val     ImageNet-1k validation set (50,000 images; source / calibration pool).
+                   Read from the ImageNet Object Localization Challenge files attached as
+                   input (LOC_val_solution.csv, LOC_synset_mapping.txt, ILSVRC/Data/CLS-LOC/val).
+  imagenet_v2      ImageNet-V2 matched-frequency (10,000; re-collected test set), Hugging Face.
+  imagenet_sketch  ImageNet-Sketch (~50,900; sketches), Hugging Face; read from the zip.
+  imagenet_r       ImageNet-R (30,000; renditions, 200 classes), authors' server.
+  imagenet_a       ImageNet-A (7,500; natural adversarial photos, 200 classes), authors' server.
+
+All datasets were collected by university research groups. Labels use the standard
+ImageNet-1k index order (sorted WordNet IDs). Tar archives are extracted while streaming,
+so the archive itself never touches the disk; the Sketch zip is read without extraction.
+"""
+from __future__ import annotations
+
+import os
+import shutil
+import tarfile
+import time
+import urllib.request
+import warnings
+import zipfile
+from pathlib import Path
+
+import pandas as pd
+
+IMAGE_EXTS = (".jpeg", ".jpg", ".png")
+SOURCES = {
+    "imagenet_v2": {"url": "https://huggingface.co/datasets/vaishaal/ImageNetV2/resolve/main/"
+                           "imagenetv2-matched-frequency.tar.gz",
+                    "kind": "tar", "expected": 10000, "labels": "index_folder"},
+    "imagenet_a": {"url": "https://people.eecs.berkeley.edu/~hendrycks/imagenet-a.tar",
+                   "kind": "tar", "expected": 7500, "labels": "wnid_folder"},
+    "imagenet_r": {"url": "https://people.eecs.berkeley.edu/~hendrycks/imagenet-r.tar",
+                   "kind": "tar", "expected": 30000, "labels": "wnid_folder"},
+    "imagenet_sketch": {"url": "https://huggingface.co/datasets/songweig/imagenet_sketch/resolve/main/"
+                               "data/ImageNet-Sketch.zip",
+                        "kind": "zip", "expected": 50889, "labels": "wnid_folder", "size_gb": 7.6},
+}
+VAL_EXPECTED = 50000
+DATASETS = ("imagenet_val", "imagenet_v2", "imagenet_a", "imagenet_r", "imagenet_sketch")
+SUBSET_DATASETS = ("imagenet_r", "imagenet_a")          # 200-class label spaces
+USER_AGENT = "Mozilla/5.0 (cpshift research script)"
+
+
+# ------------------------------------------------------------------------ locating
+def find_dirs_with(filename: str, roots, max_depth: int = 6, prune=("ILSVRC", "train", "test")) -> list[Path]:
+    """Directories (depth <= max_depth below any root) that contain `filename`.
+    Huge folders such as ILSVRC/ are pruned so the search stays fast."""
+    found = []
+    for root in map(Path, roots):
+        if not root.exists():
+            continue
+        base = len(root.parts)
+        for dirpath, dirnames, filenames in os.walk(root):
+            if filename in filenames:
+                found.append(Path(dirpath))
+            if len(Path(dirpath).parts) - base >= max_depth:
+                dirnames[:] = []
+            else:
+                dirnames[:] = [d for d in dirnames if d not in prune]
+    return sorted(set(found))
+
+
+def find_imagenet_root(roots=("/kaggle/input",)) -> Path:
+    for d in find_dirs_with("LOC_val_solution.csv", roots):
+        if (d / "LOC_synset_mapping.txt").exists() and (d / "ILSVRC" / "Data" / "CLS-LOC" / "val").is_dir():
+            return d
+    raise FileNotFoundError("ImageNet validation data not found: expected LOC_val_solution.csv, "
+                            "LOC_synset_mapping.txt and ILSVRC/Data/CLS-LOC/val under " + ", ".join(map(str, roots)))
+
+
+def imagenet_wnids(root: Path) -> list[str]:
+    wnids = [line.split()[0] for line in (Path(root) / "LOC_synset_mapping.txt").read_text().splitlines() if line.strip()]
+    if len(wnids) != 1000 or len(set(wnids)) != 1000:
+        raise ValueError(f"LOC_synset_mapping.txt: expected 1000 unique WordNet IDs, got {len(wnids)}")
+    if wnids != sorted(wnids):
+        raise ValueError("LOC_synset_mapping.txt is not in sorted WordNet-ID order")
+    return wnids
+
+
+def imagenet_val_items(root: Path, wnids: list[str]):
+    """[(path, label)], ids for the 50,000 validation images."""
+    idx = {w: i for i, w in enumerate(wnids)}
+    sol = pd.read_csv(Path(root) / "LOC_val_solution.csv")
+    sol = sol.sort_values("ImageId").reset_index(drop=True)
+    labels = sol["PredictionString"].str.split().str[0].map(idx)
+    if labels.isna().any():
+        raise ValueError("LOC_val_solution.csv contains unknown WordNet IDs")
+    val_dir = Path(root) / "ILSVRC" / "Data" / "CLS-LOC" / "val"
+    items = [(str(val_dir / f"{i}.JPEG"), int(l)) for i, l in zip(sol["ImageId"], labels)]
+    missing = [p for p, _ in items[:: max(len(items) // 200, 1)] if not os.path.exists(p)]
+    if missing:
+        raise FileNotFoundError(f"{len(missing)} sampled validation images missing, e.g. {missing[0]}")
+    return items, sol["ImageId"].astype(str).tolist()
+
+
+# ---------------------------------------------------------------------- scratch space
+def pick_scratch(need_gb: float, candidates=("/tmp", "/kaggle/temp", ".")) -> Path:
+    best = None
+    for c in candidates:
+        p = Path(c)
+        try:
+            p.mkdir(parents=True, exist_ok=True)
+            free = shutil.disk_usage(p).free / 1e9
+        except OSError:
+            continue
+        if free >= need_gb:
+            return p / "cpshift_scratch"
+        best = max(best or (0, p), (free, p))
+    raise OSError(f"no scratch location with {need_gb:.1f} GB free (best: {best})")
+
+
+# ------------------------------------------------------------------------ download
+def _open(url: str, start: int = 0, timeout: int = 120):
+    headers = {"User-Agent": USER_AGENT}
+    if start:
+        headers["Range"] = f"bytes={start}-"
+    return urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=timeout)
+
+
+def download_file(url: str, dest: Path, retries: int = 5, log_every_gb: float = 1.0) -> Path:
+    """Download with resume on interruption."""
+    dest = Path(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    part = dest.with_name(dest.name + ".part")
+    last = None
+    for attempt in range(1, retries + 1):
+        try:
+            start = part.stat().st_size if part.exists() else 0
+            with _open(url, start) as r:
+                if start and r.status != 206:              # server ignored the range request
+                    start = 0
+                mode = "ab" if start else "wb"
+                total = int(r.headers.get("Content-Length", 0)) + start
+                done, next_log = start, start + log_every_gb * 1e9
+                with open(part, mode) as f:
+                    while chunk := r.read(1 << 22):
+                        f.write(chunk)
+                        done += len(chunk)
+                        if done >= next_log:
+                            print(f"    {done / 1e9:.1f} / {total / 1e9:.1f} GB", flush=True)
+                            next_log += log_every_gb * 1e9
+            if total and part.stat().st_size != total:
+                raise OSError(f"incomplete download ({part.stat().st_size} of {total} bytes)")
+            os.replace(part, dest)
+            return dest
+        except Exception as e:  # noqa: BLE001
+            last = e
+            print(f"    download attempt {attempt} failed: {e!r}", flush=True)
+            time.sleep(10 * attempt)
+    raise RuntimeError(f"download failed after {retries} attempts: {url} ({last!r})")
+
+
+def _safe_relpath(name: str) -> str | None:
+    """Keep '<class folder>/<file>' of an archive member; None for anything else."""
+    parts = [p for p in name.replace("\\", "/").split("/") if p not in ("", ".", "..")]
+    if len(parts) < 2 or not parts[-1].lower().endswith(IMAGE_EXTS) or parts[-1].startswith("._"):
+        return None
+    return f"{parts[-2]}/{parts[-1]}"
+
+
+def stream_extract_tar(url: str, dest: Path, retries: int = 3) -> int:
+    """Extract image files of a (possibly gzipped) tar while downloading it."""
+    dest = Path(dest)
+    last = None
+    for attempt in range(1, retries + 1):
+        shutil.rmtree(dest, ignore_errors=True)
+        dest.mkdir(parents=True)
+        n = 0
+        try:
+            with _open(url, timeout=300) as r, tarfile.open(fileobj=r, mode="r|*") as tf:
+                for m in tf:
+                    rel = _safe_relpath(m.name) if m.isfile() else None
+                    if rel is None:
+                        continue
+                    out = dest / rel
+                    out.parent.mkdir(exist_ok=True)
+                    with tf.extractfile(m) as src, open(out, "wb") as f:
+                        shutil.copyfileobj(src, f)
+                    n += 1
+                    if n % 10000 == 0:
+                        print(f"    extracted {n} images", flush=True)
+            return n
+        except Exception as e:  # noqa: BLE001
+            last = e
+            print(f"    streaming attempt {attempt} failed after {n} files: {e!r}", flush=True)
+            time.sleep(10 * attempt)
+    raise RuntimeError(f"streaming extraction failed: {url} ({last!r})")
+
+
+# ------------------------------------------------------------------------- labelling
+def label_of(folder: str, mode: str, wnid_index: dict) -> int:
+    if mode == "index_folder":
+        k = int(folder)
+        if not 0 <= k < 1000:
+            raise ValueError(f"class folder {folder} outside 0..999")
+        return k
+    if folder not in wnid_index:
+        raise ValueError(f"unknown WordNet ID folder {folder!r}")
+    return wnid_index[folder]
+
+
+def folder_items(root: Path, mode: str, wnids: list[str]):
+    """[(path, label)], ids, class_subset for images stored as <root>/<class>/<file>."""
+    idx = {w: i for i, w in enumerate(wnids)}
+    items, ids = [], []
+    folders = sorted(d.name for d in Path(root).iterdir() if d.is_dir())
+    for folder in folders:
+        lab = label_of(folder, mode, idx)
+        for f in sorted(Path(root, folder).iterdir()):
+            if f.suffix.lower() in IMAGE_EXTS and not f.name.startswith("._"):
+                items.append((str(f), lab))
+                ids.append(f"{folder}/{f.name}")
+    subset = sorted({lab for _, lab in items})
+    return items, ids, subset
+
+
+def zip_items(zip_path: Path, mode: str, wnids: list[str]):
+    """[(member name, label)], ids, class_subset for images inside a zip (read in place)."""
+    idx = {w: i for i, w in enumerate(wnids)}
+    items, ids = [], []
+    with zipfile.ZipFile(zip_path) as zf:
+        for name in sorted(zf.namelist()):
+            rel = _safe_relpath(name)
+            if rel is None or "__MACOSX" in name:
+                continue
+            folder = rel.split("/")[0]
+            items.append((name, label_of(folder, mode, idx)))
+            ids.append(rel)
+    subset = sorted({lab for _, lab in items})
+    return items, ids, subset
+
+
+def check_count(name: str, n: int, expected: int, tol: float = 0.01) -> None:
+    if n < (1 - tol) * expected:
+        raise ValueError(f"{name}: only {n} images found, expected about {expected}")
+    if n != expected:
+        warnings.warn(f"{name}: {n} images (reference count {expected})")
+
+
+def prepare(name: str, wnids: list[str], scratch: Path, imagenet_root: Path | None = None) -> dict:
+    """Return {'items', 'ids', 'subset', 'zip', 'cleanup'} for one dataset."""
+    if name == "imagenet_val":
+        items, ids = imagenet_val_items(imagenet_root, wnids)
+        check_count(name, len(items), VAL_EXPECTED, tol=0.0)
+        return {"items": items, "ids": ids, "subset": list(range(1000)), "zip": None, "cleanup": []}
+    src = SOURCES[name]
+    if src["kind"] == "tar":
+        dest = Path(scratch) / name
+        print(f"  streaming {src['url']}", flush=True)
+        stream_extract_tar(src["url"], dest)
+        items, ids, subset = folder_items(dest, src["labels"], wnids)
+        cleanup, zpath = [dest], None
+    else:
+        zpath = Path(scratch) / f"{name}.zip"
+        print(f"  downloading {src['url']}", flush=True)
+        download_file(src["url"], zpath)
+        items, ids, subset = zip_items(zpath, src["labels"], wnids)
+        cleanup = [zpath]
+    check_count(name, len(items), src["expected"], tol=0.02)
+    if name in SUBSET_DATASETS and len(subset) != 200:
+        raise ValueError(f"{name}: expected 200 classes, found {len(subset)}")
+    return {"items": items, "ids": ids, "subset": subset, "zip": zpath, "cleanup": cleanup}
+
+
+def cleanup(paths) -> None:
+    for p in paths:
+        p = Path(p)
+        if p.is_dir():
+            shutil.rmtree(p, ignore_errors=True)
+        elif p.exists():
+            p.unlink()
+Writing data_images.py
+%%writefile build_image_cache.py
+"""build_image_cache.py - run R2: ImageNet-family predictions of four image models.
+
+Every image is decoded once and passed to all models in the same batch:
+    resnet50       torchvision ResNet-50, IMAGENET1K_V1 weights (the model of earlier papers)
+    vit_b_16       torchvision ViT-B/16, IMAGENET1K_V1
+    convnext_tiny  torchvision ConvNeXt-T, IMAGENET1K_V1
+    clip_vit_b16   OpenAI CLIP ViT-B/16 (QuickGELU, as trained), zero-shot with the 80 OpenAI
+                   ImageNet prompt templates
+Each model uses its own official preprocessing. Logits are stored as float16.
+
+Outputs
+    <out>/raw_logits/<dataset>__<model>.npz   1000-class logits, labels, image ids (one per dataset)
+    <out>/caches/<task>__<model>.npz           cpshift caches (logits; probabilities are computed on load)
+        imagenet     holdout = ImageNet val (1000 classes); targets v2, sketch
+        imagenet-r   holdout = ImageNet val images of the 200 ImageNet-R classes; target = ImageNet-R
+        imagenet-a   holdout = ImageNet val images of the 200 ImageNet-A classes; target = ImageNet-A
+        (200-class tasks restrict the logits to the 200 classes before the softmax)
+
+Finished datasets are skipped on re-runs; a time budget stops the run cleanly before the
+session limit.
+
+    python build_image_cache.py --out-dir .
+"""
+from __future__ import annotations
+
+import argparse
+import io
+import json
+import os
+import platform
+import sys
+import time
+import zipfile
+from pathlib import Path
+
+import numpy as np
+
+import cpshift as cp
+import data_images as di
+
+MODELS = ("resnet50", "vit_b_16", "convnext_tiny", "clip_vit_b16")
+REF_VAL_TOP1 = {"resnet50": 76.13, "vit_b_16": 81.07, "convnext_tiny": 82.52, "clip_vit_b16": 68.3}
+VAL_TOL = {"clip_vit_b16": 1.5}                     # percentage points; default 1.0
+GFLOPS = {"resnet50": 4.1, "vit_b_16": 17.6, "convnext_tiny": 4.5, "clip_vit_b16": 17.6}   # per image
+TASKS = {"imagenet": ("imagenet_val", {"v2": "imagenet_v2", "sketch": "imagenet_sketch"}),
+         "imagenet-r": ("imagenet_val", {"target": "imagenet_r"}),
+         "imagenet-a": ("imagenet_val", {"target": "imagenet_a"})}
+
+
+class TimeBudgetExceeded(Exception):
+    pass
+
+
+# --------------------------------------------------------------------------- models
+class Model:
+    def __init__(self, name, module, transform, forward, device, info):
+        self.name, self.module, self.transform, self.forward = name, module, transform, forward
+        self.device, self.info = device, info
+        self.group = repr(transform)                 # models with identical preprocessing share inputs
+
+
+def load_model(name: str, device, pretrained: bool = True) -> Model:
+    import torch
+    import torchvision
+    tvm = torchvision.models
+    if name in ("resnet50", "vit_b_16", "convnext_tiny"):
+        ctor, weights = {"resnet50": (tvm.resnet50, tvm.ResNet50_Weights.IMAGENET1K_V1),
+                         "vit_b_16": (tvm.vit_b_16, tvm.ViT_B_16_Weights.IMAGENET1K_V1),
+                         "convnext_tiny": (tvm.convnext_tiny, tvm.ConvNeXt_Tiny_Weights.IMAGENET1K_V1)}[name]
+        module = ctor(weights=weights if pretrained else None).eval().to(device)
+        conv = name != "vit_b_16" and device.type == "cuda"
+        if conv:
+            module = module.to(memory_format=torch.channels_last)
+
+        def forward(x, m=module, conv=conv):
+            return m(x.contiguous(memory_format=torch.channels_last) if conv else x)
+        return Model(name, module, weights.transforms(), forward, device,
+                     {"weights": f"torchvision {weights}" if pretrained else "random init (test)"})
+    if name == "clip_vit_b16":
+        import open_clip
+        from open_clip import IMAGENET_CLASSNAMES, OPENAI_IMAGENET_TEMPLATES
+        # OpenAI weights were trained with QuickGELU; open_clip only warns on a mismatch, so force it
+        module, _, preprocess = open_clip.create_model_and_transforms(
+            "ViT-B-16", pretrained="openai" if pretrained else None, force_quick_gelu=True)
+        module = module.eval().to(device)
+        tokenizer = open_clip.get_tokenizer("ViT-B-16")
+        with torch.inference_mode(), torch.autocast(device.type, dtype=torch.float16, enabled=device.type == "cuda"):
+            W = open_clip.build_zero_shot_classifier(module, tokenizer, IMAGENET_CLASSNAMES, OPENAI_IMAGENET_TEMPLATES,
+                                                     num_classes_per_batch=10, device=device).float()
+        scale = float(module.logit_scale.detach().exp())
+
+        def forward(x, m=module, W=W, scale=scale):
+            f = m.encode_image(x)
+            with torch.autocast(x.device.type, enabled=False):      # similarity head in float32
+                f = f.float()
+                return scale * (f / f.norm(dim=-1, keepdim=True)) @ W
+        return Model(name, module, preprocess, forward, device,
+                     {"weights": "open_clip ViT-B-16 openai" if pretrained else "random init (test)",
+                      "templates": len(OPENAI_IMAGENET_TEMPLATES), "logit_scale": scale})
+    if name.startswith("tiny"):                        # test-only model, random weights
+        import torchvision.transforms as T
+        torch.manual_seed(len(name))
+        size = 40 if name.endswith("a") else 36
+        module = torch.nn.Sequential(torch.nn.Conv2d(3, 8, 3, stride=2), torch.nn.ReLU(),
+                                     torch.nn.AdaptiveAvgPool2d(1), torch.nn.Flatten(), torch.nn.Linear(8, 1000))
+        module = module.eval().to(device)
+        tf = T.Compose([T.Resize(size), T.CenterCrop(32), T.ToTensor()])
+        return Model(name, module, tf, module, device, {"weights": "random (test)"})
+    raise ValueError(f"unknown model {name!r}")
+
+
+# --------------------------------------------------------------------------- data
+class ImageDataset:
+    """Decodes each image once and applies every distinct preprocessing pipeline."""
+
+    def __init__(self, items, transforms: dict, zip_path=None):
+        self.items, self.transforms, self.zip_path, self._zf = items, transforms, zip_path, None
+
+    def __len__(self):
+        return len(self.items)
+
+    def _open(self, key):
+        from PIL import Image
+        if self.zip_path is None:
+            return Image.open(key)
+        if self._zf is None:                        # one handle per worker process
+            self._zf = zipfile.ZipFile(self.zip_path)
+        return Image.open(io.BytesIO(self._zf.read(key)))
+
+    def __getitem__(self, i):
+        from PIL import Image
+        key, label = self.items[i]
+        try:
+            img, ok = self._open(key).convert("RGB"), True
+        except Exception:  # noqa: BLE001 - counted and reported
+            img, ok = Image.new("RGB", (256, 256)), False
+        return {g: t(img) for g, t in self.transforms.items()}, label, i, ok
+
+
+def run_inference(prep: dict, models: list, args, t0: float) -> tuple[dict, int]:
+    import torch
+    from torch.utils.data import DataLoader
+    groups = {}
+    for m in models:
+        groups.setdefault(m.group, m.transform)
+    ds = ImageDataset(prep["items"], groups, prep["zip"])
+    workers = args.workers
+    dl = DataLoader(ds, batch_size=args.batch_size, shuffle=False, num_workers=workers,
+                    pin_memory=any(m.device.type == "cuda" for m in models),
+                    prefetch_factor=4 if workers > 0 else None)
+    N = len(ds)
+    logits = {m.name: np.empty((N, 1000), dtype=np.float16) for m in models}
+    failed, done, next_log, t1 = 0, 0, 0.1, time.time()
+    with torch.inference_mode():
+        for xs, _, idx, ok in dl:
+            outs = []
+            for m in models:                           # launches are asynchronous across GPUs
+                x = xs[m.group].to(m.device, non_blocking=True)
+                with torch.autocast(m.device.type, dtype=torch.float16, enabled=m.device.type == "cuda"):
+                    outs.append((m.name, m.forward(x)))
+            ii = idx.numpy()
+            for name, out in outs:
+                logits[name][ii] = out.float().cpu().numpy().astype(np.float16)
+            failed += int((~ok).sum())
+            done += len(ii)
+            if done / N >= next_log:
+                rate = done / (time.time() - t1)
+                print(f"    {done}/{N} images  {rate:.0f} img/s", flush=True)
+                next_log += 0.1
+            if (time.time() - t0) / 3600 > args.time_budget_h:
+                raise TimeBudgetExceeded
+    if failed > 0.001 * N:
+        raise RuntimeError(f"{failed} of {N} images could not be decoded")
+    return logits, failed
+
+
+def top1(logits: np.ndarray, labels: np.ndarray, subset) -> float:
+    sub = np.asarray(subset)
+    pred = sub[np.argmax(logits[:, sub].astype(np.float32), axis=1)]
+    return float(np.mean(pred == labels) * 100)
+
+
+# --------------------------------------------------------------------------- caches
+def build_task_caches(raw_dir: Path, cache_dir: Path, models) -> list[str]:
+    written = []
+    for model in models:
+        hold_path = raw_dir / f"imagenet_val__{model}.npz"
+        if not hold_path.exists():
+            continue
+        h = np.load(hold_path)
+        for task, (_, targets) in TASKS.items():
+            have = {t: raw_dir / f"{ds}__{model}.npz" for t, ds in targets.items()}
+            have = {t: p for t, p in have.items() if p.exists()}
+            if not have:
+                continue
+            arrays, info = {}, {}
+            if task == "imagenet":
+                subset = np.arange(1000)
+            else:
+                subset = np.load(next(iter(have.values())))["subset"].astype(np.int64)
+            remap = np.full(1000, -1)
+            remap[subset] = np.arange(len(subset))
+            keep = remap[h["labels"].astype(np.int64)] >= 0
+            arrays["logits_holdout"] = h["logits"][keep][:, subset]
+            arrays["y_holdout"] = remap[h["labels"].astype(np.int64)[keep]]
+            arrays["ids_holdout"] = h["ids"][keep]
+            for t, p in have.items():
+                z = np.load(p)
+                suffix = "target" if t == "target" else f"target_{t}"
+                lab = remap[z["labels"].astype(np.int64)]
+                if (lab < 0).any():
+                    raise ValueError(f"{p.name}: labels outside the task's class subset")
+                arrays[f"logits_{suffix}"] = z["logits"][:, subset]
+                arrays[f"y_{suffix}"] = lab
+                arrays[f"ids_{suffix}"] = z["ids"]
+                info[t] = json.loads(str(z["meta"]))
+            meta = {"dataset": task, "model": model, "class_wnids": [str(w) for w in np.asarray(h["wnids"])[subset]],
+                    "n_classes": int(len(subset)), "holdout": json.loads(str(h["meta"])), "targets": info}
+            out = cache_dir / f"{task}__{model}.npz"
+            cp.save_cache(out, meta, **arrays)
+            written.append(out.name)
+    return written
+
+
+# --------------------------------------------------------------------------- main
+def versions() -> dict:
+    out = {"python": sys.version.split()[0], "platform": platform.platform()}
+    for mod in ("numpy", "torch", "torchvision", "open_clip", "PIL"):
+        try:
+            m = __import__(mod)
+            out[mod] = getattr(m, "__version__", None)
+        except Exception:  # noqa: BLE001
+            out[mod] = None
+    try:
+        import torch
+        out["gpus"] = [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
+    except Exception:  # noqa: BLE001
+        out["gpus"] = []
+    return out
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out-dir", default=".")
+    ap.add_argument("--imagenet-root", default=None, help="folder with LOC_val_solution.csv (default: search)")
+    ap.add_argument("--search-roots", nargs="+", default=["/kaggle/input"])
+    ap.add_argument("--datasets", nargs="+", default=list(di.DATASETS), choices=di.DATASETS)
+    ap.add_argument("--models", nargs="+", default=list(MODELS))
+    ap.add_argument("--batch-size", type=int, default=128)
+    ap.add_argument("--workers", type=int, default=min(os.cpu_count() or 2, 8))
+    ap.add_argument("--time-budget-h", type=float, default=7.5)
+    ap.add_argument("--scratch", default=None)
+    ap.add_argument("--url", action="append", default=[], help="override a source URL: name=url")
+    ap.add_argument("--no-pretrained", action="store_true", help=argparse.SUPPRESS)   # tests only
+    ap.add_argument("--limit", type=int, default=None, help=argparse.SUPPRESS)       # tests only
+    ap.add_argument("--expect", action="append", default=[], help=argparse.SUPPRESS)  # tests only: name=count
+    args = ap.parse_args(argv)
+
+    import torch
+    t0 = time.time()
+    out = Path(args.out_dir)
+    raw_dir, cache_dir = out / "raw_logits", out / "caches"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    for kv in args.url:
+        k, v = kv.split("=", 1)
+        di.SOURCES[k]["url"] = v
+    for kv in args.expect:
+        k, v = kv.split("=", 1)
+        if k == "imagenet_val":
+            di.VAL_EXPECTED = int(v)
+        else:
+            di.SOURCES[k]["expected"] = int(v)
+    vers = versions()
+    print("versions:", json.dumps(vers), flush=True)
+    root = Path(args.imagenet_root) if args.imagenet_root else di.find_imagenet_root(args.search_roots)
+    wnids = di.imagenet_wnids(root)
+    print("ImageNet root:", root, flush=True)
+
+    todo = [d for d in args.datasets if not all((raw_dir / f"{d}__{m}.npz").exists() for m in args.models)]
+    if todo:
+        gpus = [torch.device(f"cuda:{i}") for i in range(torch.cuda.device_count())] or [torch.device("cpu")]
+        torch.backends.cudnn.benchmark = True
+        models, load = [], {g: 0.0 for g in gpus}
+        for name in sorted(args.models, key=lambda n: -GFLOPS.get(n, 1.0)):   # balance work across GPUs
+            dev = min(gpus, key=lambda g: load[g])
+            load[dev] += GFLOPS.get(name, 1.0)
+            t1 = time.time()
+            models.append(load_model(name, dev, pretrained=not args.no_pretrained))
+            print(f"  loaded {name} on {dev} ({time.time() - t1:.0f}s)", flush=True)
+        models.sort(key=lambda m: args.models.index(m.name))
+        need_gb = max([di.SOURCES[d].get("size_gb", 3.0) for d in todo if d in di.SOURCES] + [1.0]) + 1.0
+        scratch = Path(args.scratch) if args.scratch else di.pick_scratch(need_gb)
+        print("scratch:", scratch, flush=True)
+    for d in args.datasets:
+        if d not in todo:
+            print(f"[{d}] done already - skipping", flush=True)
+            continue
+        if (time.time() - t0) / 3600 > args.time_budget_h - 0.25:
+            print(f"time budget nearly used - stopping before {d}; re-run to continue")
+            break
+        t1 = time.time()
+        print(f"[{d}] preparing data", flush=True)
+        prep = di.prepare(d, wnids, scratch, root)
+        if args.limit:
+            prep["items"], prep["ids"] = prep["items"][:args.limit], prep["ids"][:args.limit]
+        labels = np.array([lab for _, lab in prep["items"]], dtype=np.int16)
+        print(f"[{d}] {len(labels)} images, {len(prep['subset'])} classes; data ready in {time.time() - t1:.0f}s",
+              flush=True)
+        try:
+            logits, failed = run_inference(prep, models, args, t0)
+        except TimeBudgetExceeded:
+            di.cleanup(prep["cleanup"])
+            print(f"time budget reached during {d}; nothing saved for it - re-run to continue")
+            break
+        secs = time.time() - t1
+        for m in models:
+            acc = top1(logits[m.name], labels, prep["subset"])
+            meta = {"dataset": d, "model": m.name, "n": int(len(labels)), "top1": acc, "failed_decodes": failed,
+                    "seconds": round(secs, 1), "source": di.SOURCES.get(d, {}).get("url", str(root)),
+                    "model_info": m.info, "versions": vers, "limit": args.limit}
+            if d == "imagenet_val" and m.name in REF_VAL_TOP1:
+                meta["reference_top1"] = REF_VAL_TOP1[m.name]
+                meta["top1_check"] = "ok" if abs(acc - REF_VAL_TOP1[m.name]) <= VAL_TOL.get(m.name, 1.0) else "CHECK"
+            cp.save_cache(raw_dir / f"{d}__{m.name}.npz", meta, logits=logits[m.name], labels=labels,
+                          ids=np.array(prep["ids"]), subset=np.array(prep["subset"], dtype=np.int16),
+                          wnids=np.array(wnids))
+            flag = f"  [{meta.get('top1_check')} vs {REF_VAL_TOP1[m.name]}]" if "top1_check" in meta else ""
+            print(f"[{d}/{m.name}] top-1 {acc:.2f}%{flag}", flush=True)
+        di.cleanup(prep["cleanup"])
+        print(f"[{d}] finished in {secs / 60:.1f} min (total {(time.time() - t0) / 60:.1f} min)", flush=True)
+
+    written = build_task_caches(raw_dir, cache_dir, args.models)
+    print("caches:", ", ".join(written) if written else "none yet", flush=True)
+    print(f"done in {(time.time() - t0) / 60:.1f} min")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+Writing build_image_cache.py
+%%writefile build_imagenet_c.py
+"""build_imagenet_c.py - runs G1-G4: ImageNet-C predictions of the four image models.
+
+ImageNet-C (Hendrycks & Dietterich, ICLR 2019; Zenodo record 2235448, CC BY 4.0) holds the 50,000 ImageNet
+validation images under 15 corruptions at 5 severities, grouped in four archives (families):
+    noise    gaussian_noise, shot_noise, impulse_noise                     (run G1)
+    blur     defocus_blur, glass_blur, motion_blur, zoom_blur              (run G2)
+    weather  snow, frost, fog, brightness                                  (run G3)
+    digital  contrast, elastic_transform, pixelate, jpeg_compression       (run G4)
+One run processes one family: the official archive is read while it downloads (nothing is written to disk but
+the predictions), every image is decoded once and passed to all four models of run R2, and the MD5 checksum of
+the whole archive is compared with the one published on Zenodo.
+
+The images are already 224 x 224 (resized to 256 and centre-cropped to 224 before corruption), so each model
+gets them with its own normalization only, the standard ImageNet-C protocol.
+
+`--clean` adds the clean control "imagenet_c_clean": the same 50,000 validation images through the same
+ImageNet-C pipeline without corruption (resize 256, centre crop 224, JPEG quality 85), i.e. severity 0.
+
+Checks: archive MD5; exactly the 50,000 validation image IDs in every corruption-severity set, each once; the
+class folder of every image equals its validation label; decoding failures and image sizes; ResNet-50 accuracy
+against the published per-corruption values (Rusak et al. 2020); accuracy falling with severity.
+
+Outputs
+    <out>/raw_logits/imagenet_c_<corruption>_<severity>__<model>.npz   1000-class logits (float16), labels, ids
+    <out>/raw_logits/imagenet_c_clean__<model>.npz                       clean control (with --clean)
+        rows are in the order of the sorted validation image IDs, the same order as run R2's
+        imagenet_val__<model>.npz, so row i is the same photo in every file
+    <report-dir>/  accuracy.csv, checks.csv, stream.json, accuracy.png, config.json, summary.txt,
+                   manifest.csv (SHA-256 of every prediction file)
+Files of the archive's sets are written to raw_logits/pending/ and moved to raw_logits/ only after the MD5 of the
+whole archive has been verified, so every file in raw_logits/ comes from a verified archive.
+
+    python build_imagenet_c.py --family noise --clean --out-dir . --report-dir results/imagenet_c_noise
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import io
+import json
+import os
+import queue
+import sys
+import tarfile
+import threading
+import time
+from pathlib import Path
+
+import numpy as np
+
+import build_image_cache as bic
+import cpshift as cp
+import data_images as di
+
+ZENODO = "https://zenodo.org/records/2235448/files/{}.tar?download=1"
+FAMILIES = {
+    "noise": {"md5": "e80562d7f6c3f8834afb1ecf27252745", "bytes": 22565673785,
+              "corruptions": ("gaussian_noise", "shot_noise", "impulse_noise")},
+    "blur": {"md5": "2d8e81fdd8e07fef67b9334fa635e45c", "bytes": 7112704951,
+             "corruptions": ("defocus_blur", "glass_blur", "motion_blur", "zoom_blur")},
+    "weather": {"md5": "33ffea4db4d93fe4a428c40a6ce0c25d", "bytes": 12797438995,
+                "corruptions": ("snow", "frost", "fog", "brightness")},
+    "digital": {"md5": "89157860d7b10d5797849337ca2e5c03", "bytes": 7757510705,
+                "corruptions": ("contrast", "elastic_transform", "pixelate", "jpeg_compression")},
+}
+# MD5 and size in bytes as published on the Zenodo record
+SEVERITIES = (1, 2, 3, 4, 5)
+LAYOUT_CHECK_AFTER = 2000                         # files read before the archive layout must be recognised
+SIZE = 224
+# torchvision ResNet-50 (IMAGENET1K_V1), top-1 % averaged over the 5 severities, whole numbers:
+# Rusak et al., "A simple way to make neural networks robust against diverse image corruptions", ECCV 2020, Table 9
+REF_RN50_TOP1 = {"gaussian_noise": 29, "shot_noise": 27, "impulse_noise": 24, "defocus_blur": 39, "glass_blur": 27,
+                 "motion_blur": 39, "zoom_blur": 36, "snow": 33, "frost": 38, "fog": 46, "brightness": 68,
+                 "contrast": 39, "elastic_transform": 45, "pixelate": 45, "jpeg_compression": 53}
+REF_TOL = 1.0                                       # percentage points (the reference is rounded to whole numbers)
+R2_VAL_TOP1 = {"resnet50": 76.144, "vit_b_16": 81.066, "convnext_tiny": 82.514, "clip_vit_b16": 68.34}
+MAX_FAILED_SHARE = 0.001
+
+
+class TimeBudgetExceeded(Exception):
+    pass
+
+
+def sha256_file(path: Path, chunk: int = 1 << 22) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while b := f.read(chunk):
+            h.update(b)
+    return h.hexdigest()
+
+
+def set_name(corruption: str, severity: int) -> str:
+    return "imagenet_c_clean" if corruption == "clean" else f"imagenet_c_{corruption}_{severity}"
+
+
+# --------------------------------------------------------------------------- archive stream
+class HashingStream(io.RawIOBase):
+    """Read-only byte stream of a URL or local file that computes the MD5 of everything read.
+    A dropped HTTP connection is reopened at the current byte with a range request, so the
+    consumer (tarfile) sees one continuous stream."""
+
+    def __init__(self, source: str, retries: int = 10, timeout: int = 300, log=print):
+        self.source, self.retries, self.timeout, self.log = source, retries, timeout, log
+        self.http = source.startswith(("http://", "https://"))
+        self.md5, self.pos, self.total, self.reconnects, self._r = hashlib.md5(), 0, None, 0, None
+        self._connect()
+
+    def _connect(self):
+        if self._r is not None:
+            try:
+                self._r.close()
+            except Exception:  # noqa: BLE001
+                pass
+        if not self.http:
+            self._r = open(self.source, "rb")
+            self._r.seek(self.pos)
+            self.total = os.path.getsize(self.source)
+            return
+        r = di._open(self.source, self.pos, timeout=self.timeout)
+        if self.pos and r.status != 206:                    # range ignored: skip what was already read
+            skip = self.pos
+            while skip:
+                chunk = r.read(min(skip, 1 << 22))
+                if not chunk:
+                    raise OSError("stream ended while skipping to the resume point")
+                skip -= len(chunk)
+        if self.total is None:
+            n = int(r.headers.get("Content-Length") or 0)
+            self.total = n or None
+        self._r = r
+
+    def readable(self):
+        return True
+
+    def readinto(self, b) -> int:
+        for attempt in range(self.retries + 1):
+            try:
+                n = self._r.readinto(b)
+                if not n and self.total is not None and self.pos < self.total:
+                    raise OSError(f"connection closed at byte {self.pos} of {self.total}")
+                break
+            except Exception as e:  # noqa: BLE001
+                if attempt == self.retries:
+                    raise
+                self.reconnects += 1
+                self.log(f"    stream interrupted at {self.pos / 1e9:.2f} GB ({e!r}); reconnecting", flush=True)
+                time.sleep(min(60, 5 * 2 ** attempt))
+                self._connect()
+        self.md5.update(memoryview(b)[:n])
+        self.pos += n
+        return n
+
+    def close(self):
+        if self._r is not None:
+            self._r.close()
+        super().close()
+
+
+def parse_member(name: str, corruptions) -> tuple[str, int, str, str] | None:
+    """'<...>/<corruption>/<severity>/<wnid>/<file>' -> (corruption, severity, wnid, image id)."""
+    parts = [p for p in name.replace("\\", "/").split("/") if p not in ("", ".")]
+    if ".." in parts:
+        return None
+    for i, p in enumerate(parts):
+        if p in corruptions and len(parts) == i + 4:
+            sev, wnid, fname = parts[i + 1:]
+            if sev in {str(s) for s in SEVERITIES} and fname.lower().endswith(di.IMAGE_EXTS) and not fname.startswith("._"):
+                return p, int(sev), wnid, fname.rsplit(".", 1)[0]
+    return None
+
+
+def decode_224(data: bytes) -> tuple[np.ndarray, bool, bool]:
+    """uint8 (224, 224, 3), decoded ok, size was 224 x 224."""
+    from PIL import Image
+    try:
+        img = Image.open(io.BytesIO(data)).convert("RGB")
+    except Exception:  # noqa: BLE001 - counted and reported
+        return np.zeros((SIZE, SIZE, 3), np.uint8), False, True
+    right = img.size == (SIZE, SIZE)
+    if not right:
+        img = img.resize((SIZE, SIZE), Image.BILINEAR)
+    return np.asarray(img, dtype=np.uint8), True, right
+
+
+def clean_pipeline(img) -> np.ndarray:
+    """The ImageNet-C pipeline without corruption: resize 256, centre crop 224, JPEG quality 85 (as in
+    make_imagenet_c.py of the ImageNet-C authors), then decoded again."""
+    import torchvision.transforms as T
+    from PIL import Image
+    x = T.CenterCrop(SIZE)(T.Resize(256)(img.convert("RGB")))
+    b = io.BytesIO()
+    Image.fromarray(np.uint8(np.asarray(x))).save(b, format="JPEG", quality=85, optimize=True)
+    return np.asarray(Image.open(io.BytesIO(b.getvalue())).convert("RGB"), dtype=np.uint8)
+
+
+class CleanDataset:
+    def __init__(self, items):
+        self.items = items
+
+    def __len__(self):
+        return len(self.items)
+
+    def __getitem__(self, i):
+        from PIL import Image
+        path, label = self.items[i]
+        try:
+            x, ok = clean_pipeline(Image.open(path)), True
+        except Exception:  # noqa: BLE001 - counted and reported
+            x, ok = np.zeros((SIZE, SIZE, 3), np.uint8), False
+        return x, label, i, ok
+
+
+# --------------------------------------------------------------------------- storage of finished sets
+class Store:
+    """Logits of every set being filled; a set is written as soon as all its rows are in."""
+
+    def __init__(self, ids, labels, wnids, models, out_dirs, meta_base, log=print):
+        self.ids, self.labels, self.models = np.asarray(ids), np.asarray(labels, np.int16), models
+        self.wnids = np.array(wnids)
+        self.n = len(ids)
+        self.out_dirs, self.meta_base, self.log = out_dirs, meta_base, log
+        self.sets, self.done, self.issues = {}, {}, {"duplicates": 0, "label_mismatches": 0}
+        self.t0 = time.time()
+
+    def _buf(self, key):
+        if key not in self.sets:
+            self.sets[key] = {"logits": {m.name: np.zeros((self.n, 1000), np.float16) for m in self.models},
+                              "seen": np.zeros(self.n, bool), "failed": 0, "bad_size": 0, "t": time.time(),
+                              "failed_ids": []}
+        return self.sets[key]
+
+    def add(self, keys, rows, labels, ok, right_size, outs):
+        """keys: (corruption, severity) per row; outs: model -> float16 logits for the batch."""
+        finished = []
+        for key in dict.fromkeys(keys):
+            sel = np.array([k == key for k in keys])
+            r = rows[sel]
+            b = self._buf(key)
+            dup = b["seen"][r]
+            self.issues["duplicates"] += int(dup.sum())
+            self.issues["label_mismatches"] += int((labels[sel] != self.labels[r]).sum())
+            for name, arr in outs.items():
+                b["logits"][name][r] = arr[sel]
+            b["seen"][r] = True
+            b["failed"] += int((~ok[sel]).sum())
+            b["failed_ids"] += [str(self.ids[i]) for i in r[~ok[sel]]]
+            b["bad_size"] += int((~right_size[sel]).sum())
+            if b["seen"].all():
+                finished.append(key)
+        for key in finished:
+            self.finish(key)
+
+    def finish(self, key):
+        b = self.sets.pop(key)
+        corruption, severity = key
+        name = set_name(corruption, severity)
+        out_dir = self.out_dirs["clean" if corruption == "clean" else "pending"]
+        rows = []
+        for m in self.models:
+            acc = bic.top1(b["logits"][m.name], self.labels, range(1000))
+            p = cp.softmax(b["logits"][m.name])
+            meta = {**self.meta_base, "dataset": name, "corruption": corruption, "severity": severity,
+                    "model": m.name, "n": self.n, "top1": acc, "mean_conf": float(p.max(axis=1).mean()),
+                    "failed_decodes": b["failed"], "failed_ids": b["failed_ids"], "not_224": b["bad_size"],
+                    "seconds": round(time.time() - b["t"], 1), "model_info": m.info}
+            cp.save_cache(out_dir / f"{name}__{m.name}.npz", meta, logits=b["logits"][m.name], labels=self.labels,
+                          ids=self.ids, subset=np.arange(1000, dtype=np.int16), wnids=self.wnids)
+            rows.append({"dataset": name, "corruption": corruption, "severity": severity, "model": m.name,
+                         "n": self.n, "top1": acc, "mean_conf": meta["mean_conf"], "failed_decodes": b["failed"],
+                         "not_224": b["bad_size"]})
+        self.done[key] = rows
+        self.log(f"[{name}] " + "  ".join(f"{r['model']} {r['top1']:.2f}%" for r in rows)
+                 + f"  ({len(self.done)} sets, {(time.time() - self.t0) / 60:.1f} min)", flush=True)
+        if b["failed"] > MAX_FAILED_SHARE * self.n:
+            raise RuntimeError(f"{name}: {b['failed']} of {self.n} images could not be decoded")
+
+
+# --------------------------------------------------------------------------- inference
+def norm_of(model) -> tuple[tuple, tuple]:
+    """Mean and std of a model's own preprocessing (torchvision weights or open_clip)."""
+    t = model.transform
+    if hasattr(t, "mean") and hasattr(t, "std"):
+        return tuple(map(float, t.mean)), tuple(map(float, t.std))
+    import torchvision.transforms as T
+    for s in getattr(t, "transforms", []):
+        if isinstance(s, T.Normalize):
+            return tuple(map(float, s.mean)), tuple(map(float, s.std))
+    return (0.0, 0.0, 0.0), (1.0, 1.0, 1.0)
+
+
+def crop_of(model) -> int | None:
+    t = model.transform
+    if hasattr(t, "crop_size"):
+        return int(t.crop_size[0])
+    import torchvision.transforms as T
+    for s in getattr(t, "transforms", []):
+        if isinstance(s, T.CenterCrop):
+            return int(s.size[0])
+    return None
+
+
+def infer(batches, models, store, t0, budget_h, total, status=None, log=print):
+    """batches yield (keys, rows, labels, uint8 NHWC array, ok, right_size)."""
+    import torch
+    devices = list(dict.fromkeys(m.device for m in models))
+    stats = {}
+    for m in models:
+        mean, std = norm_of(m)
+        stats[m.name] = (torch.tensor(mean, device=m.device).view(1, 3, 1, 1),
+                         torch.tensor(std, device=m.device).view(1, 3, 1, 1), (m.device, mean, std))
+    cuda = any(d.type == "cuda" for d in devices)
+    done, next_log, t1 = 0, 0.05, time.time()
+    with torch.inference_mode():
+        for keys, rows, labels, x8, ok, right in batches:
+            xt = torch.from_numpy(np.ascontiguousarray(x8))
+            if cuda:
+                xt = xt.pin_memory()
+            on_dev = {d: xt.to(d, non_blocking=True).permute(0, 3, 1, 2) for d in devices}
+            normed, outs = {}, []
+            for m in models:                                 # launches are asynchronous across GPUs
+                mean, std, k = stats[m.name]
+                if k not in normed:
+                    normed[k] = (on_dev[m.device].float().div_(255.0) - mean) / std
+                with torch.autocast(m.device.type, dtype=torch.float16, enabled=m.device.type == "cuda"):
+                    outs.append((m.name, m.forward(normed[k])))
+            res = {name: out.float().cpu().numpy().astype(np.float16) for name, out in outs}
+            store.add(keys, rows, labels, ok, right, res)
+            done += len(rows)
+            if total and done / total >= next_log:
+                el = time.time() - t1
+                log(f"    {done}/{total} images  {done / el:.0f} img/s  ETA {(total - done) / max(done / el, 1e-9) / 60:.0f} min"
+                    + (status() if status else ""), flush=True)
+                next_log += 0.05
+            if (time.time() - t0) / 3600 > budget_h:
+                raise TimeBudgetExceeded
+    return done
+
+
+def tar_batches(stream_obj, corruptions, index, wnid_index, skip, batch_size, stop, info, log=print):
+    """Generator over the archive: (keys, rows, labels, uint8 array, ok, right_size) batches."""
+    keys, rows, labels, xs, oks, rights = [], [], [], [], [], []
+    with tarfile.open(fileobj=stream_obj, mode="r|") as tf:
+        for member in tf:
+            if stop.is_set():
+                return
+            if not member.isfile():
+                continue
+            info["members"] += 1
+            if info["members"] == LAYOUT_CHECK_AFTER and (info["parsed"] < 0.5 * LAYOUT_CHECK_AFTER or
+                                                          info["unknown_images"] > 0.5 * info["parsed"]):
+                raise ValueError(f"archive layout not recognised after {LAYOUT_CHECK_AFTER} files: "
+                                 f"{info['parsed']} image paths parsed, {info['unknown_images']} not in the validation "
+                                 f"set; examples {info['examples_other'] + info['examples_unknown']}")
+            p = parse_member(member.name, corruptions)
+            if p is None:
+                info["other_members"] += 1
+                if len(info["examples_other"]) < 5:
+                    info["examples_other"].append(member.name)
+                continue
+            corruption, severity, wnid, img_id = p
+            info["parsed"] += 1
+            if (corruption, severity) in skip:
+                info["skipped_done"] += 1
+                continue
+            row = index.get(img_id)
+            if row is None or wnid not in wnid_index:
+                info["unknown_images"] += 1
+                if len(info["examples_unknown"]) < 5:
+                    info["examples_unknown"].append(member.name)
+                continue
+            with tf.extractfile(member) as f:
+                x, ok, right = decode_224(f.read())
+            keys.append((corruption, severity)), rows.append(row), labels.append(wnid_index[wnid])
+            xs.append(x), oks.append(ok), rights.append(right)
+            if len(rows) == batch_size:
+                yield keys, np.array(rows), np.array(labels), np.stack(xs), np.array(oks), np.array(rights)
+                keys, rows, labels, xs, oks, rights = [], [], [], [], [], []
+    if rows:
+        yield keys, np.array(rows), np.array(labels), np.stack(xs), np.array(oks), np.array(rights)
+    while stream_obj.read(1 << 22):                         # rest of the archive (end blocks) for the MD5
+        pass
+
+
+def threaded(gen, maxsize=8):
+    """Run a generator in a background thread (reading and decoding overlap the GPU work)."""
+    q, sentinel = queue.Queue(maxsize=maxsize), object()
+
+    def work():
+        try:
+            for item in gen:
+                q.put(item)
+            q.put(sentinel)
+        except BaseException as e:  # noqa: BLE001 - re-raised in the consumer
+            q.put(e)
+    th = threading.Thread(target=work, daemon=True)
+    th.start()
+    while True:
+        item = q.get()
+        if item is sentinel:
+            return
+        if isinstance(item, BaseException):
+            raise item
+        yield item
+
+
+def clean_batches(items, batch_size, workers):
+    from torch.utils.data import DataLoader
+    dl = DataLoader(CleanDataset(items), batch_size=batch_size, shuffle=False, num_workers=workers,
+                    prefetch_factor=4 if workers > 0 else None)
+    for x, lab, idx, ok in dl:
+        n = len(idx)
+        yield [("clean", 0)] * n, idx.numpy(), lab.numpy(), x.numpy(), ok.numpy(), np.ones(n, bool)
+
+
+# --------------------------------------------------------------------------- report
+def report(store_rows, stream_info, family, args, report_dir: Path, versions, minutes, ok_md5, problems) -> str:
+    import pandas as pd
+    report_dir.mkdir(parents=True, exist_ok=True)
+    acc = pd.DataFrame([r for rows in store_rows for r in rows],
+                       columns=["dataset", "corruption", "severity", "model", "n", "top1", "mean_conf",
+                                "failed_decodes", "not_224"])
+    acc.to_csv(report_dir / "accuracy.csv", index=False)
+    corrs = FAMILIES[family]["corruptions"]
+    checks = []
+
+    def check(name, ok, detail):
+        checks.append({"check": name, "result": "ok" if ok else "CHECK", "detail": detail})
+
+    n_sets = int(acc[acc.corruption != "clean"].dataset.nunique()) if len(acc) else 0
+    check("archive MD5 and size equal Zenodo", ok_md5,
+          f"{stream_info.get('md5')} vs {FAMILIES[family]['md5']}; {stream_info.get('bytes')} vs {FAMILIES[family]['bytes']} bytes")
+    check("all corruption-severity sets complete", n_sets == len(corrs) * len(SEVERITIES),
+          f"{n_sets} of {len(corrs) * len(SEVERITIES)}")
+    check("each set holds every validation image once",
+          stream_info["duplicates"] == 0 and stream_info["unknown_images"] == 0 and n_sets > 0,
+          f"duplicates {stream_info['duplicates']}, images not in the validation set {stream_info['unknown_images']}")
+    check("class folders equal validation labels", stream_info["label_mismatches"] == 0,
+          f"{stream_info['label_mismatches']} mismatches")
+    fails = int(acc.groupby("dataset").failed_decodes.first().sum()) if len(acc) else 0
+    not224 = int(acc.groupby("dataset").not_224.first().sum()) if len(acc) else 0
+    check("no decoding failures", fails == 0, f"{fails} images")
+    check("all images 224 x 224", not224 == 0, f"{not224} images resized")
+    sub = acc[(acc.model == "resnet50") & (acc.corruption != "clean")]
+    ref_rows = []
+    for c in corrs:
+        g = sub[sub.corruption == c]
+        if len(g) == len(SEVERITIES) and c in REF_RN50_TOP1:
+            m = float(g.top1.mean())
+            ref_rows.append(f"{c} {m:.2f} vs {REF_RN50_TOP1[c]}")
+            check(f"ResNet-50 {c} vs Rusak et al. 2020 (within {REF_TOL})", abs(m - REF_RN50_TOP1[c]) <= REF_TOL,
+                  f"{m:.2f} vs {REF_RN50_TOP1[c]}")
+    viol = 0
+    for (c, mo), g in acc[acc.corruption != "clean"].groupby(["corruption", "model"]):
+        t = g.sort_values("severity").top1.to_numpy()
+        viol += int((np.diff(t) > 0).sum())
+    check("accuracy falls with every severity step", viol == 0, f"{viol} increases")
+    for p in problems:
+        check("run problem", False, p)
+    pd.DataFrame(checks).to_csv(report_dir / "checks.csv", index=False)
+    (report_dir / "stream.json").write_text(json.dumps(stream_info, indent=1))
+    (report_dir / "config.json").write_text(json.dumps({"family": family, "corruptions": corrs, "args": vars(args),
+                                                        "versions": versions, "md5_expected": FAMILIES[family]["md5"],
+                                                        "reference_rn50": REF_RN50_TOP1, "r2_val_top1": R2_VAL_TOP1},
+                                                       indent=1, default=str))
+    if len(acc):
+        _plot(acc, corrs, report_dir / "accuracy.png")
+
+    L = [f"===== IMAGENET-C {family.upper()} RESULTS =====",
+         f"ImageNet-C {family} | {', '.join(corrs)} x severities 1-5 | runtime {minutes:.0f} min | GPUs {versions.get('gpus')} | "
+         f"torch {versions.get('torch')} | torchvision {versions.get('torchvision')} | open_clip {versions.get('open_clip')}",
+         f"archive: {stream_info.get('source')} | {stream_info.get('bytes', 0) / 1e9:.2f} GB in "
+         f"{stream_info.get('seconds', 0) / 60:.0f} min | reconnects {stream_info.get('reconnects')} | "
+         f"MD5 {stream_info.get('md5')} ({'matches Zenodo' if ok_md5 else 'DOES NOT MATCH ' + FAMILIES[family]['md5']})",
+         f"files in the archive: {stream_info['members']} | images used {stream_info['images']} | other files {stream_info['other_members']}"
+         f" | unknown images {stream_info['unknown_images']}", ""]
+    if len(acc):
+        piv = acc.pivot_table(index=["corruption", "severity"], columns="model", values="top1", sort=False).round(2)
+        L += ["TOP-1 ACCURACY (%)", piv.to_string(), ""]
+        clean = acc[acc.corruption == "clean"]
+        if len(clean):
+            L.append("Clean control vs ImageNet val of run R2 (top-1 %): " + "; ".join(
+                f"{r.model} {r.top1:.2f} vs {R2_VAL_TOP1.get(r.model, float('nan')):.2f} "
+                f"({r.top1 - R2_VAL_TOP1.get(r.model, float('nan')):+.2f})" for r in clean.itertuples()))
+        means = acc[acc.corruption != "clean"].groupby("model").top1.mean()
+        L.append("Mean over this family's sets (top-1 %): " + "; ".join(f"{k} {v:.2f}" for k, v in means.items()))
+        conf = acc.pivot_table(index=["corruption", "severity"], columns="model", values="mean_conf", sort=False).round(3)
+        L += ["", "MEAN TOP-1 CONFIDENCE (mean largest softmax probability)", conf.to_string()]
+    L += ["", "CHECKS"] + [f"  {c['result']:5s} {c['check']}: {c['detail']}" for c in checks]
+    L.append(f"===== END IMAGENET-C {family.upper()} RESULTS =====")
+    text = "\n".join(L)
+    (report_dir / "summary.txt").write_text(text + "\n")
+    return text
+
+
+def _plot(acc, corrs, path):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    models = list(dict.fromkeys(acc.model))
+    short = {"resnet50": "RN50", "vit_b_16": "ViT", "convnext_tiny": "CNX", "clip_vit_b16": "CLIP"}
+    fig, axes = plt.subplots(1, len(corrs), figsize=(3.6 * len(corrs), 3.4), sharey=True, squeeze=False)
+    clean = acc[acc.corruption == "clean"].set_index("model").top1
+    for ax, c in zip(axes[0], corrs):
+        g = acc[acc.corruption == c]
+        for m in models:
+            gm = g[g.model == m].sort_values("severity")
+            xs, ys = list(gm.severity), list(gm.top1)
+            if m in clean.index:
+                xs, ys = [0] + xs, [clean[m]] + ys
+            ax.plot(xs, ys, marker="o", ms=3, label=short.get(m, m))
+        ax.set_title(c.replace("_", " "))
+        ax.set_xlabel("severity (0 = clean control)")
+        ax.set_xticks(range(0, 6))
+        ax.set_ylim(bottom=0)
+        ax.grid(alpha=0.3)
+    axes[0][0].set_ylabel("top-1 accuracy (%)")
+    axes[0][0].legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(path, dpi=130)
+    plt.close(fig)
+
+
+# --------------------------------------------------------------------------- main
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--family", required=True, choices=sorted(FAMILIES))
+    ap.add_argument("--source", default=None, help="archive URL or local path (default: Zenodo)")
+    ap.add_argument("--clean", action="store_true", help="also the clean control (severity 0)")
+    ap.add_argument("--out-dir", default=".")
+    ap.add_argument("--report-dir", default=None)
+    ap.add_argument("--imagenet-root", default=None, help="folder with LOC_val_solution.csv (default: search)")
+    ap.add_argument("--search-roots", nargs="+", default=["/kaggle/input"])
+    ap.add_argument("--models", nargs="+", default=list(bic.MODELS))
+    ap.add_argument("--batch-size", type=int, default=256)
+    ap.add_argument("--workers", type=int, default=min(os.cpu_count() or 2, 8))
+    ap.add_argument("--time-budget-h", type=float, default=7.5)
+    ap.add_argument("--no-pretrained", action="store_true", help=argparse.SUPPRESS)   # tests only
+    ap.add_argument("--md5", default=None, help=argparse.SUPPRESS)                    # tests only
+    ap.add_argument("--bytes", type=int, default=None, help=argparse.SUPPRESS)        # tests only
+    ap.add_argument("--expect-val", type=int, default=None, help=argparse.SUPPRESS)   # tests only
+    args = ap.parse_args(argv)
+
+    import torch
+    t0 = time.time()
+    fam = FAMILIES[args.family]
+    if args.md5 or args.bytes:
+        fam = {**fam, "md5": args.md5 or fam["md5"], "bytes": args.bytes or fam["bytes"]}
+        FAMILIES[args.family] = fam
+    source = args.source or ZENODO.format(args.family)
+    out = Path(args.out_dir)
+    raw, pending = out / "raw_logits", out / "raw_logits" / "pending"
+    raw.mkdir(parents=True, exist_ok=True)
+    pending.mkdir(parents=True, exist_ok=True)
+    report_dir = Path(args.report_dir or f"results/imagenet_c_{args.family}")
+    if args.expect_val:
+        di.VAL_EXPECTED = args.expect_val
+    vers = bic.versions()
+    print("versions:", json.dumps(vers), flush=True)
+    root = Path(args.imagenet_root) if args.imagenet_root else di.find_imagenet_root(args.search_roots)
+    wnids = di.imagenet_wnids(root)
+    items, ids = di.imagenet_val_items(root, wnids)
+    di.check_count("imagenet_val", len(items), di.VAL_EXPECTED, tol=0.0)
+    labels = np.array([lab for _, lab in items], dtype=np.int16)
+    index = {i: r for r, i in enumerate(ids)}
+    wnid_index = {w: i for i, w in enumerate(wnids)}
+    print(f"ImageNet root: {root} | {len(ids)} validation images", flush=True)
+
+    def finished(corruption, severity):
+        return all((raw / f"{set_name(corruption, severity)}__{m}.npz").exists() for m in args.models)
+    todo_sets = [(c, s) for c in fam["corruptions"] for s in SEVERITIES if not finished(c, s)]
+    need_clean = args.clean and not finished("clean", 0)
+
+    stream_info = {"source": source, "members": 0, "parsed": 0, "images": 0, "other_members": 0,
+                   "unknown_images": 0, "skipped_done": 0, "duplicates": 0, "label_mismatches": 0, "bytes": 0,
+                   "seconds": 0, "reconnects": 0, "md5": None, "examples_other": [], "examples_unknown": []}
+    problems, rows_done, ok_md5 = [], {}, False
+    if todo_sets or need_clean:
+        gpus = [torch.device(f"cuda:{i}") for i in range(torch.cuda.device_count())] or [torch.device("cpu")]
+        torch.backends.cudnn.benchmark = True
+        models, load = [], {g: 0.0 for g in gpus}
+        for name in sorted(args.models, key=lambda n: -bic.GFLOPS.get(n, 1.0)):     # balance work across GPUs
+            dev = min(gpus, key=lambda g: load[g])
+            load[dev] += bic.GFLOPS.get(name, 1.0)
+            t1 = time.time()
+            m = bic.load_model(name, dev, pretrained=not args.no_pretrained)
+            if not name.startswith("tiny") and crop_of(m) != SIZE:
+                raise ValueError(f"{name}: input size {crop_of(m)}, expected {SIZE}")
+            models.append(m)
+            print(f"  loaded {name} on {dev} ({time.time() - t1:.0f}s) | normalization {norm_of(m)}", flush=True)
+        models.sort(key=lambda m: args.models.index(m.name))
+        meta_base = {"family": args.family, "source": source, "md5_expected": fam["md5"], "versions": vers,
+                     "protocol": "ImageNet-C images at 224 x 224, model normalization only"}
+        store = Store(ids, labels, wnids, models, {"pending": pending, "clean": raw}, meta_base)
+        try:
+            if need_clean:
+                print("[imagenet_c_clean] clean control: resize 256, centre crop 224, JPEG quality 85", flush=True)
+                infer(clean_batches(items, args.batch_size, args.workers), models, store, t0, args.time_budget_h,
+                      len(items))
+            if todo_sets:
+                skip = {(c, s) for c in fam["corruptions"] for s in SEVERITIES} - set(todo_sets)
+                print(f"[{args.family}] streaming {source} ({fam['bytes'] / 1e9:.1f} GB); {len(todo_sets)} sets to do",
+                      flush=True)
+                t_s = time.time()
+                hs = HashingStream(source)
+                buf = io.BufferedReader(hs, buffer_size=1 << 22)
+                stop = threading.Event()
+                gen = tar_batches(buf, fam["corruptions"], index, wnid_index, skip, args.batch_size, stop, stream_info)
+                try:
+                    stream_info["images"] = infer(
+                        threaded(gen), models, store, t0, args.time_budget_h, len(todo_sets) * len(ids),
+                        status=lambda: f" | archive {hs.pos / 1e9:.1f} of {fam['bytes'] / 1e9:.1f} GB, "
+                                       f"{hs.pos / 1e6 / max(time.time() - t_s, 1e-9):.1f} MB/s")
+                finally:
+                    stop.set()
+                    stream_info.update({"bytes": hs.pos, "total_bytes": hs.total, "seconds": round(time.time() - t_s, 1),
+                                        "reconnects": hs.reconnects, "md5": hs.md5.hexdigest()})
+                    print(f"[{args.family}] archive read: {hs.pos / 1e9:.2f} GB in {(time.time() - t_s) / 60:.1f} min "
+                          f"({hs.pos / 1e6 / max(time.time() - t_s, 1e-9):.1f} MB/s), MD5 {hs.md5.hexdigest()}",
+                          flush=True)
+                complete = hs.pos == (hs.total or hs.pos) == fam["bytes"]
+                ok_md5 = complete and stream_info["md5"] == fam["md5"]
+                if not complete:
+                    problems.append(f"archive size: read {hs.pos} bytes (server {hs.total}, Zenodo {fam['bytes']})")
+        except TimeBudgetExceeded:
+            problems.append("time budget reached; unfinished sets not saved")
+            print("time budget reached - stopping; re-run to continue", flush=True)
+        stream_info.update(store.issues)
+        rows_done = store.done
+        missing = [k for k in todo_sets + [("clean", 0)] * need_clean if k not in store.done]
+        if missing:
+            problems.append("sets missing or incomplete: " + ", ".join(set_name(*k) for k in missing))
+        if stream_info["label_mismatches"] or stream_info["duplicates"]:
+            problems.append(f"{stream_info['label_mismatches']} label mismatches, {stream_info['duplicates']} duplicates")
+        verified = ok_md5 and not problems
+        moved = 0
+        for p in sorted(pending.glob("*.npz")):
+            if verified:
+                os.replace(p, raw / p.name)
+                moved += 1
+        if todo_sets:
+            print(f"[{args.family}] MD5 {'verified' if ok_md5 else 'NOT verified'}; "
+                  f"{moved} files moved to {raw}" + ("" if verified else f"; files left in {pending}"), flush=True)
+    else:
+        ok_md5 = True
+        print(f"[{args.family}] all sets done already - nothing to do", flush=True)
+
+    # rows of every finished set (also those of earlier runs)
+    all_rows = []
+    for c, s in [("clean", 0)] * args.clean + [(c, s) for c in fam["corruptions"] for s in SEVERITIES]:
+        key = (c, s)
+        if key in rows_done:
+            all_rows.append(rows_done[key])
+        elif finished(c, s):
+            rr = []
+            for mname in args.models:
+                with np.load(raw / f"{set_name(c, s)}__{mname}.npz") as z:
+                    m = json.loads(str(z["meta"]))
+                rr.append({k: m[k] for k in ("dataset", "corruption", "severity", "model", "n", "top1", "mean_conf",
+                                             "failed_decodes", "not_224")})
+            all_rows.append(rr)
+    if not todo_sets and stream_info["md5"] is None:
+        stream_info["md5"] = "verified in an earlier run" if not problems else None
+    text = report(all_rows, stream_info, args.family, args, report_dir, vers, (time.time() - t0) / 60,
+                  ok_md5 or not todo_sets, problems)
+    names = [set_name(c, s) for c, s in [("clean", 0)] * args.clean + [(c, s) for c in fam["corruptions"]
+                                                                       for s in SEVERITIES]]
+    man = [{"path": f"raw_logits/{p.name}", "bytes": p.stat().st_size, "sha256": sha256_file(p)}
+           for p in sorted(raw.glob("imagenet_c_*.npz")) if p.name.split("__")[0] in names]
+    import pandas as pd
+    pd.DataFrame(man, columns=["path", "bytes", "sha256"]).to_csv(report_dir / "manifest.csv", index=False)
+    print(f"manifest: {len(man)} prediction files, {sum(m['bytes'] for m in man) / 1e9:.2f} GB "
+          f"-> {report_dir / 'manifest.csv'}", flush=True)
+    print(text, flush=True)
+    if problems or not (ok_md5 or not todo_sets):
+        print("RUN NOT COMPLETE: " + "; ".join(problems or ["archive MD5 does not match"]), flush=True)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+Writing build_imagenet_c.py
+%%writefile test_cpshift.py
+"""Unit tests for cpshift.py. Run with `python test_cpshift.py` (pytest also works)."""
+import math
+import time
+
+import numpy as np
+from scipy import stats
+
+import cpshift as cp
+
+
+def _rand_probs(rng, n, K, ties=False):
+    p = rng.dirichlet(np.full(K, 0.5), size=n)
+    if ties:                                    # force many exact ties
+        p = np.round(p * 10) + 1e-12
+        p = p / p.sum(1, keepdims=True)
+        p[: n // 4] = 1.0 / K                   # some fully tied rows
+    return p
+
+
+def _bruteforce_scores(p, score, u=None, lam=0.01, k_reg=1):
+    n, K = p.shape
+    S = np.empty((n, K))
+    for i in range(n):
+        order = sorted(range(K), key=lambda k: (-p[i, k], k))   # ties -> label index
+        for rank, k in enumerate(order):
+            if score == "lac":
+                S[i, k] = 1 - p[i, k]
+                continue
+            above = sum(p[i, j] for j in order[:rank])
+            ui = 1.0 if u is None else u[i]
+            S[i, k] = above + ui * p[i, k]
+            if score == "raps":
+                S[i, k] += lam * max(0, rank + 1 - k_reg)
+    return S
+
+
+def test_scores_match_bruteforce():
+    rng = np.random.default_rng(1)
+    for ties in (False, True):
+        for K in (2, 3, 7):
+            p = _rand_probs(rng, 60, K, ties)
+            u = rng.uniform(size=60)
+            for score in cp.SCORES:
+                for uu in (None, u):
+                    for lam, kreg in ((0.01, 1), (0.3, 2)):
+                        got = cp.score_matrix(p, score, uu, lam, kreg)
+                        ref = _bruteforce_scores(p, score, uu, lam, kreg)
+                        assert np.allclose(got, ref, atol=1e-12), (score, K, ties)
+
+
+def test_quantile_matches_bruteforce():
+    rng = np.random.default_rng(2)
+    for n in (1, 5, 9, 10, 19, 99, 100, 101, 999, 1000):
+        s = rng.normal(size=n)
+        for alpha in (0.01, 0.05, 0.1, 0.2, 0.5):
+            k = math.ceil((n + 1) * (1 - alpha) - 1e-9)
+            ref = math.inf if k > n else np.sort(s)[k - 1]
+            assert cp.conformal_quantile(s, alpha) == ref, (n, alpha)
+    # known round-off traps: (n+1)(1-alpha) mathematically an integer
+    assert cp.k_index(99, 0.05) == 95
+    assert cp.k_index(999, 0.1) == 900
+    assert cp.k_index(19, 0.05) == 19
+    assert cp.k_index(9, 0.1) == 9
+
+
+def test_set_membership_and_aps_monotone():
+    rng = np.random.default_rng(3)
+    p = _rand_probs(rng, 500, 10)
+    y = np.array([rng.choice(10, p=row) for row in p])
+    u = rng.uniform(size=500)
+    for score in cp.SCORES:
+        S = cp.score_matrix(p, score, None if score == "lac" else u)
+        q = cp.conformal_quantile(cp.true_label_scores(S, y)[:250], 0.1)
+        sets = cp.prediction_sets(S, q)
+        assert np.array_equal(sets[np.arange(500), y], cp.true_label_scores(S, y) <= q)
+        if score != "lac":
+            # APS/RAPS sets are "top-k" sets: membership never skips a more likely label
+            order = np.argsort(-p, axis=1, kind="stable")
+            ms = np.take_along_axis(sets, order, axis=1)
+            assert np.all(np.diff(ms.astype(int), axis=1) <= 0)
+
+
+def test_theory_matches_simulation():
+    """Random splits of one fixed pool: coverage must follow BetaBinomial exactly."""
+    rng = np.random.default_rng(4)
+    N, n, alpha, R = 400, 150, 0.1, 40000
+    s = rng.normal(size=N)
+    S = np.stack([s, np.zeros(N)], 1)           # label 0 carries the score
+    y = np.zeros(N, dtype=int)
+    perms = cp.make_splits(N, R, seed=5)
+    res = cp.split_conformal_trials(S, y, alpha, n, perms)
+    th = cp.coverage_theory(n, N - n, alpha)
+    se = th["sd"] / math.sqrt(R)
+    assert abs(res["coverage"].mean() - th["mean"]) < 4 * se
+    assert abs(res["coverage"].std(ddof=1) / th["sd"] - 1) < 0.03
+    assert np.all(res["ties_at_q"] == 0)
+    # whole distribution, chi-square goodness of fit on the covered counts
+    m = N - n
+    counts = np.rint(res["coverage"] * m).astype(int)
+    lo, hi = np.quantile(counts, [0.001, 0.999]).astype(int)
+    bins = np.arange(lo, hi + 1)
+    obs = np.array([np.sum(counts == b) for b in bins])
+    exp = stats.betabinom.pmf(bins, m, th["a"], th["b"]) * R
+    keep = exp > 20
+    chi2 = np.sum((obs[keep] - exp[keep]) ** 2 / exp[keep])
+    pval = stats.chi2.sf(chi2, keep.sum() - 1)
+    assert pval > 1e-4, pval
+
+
+def test_synthetic_bayes_classifier():
+    """Gaussian mixture with exact Bayes posteriors: every score hits theory coverage,
+    and LAC gives the smallest sets (it is size-optimal for correct probabilities)."""
+    rng = np.random.default_rng(6)
+    K, d, N = 5, 2, 6000
+    mus = rng.normal(scale=1.6, size=(K, d))
+    y = rng.integers(0, K, size=N)
+    X = mus[y] + rng.normal(size=(N, d))
+    logp = -0.5 * ((X[:, None, :] - mus[None]) ** 2).sum(-1)
+    p = np.exp(logp - logp.max(1, keepdims=True))
+    p /= p.sum(1, keepdims=True)
+    u = rng.uniform(size=N)
+    perms = cp.make_splits(N, 300, seed=7)
+    th = cp.coverage_theory(N // 2, N - N // 2, 0.1)
+    sizes = {}
+    for score in cp.SCORES:
+        S = cp.score_matrix(p, score, None if score == "lac" else u)
+        res = cp.split_conformal_trials(S, y, 0.1, N // 2, perms)
+        z = (res["coverage"].mean() - th["mean"]) / (th["sd"] / math.sqrt(300))
+        assert abs(z) < 4, (score, z)
+        sizes[score] = res["mean_size"].mean()
+    assert sizes["lac"] <= sizes["aps"] + 1e-9 and sizes["lac"] <= sizes["raps"] + 1e-9, sizes
+
+
+def test_ties_make_lac_conservative_and_randomization_fixes_it():
+    rng = np.random.default_rng(8)
+    N, K = 4000, 3
+    p = np.round(rng.dirichlet(np.ones(K) * 0.3, size=N), 1)
+    p = np.clip(p, 0.0, None) + 1e-12
+    p /= p.sum(1, keepdims=True)
+    y = np.array([rng.choice(K, p=row) for row in p])
+    perms = cp.make_splits(N, 300, seed=9)
+    th = cp.coverage_theory(N // 2, N // 2, 0.1)
+    lac = cp.split_conformal_trials(cp.score_matrix(p, "lac"), y, 0.1, N // 2, perms)
+    assert lac["ties_at_q"].mean() > 0
+    assert lac["coverage"].mean() >= th["mean"] - 3 * th["sd"] / math.sqrt(300)
+    aps = cp.split_conformal_trials(cp.score_matrix(p, "aps", rng.uniform(size=N)), y, 0.1, N // 2, perms)
+    assert np.all(aps["ties_at_q"] == 0)
+    z = (aps["coverage"].mean() - th["mean"]) / (th["sd"] / math.sqrt(300))
+    assert abs(z) < 4
+
+
+def test_check_probs_and_cache_roundtrip(tmp_dir=None):
+    import tempfile
+    from pathlib import Path
+    rng = np.random.default_rng(10)
+    p32 = rng.dirichlet(np.ones(4), size=50).astype(np.float32)
+    p = cp.check_probs(p32)
+    assert p.dtype == np.float64 and np.allclose(p.sum(1), 1, atol=1e-12)
+    for bad in (np.full((3, 4), 0.5), np.array([[0.5, np.nan]]), np.array([[1.2, -0.2]])):
+        try:
+            cp.check_probs(bad)
+            raise AssertionError("bad probs accepted")
+        except ValueError:
+            pass
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d) / "x__y.npz"
+        cp.save_cache(path, {"dataset": "x", "model": "y"}, probs_holdout=p32,
+                      y_holdout=np.arange(50) % 4, probs_target=p32, y_target=np.arange(50) % 4)
+        c = cp.load_cache(path)
+        assert c["meta"]["dataset"] == "x" and c["probs_holdout"].shape == (50, 4)
+        assert not list(Path(d).glob("*.tmp.npz"))
+
+
+def test_large_pool_speed():
+    """ImageNet-sized pool (50k x 1000) stays within the per-run compute budget."""
+    rng = np.random.default_rng(11)
+    N, K = 50000, 1000
+    logits = rng.normal(size=(N, K)).astype(np.float32) * 2
+    p = np.exp(logits - logits.max(1, keepdims=True))
+    p /= p.sum(1, keepdims=True)
+    y = rng.integers(0, K, size=N)
+    t = time.time()
+    S = cp.score_matrix(p, "aps", rng.uniform(size=N))
+    t_score = time.time() - t
+    perms = cp.make_splits(N, 5, seed=0)
+    t = time.time()
+    cp.split_conformal_trials(S, y, 0.1, N // 2, perms)
+    t_trial = (time.time() - t) / 5
+    print(f"    50k x 1000: score matrix {t_score:.1f}s, {t_trial:.2f}s per split")
+    assert t_score < 60 and t_trial < 2
+
+
+if __name__ == "__main__":
+    tests = [(k, v) for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
+    for name, fn in tests:
+        t = time.time()
+        fn()
+        print(f"PASS {name} ({time.time() - t:.1f}s)")
+    print(f"all {len(tests)} tests passed")
+Writing test_cpshift.py
+%%writefile test_imagenet_c.py
+"""Tests for build_imagenet_c.py (runs G1-G4) on a fake ImageNet-C archive in the real layout, served over
+local HTTP (with a dropped connection), with tiny random models. No internet or model weights needed.
+Run: `python test_imagenet_c.py`."""
+import hashlib
+import http.server
+import io
+import json
+import os
+import tarfile
+import tempfile
+import threading
+import time
+import warnings
+from functools import partial
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+import build_image_cache as bic
+import build_imagenet_c as bc
+
+WNIDS = [f"n{10000000 + 7 * i:08d}" for i in range(1000)]
+N_VAL = 40
+
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    """Static files with 'bytes=N-' ranges; can drop the first connection or ignore ranges."""
+    drop_after = None
+    ignore_range = False
+
+    def log_message(self, *a):
+        pass
+
+    def do_GET(self):
+        path = self.translate_path(self.path)
+        if not os.path.isfile(path):
+            self.send_error(404)
+            return
+        size = os.path.getsize(path)
+        rng = None if type(self).ignore_range else self.headers.get("Range")
+        start = int(rng.split("=")[1].split("-")[0]) if rng else 0
+        with open(path, "rb") as f:
+            f.seek(start)
+            data = f.read()
+        self.send_response(206 if rng else 200)
+        self.send_header("Content-Length", str(len(data)))
+        if rng:
+            self.send_header("Content-Range", f"bytes {start}-{size - 1}/{size}")
+        self.end_headers()
+        cut = type(self).drop_after
+        if cut is not None:
+            type(self).drop_after = None
+            self.wfile.write(data[:cut])
+            self.wfile.flush()
+            self.close_connection = True
+            return
+        self.wfile.write(data)
+
+
+class serve:
+    def __init__(self, directory, drop_after=None, ignore_range=False):
+        self.handler = type("H", (Handler,), {"drop_after": drop_after, "ignore_range": ignore_range})
+        self.srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), partial(self.handler, directory=str(directory)))
+        self.srv.handle_error = lambda *a: None                 # client went away (expected in some tests)
+
+    def __enter__(self):
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+        return f"http://127.0.0.1:{self.srv.server_address[1]}"
+
+    def __exit__(self, *a):
+        self.srv.shutdown()
+
+
+def _jpeg(arr, quality=90) -> bytes:
+    from PIL import Image
+    b = io.BytesIO()
+    Image.fromarray(arr).save(b, format="JPEG", quality=quality)
+    return b.getvalue()
+
+
+def make_val(d: Path, rng):
+    root = d / "input" / "imagenet-object-localization-challenge"
+    val = root / "ILSVRC" / "Data" / "CLS-LOC" / "val"
+    val.mkdir(parents=True)
+    (root / "LOC_synset_mapping.txt").write_text("".join(f"{w} class {i}\n" for i, w in enumerate(WNIDS)))
+    labels = rng.integers(0, 1000, N_VAL)
+    rows = []
+    for i, lab in enumerate(labels):
+        img_id = f"ILSVRC2012_val_{i + 1:08d}"
+        h, w = (int(rng.integers(230, 300)), int(rng.integers(230, 300)))
+        (val / f"{img_id}.JPEG").write_bytes(_jpeg(rng.integers(0, 255, (h, w, 3), dtype=np.uint8)))
+        rows.append({"ImageId": img_id, "PredictionString": f"{WNIDS[lab]} 1 2 30 40"})
+    pd.DataFrame(rows).sample(frac=1, random_state=0).to_csv(root / "LOC_val_solution.csv", index=False)
+    return root, labels
+
+
+def make_tar(path: Path, rng, labels, corruptions, wrong_label=False, drop_one=False):
+    """Fake family archive '<corruption>/<severity>/<wnid>/<id>.JPEG' in shuffled order, with junk entries.
+    Returns {(corruption, severity, row): image bytes}."""
+    members = {}
+    for c in corruptions:
+        for s in bc.SEVERITIES:
+            for i, lab in enumerate(labels):
+                members[(c, s, i)] = _jpeg(rng.integers(0, 255, (224, 224, 3), dtype=np.uint8))
+    keys = list(members)
+    order = rng.permutation(len(keys))
+    if drop_one:
+        order = order[1:]
+    with tarfile.open(path, "w") as tf:
+        for name in ("./", "./gaussian_noise/", "./README.txt"):
+            ti = tarfile.TarInfo(name)
+            if name.endswith("/"):
+                ti.type = tarfile.DIRTYPE
+                tf.addfile(ti)
+            else:
+                ti.size = 5
+                tf.addfile(ti, io.BytesIO(b"hello"))
+        for j, k in enumerate(order):
+            c, s, i = keys[k]
+            lab = labels[i]
+            if wrong_label and j == 7:
+                lab = (lab + 1) % 1000
+            ti = tarfile.TarInfo(f"./{c}/{s}/{WNIDS[lab]}/ILSVRC2012_val_{i + 1:08d}.JPEG")
+            data = members[keys[k]]
+            ti.size = len(data)
+            tf.addfile(ti, io.BytesIO(data))
+        ti = tarfile.TarInfo(f"./{corruptions[0]}/1/{WNIDS[0]}/._junk.JPEG")
+        ti.size = 3
+        tf.addfile(ti, io.BytesIO(b"abc"))
+    return members
+
+
+def _tiny_logits(name, arrs):
+    import torch
+    m = bic.load_model(name, torch.device("cpu"), pretrained=False)
+    x = torch.from_numpy(np.stack(arrs)).permute(0, 3, 1, 2).float() / 255.0
+    with torch.inference_mode():
+        return m.forward(x).float().numpy()
+
+
+def _decode(b):
+    from PIL import Image
+    return np.asarray(Image.open(io.BytesIO(b)).convert("RGB"))
+
+
+def test_parse_member():
+    C = bc.FAMILIES["noise"]["corruptions"]
+    assert bc.parse_member("gaussian_noise/3/n01440764/ILSVRC2012_val_00000293.JPEG", C) == \
+        ("gaussian_noise", 3, "n01440764", "ILSVRC2012_val_00000293")
+    assert bc.parse_member("./JPEG/shot_noise/5/n1/ILSVRC2012_val_00000001.JPEG", C)[:2] == ("shot_noise", 5)
+    for bad in ("gaussian_noise/6/n1/x.JPEG", "gaussian_noise/1/n1/._x.JPEG", "gaussian_noise/1/n1/x.txt",
+                "snow/1/n1/x.JPEG", "gaussian_noise/1/x.JPEG", "../gaussian_noise/1/n1/x.JPEG", "README"):
+        assert bc.parse_member(bad, C) is None, bad
+    assert bc.set_name("clean", 0) == "imagenet_c_clean" and bc.set_name("fog", 2) == "imagenet_c_fog_2"
+
+
+def test_stream_reconnects_and_hashes():
+    rng = np.random.default_rng(0)
+    with tempfile.TemporaryDirectory() as d:
+        blob = rng.integers(0, 255, 3_000_000, dtype=np.uint8).tobytes()
+        (Path(d) / "b.tar").write_bytes(blob)
+        want = hashlib.md5(blob).hexdigest()
+        for ignore in (False, True):                    # range honoured / ignored on the resume
+            with serve(d, drop_after=1_234_567, ignore_range=ignore) as url:
+                hs = bc.HashingStream(f"{url}/b.tar", log=lambda *a, **k: None)
+                buf = io.BufferedReader(hs, buffer_size=1 << 16)
+                got = b"".join(iter(lambda: buf.read(100_000), b""))
+            assert got == blob and hs.md5.hexdigest() == want and hs.reconnects >= 1 and hs.pos == len(blob), ignore
+        hs = bc.HashingStream(str(Path(d) / "b.tar"))       # local file
+        while hs.read(1 << 20):
+            pass
+        assert hs.md5.hexdigest() == want
+
+
+def test_clean_pipeline_matches_plain_pil():
+    """Resize 256 (short side) + centre crop 224 + JPEG 85, written with PIL alone."""
+    from PIL import Image
+    rng = np.random.default_rng(1)
+    for h, w in ((375, 500), (500, 333), (301, 301), (56, 48)):
+        img = Image.fromarray(rng.integers(0, 255, (h, w, 3), dtype=np.uint8))
+        if w <= h:
+            ow, oh = 256, int(256 * h / w)
+        else:
+            oh, ow = 256, int(256 * w / h)
+        r = img.resize((ow, oh), Image.BILINEAR)
+        top, left = int(round((oh - 224) / 2.0)), int(round((ow - 224) / 2.0))
+        r = r.crop((left, top, left + 224, top + 224))
+        b = io.BytesIO()
+        r.save(b, format="JPEG", quality=85, optimize=True)
+        ref = np.asarray(Image.open(io.BytesIO(b.getvalue())))
+        got = bc.clean_pipeline(img)
+        assert got.shape == (224, 224, 3) and np.array_equal(got, ref), (h, w)
+
+
+def test_real_models_normalization_and_input_size():
+    import torch
+    import open_clip
+    real = open_clip.build_zero_shot_classifier
+    open_clip.build_zero_shot_classifier = lambda model, tok, names, templates, **kw: torch.randn(512, len(names))
+    try:
+        for name in bic.MODELS:
+            m = bic.load_model(name, torch.device("cpu"), pretrained=False)
+            mean, std = bc.norm_of(m)
+            if name == "clip_vit_b16":
+                assert np.allclose(mean, open_clip.OPENAI_DATASET_MEAN) and np.allclose(std, open_clip.OPENAI_DATASET_STD)
+            else:
+                assert np.allclose(mean, (0.485, 0.456, 0.406)) and np.allclose(std, (0.229, 0.224, 0.225)), name
+            assert bc.crop_of(m) == 224, name
+    finally:
+        open_clip.build_zero_shot_classifier = real
+
+
+def _run(d, root, source, tar: Path, md5=None, extra=()):
+    """One run on the archive `tar` served at `source`; md5 defaults to the archive's true MD5."""
+    md5, size = md5 or hashlib.md5(tar.read_bytes()).hexdigest(), tar.stat().st_size
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        return bc.main(["--family", "noise", "--source", source, "--md5", md5, "--bytes", str(size),
+                        "--expect-val", str(N_VAL),
+                        "--imagenet-root", str(root), "--models", "tiny_a", "tiny_b", "--no-pretrained",
+                        "--out-dir", str(d / "out"), "--report-dir", str(d / "rep"), "--batch-size", "64",
+                        "--workers", "2", *extra])
+
+
+def test_end_to_end():
+    rng = np.random.default_rng(2)
+    C = bc.FAMILIES["noise"]["corruptions"]
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        root, labels = make_val(d, rng)
+        web = d / "web"
+        web.mkdir()
+        members = make_tar(web / "noise.tar", rng, labels, C)
+        with serve(web, drop_after=200_000) as url:                     # first connection drops mid-archive
+            assert _run(d, root, f"{url}/noise.tar", web / "noise.tar", extra=["--clean"]) == 0
+        raw = d / "out" / "raw_logits"
+        files = sorted(p.name for p in raw.glob("*.npz"))
+        assert len(files) == (15 + 1) * 2 and not list((raw / "pending").glob("*")), files
+        ids = [f"ILSVRC2012_val_{i + 1:08d}" for i in range(N_VAL)]
+        for c, s in ((C[0], 1), (C[2], 5)):
+            for model in ("tiny_a", "tiny_b"):
+                z = np.load(raw / f"imagenet_c_{c}_{s}__{model}.npz")
+                assert list(z["ids"]) == ids and np.array_equal(z["labels"], labels)
+                want = _tiny_logits(model, [_decode(members[(c, s, i)]) for i in range(N_VAL)])
+                assert np.allclose(z["logits"].astype(np.float32), want, rtol=1e-2, atol=1e-2), (c, s, model)
+                meta = json.loads(str(z["meta"]))
+                assert abs(meta["top1"] - bic.top1(z["logits"], labels, range(1000))) < 1e-9
+                assert meta["corruption"] == c and meta["severity"] == s and meta["n"] == N_VAL
+        from PIL import Image
+        val = root / "ILSVRC" / "Data" / "CLS-LOC" / "val"
+        z = np.load(raw / "imagenet_c_clean__tiny_a.npz")
+        want = _tiny_logits("tiny_a", [bc.clean_pipeline(Image.open(val / f"{i}.JPEG")) for i in ids])
+        assert np.allclose(z["logits"].astype(np.float32), want, rtol=1e-2, atol=1e-2)
+        acc = pd.read_csv(d / "rep" / "accuracy.csv")
+        assert len(acc) == 32 and set(acc.severity) == {0, 1, 2, 3, 4, 5}
+        checks = pd.read_csv(d / "rep" / "checks.csv").set_index("check")
+        for k in ("archive MD5 and size equal Zenodo", "all corruption-severity sets complete",
+                  "each set holds every validation image once", "class folders equal validation labels",
+                  "no decoding failures", "all images 224 x 224"):
+            assert checks.loc[k, "result"] == "ok", (k, checks.loc[k].to_dict())
+        stream = json.loads((d / "rep" / "stream.json").read_text())
+        assert stream["reconnects"] >= 1 and stream["images"] == 15 * N_VAL and stream["other_members"] == 2
+        text = (d / "rep" / "summary.txt").read_text()
+        assert "===== IMAGENET-C NOISE RESULTS =====" in text and "matches Zenodo" in text
+        assert (d / "rep" / "accuracy.png").exists()
+        man = pd.read_csv(d / "rep" / "manifest.csv")
+        assert len(man) == 32 and all(bc.sha256_file(d / "out" / r.path) == r.sha256 for r in man.itertuples())
+        # second run: nothing left to do
+        assert _run(d, root, f"{url}/noise.tar", web / "noise.tar", extra=["--clean"]) == 0
+
+
+def test_wrong_md5_label_mismatch_missing_image_and_time_budget():
+    rng = np.random.default_rng(3)
+    C = bc.FAMILIES["noise"]["corruptions"]
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        root, labels = make_val(d, rng)
+        web = d / "web"
+        web.mkdir()
+        make_tar(web / "noise.tar", rng, labels, C)
+        make_tar(web / "wrong_label.tar", rng, labels, C, wrong_label=True)
+        make_tar(web / "missing.tar", rng, labels, C, drop_one=True)
+        with serve(web) as url:
+            cases = (("noise.tar", "0" * 32, ()), ("wrong_label.tar", None, ()), ("missing.tar", None, ()),
+                     ("noise.tar", None, ("--bytes", "123")))
+            for i, (name, md5, extra) in enumerate(cases):
+                dd = d / f"case{i}"
+                dd.mkdir()
+                assert _run(dd, root, f"{url}/{name}", web / name, md5=md5, extra=extra) == 1, name
+                raw = dd / "out" / "raw_logits"
+                assert not list(raw.glob("*.npz")), name             # nothing unverified becomes final
+                checks = pd.read_csv(dd / "rep" / "checks.csv")
+                assert (checks.result == "CHECK").any(), name
+            assert len(list((d / "case0" / "out" / "raw_logits" / "pending").glob("*.npz"))) == 30
+            text = (d / "case0" / "rep" / "summary.txt").read_text()
+            assert "DOES NOT MATCH" in text
+            dd = d / "budget"
+            dd.mkdir()
+            assert _run(dd, root, f"{url}/noise.tar", web / "noise.tar", extra=["--time-budget-h", "0.0000001"]) == 1
+            assert not list((dd / "out" / "raw_logits").glob("*.npz"))
+
+
+def test_unknown_layout_stops_early():
+    rng = np.random.default_rng(4)
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        root, labels = make_val(d, rng)
+        web = d / "web"
+        web.mkdir()
+        with tarfile.open(web / "noise.tar", "w") as tf:
+            for i in range(bc.LAYOUT_CHECK_AFTER + 500):
+                ti = tarfile.TarInfo(f"images/gaussian_noise_{i}.JPEG")
+                ti.size = 3
+                tf.addfile(ti, io.BytesIO(b"abc"))
+        with serve(web) as url:
+            try:
+                _run(d, root, f"{url}/noise.tar", web / "noise.tar")
+                raise AssertionError("no error")
+            except ValueError as e:
+                assert "layout not recognised" in str(e) and "images/gaussian_noise_0.JPEG" in str(e), e
+
+
+if __name__ == "__main__":
+    for name, fn in [(k, v) for k, v in sorted(globals().items()) if k.startswith("test_")]:
+        t = time.time()
+        fn()
+        print(f"PASS {name} ({time.time() - t:.1f}s)")
+Writing test_imagenet_c.py
+1. Unit tests
+run("python test_cpshift.py")
+run("python test_imagenet_c.py")
+$ python test_cpshift.py
+PASS test_check_probs_and_cache_roundtrip (0.0s)
+    50k x 1000: score matrix 4.3s, 0.07s per split
+PASS test_large_pool_speed (5.9s)
+PASS test_quantile_matches_bruteforce (0.0s)
+PASS test_scores_match_bruteforce (0.0s)
+PASS test_set_membership_and_aps_monotone (0.0s)
+PASS test_synthetic_bayes_classifier (0.3s)
+PASS test_theory_matches_simulation (3.2s)
+PASS test_ties_make_lac_conservative_and_randomization_fixes_it (0.2s)
+all 8 tests passed
+$ python test_imagenet_c.py
+PASS test_clean_pipeline_matches_plain_pil (7.0s)
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /tmp/tmpf_3a1l5d/input/imagenet-object-localization-challenge | 40 validation images
+  loaded tiny_a on cuda:0 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+  loaded tiny_b on cuda:1 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+[imagenet_c_clean] clean control: resize 256, centre crop 224, JPEG quality 85
+[imagenet_c_clean] tiny_a 0.00%  tiny_b 0.00%  (1 sets, 0.1 min)
+    40/40 images  10 img/s  ETA 0 min
+[noise] streaming http://127.0.0.1:40519/noise.tar (0.0 GB); 15 sets to do
+    stream interrupted at 0.00 GB (OSError('connection closed at byte 200000 of 27740160')); reconnecting
+    64/600 images  12 img/s  ETA 1 min | archive 0.0 of 0.0 GB, 1.6 MB/s
+    128/600 images  25 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 1.6 MB/s
+    192/600 images  37 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 2.4 MB/s
+    256/600 images  48 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 2.4 MB/s
+    320/600 images  60 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 3.1 MB/s
+    384/600 images  71 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 3.9 MB/s
+    448/600 images  81 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 3.8 MB/s
+    512/600 images  92 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 4.5 MB/s
+[imagenet_c_shot_noise_5] tiny_a 0.00%  tiny_b 0.00%  (2 sets, 0.2 min)
+[imagenet_c_gaussian_noise_2] tiny_a 0.00%  tiny_b 0.00%  (3 sets, 0.2 min)
+[imagenet_c_impulse_noise_2] tiny_a 0.00%  tiny_b 0.00%  (4 sets, 0.2 min)
+[imagenet_c_gaussian_noise_5] tiny_a 0.00%  tiny_b 0.00%  (5 sets, 0.2 min)
+    576/600 images  102 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 4.9 MB/s
+[imagenet_c_gaussian_noise_3] tiny_a 0.00%  tiny_b 0.00%  (6 sets, 0.2 min)
+[imagenet_c_gaussian_noise_1] tiny_a 0.00%  tiny_b 0.00%  (7 sets, 0.2 min)
+[imagenet_c_impulse_noise_3] tiny_a 0.00%  tiny_b 0.00%  (8 sets, 0.2 min)
+[imagenet_c_shot_noise_3] tiny_a 0.00%  tiny_b 0.00%  (9 sets, 0.2 min)
+[imagenet_c_impulse_noise_5] tiny_a 0.00%  tiny_b 0.00%  (10 sets, 0.2 min)
+[imagenet_c_gaussian_noise_4] tiny_a 0.00%  tiny_b 0.00%  (11 sets, 0.2 min)
+[imagenet_c_impulse_noise_4] tiny_a 0.00%  tiny_b 0.00%  (12 sets, 0.2 min)
+[imagenet_c_shot_noise_2] tiny_a 0.00%  tiny_b 0.00%  (13 sets, 0.2 min)
+[imagenet_c_impulse_noise_1] tiny_a 0.00%  tiny_b 0.00%  (14 sets, 0.2 min)
+[imagenet_c_shot_noise_1] tiny_a 0.00%  tiny_b 0.00%  (15 sets, 0.2 min)
+[imagenet_c_shot_noise_4] tiny_a 0.00%  tiny_b 0.00%  (16 sets, 0.2 min)
+    600/600 images  105 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 4.8 MB/s
+[noise] archive read: 0.03 GB in 0.1 min (4.8 MB/s), MD5 d06df720365dcc522508b1123b796064
+[noise] MD5 verified; 30 files moved to /tmp/tmpf_3a1l5d/out/raw_logits
+manifest: 32 prediction files, 0.00 GB -> /tmp/tmpf_3a1l5d/rep/manifest.csv
+===== IMAGENET-C NOISE RESULTS =====
+ImageNet-C noise | gaussian_noise, shot_noise, impulse_noise x severities 1-5 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+archive: http://127.0.0.1:40519/noise.tar | 0.03 GB in 0 min | reconnects 1 | MD5 d06df720365dcc522508b1123b796064 (matches Zenodo)
+files in the archive: 602 | images used 600 | other files 2 | unknown images 0
+
+TOP-1 ACCURACY (%)
+model                    tiny_a  tiny_b
+corruption     severity                
+clean          0            0.0     0.0
+gaussian_noise 1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+shot_noise     1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+impulse_noise  1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+
+Clean control vs ImageNet val of run R2 (top-1 %): tiny_a 0.00 vs nan (+nan); tiny_b 0.00 vs nan (+nan)
+Mean over this family's sets (top-1 %): tiny_a 0.00; tiny_b 0.00
+
+MEAN TOP-1 CONFIDENCE (mean largest softmax probability)
+model                    tiny_a  tiny_b
+corruption     severity                
+clean          0          0.002   0.002
+gaussian_noise 1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+shot_noise     1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+impulse_noise  1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+
+CHECKS
+  ok    archive MD5 and size equal Zenodo: d06df720365dcc522508b1123b796064 vs d06df720365dcc522508b1123b796064; 27740160 vs 27740160 bytes
+  ok    all corruption-severity sets complete: 15 of 15
+  ok    each set holds every validation image once: duplicates 0, images not in the validation set 0
+  ok    class folders equal validation labels: 0 mismatches
+  ok    no decoding failures: 0 images
+  ok    all images 224 x 224: 0 images resized
+  ok    accuracy falls with every severity step: 0 increases
+===== END IMAGENET-C NOISE RESULTS =====
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /tmp/tmpf_3a1l5d/input/imagenet-object-localization-challenge | 40 validation images
+[noise] all sets done already - nothing to do
+manifest: 32 prediction files, 0.00 GB -> /tmp/tmpf_3a1l5d/rep/manifest.csv
+===== IMAGENET-C NOISE RESULTS =====
+ImageNet-C noise | gaussian_noise, shot_noise, impulse_noise x severities 1-5 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+archive: http://127.0.0.1:40519/noise.tar | 0.00 GB in 0 min | reconnects 0 | MD5 verified in an earlier run (matches Zenodo)
+files in the archive: 0 | images used 0 | other files 0 | unknown images 0
+
+TOP-1 ACCURACY (%)
+model                    tiny_a  tiny_b
+corruption     severity                
+clean          0            0.0     0.0
+gaussian_noise 1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+shot_noise     1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+impulse_noise  1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+
+Clean control vs ImageNet val of run R2 (top-1 %): tiny_a 0.00 vs nan (+nan); tiny_b 0.00 vs nan (+nan)
+Mean over this family's sets (top-1 %): tiny_a 0.00; tiny_b 0.00
+
+MEAN TOP-1 CONFIDENCE (mean largest softmax probability)
+model                    tiny_a  tiny_b
+corruption     severity                
+clean          0          0.002   0.002
+gaussian_noise 1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+shot_noise     1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+impulse_noise  1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+
+CHECKS
+  ok    archive MD5 and size equal Zenodo: verified in an earlier run vs d06df720365dcc522508b1123b796064; 0 vs 27740160 bytes
+  ok    all corruption-severity sets complete: 15 of 15
+  ok    each set holds every validation image once: duplicates 0, images not in the validation set 0
+  ok    class folders equal validation labels: 0 mismatches
+  ok    no decoding failures: 0 images
+  ok    all images 224 x 224: 0 images resized
+  ok    accuracy falls with every severity step: 0 increases
+===== END IMAGENET-C NOISE RESULTS =====
+PASS test_end_to_end (26.7s)
+PASS test_parse_member (0.0s)
+No pretrained weights loaded for model 'ViT-B-16'. Model initialized randomly.
+PASS test_real_models_normalization_and_input_size (3.1s)
+PASS test_stream_reconnects_and_hashes (11.0s)
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /tmp/tmpdlf2fe7f/input/imagenet-object-localization-challenge | 40 validation images
+  loaded tiny_a on cuda:0 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+  loaded tiny_b on cuda:1 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+[noise] streaming http://127.0.0.1:39087/noise.tar (0.0 GB); 15 sets to do
+[noise] archive read: 0.00 GB in 0.0 min (34.6 MB/s), MD5 2fa109242ae8899b466ac11b94a82e7b
+PASS test_unknown_layout_stops_early (0.7s)
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /tmp/tmpwx8xog05/input/imagenet-object-localization-challenge | 40 validation images
+  loaded tiny_a on cuda:0 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+  loaded tiny_b on cuda:1 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+[noise] streaming http://127.0.0.1:42663/noise.tar (0.0 GB); 15 sets to do
+    64/600 images  724 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 43.0 MB/s
+    128/600 images  777 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 48.2 MB/s
+    192/600 images  785 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 49.6 MB/s
+    256/600 images  808 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 38.6 MB/s
+    320/600 images  806 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 41.3 MB/s
+    384/600 images  807 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 43.2 MB/s
+    448/600 images  812 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 37.4 MB/s
+    512/600 images  812 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 39.3 MB/s
+[imagenet_c_gaussian_noise_4] tiny_a 0.00%  tiny_b 0.00%  (1 sets, 0.0 min)
+[imagenet_c_impulse_noise_3] tiny_a 0.00%  tiny_b 0.00%  (2 sets, 0.0 min)
+    576/600 images  802 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 38.1 MB/s
+[imagenet_c_shot_noise_4] tiny_a 0.00%  tiny_b 0.00%  (3 sets, 0.0 min)
+[imagenet_c_impulse_noise_2] tiny_a 0.00%  tiny_b 0.00%  (4 sets, 0.0 min)
+[imagenet_c_gaussian_noise_1] tiny_a 0.00%  tiny_b 0.00%  (5 sets, 0.0 min)
+[imagenet_c_shot_noise_5] tiny_a 0.00%  tiny_b 0.00%  (6 sets, 0.0 min)
+[imagenet_c_shot_noise_2] tiny_a 0.00%  tiny_b 0.00%  (7 sets, 0.0 min)
+[imagenet_c_shot_noise_3] tiny_a 0.00%  tiny_b 0.00%  (8 sets, 0.0 min)
+[imagenet_c_gaussian_noise_2] tiny_a 0.00%  tiny_b 0.00%  (9 sets, 0.0 min)
+[imagenet_c_impulse_noise_5] tiny_a 0.00%  tiny_b 0.00%  (10 sets, 0.0 min)
+[imagenet_c_shot_noise_1] tiny_a 0.00%  tiny_b 0.00%  (11 sets, 0.0 min)
+[imagenet_c_impulse_noise_1] tiny_a 0.00%  tiny_b 0.00%  (12 sets, 0.0 min)
+[imagenet_c_gaussian_noise_3] tiny_a 0.00%  tiny_b 0.00%  (13 sets, 0.0 min)
+[imagenet_c_impulse_noise_4] tiny_a 0.00%  tiny_b 0.00%  (14 sets, 0.0 min)
+[imagenet_c_gaussian_noise_5] tiny_a 0.00%  tiny_b 0.00%  (15 sets, 0.0 min)
+    600/600 images  765 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 35.0 MB/s
+[noise] archive read: 0.03 GB in 0.0 min (34.9 MB/s), MD5 1c3f7e5f6e3bbde65cb90362b3faaa40
+[noise] MD5 NOT verified; 0 files moved to /tmp/tmpwx8xog05/case0/out/raw_logits; files left in /tmp/tmpwx8xog05/case0/out/raw_logits/pending
+manifest: 0 prediction files, 0.00 GB -> /tmp/tmpwx8xog05/case0/rep/manifest.csv
+===== IMAGENET-C NOISE RESULTS =====
+ImageNet-C noise | gaussian_noise, shot_noise, impulse_noise x severities 1-5 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+archive: http://127.0.0.1:42663/noise.tar | 0.03 GB in 0 min | reconnects 0 | MD5 1c3f7e5f6e3bbde65cb90362b3faaa40 (DOES NOT MATCH 00000000000000000000000000000000)
+files in the archive: 602 | images used 600 | other files 2 | unknown images 0
+
+TOP-1 ACCURACY (%)
+model                    tiny_a  tiny_b
+corruption     severity                
+gaussian_noise 1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+shot_noise     1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+impulse_noise  1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+
+Mean over this family's sets (top-1 %): tiny_a 0.00; tiny_b 0.00
+
+MEAN TOP-1 CONFIDENCE (mean largest softmax probability)
+model                    tiny_a  tiny_b
+corruption     severity                
+gaussian_noise 1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+shot_noise     1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+impulse_noise  1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+
+CHECKS
+  CHECK archive MD5 and size equal Zenodo: 1c3f7e5f6e3bbde65cb90362b3faaa40 vs 00000000000000000000000000000000; 27729920 vs 27729920 bytes
+  ok    all corruption-severity sets complete: 15 of 15
+  ok    each set holds every validation image once: duplicates 0, images not in the validation set 0
+  ok    class folders equal validation labels: 0 mismatches
+  ok    no decoding failures: 0 images
+  ok    all images 224 x 224: 0 images resized
+  ok    accuracy falls with every severity step: 0 increases
+===== END IMAGENET-C NOISE RESULTS =====
+RUN NOT COMPLETE: archive MD5 does not match
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /tmp/tmpwx8xog05/input/imagenet-object-localization-challenge | 40 validation images
+  loaded tiny_a on cuda:0 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+  loaded tiny_b on cuda:1 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+[noise] streaming http://127.0.0.1:42663/wrong_label.tar (0.0 GB); 15 sets to do
+    64/600 images  821 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 47.9 MB/s
+    128/600 images  834 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 51.5 MB/s
+    192/600 images  854 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 53.7 MB/s
+    256/600 images  892 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 42.4 MB/s
+    320/600 images  864 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 44.2 MB/s
+    384/600 images  855 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 45.7 MB/s
+    448/600 images  876 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 40.3 MB/s
+    512/600 images  883 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 42.7 MB/s
+[imagenet_c_shot_noise_3] tiny_a 0.00%  tiny_b 0.00%  (1 sets, 0.0 min)
+    576/600 images  881 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 41.8 MB/s
+[imagenet_c_shot_noise_4] tiny_a 0.00%  tiny_b 0.00%  (2 sets, 0.0 min)
+[imagenet_c_gaussian_noise_2] tiny_a 0.00%  tiny_b 0.00%  (3 sets, 0.0 min)
+[imagenet_c_shot_noise_2] tiny_a 0.00%  tiny_b 0.00%  (4 sets, 0.0 min)
+[imagenet_c_gaussian_noise_5] tiny_a 0.00%  tiny_b 0.00%  (5 sets, 0.0 min)
+[imagenet_c_shot_noise_1] tiny_a 0.00%  tiny_b 0.00%  (6 sets, 0.0 min)
+[imagenet_c_impulse_noise_2] tiny_a 0.00%  tiny_b 0.00%  (7 sets, 0.0 min)
+[imagenet_c_impulse_noise_5] tiny_a 0.00%  tiny_b 0.00%  (8 sets, 0.0 min)
+[imagenet_c_impulse_noise_4] tiny_a 0.00%  tiny_b 0.00%  (9 sets, 0.0 min)
+[imagenet_c_shot_noise_5] tiny_a 0.00%  tiny_b 0.00%  (10 sets, 0.0 min)
+[imagenet_c_impulse_noise_1] tiny_a 0.00%  tiny_b 0.00%  (11 sets, 0.0 min)
+[imagenet_c_gaussian_noise_4] tiny_a 0.00%  tiny_b 0.00%  (12 sets, 0.0 min)
+[imagenet_c_impulse_noise_3] tiny_a 0.00%  tiny_b 0.00%  (13 sets, 0.0 min)
+[imagenet_c_gaussian_noise_1] tiny_a 0.00%  tiny_b 0.00%  (14 sets, 0.0 min)
+[imagenet_c_gaussian_noise_3] tiny_a 0.00%  tiny_b 0.00%  (15 sets, 0.0 min)
+    600/600 images  825 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 37.6 MB/s
+[noise] archive read: 0.03 GB in 0.0 min (37.6 MB/s), MD5 da43331f66dded2018ad6afa02e9bbf5
+[noise] MD5 verified; 0 files moved to /tmp/tmpwx8xog05/case1/out/raw_logits; files left in /tmp/tmpwx8xog05/case1/out/raw_logits/pending
+manifest: 0 prediction files, 0.00 GB -> /tmp/tmpwx8xog05/case1/rep/manifest.csv
+===== IMAGENET-C NOISE RESULTS =====
+ImageNet-C noise | gaussian_noise, shot_noise, impulse_noise x severities 1-5 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+archive: http://127.0.0.1:42663/wrong_label.tar | 0.03 GB in 0 min | reconnects 0 | MD5 da43331f66dded2018ad6afa02e9bbf5 (matches Zenodo)
+files in the archive: 602 | images used 600 | other files 2 | unknown images 0
+
+TOP-1 ACCURACY (%)
+model                    tiny_a  tiny_b
+corruption     severity                
+gaussian_noise 1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+shot_noise     1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+impulse_noise  1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+
+Mean over this family's sets (top-1 %): tiny_a 0.00; tiny_b 0.00
+
+MEAN TOP-1 CONFIDENCE (mean largest softmax probability)
+model                    tiny_a  tiny_b
+corruption     severity                
+gaussian_noise 1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+shot_noise     1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+impulse_noise  1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+
+CHECKS
+  ok    archive MD5 and size equal Zenodo: da43331f66dded2018ad6afa02e9bbf5 vs da43331f66dded2018ad6afa02e9bbf5; 27729920 vs 27729920 bytes
+  ok    all corruption-severity sets complete: 15 of 15
+  ok    each set holds every validation image once: duplicates 0, images not in the validation set 0
+  CHECK class folders equal validation labels: 1 mismatches
+  ok    no decoding failures: 0 images
+  ok    all images 224 x 224: 0 images resized
+  ok    accuracy falls with every severity step: 0 increases
+  CHECK run problem: 1 label mismatches, 0 duplicates
+===== END IMAGENET-C NOISE RESULTS =====
+RUN NOT COMPLETE: 1 label mismatches, 0 duplicates
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /tmp/tmpwx8xog05/input/imagenet-object-localization-challenge | 40 validation images
+  loaded tiny_a on cuda:0 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+  loaded tiny_b on cuda:1 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+[noise] streaming http://127.0.0.1:42663/missing.tar (0.0 GB); 15 sets to do
+    64/600 images  801 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 46.8 MB/s
+    128/600 images  833 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 51.4 MB/s
+    192/600 images  849 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 53.4 MB/s
+    256/600 images  885 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 42.1 MB/s
+    320/600 images  889 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 45.4 MB/s
+    384/600 images  890 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 47.5 MB/s
+    448/600 images  908 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 41.7 MB/s
+    512/600 images  904 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 43.7 MB/s
+[imagenet_c_shot_noise_5] tiny_a 0.00%  tiny_b 0.00%  (1 sets, 0.0 min)
+[imagenet_c_shot_noise_1] tiny_a 0.00%  tiny_b 0.00%  (2 sets, 0.0 min)
+[imagenet_c_impulse_noise_2] tiny_a 0.00%  tiny_b 0.00%  (3 sets, 0.0 min)
+    576/600 images  880 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 41.7 MB/s
+[imagenet_c_impulse_noise_3] tiny_a 0.00%  tiny_b 0.00%  (4 sets, 0.0 min)
+[imagenet_c_shot_noise_4] tiny_a 0.00%  tiny_b 0.00%  (5 sets, 0.0 min)
+[imagenet_c_gaussian_noise_2] tiny_a 0.00%  tiny_b 0.00%  (6 sets, 0.0 min)
+[imagenet_c_impulse_noise_5] tiny_a 0.00%  tiny_b 0.00%  (7 sets, 0.0 min)
+[imagenet_c_gaussian_noise_4] tiny_a 0.00%  tiny_b 0.00%  (8 sets, 0.0 min)
+[imagenet_c_shot_noise_3] tiny_a 0.00%  tiny_b 0.00%  (9 sets, 0.0 min)
+[imagenet_c_gaussian_noise_3] tiny_a 0.00%  tiny_b 0.00%  (10 sets, 0.0 min)
+[imagenet_c_gaussian_noise_5] tiny_a 0.00%  tiny_b 0.00%  (11 sets, 0.0 min)
+[imagenet_c_impulse_noise_4] tiny_a 0.00%  tiny_b 0.00%  (12 sets, 0.0 min)
+[imagenet_c_shot_noise_2] tiny_a 0.00%  tiny_b 0.00%  (13 sets, 0.0 min)
+[imagenet_c_impulse_noise_1] tiny_a 0.00%  tiny_b 0.00%  (14 sets, 0.0 min)
+    599/600 images  822 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 37.5 MB/s
+[noise] archive read: 0.03 GB in 0.0 min (37.5 MB/s), MD5 16c936ac706b5b81b3ade49afba43e69
+[noise] MD5 verified; 0 files moved to /tmp/tmpwx8xog05/case2/out/raw_logits; files left in /tmp/tmpwx8xog05/case2/out/raw_logits/pending
+manifest: 0 prediction files, 0.00 GB -> /tmp/tmpwx8xog05/case2/rep/manifest.csv
+===== IMAGENET-C NOISE RESULTS =====
+ImageNet-C noise | gaussian_noise, shot_noise, impulse_noise x severities 1-5 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+archive: http://127.0.0.1:42663/missing.tar | 0.03 GB in 0 min | reconnects 0 | MD5 16c936ac706b5b81b3ade49afba43e69 (matches Zenodo)
+files in the archive: 601 | images used 599 | other files 2 | unknown images 0
+
+TOP-1 ACCURACY (%)
+model                    tiny_a  tiny_b
+corruption     severity                
+gaussian_noise 2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+shot_noise     2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+               1            0.0     0.0
+impulse_noise  2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+               1            0.0     0.0
+
+Mean over this family's sets (top-1 %): tiny_a 0.00; tiny_b 0.00
+
+MEAN TOP-1 CONFIDENCE (mean largest softmax probability)
+model                    tiny_a  tiny_b
+corruption     severity                
+gaussian_noise 2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+shot_noise     2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+               1          0.002   0.002
+impulse_noise  2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+               1          0.002   0.002
+
+CHECKS
+  ok    archive MD5 and size equal Zenodo: 16c936ac706b5b81b3ade49afba43e69 vs 16c936ac706b5b81b3ade49afba43e69; 27678720 vs 27678720 bytes
+  CHECK all corruption-severity sets complete: 14 of 15
+  ok    each set holds every validation image once: duplicates 0, images not in the validation set 0
+  ok    class folders equal validation labels: 0 mismatches
+  ok    no decoding failures: 0 images
+  ok    all images 224 x 224: 0 images resized
+  ok    accuracy falls with every severity step: 0 increases
+  CHECK run problem: sets missing or incomplete: imagenet_c_gaussian_noise_1
+===== END IMAGENET-C NOISE RESULTS =====
+RUN NOT COMPLETE: sets missing or incomplete: imagenet_c_gaussian_noise_1
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /tmp/tmpwx8xog05/input/imagenet-object-localization-challenge | 40 validation images
+  loaded tiny_a on cuda:0 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+  loaded tiny_b on cuda:1 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+[noise] streaming http://127.0.0.1:42663/noise.tar (0.0 GB); 15 sets to do
+    64/600 images  730 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 43.3 MB/s
+    128/600 images  757 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 47.1 MB/s
+    192/600 images  789 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 49.9 MB/s
+    256/600 images  831 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 39.7 MB/s
+    320/600 images  844 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 43.2 MB/s
+    384/600 images  846 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 45.3 MB/s
+    448/600 images  858 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 39.5 MB/s
+    512/600 images  859 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 41.6 MB/s
+[imagenet_c_gaussian_noise_4] tiny_a 0.00%  tiny_b 0.00%  (1 sets, 0.0 min)
+[imagenet_c_impulse_noise_3] tiny_a 0.00%  tiny_b 0.00%  (2 sets, 0.0 min)
+    576/600 images  849 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 40.3 MB/s
+[imagenet_c_shot_noise_4] tiny_a 0.00%  tiny_b 0.00%  (3 sets, 0.0 min)
+[imagenet_c_impulse_noise_2] tiny_a 0.00%  tiny_b 0.00%  (4 sets, 0.0 min)
+[imagenet_c_gaussian_noise_1] tiny_a 0.00%  tiny_b 0.00%  (5 sets, 0.0 min)
+[imagenet_c_shot_noise_5] tiny_a 0.00%  tiny_b 0.00%  (6 sets, 0.0 min)
+[imagenet_c_shot_noise_2] tiny_a 0.00%  tiny_b 0.00%  (7 sets, 0.0 min)
+[imagenet_c_shot_noise_3] tiny_a 0.00%  tiny_b 0.00%  (8 sets, 0.0 min)
+[imagenet_c_gaussian_noise_2] tiny_a 0.00%  tiny_b 0.00%  (9 sets, 0.0 min)
+[imagenet_c_impulse_noise_5] tiny_a 0.00%  tiny_b 0.00%  (10 sets, 0.0 min)
+[imagenet_c_shot_noise_1] tiny_a 0.00%  tiny_b 0.00%  (11 sets, 0.0 min)
+[imagenet_c_impulse_noise_1] tiny_a 0.00%  tiny_b 0.00%  (12 sets, 0.0 min)
+[imagenet_c_gaussian_noise_3] tiny_a 0.00%  tiny_b 0.00%  (13 sets, 0.0 min)
+[imagenet_c_impulse_noise_4] tiny_a 0.00%  tiny_b 0.00%  (14 sets, 0.0 min)
+[imagenet_c_gaussian_noise_5] tiny_a 0.00%  tiny_b 0.00%  (15 sets, 0.0 min)
+    600/600 images  809 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 37.0 MB/s
+[noise] archive read: 0.03 GB in 0.0 min (36.9 MB/s), MD5 1c3f7e5f6e3bbde65cb90362b3faaa40
+[noise] MD5 NOT verified; 0 files moved to /tmp/tmpwx8xog05/case3/out/raw_logits; files left in /tmp/tmpwx8xog05/case3/out/raw_logits/pending
+manifest: 0 prediction files, 0.00 GB -> /tmp/tmpwx8xog05/case3/rep/manifest.csv
+===== IMAGENET-C NOISE RESULTS =====
+ImageNet-C noise | gaussian_noise, shot_noise, impulse_noise x severities 1-5 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+archive: http://127.0.0.1:42663/noise.tar | 0.03 GB in 0 min | reconnects 0 | MD5 1c3f7e5f6e3bbde65cb90362b3faaa40 (DOES NOT MATCH 1c3f7e5f6e3bbde65cb90362b3faaa40)
+files in the archive: 602 | images used 600 | other files 2 | unknown images 0
+
+TOP-1 ACCURACY (%)
+model                    tiny_a  tiny_b
+corruption     severity                
+gaussian_noise 1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+shot_noise     1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+impulse_noise  1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+
+Mean over this family's sets (top-1 %): tiny_a 0.00; tiny_b 0.00
+
+MEAN TOP-1 CONFIDENCE (mean largest softmax probability)
+model                    tiny_a  tiny_b
+corruption     severity                
+gaussian_noise 1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+shot_noise     1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+impulse_noise  1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+
+CHECKS
+  CHECK archive MD5 and size equal Zenodo: 1c3f7e5f6e3bbde65cb90362b3faaa40 vs 1c3f7e5f6e3bbde65cb90362b3faaa40; 27729920 vs 123 bytes
+  ok    all corruption-severity sets complete: 15 of 15
+  ok    each set holds every validation image once: duplicates 0, images not in the validation set 0
+  ok    class folders equal validation labels: 0 mismatches
+  ok    no decoding failures: 0 images
+  ok    all images 224 x 224: 0 images resized
+  ok    accuracy falls with every severity step: 0 increases
+  CHECK run problem: archive size: read 27729920 bytes (server 27729920, Zenodo 123)
+===== END IMAGENET-C NOISE RESULTS =====
+RUN NOT COMPLETE: archive size: read 27729920 bytes (server 27729920, Zenodo 123)
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /tmp/tmpwx8xog05/input/imagenet-object-localization-challenge | 40 validation images
+  loaded tiny_a on cuda:0 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+  loaded tiny_b on cuda:1 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+[noise] streaming http://127.0.0.1:42663/noise.tar (0.0 GB); 15 sets to do
+    64/600 images  798 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 47.2 MB/s
+[noise] archive read: 0.00 GB in 0.0 min (47.1 MB/s), MD5 5b9d753a32bbc9b1ec3bbe6c1598e2b5
+time budget reached - stopping; re-run to continue
+[noise] MD5 NOT verified; 0 files moved to /tmp/tmpwx8xog05/budget/out/raw_logits; files left in /tmp/tmpwx8xog05/budget/out/raw_logits/pending
+manifest: 0 prediction files, 0.00 GB -> /tmp/tmpwx8xog05/budget/rep/manifest.csv
+===== IMAGENET-C NOISE RESULTS =====
+ImageNet-C noise | gaussian_noise, shot_noise, impulse_noise x severities 1-5 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+archive: http://127.0.0.1:42663/noise.tar | 0.00 GB in 0 min | reconnects 0 | MD5 5b9d753a32bbc9b1ec3bbe6c1598e2b5 (DOES NOT MATCH 1c3f7e5f6e3bbde65cb90362b3faaa40)
+files in the archive: 74 | images used 0 | other files 1 | unknown images 0
+
+
+CHECKS
+  CHECK archive MD5 and size equal Zenodo: 5b9d753a32bbc9b1ec3bbe6c1598e2b5 vs 1c3f7e5f6e3bbde65cb90362b3faaa40; 4194304 vs 27729920 bytes
+  CHECK all corruption-severity sets complete: 0 of 15
+  CHECK each set holds every validation image once: duplicates 0, images not in the validation set 0
+  ok    class folders equal validation labels: 0 mismatches
+  ok    no decoding failures: 0 images
+  ok    all images 224 x 224: 0 images resized
+  ok    accuracy falls with every severity step: 0 increases
+  CHECK run problem: time budget reached; unfinished sets not saved
+  CHECK run problem: sets missing or incomplete: imagenet_c_gaussian_noise_1, imagenet_c_gaussian_noise_2, imagenet_c_gaussian_noise_3, imagenet_c_gaussian_noise_4, imagenet_c_gaussian_noise_5, imagenet_c_shot_noise_1, imagenet_c_shot_noise_2, imagenet_c_shot_noise_3, imagenet_c_shot_noise_4, imagenet_c_shot_noise_5, imagenet_c_impulse_noise_1, imagenet_c_impulse_noise_2, imagenet_c_impulse_noise_3, imagenet_c_impulse_noise_4, imagenet_c_impulse_noise_5
+===== END IMAGENET-C NOISE RESULTS =====
+RUN NOT COMPLETE: time budget reached; unfinished sets not saved; sets missing or incomplete: imagenet_c_gaussian_noise_1, imagenet_c_gaussian_noise_2, imagenet_c_gaussian_noise_3, imagenet_c_gaussian_noise_4, imagenet_c_gaussian_noise_5, imagenet_c_shot_noise_1, imagenet_c_shot_noise_2, imagenet_c_shot_noise_3, imagenet_c_shot_noise_4, imagenet_c_shot_noise_5, imagenet_c_impulse_noise_1, imagenet_c_impulse_noise_2, imagenet_c_impulse_noise_3, imagenet_c_impulse_noise_4, imagenet_c_impulse_noise_5
+PASS test_wrong_md5_label_mismatch_missing_image_and_time_budget (7.7s)
+2. Run G1: streaming, inference, checks
+RUN_ERROR = None
+try:
+    run(f"python build_imagenet_c.py --family noise --clean --out-dir . "
+        f"--imagenet-root {shlex.quote(IMAGENET_ROOT)} --report-dir results/imagenet_c_noise --batch-size 256")
+except RuntimeError as e:          # the summary and archive below are still written
+    RUN_ERROR = str(e)
+    print("RUN NOT COMPLETE:", RUN_ERROR)
+$ python build_imagenet_c.py --family noise --clean --out-dir . --imagenet-root /kaggle/input/competitions/imagenet-object-localization-challenge --report-dir results/imagenet_c_noise --batch-size 256
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /kaggle/input/competitions/imagenet-object-localization-challenge | 50000 validation images
+Downloading: "https://download.pytorch.org/models/vit_b_16-c867db91.pth" to /root/.cache/torch/hub/checkpoints/vit_b_16-c867db91.pth
+
+  0%|          | 0.00/330M [00:00<?, ?B/s]
+  7%|▋         | 22.5M/330M [00:00<00:01, 235MB/s]
+ 14%|█▍        | 47.4M/330M [00:00<00:01, 250MB/s]
+ 22%|██▏       | 72.2M/330M [00:00<00:01, 254MB/s]
+ 29%|██▉       | 96.6M/330M [00:00<00:00, 254MB/s]
+ 37%|███▋      | 122M/330M [00:00<00:00, 256MB/s] 
+ 44%|████▍     | 146M/330M [00:00<00:00, 245MB/s]
+ 51%|█████▏    | 170M/330M [00:00<00:00, 239MB/s]
+ 58%|█████▊    | 192M/330M [00:00<00:00, 232MB/s]
+ 65%|██████▍   | 215M/330M [00:00<00:00, 231MB/s]
+ 72%|███████▏  | 237M/330M [00:01<00:00, 214MB/s]
+ 78%|███████▊  | 259M/330M [00:01<00:00, 218MB/s]
+ 85%|████████▌ | 281M/330M [00:01<00:00, 222MB/s]
+ 92%|█████████▏| 302M/330M [00:01<00:00, 223MB/s]
+ 98%|█████████▊| 324M/330M [00:01<00:00, 224MB/s]
+100%|██████████| 330M/330M [00:01<00:00, 232MB/s]
+  loaded vit_b_16 on cuda:0 (3s) | normalization ((0.485, 0.456, 0.406), (0.229, 0.224, 0.225))
+  loaded clip_vit_b16 on cuda:1 (51s) | normalization ((0.48145466, 0.4578275, 0.40821073), (0.26862954, 0.26130258, 0.27577711))
+Downloading: "https://download.pytorch.org/models/convnext_tiny-983f1562.pth" to /root/.cache/torch/hub/checkpoints/convnext_tiny-983f1562.pth
+
+  0%|          | 0.00/109M [00:00<?, ?B/s]
+ 16%|█▋        | 18.0M/109M [00:00<00:00, 188MB/s]
+ 34%|███▎      | 36.6M/109M [00:00<00:00, 192MB/s]
+ 51%|█████     | 55.6M/109M [00:00<00:00, 195MB/s]
+ 68%|██████▊   | 74.5M/109M [00:00<00:00, 196MB/s]
+ 85%|████████▌ | 93.2M/109M [00:00<00:00, 196MB/s]
+100%|██████████| 109M/109M [00:00<00:00, 195MB/s] 
+  loaded convnext_tiny on cuda:0 (1s) | normalization ((0.485, 0.456, 0.406), (0.229, 0.224, 0.225))
+Downloading: "https://download.pytorch.org/models/resnet50-0676ba61.pth" to /root/.cache/torch/hub/checkpoints/resnet50-0676ba61.pth
+
+  0%|          | 0.00/97.8M [00:00<?, ?B/s]
+ 21%|██        | 20.8M/97.8M [00:00<00:00, 216MB/s]
+ 42%|████▏     | 41.5M/97.8M [00:00<00:00, 210MB/s]
+ 63%|██████▎   | 61.6M/97.8M [00:00<00:00, 204MB/s]
+ 83%|████████▎ | 81.2M/97.8M [00:00<00:00, 202MB/s]
+100%|██████████| 97.8M/97.8M [00:00<00:00, 204MB/s]
+  loaded resnet50 on cuda:1 (1s) | normalization ((0.485, 0.456, 0.406), (0.229, 0.224, 0.225))
+[imagenet_c_clean] clean control: resize 256, centre crop 224, JPEG quality 85
+/usr/local/lib/python3.13/dist-packages/torch/utils/data/_utils/collate.py:288: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  return collate([torch.as_tensor(b) for b in batch], collate_fn_map=collate_fn_map)
+/usr/local/lib/python3.13/dist-packages/torch/utils/data/_utils/collate.py:288: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  return collate([torch.as_tensor(b) for b in batch], collate_fn_map=collate_fn_map)
+/usr/local/lib/python3.13/dist-packages/torch/utils/data/_utils/collate.py:288: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  return collate([torch.as_tensor(b) for b in batch], collate_fn_map=collate_fn_map)
+/usr/local/lib/python3.13/dist-packages/torch/utils/data/_utils/collate.py:288: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  return collate([torch.as_tensor(b) for b in batch], collate_fn_map=collate_fn_map)
+    2560/50000 images  82 img/s  ETA 10 min
+    5120/50000 images  118 img/s  ETA 6 min
+    7680/50000 images  137 img/s  ETA 5 min
+    10240/50000 images  148 img/s  ETA 4 min
+    12544/50000 images  155 img/s  ETA 4 min
+    15104/50000 images  160 img/s  ETA 4 min
+    17664/50000 images  165 img/s  ETA 3 min
+    20224/50000 images  169 img/s  ETA 3 min
+    22528/50000 images  172 img/s  ETA 3 min
+    25088/50000 images  175 img/s  ETA 2 min
+    27648/50000 images  177 img/s  ETA 2 min
+    30208/50000 images  179 img/s  ETA 2 min
+    32512/50000 images  180 img/s  ETA 2 min
+    35072/50000 images  181 img/s  ETA 1 min
+    37632/50000 images  182 img/s  ETA 1 min
+    40192/50000 images  184 img/s  ETA 1 min
+    42752/50000 images  184 img/s  ETA 1 min
+    45056/50000 images  185 img/s  ETA 0 min
+    47616/50000 images  186 img/s  ETA 0 min
+[imagenet_c_clean] resnet50 74.13%  vit_b_16 79.76%  convnext_tiny 78.61%  clip_vit_b16 67.13%  (1 sets, 4.6 min)
+[noise] streaming https://zenodo.org/records/2235448/files/noise.tar?download=1 (22.6 GB); 15 sets to do
+[noise] archive read: 0.00 GB in 0.1 min (0.5 MB/s), MD5 766229a9ea38ef743deebe7a7fa054a2
+Traceback (most recent call last):
+  File "/kaggle/working/build_imagenet_c.py", line 681, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/kaggle/working/build_imagenet_c.py", line 609, in main
+    stream_info["images"] = infer(
+                            ~~~~~^
+        threaded(gen), models, store, t0, args.time_budget_h, len(todo_sets) * len(ids),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        status=lambda: f" | archive {hs.pos / 1e9:.1f} of {fam['bytes'] / 1e9:.1f} GB, "
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       f"{hs.pos / 1e6 / max(time.time() - t_s, 1e-9):.1f} MB/s")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/build_imagenet_c.py", line 314, in infer
+    for keys, rows, labels, x8, ok, right in batches:
+                                             ^^^^^^^
+  File "/kaggle/working/build_imagenet_c.py", line 402, in threaded
+    raise item
+  File "/kaggle/working/build_imagenet_c.py", line 390, in work
+    for item in gen:
+                ^^^
+  File "/kaggle/working/build_imagenet_c.py", line 342, in tar_batches
+    with tarfile.open(fileobj=stream_obj, mode="r|") as tf:
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/tarfile.py", line 1983, in open
+    t = cls(name, filemode, stream, **kwargs)
+  File "/usr/lib/python3.13/tarfile.py", line 1859, in __init__
+    self.firstmember = self.next()
+                       ~~~~~~~~~^^
+  File "/usr/lib/python3.13/tarfile.py", line 2873, in next
+    raise ReadError(str(e)) from None
+tarfile.ReadError: bad checksum
+RUN NOT COMPLETE: command failed with exit code 1: python build_imagenet_c.py --family noise --clean --out-dir . --imagenet-root /kaggle/input/competitions/imagenet-object-localization-challenge --report-dir results/imagenet_c_noise --batch-size 256
+3. Results summary and archive
+import pandas as pd
+summary = Path("results/imagenet_c_noise/summary.txt")
+text = summary.read_text() if summary.exists() else "no summary written"
+status = "COMPLETE" if RUN_ERROR is None else "NOT COMPLETE: " + RUN_ERROR
+text = f"G1 STATUS: {status} | notebook runtime {(time.time() - T_START) / 60:.0f} min\n" + text
+Path("results/imagenet_c_noise/g1_results_summary.txt").write_text(text + "\n")
+if Path("results/imagenet_c_noise/accuracy.png").exists():
+    display(Image("results/imagenet_c_noise/accuracy.png"))
+man = Path("results/imagenet_c_noise/manifest.csv")
+if man.exists():
+    m = pd.read_csv(man)
+    print(f"prediction files kept: {len(m)} ({m.bytes.sum() / 1e9:.2f} GB) in raw_logits/")
+zip_results("g1_results.zip")
+print(text)
+download_links("g1_results.zip")
+---------------------------------------------------------------------------
+FileNotFoundError                         Traceback (most recent call last)
+/tmp/ipykernel_22/1919482294.py in <cell line: 0>()
+      4 status = "COMPLETE" if RUN_ERROR is None else "NOT COMPLETE: " + RUN_ERROR
+      5 text = f"G1 STATUS: {status} | notebook runtime {(time.time() - T_START) / 60:.0f} min\n" + text
+----> 6 Path("results/imagenet_c_noise/g1_results_summary.txt").write_text(text + "\n")
+      7 if Path("results/imagenet_c_noise/accuracy.png").exists():
+      8     display(Image("results/imagenet_c_noise/accuracy.png"))
+
+/usr/lib/python3.13/pathlib/_local.py in write_text(self, data, encoding, errors, newline)
+    553         # appropriate stack level.
+    554         encoding = io.text_encoding(encoding)
+--> 555         return PathBase.write_text(self, data, encoding, errors, newline)
+    556 
+    557     _remove_leading_dot = operator.itemgetter(slice(2, None))
+
+/usr/lib/python3.13/pathlib/_abc.py in write_text(self, data, encoding, errors, newline)
+    649             raise TypeError('data must be str, not %s' %
+    650                             data.__class__.__name__)
+--> 651         with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+    652             return f.write(data)
+    653 
+
+/usr/lib/python3.13/pathlib/_local.py in open(self, mode, buffering, encoding, errors, newline)
+    535         if "b" not in mode:
+    536             encoding = io.text_encoding(encoding)
+--> 537         return io.open(self, mode, buffering, encoding, errors, newline)
+    538 
+    539     def read_text(self, encoding=None, errors=None, newline=None):
+
+FileNotFoundError: [Errno 2] No such file or directory: 'results/imagenet_c_noise/g1_results_summary.txt'

@@ -1,0 +1,50 @@
+{
+ "source": "https://zenodo.org/records/2235448/files/noise.tar?download=1",
+ "members": 750000,
+ "parsed": 750000,
+ "images": 750000,
+ "other_members": 0,
+ "unknown_images": 0,
+ "skipped_done": 0,
+ "duplicates": 0,
+ "label_mismatches": 0,
+ "bytes": 22565673785,
+ "seconds": 5335.4,
+ "reconnects": 0,
+ "md5": "e80562d7f6c3f8834afb1ecf27252745",
+ "examples_other": [],
+ "examples_unknown": [],
+ "headers": 765018,
+ "bad_blocks": 0,
+ "skipped_bytes": 0,
+ "examples_bad": [],
+ "format": "gzip",
+ "probes": [
+  {
+   "source": "https://zenodo.org/records/2235448/files/noise.tar?download=1",
+   "status": 206,
+   "final_url": "https://zenodo.org/records/2235448/files/noise.tar?download=1",
+   "content_type": "application/octet-stream",
+   "content_length": "65536",
+   "content_range": "bytes 0-65535/22565673785",
+   "content_encoding": null,
+   "content_disposition": "attachment; filename=noise.tar",
+   "total_bytes": 22565673785,
+   "format": "gzip",
+   "first_bytes_hex": "1f8b08008a97de5a0003ecfc756c5c41f7258ab6999999dacccc4cdd66a6d88e99991963c70c6d6666760c31c4909899ed9863b66366f6cb37ba4f9a794fefea",
+   "first_bytes_text": "\\x1f\\x8b\\x08\\x00\\x8a\\x97\\xdeZ\\x00\\x03\\xec\\xfcul\\\\A\\xf7%\\x8a\\xb6\\x99\\x99\\x99\\xda\\xcc\\xccL\\xddf\\xa6\\xd8\\x8e\\x99\\x99\\x19c\\xc7\\x0cmffv\\x0c1\\xc4\\x90\\x98\\x99\\xed\\x98c\\xb6cf\\xf6\\xcb7\\xbaO\\x9ayO\\xef\\xea\\x8dt\\xe7']\\xddYG\\xddG}vU\\xf5n\\xad\\xaa]\\xab\\xfa\\x8fem\\xea\\xe9\\xeenk\\xea\\xf4\\xd9\\xc9\\xd9\\xd6\\xdd\\x92\\x1d\\xf0\\xbf\\x02\\x1c\\xff\\xc0\\xcf\\xcf\\xfb\\x9f;\\x17\\x17\\xcf\\x7f\\xbbs\\xf3sq\\xfd\\xb7\\xe7\\xff\\x07\\x00\\x9c\\xdc\\\\|",
+   "ok": true
+  }
+ ],
+ "end_marker": true,
+ "total_bytes": 22565673785,
+ "response": {
+  "status": 200,
+  "final_url": "https://zenodo.org/records/2235448/files/noise.tar?download=1",
+  "content_type": "application/octet-stream",
+  "content_length": "22565673785",
+  "content_range": null,
+  "content_encoding": null,
+  "content_disposition": "attachment; filename=noise.tar"
+ }
+}

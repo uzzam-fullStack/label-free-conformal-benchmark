@@ -1,0 +1,50 @@
+{
+ "source": "https://zenodo.org/records/2235448/files/blur.tar?download=1",
+ "members": 1000000,
+ "parsed": 1000000,
+ "images": 1000000,
+ "other_members": 0,
+ "unknown_images": 0,
+ "skipped_done": 0,
+ "duplicates": 0,
+ "label_mismatches": 0,
+ "bytes": 7112704951,
+ "seconds": 7279.5,
+ "reconnects": 1,
+ "md5": "2d8e81fdd8e07fef67b9334fa635e45c",
+ "examples_other": [],
+ "examples_unknown": [],
+ "headers": 1020024,
+ "bad_blocks": 0,
+ "skipped_bytes": 0,
+ "examples_bad": [],
+ "format": "gzip",
+ "probes": [
+  {
+   "source": "https://zenodo.org/records/2235448/files/blur.tar?download=1",
+   "status": 206,
+   "final_url": "https://zenodo.org/records/2235448/files/blur.tar?download=1",
+   "content_type": "application/octet-stream",
+   "content_length": "65536",
+   "content_range": "bytes 0-65535/7112704951",
+   "content_encoding": null,
+   "content_disposition": "attachment; filename=blur.tar",
+   "total_bytes": 7112704951,
+   "format": "gzip",
+   "first_bytes_hex": "1f8b080012c4e65a0003ecfd0570263d962d8a7e6666666666666666b63f3333439999999999b1cccccc2e6319ca7699ca5486577ff79cfbba67ce7d11f3e24c",
+   "first_bytes_text": "\\x1f\\x8b\\x08\\x00\\x12\\xc4\\xe6Z\\x00\\x03\\xec\\xfd\\x05p&=\\x96-\\x8a~ffffffff\\xb6?33C\\x99\\x99\\x99\\x99\\x99\\xb1\\xcc\\xcc\\xcc.c\\x19\\xcav\\x99\\xcaT\\x86W\\x7f\\xf7\\x9c\\xfb\\xbag\\xce}\\x11\\xf3\\xe2L\\xdf8\\xe7\\xcerD\\xa6\\xed-eJ\\xb9\\x95!i\\xad\\xd4\\x16\\xd0\\xdc\\xc2\\xd1\\xcc\\xdd\\xd5\\xc8\\xd4\\xce\\xdd\\x85\\t\\xf0_\\x03\\xe6?\\xe0\\xe2\\xe2\\xf8\\xeb\\xcc\\xca\\xca\\xfe\\xb73\\x1b\\x17+\\xeb\\xdf\\xfe\\xffo\\x00\\xb0\\xb0\\xb1rrr0\\xb31\\xb3p\\x02\\x98YX\\x9",
+   "ok": true
+  }
+ ],
+ "end_marker": true,
+ "total_bytes": 7112704951,
+ "response": {
+  "status": 200,
+  "final_url": "https://zenodo.org/records/2235448/files/blur.tar?download=1",
+  "content_type": "application/octet-stream",
+  "content_length": "7112704951",
+  "content_range": null,
+  "content_encoding": null,
+  "content_disposition": "attachment; filename=blur.tar"
+ }
+}

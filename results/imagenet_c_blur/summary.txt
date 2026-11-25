@@ -1,0 +1,98 @@
+===== IMAGENET-C BLUR RESULTS =====
+ImageNet-C blur | defocus_blur, glass_blur, motion_blur, zoom_blur x severities 1-5 | runtime 122 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+archive: https://zenodo.org/records/2235448/files/blur.tar?download=1 | 7.11 GB in 121 min | reconnects 1 | MD5 2d8e81fdd8e07fef67b9334fa635e45c (matches Zenodo)
+archive format gzip | tar headers 1020024 | files 1000000 | images used 1000000 | other files 0 | unknown images 0
+
+TOP-1 ACCURACY (%)
+model                  resnet50  vit_b_16  convnext_tiny  clip_vit_b16
+corruption   severity                                                 
+defocus_blur 1            59.00     68.56          67.18         57.95
+             2            51.76     63.76          61.04         52.94
+             3            37.88     52.82          47.34         43.09
+             4            26.48     42.13          33.76         33.94
+             5            17.89     31.62          22.44         25.65
+glass_blur   1            53.71     69.73          64.99         55.98
+             2            40.15     61.52          53.72         48.11
+             3            16.80     39.67          24.63         26.64
+             4            12.68     33.38          17.90         21.59
+             5             9.75     25.41          12.72         17.13
+motion_blur  1            64.48     74.59          73.02         62.20
+             2            54.09     69.39          66.71         56.65
+             3            37.67     59.42          53.78         46.94
+             4            21.89     45.28          35.88         34.19
+             5            14.70     36.01          25.65         26.15
+zoom_blur    1            52.19     63.22          60.25         50.51
+             2            42.40     55.02          51.00         42.50
+             3            35.03     48.17          43.09         35.81
+             4            28.25     41.12          35.75         30.22
+             5            22.47     33.39          28.94         24.14
+
+Mean over this family's sets (top-1 %): clip_vit_b16 39.62; convnext_tiny 43.99; resnet50 34.96; vit_b_16 50.71
+
+MEAN TOP-1 CONFIDENCE (mean largest softmax probability)
+model                  resnet50  vit_b_16  convnext_tiny  clip_vit_b16
+corruption   severity                                                 
+defocus_blur 1            0.619     0.676          0.539         0.542
+             2            0.546     0.641          0.486         0.502
+             3            0.407     0.560          0.374         0.416
+             4            0.304     0.479          0.281         0.339
+             5            0.233     0.406          0.213         0.268
+glass_blur   1            0.595     0.681          0.524         0.539
+             2            0.486     0.633          0.450         0.475
+             3            0.332     0.496          0.296         0.304
+             4            0.295     0.455          0.261         0.256
+             5            0.232     0.396          0.213         0.210
+motion_blur  1            0.672     0.709          0.575         0.591
+             2            0.577     0.672          0.518         0.537
+             3            0.441     0.600          0.414         0.443
+             4            0.331     0.502          0.296         0.332
+             5            0.284     0.437          0.237         0.267
+zoom_blur    1            0.580     0.631          0.466         0.480
+             2            0.509     0.579          0.412         0.404
+             3            0.457     0.529          0.357         0.350
+             4            0.414     0.486          0.323         0.299
+             5            0.376     0.431          0.278         0.251
+
+PROTOCOL CHECK (resnet50, first 10000 validation images of every set; top-1 %, and the change against the main run in points)
+                        main  fp32 (change)  gpu_decode (change)  resize_crop (change)  fast_decoder (change)
+corruption   severity                                                                                        
+defocus_blur 1         59.94          -0.03                 0.18                 -3.42                   0.05
+             2         52.97           0.00                 0.28                 -3.71                   0.19
+             3         38.69           0.00                -0.11                 -3.93                   0.13
+             4         26.83          -0.03                -0.13                 -3.16                   0.11
+             5         18.43          -0.02                -0.04                 -3.31                  -0.05
+glass_blur   1         54.52          -0.04                 0.15                 -1.30                   0.21
+             2         41.55          -0.01                 0.06                 -2.19                  -0.29
+             3         16.64          -0.01                 0.06                 -0.62                   0.08
+             4         12.71          -0.02                 0.05                 -1.41                   0.07
+             5         10.03          -0.01                -0.05                 -1.79                  -0.09
+motion_blur  1         65.22          -0.03                 0.20                 -2.43                   0.25
+             2         54.87          -0.01                 0.14                 -2.60                   0.28
+             3         38.34           0.01                 0.04                 -3.37                   0.15
+             4         21.95           0.02                 0.00                 -2.19                   0.20
+             5         14.62          -0.01                -0.03                 -1.41                   0.02
+zoom_blur    1         52.53           0.05                 0.35                 -0.26                   0.30
+             2         43.15           0.03                 0.11                 -0.14                  -0.09
+             3         35.92           0.01                 0.17                 -0.10                   0.05
+             4         28.86           0.00                 0.14                  0.66                   0.27
+             5         22.83           0.00                 0.13                  0.67                   0.06
+Mean change over all sets (points): fp32 -0.01 (agreement with main 0.9972); gpu_decode +0.09 (agreement with main 0.9533); resize_crop -1.80 (agreement with main 0.6398); fast_decoder +0.09 (agreement with main 0.9118)
+Mean absolute pixel difference, gpu_decode against PIL: 0.438 (0-255 scale)
+Mean absolute pixel difference, fast_decoder against PIL: 1.171 (0-255 scale)
+Largest |logit| difference fp32 against fp16 logits: 0.1210
+Per corruption, mean over severities: defocus_blur: main 39.37, fp32 39.36, gpu_decode 39.41, resize_crop 35.87, fast_decoder 39.46 | reference 39 || glass_blur: main 27.09, fp32 27.07, gpu_decode 27.14, resize_crop 25.63, fast_decoder 27.09 | reference 27 || motion_blur: main 39.00, fp32 39.00, gpu_decode 39.07, resize_crop 36.60, fast_decoder 39.18 | reference 39 || zoom_blur: main 36.66, fp32 36.68, gpu_decode 36.84, resize_crop 36.82, fast_decoder 36.78 | reference 36
+
+CHECKS
+  ok    archive MD5 and size equal Zenodo: 2d8e81fdd8e07fef67b9334fa635e45c vs 2d8e81fdd8e07fef67b9334fa635e45c; 7112704951 vs 7112704951 bytes
+  ok    all corruption-severity sets complete: 20 of 20
+  ok    each set holds every validation image once: duplicates 0, images not in the validation set 0
+  ok    class folders equal validation labels: 0 mismatches
+  ok    every tar header valid: 0 bytes skipped in 0 places (first bytes there: [])
+  ok    no decoding failures: 0 images
+  ok    all images 224 x 224: 0 images resized
+  ok    ResNet-50 defocus_blur vs Rusak et al. 2020 (within 1.0): 38.60 vs 39
+  ok    ResNet-50 glass_blur vs Rusak et al. 2020 (within 1.0): 26.62 vs 27
+  ok    ResNet-50 motion_blur vs Rusak et al. 2020 (within 1.0): 38.57 vs 39
+  ok    ResNet-50 zoom_blur vs Rusak et al. 2020 (within 1.0): 36.07 vs 36
+  ok    accuracy falls with every severity step: 0 increases
+===== END IMAGENET-C BLUR RESULTS =====

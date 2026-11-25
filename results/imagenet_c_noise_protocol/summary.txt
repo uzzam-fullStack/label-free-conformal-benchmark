@@ -1,0 +1,37 @@
+===== IMAGENET-C NOISE PROTOCOL CHECK =====
+ImageNet-C noise | protocol check only, no predictions saved | runtime 145 min | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | PIL 13.0.0
+archive: https://zenodo.org/records/2235448/files/noise.tar?download=1 | 22.57 GB in 144 min | reconnects 1 | MD5 e80562d7f6c3f8834afb1ecf27252745 (matches Zenodo)
+archive format gzip | files 750000 | images checked by name 750000 | images decoded 150000
+
+PROTOCOL CHECK (resnet50, first 10000 validation images of every set; top-1 %, and the change against the main run in points)
+                          main  fp32 (change)  gpu_decode (change)  resize_crop (change)  fast_decoder (change)
+corruption     severity                                                                                        
+gaussian_noise 1         60.17           0.04                 0.05                 -0.25                   0.00
+               2         49.07          -0.01                -1.91                 -0.03                  -1.75
+               3         31.95          -0.03                -2.78                  1.64                  -2.60
+               4         14.05           0.01                -2.38                  3.68                  -2.24
+               5          3.15           0.00                -0.57                  2.54                  -0.59
+impulse_noise  1         48.31           0.00                -0.31                 -0.83                  -0.19
+               2         38.52          -0.02                -1.58                  0.44                  -1.51
+               3         29.12           0.00                -2.49                  2.86                  -2.15
+               4         11.19           0.02                -2.62                  6.58                  -2.52
+               5          2.71           0.00                -0.59                  3.71                  -0.52
+shot_noise     1         58.02          -0.01                -0.19                 -0.44                  -0.36
+               2         44.96          -0.01                -1.87                 -0.01                  -1.84
+               3         28.57          -0.02                -2.40                  2.40                  -2.26
+               4         10.16           0.01                -1.47                  3.12                  -1.45
+               5          3.86          -0.01                -0.56                  2.80                  -0.57
+Mean change over all sets (points): fp32 -0.00 (agreement with main 0.9979); gpu_decode -1.44 (agreement with main 0.7546); resize_crop +1.88 (agreement with main 0.4362); fast_decoder -1.37 (agreement with main 0.7581)
+Mean absolute pixel difference, gpu_decode against PIL: 7.892 (0-255 scale)
+Mean absolute pixel difference, fast_decoder against PIL: 7.956 (0-255 scale)
+Largest |logit| difference fp32 against fp16 logits: 0.0725
+Per corruption, mean over severities: gaussian_noise: main 31.68, fp32 31.68, gpu_decode 30.16, resize_crop 33.19, fast_decoder 30.24 | reference 29 || impulse_noise: main 25.97, fp32 25.97, gpu_decode 24.45, resize_crop 28.52, fast_decoder 24.59 | reference 24 || shot_noise: main 29.11, fp32 29.11, gpu_decode 27.82, resize_crop 30.69, fast_decoder 27.82 | reference 27
+
+CHECKS
+  ok    archive MD5 and size equal Zenodo: e80562d7f6c3f8834afb1ecf27252745 vs e80562d7f6c3f8834afb1ecf27252745; 22565673785 vs 22565673785 bytes
+  ok    all corruption-severity sets complete (checked by name): 15 of 15
+  ok    each set holds every validation image once: duplicates 0, images not in the validation set 0
+  ok    class folders equal validation labels: 0 mismatches
+  ok    every tar header valid: 0 bytes skipped
+  ok    no decoding failures (checked images): 0 images
+===== END IMAGENET-C NOISE PROTOCOL CHECK =====

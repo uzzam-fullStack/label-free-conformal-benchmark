@@ -1,0 +1,61 @@
+===== IMAGENET-C NOISE RESULTS =====
+ImageNet-C noise | gaussian_noise, shot_noise, impulse_noise x severities 1-5 | runtime 95 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+archive: https://zenodo.org/records/2235448/files/noise.tar?download=1 | 22.57 GB in 89 min | reconnects 0 | MD5 e80562d7f6c3f8834afb1ecf27252745 (matches Zenodo)
+archive format gzip | tar headers 765018 | files 750000 | images used 750000 | other files 0 | unknown images 0
+
+TOP-1 ACCURACY (%)
+model                    resnet50  vit_b_16  convnext_tiny  clip_vit_b16
+corruption     severity                                                 
+clean          0            74.13     79.76          78.61         67.13
+gaussian_noise 1            59.61     75.48          69.50         59.67
+               2            48.56     71.82          64.31         54.47
+               3            31.50     64.74          53.22         44.44
+               4            13.85     53.63          35.80         30.49
+               5             3.00     35.67          13.74         15.00
+shot_noise     1            57.78     75.09          68.84         59.22
+               2            44.57     70.61          62.16         52.41
+               3            28.53     63.46          51.17         42.32
+               4             9.95     47.94          29.76         25.66
+               5             3.70     34.18          15.56         16.16
+impulse_noise  1            48.37     73.47          70.75         53.23
+               2            38.54     68.41          64.49         46.49
+               3            28.94     63.84          57.53         39.81
+               4            11.34     52.12          37.09         26.67
+               5             2.65     36.87          13.49         15.15
+
+Clean control vs ImageNet val of run R2 (top-1 %): resnet50 74.13 vs 76.14 (-2.01); vit_b_16 79.76 vs 81.07 (-1.31); convnext_tiny 78.61 vs 82.51 (-3.91); clip_vit_b16 67.13 vs 68.34 (-1.21)
+Mean over this family's sets (top-1 %): clip_vit_b16 38.75; convnext_tiny 47.16; resnet50 28.73; vit_b_16 59.15
+
+MEAN TOP-1 CONFIDENCE (mean largest softmax probability)
+model                    resnet50  vit_b_16  convnext_tiny  clip_vit_b16
+corruption     severity                                                 
+clean          0            0.774     0.744          0.622         0.658
+gaussian_noise 1            0.666     0.689          0.543         0.592
+               2            0.580     0.649          0.486         0.546
+               3            0.444     0.585          0.381         0.450
+               4            0.309     0.482          0.237         0.320
+               5            0.227     0.308          0.098         0.204
+shot_noise     1            0.648     0.681          0.536         0.582
+               2            0.549     0.632          0.470         0.519
+               3            0.429     0.570          0.373         0.424
+               4            0.301     0.444          0.206         0.285
+               5            0.267     0.336          0.116         0.213
+impulse_noise  1            0.571     0.663          0.509         0.532
+               2            0.498     0.614          0.451         0.476
+               3            0.426     0.569          0.378         0.422
+               4            0.298     0.446          0.195         0.312
+               5            0.237     0.293          0.079         0.221
+
+CHECKS
+  ok    archive MD5 and size equal Zenodo: e80562d7f6c3f8834afb1ecf27252745 vs e80562d7f6c3f8834afb1ecf27252745; 22565673785 vs 22565673785 bytes
+  ok    all corruption-severity sets complete: 15 of 15
+  ok    each set holds every validation image once: duplicates 0, images not in the validation set 0
+  ok    class folders equal validation labels: 0 mismatches
+  ok    every tar header valid: 0 bytes skipped in 0 places (first bytes there: [])
+  ok    no decoding failures: 0 images
+  ok    all images 224 x 224: 0 images resized
+  CHECK ResNet-50 gaussian_noise vs Rusak et al. 2020 (within 1.0): 31.30 vs 29
+  CHECK ResNet-50 shot_noise vs Rusak et al. 2020 (within 1.0): 28.91 vs 27
+  CHECK ResNet-50 impulse_noise vs Rusak et al. 2020 (within 1.0): 25.97 vs 24
+  ok    accuracy falls with every severity step: 0 increases
+===== END IMAGENET-C NOISE RESULTS =====

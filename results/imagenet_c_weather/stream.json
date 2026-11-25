@@ -1,0 +1,51 @@
+{
+ "source": "https://zenodo.org/records/2235448/files/weather.tar?download=1",
+ "members": 1000000,
+ "parsed": 1000000,
+ "images": 1000000,
+ "other_members": 0,
+ "unknown_images": 0,
+ "skipped_done": 0,
+ "duplicates": 0,
+ "label_mismatches": 0,
+ "bytes": 12797438995,
+ "seconds": 7422.0,
+ "reconnects": 0,
+ "md5": "33ffea4db4d93fe4a428c40a6ce0c25d",
+ "examples_other": [],
+ "examples_unknown": [],
+ "headers": 1020024,
+ "bad_blocks": 0,
+ "skipped_bytes": 0,
+ "examples_bad": [],
+ "format": "gzip",
+ "probes": [
+  {
+   "source": "https://zenodo.org/records/2235448/files/weather.tar?download=1",
+   "status": 206,
+   "final_url": "https://zenodo.org/records/2235448/files/weather.tar?download=1",
+   "content_type": "application/octet-stream",
+   "content_length": "65536",
+   "content_range": "bytes 0-65535/12797438995",
+   "content_encoding": null,
+   "content_disposition": "attachment; filename=weather.tar",
+   "total_bytes": 12797438995,
+   "format": "gzip",
+   "first_bytes_hex": "1f8b08000a8de65a0003ecfd05706441d02688b59899999999356266666666668d989946ccac16c38899993562d688993dff7fb71b7b3edb7177e15d87edfd3a",
+   "first_bytes_text": "\\x1f\\x8b\\x08\\x00\\n\\x8d\\xe6Z\\x00\\x03\\xec\\xfd\\x05pdA\\xd0&\\x88\\xb5\\x98\\x99\\x99\\x99\\x995bfffff\\x8d\\x98\\x99F\\xcc\\xac\\x16\\xc3\\x88\\x99\\x995b\\xd6\\x88\\x99=\\xff\\x7f\\xb7\\x1b{>\\xdbqw\\xe1]\\x87\\xed\\xfd:\\xaa_\\xc7\\xcbW\\xd9U\\x95\\x95]Y\\x11\\xd9_Y\\xb88\\xba\\xba1\\x01\\xfe\\xbb\\x82\\xf9\\x1f\\xb8\\xb88\\xfe\\xe3\\xca\\xca\\xca\\xfe\\x9fW6.V\\xd6\\xff\\xbc\\xff\\xbf\\x02\\xc0\\xc2\\xc6\\xca\\xc9\\xc9\\xc1\\xc2\\xc6\\xc2\\xf5\\xef>\\x0b\\xf3\\xbfO\\x00b\\x8",
+   "ok": true
+  }
+ ],
+ "failed_decodes": 0,
+ "end_marker": true,
+ "total_bytes": 12797438995,
+ "response": {
+  "status": 200,
+  "final_url": "https://zenodo.org/records/2235448/files/weather.tar?download=1",
+  "content_type": "application/octet-stream",
+  "content_length": "12797438995",
+  "content_range": null,
+  "content_encoding": null,
+  "content_disposition": "attachment; filename=weather.tar"
+ }
+}
