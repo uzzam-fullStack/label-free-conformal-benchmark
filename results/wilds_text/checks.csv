@@ -1,0 +1,33 @@
+check,result,detail
+tokenizer and model config equal the pinned Hugging Face revision (git blob SHA-1 and size),ok,"distilbert/distilbert-base-uncased@12040accade4: config.json 150367d87441, tokenizer.json 949a6f013d67, tokenizer_config.json e5c73d8a50df, vocab.txt fb140275c155"
+civilcomments: archive SHA-256 and size equal the published values,ok,cfc65ff0cfc9e91f9afd2856d2212076ebb94deebfb6c5a1b2a32ccd97149b5f; 90910086 bytes
+civilcomments: every needed file found once,ok,{'all_data_with_identities.csv': 1}
+civilcomments: every tar header valid,ok,0 bytes skipped
+"civilcomments: every toxicity score in [0, 1]",ok,448000 comments
+civilcomments: every text is a string,CHECK,2 missing or not text
+amazon: archive SHA-256 and size equal the published values,ok,5572290bc1182b63f6ece638ea50b222dd820bbb9d51e16f5491ffb43a627e08; 1988270939 bytes
+amazon: every needed file found once,ok,"{'reviews.csv': 1, 'splits/user.csv': 1}"
+amazon: every tar header valid,ok,0 bytes skipped
+amazon: split file has one row per review,ok,"10116947 reviews, 10116947 split rows"
+amazon: every rating is 1-5 stars,ok,539502 labeled reviews
+amazon: every text is a string,ok,0 missing or not text
+amazon: val reviewers and reviews per reviewer equal the official run (erm),ok,"1334 reviewers, 100050 reviews; official 1334 reviewers, 100050 reviews"
+amazon: val reviewers and reviews per reviewer equal the official run (deepcoral),ok,"1334 reviewers, 100050 reviews; official 1334 reviewers, 100050 reviews"
+amazon: val reviewers and reviews per reviewer equal the official run (irm),ok,"1334 reviewers, 100050 reviews; official 1334 reviewers, 100050 reviews"
+amazon: val reviewers and reviews per reviewer equal the official run (groupdro),ok,"1334 reviewers, 100050 reviews; official 1334 reviewers, 100050 reviews"
+amazon: id_val reviewers and reviews per reviewer equal the official run (erm),ok,"626 reviewers, 46950 reviews; official 626 reviewers, 46950 reviews"
+amazon: id_val reviewers and reviews per reviewer equal the official run (deepcoral),ok,"626 reviewers, 46950 reviews; official 626 reviewers, 46950 reviews"
+amazon: id_val reviewers and reviews per reviewer equal the official run (irm),ok,"626 reviewers, 46950 reviews; official 626 reviewers, 46950 reviews"
+amazon: id_val reviewers and reviews per reviewer equal the official run (groupdro),ok,"626 reviewers, 46950 reviews; official 626 reviewers, 46950 reviews"
+amazon: test reviewers and reviews per reviewer equal the official run (erm),ok,"1334 reviewers, 100050 reviews; official 1334 reviewers, 100050 reviews"
+amazon: test reviewers and reviews per reviewer equal the official run (deepcoral),ok,"1334 reviewers, 100050 reviews; official 1334 reviewers, 100050 reviews"
+amazon: test reviewers and reviews per reviewer equal the official run (irm),ok,"1334 reviewers, 100050 reviews; official 1334 reviewers, 100050 reviews"
+amazon: test reviewers and reviews per reviewer equal the official run (groupdro),ok,"1334 reviewers, 100050 reviews; official 1334 reviewers, 100050 reviews"
+amazon: id_test reviewers and reviews per reviewer equal the official run (erm),ok,"626 reviewers, 46950 reviews; official 626 reviewers, 46950 reviews"
+amazon: id_test reviewers and reviews per reviewer equal the official run (deepcoral),ok,"626 reviewers, 46950 reviews; official 626 reviewers, 46950 reviews"
+amazon: id_test reviewers and reviews per reviewer equal the official run (irm),ok,"626 reviewers, 46950 reviews; official 626 reviewers, 46950 reviews"
+amazon: id_test reviewers and reviews per reviewer equal the official run (groupdro),ok,"626 reviewers, 46950 reviews; official 626 reviewers, 46950 reviews"
+every checkpoint loads exactly (no missing or unexpected weights),ok,"8 checkpoints; layouts ['classifier', 'featurizer']; attention ['eager']"
+"reproduction of the official metrics (average accuracy within 0.5 points, 10th-percentile and worst-group accuracy within 1.5)",ok,32 of 32 within tolerance; largest |diff| 0.006 points
+Amazon: predictions equal the official ones review by review (at least 99%),ok,"lowest agreement 0.9999, mean 0.9999"
+run problem,CHECK,civilcomments: 2 texts missing

@@ -1,0 +1,55 @@
+{
+ "source": "https://huggingface.co/datasets/pangwei/wilds-amazon/resolve/1a633d80a44b1fb11d8a3e319064b86e814eb010/amazon_v2.1.tar.gz",
+ "format": "gzip",
+ "probes": [
+  {
+   "source": "https://huggingface.co/datasets/pangwei/wilds-amazon/resolve/1a633d80a44b1fb11d8a3e319064b86e814eb010/amazon_v2.1.tar.gz",
+   "status": 206,
+   "final_url": "https://us.gcp.cdn.hf.co/xet-bridge-us/6af04557b5a4044550ce5316/25a083eebd2d8ebd1e833f487a20e1a31bc52366264511ae042069c562311c35",
+   "content_type": "application/gzip",
+   "content_length": "65536",
+   "content_range": "bytes 0-65535/1988270939",
+   "content_encoding": null,
+   "content_disposition": "inline; filename*=UTF-8''amazon_v2.1.tar.gz; filename=\"amazon_v2.1.tar.gz\";",
+   "total_bytes": 1988270939,
+   "format": "gzip",
+   "first_bytes_hex": "1f8b080011eba7660003ec5b6b77da48d2cee7fc8ab63fecec9c431884b8ee7c780fd8d8c8376c63c776beec694403fd5a17561713e6d76f5d5a4260f064cf6e",
+   "first_bytes_text": "\\x1f\\x8b\\x08\\x00\\x11\\xeb\\xa7f\\x00\\x03\\xec[kw\\xdaH\\xd2\\xce\\xe7\\xfc\\x8a\\xb6?\\xec\\xec\\x9cC\\x18\\x84\\xb8\\xee|x\\x0f\\xd8\\xd8\\xc87lc\\xc7v\\xbe\\xeciD\\x03\\xfdZ\\x17V\\x17\\x13\\xe6\\xd7o]ZB`\\xf0d\\xcfn\\x92\\x99\\t>\\x998\\x08I]]\\x97\\xa7\\x9e\\xaa\\xae)\\xff\\xf2\\xee\\xab\\xffT\\xe0\\xa7Y\\xaf\\xf3\\xef\\x06\\xff\\xae4\\xaa\\xfc\\x9b\\x7f\\xdeY\\xb5\\x8a\\xdd\\xb4\\x1a\\xb5\\xaam\\xc3u\\xf8W\\xf5\\x9d\\xa8\\x7f}\\xd1\\xde\\xbdK\\xe3DFB\\xfc\\xee}p\\xdbd\\xf2\\",
+   "ok": true
+  }
+ ],
+ "members": 32,
+ "headers": 34,
+ "bad_blocks": 0,
+ "skipped_bytes": 0,
+ "examples_bad": [],
+ "seen": {
+  "reviews.csv": 1,
+  "splits/user.csv": 1
+ },
+ "release_note": "Release notes for Amazon-WILDS\n\n## v2.1\nApr 15, 2021: Added unlabeled sets.\n\n## v2.0\nMar 1, 2021: Reduced the training set.\n\n## v1.0\nDec 9, 2020: First release.\n",
+ "end_marker": true,
+ "bytes": 1988270939,
+ "total_bytes": 1988270939,
+ "seconds": 46.3,
+ "reconnects": 0,
+ "sha256": "5572290bc1182b63f6ece638ea50b222dd820bbb9d51e16f5491ffb43a627e08",
+ "response": {
+  "status": 200,
+  "final_url": "https://us.gcp.cdn.hf.co/xet-bridge-us/6af04557b5a4044550ce5316/25a083eebd2d8ebd1e833f487a20e1a31bc52366264511ae042069c562311c35",
+  "content_type": "application/gzip",
+  "content_length": "1988270939",
+  "content_range": null,
+  "content_encoding": null,
+  "content_disposition": "inline; filename*=UTF-8''amazon_v2.1.tar.gz; filename=\"amazon_v2.1.tar.gz\";"
+ },
+ "hash_ok": true,
+ "files_ok": true,
+ "split_counts": {
+  "train": 245502,
+  "val": 100050,
+  "id_val": 46950,
+  "test": 100050,
+  "id_test": 46950
+ }
+}

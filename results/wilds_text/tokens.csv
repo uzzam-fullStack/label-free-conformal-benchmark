@@ -1,0 +1,2 @@
+dataset,texts,max_len,mean,median,p95,truncated_share,seconds
+amazon,539502,512,153.66633487920342,113.0,415.0,0.0,223.2

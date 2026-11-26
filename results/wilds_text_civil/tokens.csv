@@ -1,0 +1,2 @@
+dataset,texts,max_len,mean,median,p95,truncated_share,seconds
+civilcomments,448000,300,80.366234375,60.0,213.0,0.0001607142857142857,100.0

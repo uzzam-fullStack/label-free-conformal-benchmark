@@ -1,0 +1,103 @@
+G6 STATUS: NOT COMPLETE: command failed with exit code 1: python build_wilds_text.py --out-dir . --report-dir results/wilds_text | notebook runtime 117 min
+===== WILDS TEXT RESULTS =====
+G6 | runtime 114 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | transformers 5.20.2 | tokenizers 0.23.3
+civilcomments: 0.09 GB in 0 min, format gzip, reconnects 0, SHA-256 matches; split sizes None
+amazon: 1.99 GB in 1 min, format gzip, reconnects 0, SHA-256 matches; split sizes {'train': 245502, 'val': 100050, 'id_val': 46950, 'test': 100050, 'id_test': 46950}
+
+TOKENS PER TEXT (after truncation)
+dataset  texts  max_len    mean  median   p95  truncated_share  seconds
+ amazon 539502      512 153.666   113.0 415.0              0.0    223.2
+
+CHECKPOINTS (official WILDS runs, seed 0)
+      dataset     model                             bundle  epoch     layout  n_classes                                                           sha256
+civilcomments       erm 0x17807ae09e364ec3b2680d71ca3d9623      4 classifier          2 7764d3c6eba1eb19b3360e75e86df54734603889c1116124658e88530ae94bef
+civilcomments deepcoral 0x272bffce865c42c5aad565c84fbaefdc      2 featurizer          2 dd48fd81f3763c48772d58dcf6e2fa52b21765394265a009557e1cd90bf21ccb
+civilcomments       irm 0x107e65f8c89642bcabe7628221dfa108      2 classifier          2 78260f6e3b11e23882c1e4a40885d42dc300337f8c0ff2bb9a122bd7657d34ef
+civilcomments  groupdro 0x3aeeb77983a444878cb75d7f642d6159      2 classifier          2 baa9298272108d342ea3008784466040291dcfabbdbc901b434d0f402598f68f
+       amazon       erm 0xe9fe4a12856f461193018504f8f65977      2 classifier          5 374ac133f8d27a4e9173aac97e3df2d9d622905e213f5b452d00a114295596c6
+       amazon deepcoral 0x83232062e07046a999350bfa3d1ad90f      1 featurizer          5 bbcf4ccb52c4c93cd275ce74fc774de5275adcd9686dda49bfffbc926bd0e81c
+       amazon       irm 0x9dd41bedfca6410880f84d857303203d      1 classifier          5 661e4036c769e8cfe76d06f7f769dc02f4ba46e4ce1ed88628b5874256ff19ba
+       amazon  groupdro 0x55e1f00c8c084c07884459331cbc1f3d      1 classifier          5 d54b1be1084e022669918bc715c828e303ac0aeefe5f35854a238a2093421b91
+
+AVERAGE ACCURACY (%)
+model              erm  deepcoral    irm  groupdro
+dataset split                                     
+amazon  train    83.71      80.92  80.02     79.41
+        val      72.74      72.06  71.68     71.08
+        id_val   75.70      74.61  74.20     74.17
+        test     71.98      71.28  70.74     70.29
+        id_test  74.70      73.61  73.12     72.83
+
+Amazon 10TH-PERCENTILE REVIEWER ACCURACY (%)
+model      erm  deepcoral    irm  groupdro
+split                                     
+train    71.18      68.44  67.79     69.89
+val      56.00      54.67  54.67     54.67
+id_val   58.67      56.00  56.00     57.33
+test     53.33      52.00  53.33     53.33
+id_test  57.33      54.67  54.67     56.00
+
+MEAN TOP-1 CONFIDENCE
+model              erm  deepcoral    irm  groupdro
+dataset split                                     
+amazon  train    0.857      0.873  0.896     0.785
+        val      0.842      0.863  0.886     0.774
+        id_val   0.848      0.869  0.890     0.781
+        test     0.838      0.859  0.883     0.771
+        id_test  0.846      0.865  0.887     0.780
+
+REPRODUCTION: ours minus official, points (checkpoint epoch row of the official eval csv)
+model                                 erm  deepcoral    irm  groupdro
+key                                                                  
+amazon val acc_avg                 -0.001      0.001  0.003     0.000
+amazon val 10th_percentile_acc     -0.000     -0.000 -0.000    -0.000
+amazon id_val acc_avg              -0.002      0.000  0.000     0.006
+amazon id_val 10th_percentile_acc   0.000     -0.000 -0.000     0.000
+amazon test acc_avg                 0.000     -0.002  0.001     0.003
+amazon test 10th_percentile_acc    -0.000      0.000 -0.000    -0.000
+amazon id_test acc_avg              0.002     -0.004 -0.002    -0.002
+amazon id_test 10th_percentile_acc  0.000     -0.000 -0.000    -0.000
+
+Amazon AGREEMENT WITH THE OFFICIAL PREDICTIONS (share of reviews with the same rating)
+model       erm  deepcoral  irm  groupdro
+split                                    
+val      1.0000     1.0000  1.0    0.9999
+id_val   0.9999     0.9999  1.0    0.9999
+test     0.9999     0.9999  1.0    0.9999
+id_test  0.9999     0.9999  1.0    0.9999
+
+CHECKS
+  ok    tokenizer and model config equal the pinned Hugging Face revision (git blob SHA-1 and size): distilbert/distilbert-base-uncased@12040accade4: config.json 150367d87441, tokenizer.json 949a6f013d67, tokenizer_config.json e5c73d8a50df, vocab.txt fb140275c155
+  ok    civilcomments: archive SHA-256 and size equal the published values: cfc65ff0cfc9e91f9afd2856d2212076ebb94deebfb6c5a1b2a32ccd97149b5f; 90910086 bytes
+  ok    civilcomments: every needed file found once: {'all_data_with_identities.csv': 1}
+  ok    civilcomments: every tar header valid: 0 bytes skipped
+  ok    civilcomments: every toxicity score in [0, 1]: 448000 comments
+  CHECK civilcomments: every text is a string: 2 missing or not text
+  ok    amazon: archive SHA-256 and size equal the published values: 5572290bc1182b63f6ece638ea50b222dd820bbb9d51e16f5491ffb43a627e08; 1988270939 bytes
+  ok    amazon: every needed file found once: {'reviews.csv': 1, 'splits/user.csv': 1}
+  ok    amazon: every tar header valid: 0 bytes skipped
+  ok    amazon: split file has one row per review: 10116947 reviews, 10116947 split rows
+  ok    amazon: every rating is 1-5 stars: 539502 labeled reviews
+  ok    amazon: every text is a string: 0 missing or not text
+  ok    amazon: val reviewers and reviews per reviewer equal the official run (erm): 1334 reviewers, 100050 reviews; official 1334 reviewers, 100050 reviews
+  ok    amazon: val reviewers and reviews per reviewer equal the official run (deepcoral): 1334 reviewers, 100050 reviews; official 1334 reviewers, 100050 reviews
+  ok    amazon: val reviewers and reviews per reviewer equal the official run (irm): 1334 reviewers, 100050 reviews; official 1334 reviewers, 100050 reviews
+  ok    amazon: val reviewers and reviews per reviewer equal the official run (groupdro): 1334 reviewers, 100050 reviews; official 1334 reviewers, 100050 reviews
+  ok    amazon: id_val reviewers and reviews per reviewer equal the official run (erm): 626 reviewers, 46950 reviews; official 626 reviewers, 46950 reviews
+  ok    amazon: id_val reviewers and reviews per reviewer equal the official run (deepcoral): 626 reviewers, 46950 reviews; official 626 reviewers, 46950 reviews
+  ok    amazon: id_val reviewers and reviews per reviewer equal the official run (irm): 626 reviewers, 46950 reviews; official 626 reviewers, 46950 reviews
+  ok    amazon: id_val reviewers and reviews per reviewer equal the official run (groupdro): 626 reviewers, 46950 reviews; official 626 reviewers, 46950 reviews
+  ok    amazon: test reviewers and reviews per reviewer equal the official run (erm): 1334 reviewers, 100050 reviews; official 1334 reviewers, 100050 reviews
+  ok    amazon: test reviewers and reviews per reviewer equal the official run (deepcoral): 1334 reviewers, 100050 reviews; official 1334 reviewers, 100050 reviews
+  ok    amazon: test reviewers and reviews per reviewer equal the official run (irm): 1334 reviewers, 100050 reviews; official 1334 reviewers, 100050 reviews
+  ok    amazon: test reviewers and reviews per reviewer equal the official run (groupdro): 1334 reviewers, 100050 reviews; official 1334 reviewers, 100050 reviews
+  ok    amazon: id_test reviewers and reviews per reviewer equal the official run (erm): 626 reviewers, 46950 reviews; official 626 reviewers, 46950 reviews
+  ok    amazon: id_test reviewers and reviews per reviewer equal the official run (deepcoral): 626 reviewers, 46950 reviews; official 626 reviewers, 46950 reviews
+  ok    amazon: id_test reviewers and reviews per reviewer equal the official run (irm): 626 reviewers, 46950 reviews; official 626 reviewers, 46950 reviews
+  ok    amazon: id_test reviewers and reviews per reviewer equal the official run (groupdro): 626 reviewers, 46950 reviews; official 626 reviewers, 46950 reviews
+  ok    every checkpoint loads exactly (no missing or unexpected weights): 8 checkpoints; layouts ['classifier', 'featurizer']; attention ['eager']
+  ok    reproduction of the official metrics (average accuracy within 0.5 points, 10th-percentile and worst-group accuracy within 1.5): 32 of 32 within tolerance; largest |diff| 0.006 points
+  ok    Amazon: predictions equal the official ones review by review (at least 99%): lowest agreement 0.9999, mean 0.9999
+  CHECK run problem: civilcomments: 2 texts missing
+===== END WILDS TEXT RESULTS =====
+

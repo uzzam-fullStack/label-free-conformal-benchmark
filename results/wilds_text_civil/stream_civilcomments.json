@@ -1,0 +1,52 @@
+{
+ "source": "https://huggingface.co/datasets/pangwei/wilds-civilcomments/resolve/9f6125cf264d61ea1ea19937f430900077b6bdfb/civilcomments_v1.0.tar.gz",
+ "format": "gzip",
+ "probes": [
+  {
+   "source": "https://huggingface.co/datasets/pangwei/wilds-civilcomments/resolve/9f6125cf264d61ea1ea19937f430900077b6bdfb/civilcomments_v1.0.tar.gz",
+   "status": 206,
+   "final_url": "https://us.gcp.cdn.hf.co/xet-bridge-us/6af044b856c773a80a0a5df3/209389153dabb3d08a2bd099ba664a1619fe2ad6a775be5fabdab3103dbfa9ac",
+   "content_type": "application/gzip",
+   "content_length": "65536",
+   "content_range": "bytes 0-65535/90910086",
+   "content_encoding": null,
+   "content_disposition": "inline; filename*=UTF-8''civilcomments_v1.0.tar.gz; filename=\"civilcomments_v1.0.tar.gz\";",
+   "total_bytes": 90910086,
+   "format": "gzip",
+   "first_bytes_hex": "1f8b080037f7ad660003e45a6b73db3896cd67fd0ab4aa66ddbd0b6908bee9aa2997e3cdc33d89d313bbb7b73fb9201212d9e6434b905634bf7ecf0528eb6139",
+   "first_bytes_text": "\\x1f\\x8b\\x08\\x007\\xf7\\xadf\\x00\\x03\\xe4Zks\\xdb8\\x96\\xcdg\\xfd\\n\\xb4\\xaaf\\xdd\\xbd\\x0bi\\x08\\xbe\\xe9\\xaa)\\x97\\xe3\\xcd\\xc3=\\x89\\xd3\\x13\\xbb\\xb7\\xb7?\\xb9 \\x12\\x12\\xd9\\xe6CK\\x90V4\\xbf~\\xcf\\x05(\\xeba9\\xeeLwR[\\xb5\\x96mI \\x08\\x80\\xf7y\\xce\\x05\\xa6\\x7f}\\xf1\\xd5\\x7f\\x1c\\xc7q\\xa3(\\xc0\\xbb\\x08]\\xf3\\xeeG\\x8e\\xefS\\xfb\\xe6\\xe7\\x85\\xf0\\xa2\\xd0wC/\\x0c\\xa8=\\x14\\xe8\\xc6\\x82\\xaf\\xbf\\xb4\\x17/z\\xdd\\xc9\\x96\\xb1o1\\xd5\\xff\\xc",
+   "ok": true
+  }
+ ],
+ "members": 2,
+ "headers": 3,
+ "bad_blocks": 0,
+ "skipped_bytes": 0,
+ "examples_bad": [],
+ "seen": {
+  "all_data_with_identities.csv": 1
+ },
+ "release_note": "# Release notes for CivilComments\n\n## v1.0\nDec 9, 2020: First release.\n",
+ "end_marker": true,
+ "bytes": 90910086,
+ "total_bytes": 90910086,
+ "seconds": 2.7,
+ "reconnects": 0,
+ "sha256": "cfc65ff0cfc9e91f9afd2856d2212076ebb94deebfb6c5a1b2a32ccd97149b5f",
+ "response": {
+  "status": 200,
+  "final_url": "https://us.gcp.cdn.hf.co/xet-bridge-us/6af044b856c773a80a0a5df3/209389153dabb3d08a2bd099ba664a1619fe2ad6a775be5fabdab3103dbfa9ac",
+  "content_type": "application/gzip",
+  "content_length": "90910086",
+  "content_range": null,
+  "content_encoding": null,
+  "content_disposition": "inline; filename*=UTF-8''civilcomments_v1.0.tar.gz; filename=\"civilcomments_v1.0.tar.gz\";"
+ },
+ "hash_ok": true,
+ "files_ok": true,
+ "split_counts": {
+  "train": 269038,
+  "val": 45180,
+  "test": 133782
+ }
+}

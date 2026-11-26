@@ -1,0 +1,76 @@
+===== WILDS TEXT RESULTS =====
+G6 | runtime 38 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | transformers 5.20.2 | tokenizers 0.23.3
+civilcomments: 0.09 GB in 0 min, format gzip, reconnects 0, SHA-256 matches; split sizes {'train': 269038, 'val': 45180, 'test': 133782}
+
+TOKENS PER TEXT (after truncation)
+      dataset  texts  max_len   mean  median   p95  truncated_share  seconds
+civilcomments 448000      300 80.366    60.0 213.0              0.0    100.0
+
+CHECKPOINTS (official WILDS runs, seed 0)
+      dataset     model                             bundle  epoch     layout  n_classes                                                           sha256
+civilcomments       erm 0x17807ae09e364ec3b2680d71ca3d9623      4 classifier          2 7764d3c6eba1eb19b3360e75e86df54734603889c1116124658e88530ae94bef
+civilcomments deepcoral 0x272bffce865c42c5aad565c84fbaefdc      2 featurizer          2 dd48fd81f3763c48772d58dcf6e2fa52b21765394265a009557e1cd90bf21ccb
+civilcomments       irm 0x107e65f8c89642bcabe7628221dfa108      2 classifier          2 78260f6e3b11e23882c1e4a40885d42dc300337f8c0ff2bb9a122bd7657d34ef
+civilcomments  groupdro 0x3aeeb77983a444878cb75d7f642d6159      2 classifier          2 baa9298272108d342ea3008784466040291dcfabbdbc901b434d0f402598f68f
+
+AVERAGE ACCURACY (%)
+model                  erm  deepcoral    irm  groupdro
+dataset       split                                   
+civilcomments train  98.30      92.23  92.93     94.85
+              val    92.11      87.99  88.53     90.40
+              test   92.16      87.82  88.12     90.27
+
+CivilComments WORST-GROUP ACCURACY (%)
+model    erm  deepcoral    irm  groupdro
+split                                   
+train  87.45      78.02  79.06     80.83
+val    48.96      65.29  68.29     65.62
+test   55.38      64.28  68.18     67.01
+
+MEAN TOP-1 CONFIDENCE
+model                  erm  deepcoral    irm  groupdro
+dataset       split                                   
+civilcomments train  0.994      0.976  0.988     0.989
+              val    0.989      0.973  0.984     0.985
+              test   0.989      0.972  0.983     0.985
+
+REPRODUCTION: ours minus official, points (checkpoint epoch row of the official eval csv)
+model                       erm  deepcoral  irm  groupdro
+key                                                      
+civilcomments val acc_avg  -0.0       -0.0  0.0      -0.0
+civilcomments val acc_wg   -0.0       -0.0 -0.0       0.0
+civilcomments test acc_avg  0.0        0.0  0.0      -0.0
+civilcomments test acc_wg  -0.0        0.0  0.0      -0.0
+
+CivilComments 16 GROUPS: largest gap to the official group accuracies
+                 max_abs_diff  max_flips
+split model                             
+val   erm                 0.0        0.0
+      deepcoral           0.0        0.0
+      irm                 0.0        0.0
+      groupdro            0.0        0.0
+test  erm                 0.0        0.0
+      deepcoral           0.0        0.0
+      irm                 0.0        0.0
+      groupdro            0.0        0.0
+
+CHECKS
+  ok    tokenizer and model config equal the pinned Hugging Face revision (git blob SHA-1 and size): distilbert/distilbert-base-uncased@12040accade4: config.json 150367d87441, tokenizer.json 949a6f013d67, tokenizer_config.json e5c73d8a50df, vocab.txt fb140275c155
+  ok    civilcomments: archive SHA-256 and size equal the published values: cfc65ff0cfc9e91f9afd2856d2212076ebb94deebfb6c5a1b2a32ccd97149b5f; 90910086 bytes
+  ok    civilcomments: every needed file found once: {'all_data_with_identities.csv': 1}
+  ok    civilcomments: every tar header valid: 0 bytes skipped
+  ok    civilcomments: every toxicity score in [0, 1]: 448000 comments
+  ok    civilcomments: comments that are a missing-value word read as in pandas 1.x (official runs): whole-text missing-value words {'None': 2}; kept as text: 2 (rows [235182, 245642])
+  ok    civilcomments: split sizes equal the published WILDS sizes: {'train': 269038, 'val': 45180, 'test': 133782}; published {'train': 269038, 'val': 45180, 'test': 133782}; 448000 labeled rows
+  ok    civilcomments: every text is a string: 0 missing or not text
+  ok    civilcomments: val size and the 16 group sizes equal the official run (erm): 45180 comments; groups differing: none
+  ok    civilcomments: val size and the 16 group sizes equal the official run (deepcoral): 45180 comments; groups differing: none
+  ok    civilcomments: val size and the 16 group sizes equal the official run (irm): 45180 comments; groups differing: none
+  ok    civilcomments: val size and the 16 group sizes equal the official run (groupdro): 45180 comments; groups differing: none
+  ok    civilcomments: test size and the 16 group sizes equal the official run (erm): 133782 comments; groups differing: none
+  ok    civilcomments: test size and the 16 group sizes equal the official run (deepcoral): 133782 comments; groups differing: none
+  ok    civilcomments: test size and the 16 group sizes equal the official run (irm): 133782 comments; groups differing: none
+  ok    civilcomments: test size and the 16 group sizes equal the official run (groupdro): 133782 comments; groups differing: none
+  ok    every checkpoint loads exactly (no missing or unexpected weights): 4 checkpoints; layouts ['classifier', 'featurizer']; attention ['eager']
+  ok    reproduction of the official metrics (average accuracy within 0.5 points, 10th-percentile and worst-group accuracy within 1.5): 16 of 16 within tolerance; largest |diff| 0.000 points
+===== END WILDS TEXT RESULTS =====

@@ -1,0 +1,11 @@
+{
+ "rows_raw": 448000,
+ "na_words": {
+  "None": 2
+ },
+ "kept_as_text": [
+  235182,
+  245642
+ ],
+ "missing": []
+}
