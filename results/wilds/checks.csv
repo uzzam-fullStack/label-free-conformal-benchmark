@@ -1,0 +1,14 @@
+check,result,detail
+rxrx1: archive SHA-256 and size equal the published values,ok,56917c89524634dacc0b483c6318a4b9ef6818a184cfd1c92fe8d4d0311e5eaa; 7407885783 bytes
+rxrx1: every metadata image read once,ok,"missing 0, duplicates 0, extra images 0"
+rxrx1: no decoding failures,ok,0 images
+rxrx1: every image stored as RGB,ok,0 images converted
+rxrx1: every image 256 x 256,ok,0 images of another size
+rxrx1: every tar header valid,ok,0 bytes skipped
+iwildcam: archive SHA-256 and size equal the published values,ok,05c872f46eee44315f79bc90f4098c69ae3799a2b95116db02292ea1b4e370d2; 11957415473 bytes
+iwildcam: every metadata image read once,ok,"missing 0, duplicates 0, extra images 14611"
+iwildcam: no decoding failures,ok,0 images
+iwildcam: every image stored as RGB,ok,0 images converted
+iwildcam: every tar header valid,ok,0 bytes skipped
+"reproduction of the official metrics (accuracy within 0.5, macro F1 and recall within 1.0 points)",ok,60 of 60 within tolerance; largest |diff| 0.565 points
+RxRx1: predictions equal the official ones image by image (at least 99%),ok,"lowest agreement 0.9942, mean 0.9963"

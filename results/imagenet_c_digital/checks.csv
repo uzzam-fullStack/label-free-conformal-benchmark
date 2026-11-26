@@ -1,0 +1,13 @@
+check,result,detail
+archive MD5 and size equal Zenodo,ok,89157860d7b10d5797849337ca2e5c03 vs 89157860d7b10d5797849337ca2e5c03; 7757510705 vs 7757510705 bytes
+all corruption-severity sets complete,ok,20 of 20
+each set holds every validation image once,ok,"duplicates 0, images not in the validation set 0"
+class folders equal validation labels,ok,0 mismatches
+every tar header valid,ok,0 bytes skipped in 0 places (first bytes there: [])
+no decoding failures,ok,0 images
+all images 224 x 224,ok,0 images resized
+ResNet-50 contrast vs Rusak et al. 2020 (within 1.0),ok,38.75 vs 39
+ResNet-50 elastic_transform vs Rusak et al. 2020 (within 1.0),ok,44.77 vs 45
+ResNet-50 pixelate vs Rusak et al. 2020 (within 1.0),ok,44.76 vs 45
+ResNet-50 jpeg_compression vs Rusak et al. 2020 (within 1.0),ok,53.67 vs 53
+accuracy falls with every severity step,CHECK,4 increases

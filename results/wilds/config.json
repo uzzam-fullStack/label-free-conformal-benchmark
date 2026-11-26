@@ -1,0 +1,136 @@
+{
+ "args": {
+  "datasets": [
+   "rxrx1",
+   "iwildcam"
+  ],
+  "models": [
+   "erm",
+   "deepcoral",
+   "irm",
+   "groupdro"
+  ],
+  "out_dir": ".",
+  "report_dir": "results/wilds",
+  "scratch": "/tmp/cpshift_wilds",
+  "batch_size": 128,
+  "workers": 3,
+  "time_budget_h": 7.5,
+  "codalab": "https://worksheets.codalab.org/rest/bundles/{}/contents/blob/{}",
+  "source_json": null,
+  "spec_json": null,
+  "arch": "resnet50",
+  "source": {}
+ },
+ "datasets": {
+  "rxrx1": {
+   "url": "https://huggingface.co/datasets/pangwei/wilds-rxrx1/resolve/017ef63deb7ef69acef18df0ad3eff4d82e7c173/rxrx1_v1.0.tar.gz",
+   "sha256": "56917c89524634dacc0b483c6318a4b9ef6818a184cfd1c92fe8d4d0311e5eaa",
+   "bytes": 7407885783,
+   "image_root": "images/",
+   "size": null,
+   "stored_size": 256,
+   "label": "sirna_id",
+   "splits": [
+    "train",
+    "val",
+    "test",
+    "id_test"
+   ],
+   "eval_splits": [
+    "val",
+    "test",
+    "id_test"
+   ],
+   "metrics": [
+    "acc_avg"
+   ],
+   "models": {
+    "erm": [
+     "0x7d33860545b64acca5047396d42c0ea0",
+     "rxrx1_seed:0_epoch:best_model.pth",
+     103694703
+    ],
+    "deepcoral": [
+     "0x62ff9b5f4074426984f55a9296b29b1e",
+     "rxrx1_seed:0_epoch:best_model.pth",
+     103748719
+    ],
+    "irm": [
+     "0xb0213fc41cbe447dbd831421c7b08d06",
+     "rxrx1_seed:0_epoch:best_model.pth",
+     103694703
+    ],
+    "groupdro": [
+     "0x604d77dde3794ae2b6666b006101f91e",
+     "rxrx1_seed:0_epoch:best_model.pth",
+     103694703
+    ]
+   },
+   "pred_file": "rxrx1_split:{split}_seed:0_epoch:best_pred.csv"
+  },
+  "iwildcam": {
+   "url": "https://huggingface.co/datasets/pangwei/wilds-iwildcam/resolve/78b5e7d858adb01cb5661c7b5f8666a4e91be2cb/iwildcam_v2.0.tar.gz",
+   "sha256": "05c872f46eee44315f79bc90f4098c69ae3799a2b95116db02292ea1b4e370d2",
+   "bytes": 11957415473,
+   "image_root": "train/",
+   "size": 448,
+   "label": "y",
+   "splits": [
+    "train",
+    "val",
+    "test",
+    "id_val",
+    "id_test"
+   ],
+   "eval_splits": [
+    "val",
+    "test",
+    "id_val",
+    "id_test"
+   ],
+   "metrics": [
+    "acc_avg",
+    "F1-macro_all",
+    "recall-macro_all"
+   ],
+   "models": {
+    "erm": [
+     "0xc006392d35404899bf248d8f3dc8a8f2",
+     "best_model.pth",
+     95851119
+    ],
+    "deepcoral": [
+     "0xc2c4a715a1854dc8b6a8818588afa267",
+     "best_model.pth",
+     95905135
+    ],
+    "irm": [
+     "0x466af6d839d64982bbe4271098b358c4",
+     "best_model.pth",
+     95851119
+    ],
+    "groupdro": [
+     "0xdbc4fb15438644148285e10ec0abb0a6",
+     "best_model.pth",
+     95851119
+    ]
+   },
+   "pred_file": null
+  }
+ },
+ "versions": {
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "numpy": "2.1.3",
+  "torch": "2.11.0+cu130",
+  "torchvision": "0.26.0+cu130",
+  "open_clip": null,
+  "PIL": "13.0.0",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ],
+  "sklearn": "1.6.1"
+ }
+}

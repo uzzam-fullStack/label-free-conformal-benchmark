@@ -1,0 +1,1158 @@
+$ pip install -q open_clip_torch simplejpeg
+$ python test_cpshift.py
+PASS test_check_probs_and_cache_roundtrip (0.0s)
+    50k x 1000: score matrix 4.5s, 0.08s per split
+PASS test_large_pool_speed (6.2s)
+PASS test_quantile_matches_bruteforce (0.0s)
+PASS test_scores_match_bruteforce (0.0s)
+PASS test_set_membership_and_aps_monotone (0.0s)
+PASS test_synthetic_bayes_classifier (0.4s)
+PASS test_theory_matches_simulation (3.7s)
+PASS test_ties_make_lac_conservative_and_randomization_fixes_it (0.2s)
+all 8 tests passed
+$ python test_imagenet_c.py
+PASS test_clean_pipeline_matches_plain_pil (7.9s)
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /tmp/tmpuu_325r8/input/imagenet-object-localization-challenge | 40 validation images
+[noise] checking the archive source
+  source check: http://127.0.0.1:42985/challenge.html
+    {"status": 206, "final_url": "http://127.0.0.1:42985/challenge.html", "content_type": "text/html", "content_length": "52", "content_range": "bytes 0-51/52", "content_encoding": null, "content_disposition": null, "total_bytes": 52, "format": "html/text", "first_bytes_hex": "3c21444f43545950452068746d6c3e3c68746d6c3e3c626f64793e706c6561736520776169743c2f626f64793e3c2f68746d6c3e", "first_bytes_text": "<!DOCTYPE html><html><body>please wait</body></html>", "ok": false}
+  source check: http://127.0.0.1:42985/no_such_file.tar
+    {"ok": false, "error": "<HTTPError 404: 'Not Found'>"}
+  source check: http://127.0.0.1:42985/noise.bin
+    {"status": 206, "final_url": "http://127.0.0.1:42985/noise.bin", "content_type": "application/octet-stream", "content_length": "65536", "content_range": "bytes 0-65535/27241477", "content_encoding": null, "content_disposition": null, "total_bytes": 27241477, "format": "gzip", "first_bytes_hex": "1f8b08000364036b02ffecb7775053dfdfef8b0a2a45a5775020f426a14911a51390167a42914e1208d241c082d27b8000a12924f48094840ed285004a970482", "first_bytes_text": "\\x1f\\x8b\\x08\\x00\\x03d\\x03k\\x02\\xff\\xec\\xb7wPS\\xdf\\xdf\\xef\\x8b\\n*E\\xa5wP \\xf4&\\xa1I\\x11\\xa5\\x13\\x90\\x16zB\\x91N\\x12\\x08\\xd2A\\xc0\\x82\\xd2{\\x80\\x00\\xa1)$\\xf4\\x80\\x94\\x84\\x0e\\xd2\\x85\\x00J\\x97\\x04\\x82 \\x01\\x01A\\x01\\x05\\x11\\xf5{\\xfc=\\xf7\\x9e{g\\x9e9\\x7f\\xdc{\\xe6\\x9c\\xe7\\xde\\x99\\xe7y\\xed=\\xb3\\xf6\\xccZ{\\xef\\xf5\\x9e\\xf7~\\xaf\\xb5?\\x8a\\x8at\\xff\\xdb\\xb9\\xf9\\x175\\x15\\x95\\x7fk\\xff\\xf2\\xef\\xdb\\xff\\xc1\\xb5\\xdaMuu\\x", "ok": true}
+[noise] using http://127.0.0.1:42985/noise.bin (format: gzip)
+  loaded tiny_a on cuda:0 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+  loaded tiny_b on cuda:1 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+[noise] streaming http://127.0.0.1:42985/noise.bin (0.0 GB); 15 sets to do
+    64/600 images  14 img/s  ETA 1 min | archive 0.0 of 0.0 GB, 6.1 MB/s
+    128/600 images  29 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 6.1 MB/s
+    192/600 images  43 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 6.1 MB/s
+    256/600 images  58 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 6.1 MB/s
+    320/600 images  72 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 6.1 MB/s
+    384/600 images  86 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 6.1 MB/s
+    448/600 images  100 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 6.1 MB/s
+    512/600 images  114 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 6.0 MB/s
+[imagenet_c_impulse_noise_4] tiny_a 0.00%  tiny_b 0.00%  (1 sets, 0.1 min)
+[imagenet_c_gaussian_noise_5] tiny_a 0.00%  tiny_b 0.00%  (2 sets, 0.1 min)
+    576/600 images  128 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 6.0 MB/s
+[imagenet_c_shot_noise_1] tiny_a 0.00%  tiny_b 0.00%  (3 sets, 0.1 min)
+[imagenet_c_shot_noise_4] tiny_a 0.00%  tiny_b 0.00%  (4 sets, 0.1 min)
+[imagenet_c_gaussian_noise_2] tiny_a 0.00%  tiny_b 0.00%  (5 sets, 0.1 min)
+[imagenet_c_impulse_noise_2] tiny_a 0.00%  tiny_b 0.00%  (6 sets, 0.1 min)
+[imagenet_c_gaussian_noise_3] tiny_a 0.00%  tiny_b 0.00%  (7 sets, 0.1 min)
+[imagenet_c_gaussian_noise_4] tiny_a 0.00%  tiny_b 0.00%  (8 sets, 0.1 min)
+[imagenet_c_impulse_noise_1] tiny_a 0.00%  tiny_b 0.00%  (9 sets, 0.1 min)
+[imagenet_c_shot_noise_5] tiny_a 0.00%  tiny_b 0.00%  (10 sets, 0.1 min)
+[imagenet_c_impulse_noise_3] tiny_a 0.00%  tiny_b 0.00%  (11 sets, 0.1 min)
+[imagenet_c_impulse_noise_5] tiny_a 0.00%  tiny_b 0.00%  (12 sets, 0.1 min)
+[imagenet_c_gaussian_noise_1] tiny_a 0.00%  tiny_b 0.00%  (13 sets, 0.1 min)
+[imagenet_c_shot_noise_2] tiny_a 0.00%  tiny_b 0.00%  (14 sets, 0.1 min)
+[imagenet_c_shot_noise_3] tiny_a 0.00%  tiny_b 0.00%  (15 sets, 0.1 min)
+    600/600 images  131 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 5.9 MB/s
+[noise] archive read: 0.03 GB in 0.1 min (5.9 MB/s), MD5 0c64714bd8ef4d94ae4cd739b1033527
+[noise] MD5 verified; 30 files moved to /tmp/tmpuu_325r8/out/raw_logits
+manifest: 30 prediction files, 0.00 GB -> /tmp/tmpuu_325r8/rep/manifest.csv
+===== IMAGENET-C NOISE RESULTS =====
+ImageNet-C noise | gaussian_noise, shot_noise, impulse_noise x severities 1-5 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+archive: http://127.0.0.1:42985/noise.bin | 0.03 GB in 0 min | reconnects 0 | MD5 0c64714bd8ef4d94ae4cd739b1033527 (matches Zenodo)
+archive format gzip | tar headers 604 | files 602 | images used 600 | other files 2 | unknown images 0
+
+TOP-1 ACCURACY (%)
+model                    tiny_a  tiny_b
+corruption     severity                
+gaussian_noise 1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+shot_noise     1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+impulse_noise  1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+
+Mean over this family's sets (top-1 %): tiny_a 0.00; tiny_b 0.00
+
+MEAN TOP-1 CONFIDENCE (mean largest softmax probability)
+model                    tiny_a  tiny_b
+corruption     severity                
+gaussian_noise 1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+shot_noise     1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+impulse_noise  1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+
+CHECKS
+  ok    archive MD5 and size equal Zenodo: 0c64714bd8ef4d94ae4cd739b1033527 vs 0c64714bd8ef4d94ae4cd739b1033527; 27241477 vs 27241477 bytes
+  ok    all corruption-severity sets complete: 15 of 15
+  ok    each set holds every validation image once: duplicates 0, images not in the validation set 0
+  ok    class folders equal validation labels: 0 mismatches
+  CHECK every tar header valid: 512 bytes skipped in 1 places (first bytes there: ['2f2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'])
+  ok    no decoding failures: 0 images
+  ok    all images 224 x 224: 0 images resized
+  ok    accuracy falls with every severity step: 0 increases
+===== END IMAGENET-C NOISE RESULTS =====
+PASS test_compressed_archive_damaged_header_and_source_fallback (24.8s)
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /tmp/tmpxfi0kt9b/input/imagenet-object-localization-challenge | 40 validation images
+[noise] checking the archive source
+  source check: http://127.0.0.1:37443/noise.tar
+    {"status": 206, "final_url": "http://127.0.0.1:37443/noise.tar", "content_type": "application/octet-stream", "content_length": "65536", "content_range": "bytes 0-65535/27740160", "content_encoding": null, "content_disposition": null, "total_bytes": 27740160, "format": "tar", "first_bytes_hex": "2e2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "first_bytes_text": "./\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00000064", "ok": true}
+[noise] using http://127.0.0.1:37443/noise.tar (format: tar)
+  loaded tiny_a on cuda:0 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+  loaded tiny_b on cuda:1 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+[imagenet_c_clean] clean control: resize 256, centre crop 224, JPEG quality 85
+[imagenet_c_clean] tiny_a 0.00%  tiny_b 0.00%  (1 sets, 0.0 min)
+    40/40 images  123 img/s  ETA 0 min
+[noise] streaming http://127.0.0.1:37443/noise.tar (0.0 GB); 15 sets to do
+    stream interrupted at 0.00 GB (OSError('connection closed at byte 200000 of 27740160')); reconnecting
+    64/600 images  13 img/s  ETA 1 min | archive 0.0 of 0.0 GB, 0.9 MB/s
+    128/600 images  25 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 1.7 MB/s
+    192/600 images  37 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 2.4 MB/s
+    256/600 images  48 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 2.4 MB/s
+    320/600 images  59 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 3.1 MB/s
+    384/600 images  70 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 3.9 MB/s
+    448/600 images  81 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 3.8 MB/s
+    512/600 images  91 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 4.5 MB/s
+[imagenet_c_shot_noise_5] tiny_a 0.00%  tiny_b 0.00%  (2 sets, 0.1 min)
+[imagenet_c_gaussian_noise_2] tiny_a 0.00%  tiny_b 0.00%  (3 sets, 0.1 min)
+[imagenet_c_impulse_noise_2] tiny_a 0.00%  tiny_b 0.00%  (4 sets, 0.1 min)
+[imagenet_c_gaussian_noise_5] tiny_a 0.00%  tiny_b 0.00%  (5 sets, 0.1 min)
+    576/600 images  101 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 4.9 MB/s
+[imagenet_c_gaussian_noise_3] tiny_a 0.00%  tiny_b 0.00%  (6 sets, 0.1 min)
+[imagenet_c_gaussian_noise_1] tiny_a 0.00%  tiny_b 0.00%  (7 sets, 0.1 min)
+[imagenet_c_impulse_noise_3] tiny_a 0.00%  tiny_b 0.00%  (8 sets, 0.1 min)
+[imagenet_c_shot_noise_3] tiny_a 0.00%  tiny_b 0.00%  (9 sets, 0.1 min)
+[imagenet_c_impulse_noise_5] tiny_a 0.00%  tiny_b 0.00%  (10 sets, 0.1 min)
+[imagenet_c_gaussian_noise_4] tiny_a 0.00%  tiny_b 0.00%  (11 sets, 0.1 min)
+[imagenet_c_impulse_noise_4] tiny_a 0.00%  tiny_b 0.00%  (12 sets, 0.1 min)
+[imagenet_c_shot_noise_2] tiny_a 0.00%  tiny_b 0.00%  (13 sets, 0.1 min)
+[imagenet_c_impulse_noise_1] tiny_a 0.00%  tiny_b 0.00%  (14 sets, 0.1 min)
+[imagenet_c_shot_noise_1] tiny_a 0.00%  tiny_b 0.00%  (15 sets, 0.1 min)
+[imagenet_c_shot_noise_4] tiny_a 0.00%  tiny_b 0.00%  (16 sets, 0.1 min)
+    600/600 images  104 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 4.8 MB/s
+[noise] archive read: 0.03 GB in 0.1 min (4.8 MB/s), MD5 d06df720365dcc522508b1123b796064
+[noise] MD5 verified; 30 files moved to /tmp/tmpxfi0kt9b/out/raw_logits
+manifest: 32 prediction files, 0.00 GB -> /tmp/tmpxfi0kt9b/rep/manifest.csv
+===== IMAGENET-C NOISE RESULTS =====
+ImageNet-C noise | gaussian_noise, shot_noise, impulse_noise x severities 1-5 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+archive: http://127.0.0.1:37443/noise.tar | 0.03 GB in 0 min | reconnects 1 | MD5 d06df720365dcc522508b1123b796064 (matches Zenodo)
+archive format tar | tar headers 604 | files 602 | images used 600 | other files 2 | unknown images 0
+
+TOP-1 ACCURACY (%)
+model                    tiny_a  tiny_b
+corruption     severity                
+clean          0            0.0     0.0
+gaussian_noise 1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+shot_noise     1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+impulse_noise  1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+
+Clean control vs ImageNet val of run R2 (top-1 %): tiny_a 0.00 vs nan (+nan); tiny_b 0.00 vs nan (+nan)
+Mean over this family's sets (top-1 %): tiny_a 0.00; tiny_b 0.00
+
+MEAN TOP-1 CONFIDENCE (mean largest softmax probability)
+model                    tiny_a  tiny_b
+corruption     severity                
+clean          0          0.002   0.002
+gaussian_noise 1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+shot_noise     1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+impulse_noise  1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+
+CHECKS
+  ok    archive MD5 and size equal Zenodo: d06df720365dcc522508b1123b796064 vs d06df720365dcc522508b1123b796064; 27740160 vs 27740160 bytes
+  ok    all corruption-severity sets complete: 15 of 15
+  ok    each set holds every validation image once: duplicates 0, images not in the validation set 0
+  ok    class folders equal validation labels: 0 mismatches
+  ok    every tar header valid: 0 bytes skipped in 0 places (first bytes there: [])
+  ok    no decoding failures: 0 images
+  ok    all images 224 x 224: 0 images resized
+  ok    accuracy falls with every severity step: 0 increases
+===== END IMAGENET-C NOISE RESULTS =====
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /tmp/tmpxfi0kt9b/input/imagenet-object-localization-challenge | 40 validation images
+[noise] all sets done already - nothing to do
+manifest: 32 prediction files, 0.00 GB -> /tmp/tmpxfi0kt9b/rep/manifest.csv
+===== IMAGENET-C NOISE RESULTS =====
+ImageNet-C noise | gaussian_noise, shot_noise, impulse_noise x severities 1-5 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+archive: http://127.0.0.1:37443/noise.tar | 0.00 GB in 0 min | reconnects 0 | MD5 verified in an earlier run (matches Zenodo)
+archive format None | tar headers 0 | files 0 | images used 0 | other files 0 | unknown images 0
+
+TOP-1 ACCURACY (%)
+model                    tiny_a  tiny_b
+corruption     severity                
+clean          0            0.0     0.0
+gaussian_noise 1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+shot_noise     1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+impulse_noise  1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+
+Clean control vs ImageNet val of run R2 (top-1 %): tiny_a 0.00 vs nan (+nan); tiny_b 0.00 vs nan (+nan)
+Mean over this family's sets (top-1 %): tiny_a 0.00; tiny_b 0.00
+
+MEAN TOP-1 CONFIDENCE (mean largest softmax probability)
+model                    tiny_a  tiny_b
+corruption     severity                
+clean          0          0.002   0.002
+gaussian_noise 1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+shot_noise     1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+impulse_noise  1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+
+CHECKS
+  ok    archive MD5 and size equal Zenodo: verified in an earlier run vs d06df720365dcc522508b1123b796064; 0 vs 27740160 bytes
+  ok    all corruption-severity sets complete: 15 of 15
+  ok    each set holds every validation image once: duplicates 0, images not in the validation set 0
+  ok    class folders equal validation labels: 0 mismatches
+  ok    every tar header valid: 0 bytes skipped in 0 places (first bytes there: [])
+  ok    no decoding failures: 0 images
+  ok    all images 224 x 224: 0 images resized
+  ok    accuracy falls with every severity step: 0 increases
+===== END IMAGENET-C NOISE RESULTS =====
+PASS test_end_to_end (9.2s)
+PASS test_header_check_and_format_sniffing (0.0s)
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /tmp/tmp19tcap2p/input/imagenet-object-localization-challenge | 40 validation images
+[noise] checking the archive source
+  source check: http://127.0.0.1:44971/challenge.html
+    {"status": 206, "final_url": "http://127.0.0.1:44971/challenge.html", "content_type": "text/html", "content_length": "33", "content_range": "bytes 0-32/33", "content_encoding": null, "content_disposition": null, "total_bytes": 33, "format": "html/text", "first_bytes_hex": "3c68746d6c3e3c626f64793e626c6f636b65643c2f626f64793e3c2f68746d6c3e", "first_bytes_text": "<html><body>blocked</body></html>", "ok": false}
+  source check: http://127.0.0.1:44971/noise.tar
+    {"status": 206, "final_url": "http://127.0.0.1:44971/noise.tar", "content_type": "application/octet-stream", "content_length": "65536", "content_range": "bytes 0-65535/27740160", "content_encoding": null, "content_disposition": null, "total_bytes": 27740160, "format": "tar", "first_bytes_hex": "2e2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "first_bytes_text": "./\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00000064", "ok": false}
+PASS test_no_usable_source_fails_before_any_work (1.7s)
+PASS test_parse_member (0.0s)
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /tmp/tmps1okls2s/input/imagenet-object-localization-challenge | 40 validation images
+[noise] checking the archive source
+  source check: http://127.0.0.1:42921/noise.tar
+    {"status": 206, "final_url": "http://127.0.0.1:42921/noise.tar", "content_type": "application/octet-stream", "content_length": "65536", "content_range": "bytes 0-65535/27740160", "content_encoding": null, "content_disposition": null, "total_bytes": 27740160, "format": "tar", "first_bytes_hex": "2e2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "first_bytes_text": "./\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00000064", "ok": true}
+[noise] using http://127.0.0.1:42921/noise.tar (format: tar)
+  loaded tiny_a on cuda:0 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+  loaded tiny_b on cuda:1 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+protocol check: tiny_a on the first 10 validation images of every set; variants: fp32 = fp32 instead of fp16 autocast (same pixels); gpu_decode = JPEG decoded on the GPU (nvJPEG via torchvision) instead of PIL; resize_crop = resized to 256 and centre-cropped to 224 before the model (standard ImageNet preprocessing); fast_decoder = fast integer IDCT and simple chroma upsampling (libjpeg-turbo options, via simplejpeg)
+[noise] streaming http://127.0.0.1:42921/noise.tar (0.0 GB); 15 sets to do
+    64/600 images  189 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 36.0 MB/s
+    128/600 images  305 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 29.3 MB/s
+    192/600 images  371 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 31.7 MB/s
+    256/600 images  418 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 26.9 MB/s
+    320/600 images  453 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 29.3 MB/s
+    384/600 images  498 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 26.8 MB/s
+    448/600 images  541 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 30.0 MB/s
+    512/600 images  553 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 29.6 MB/s
+[imagenet_c_gaussian_noise_3] tiny_a 0.00%  tiny_b 0.00%  (1 sets, 0.0 min)
+[imagenet_c_gaussian_noise_1] tiny_a 0.00%  tiny_b 0.00%  (2 sets, 0.0 min)
+[imagenet_c_impulse_noise_5] tiny_a 0.00%  tiny_b 0.00%  (3 sets, 0.0 min)
+    576/600 images  541 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 25.8 MB/s
+[imagenet_c_gaussian_noise_2] tiny_a 0.00%  tiny_b 0.00%  (4 sets, 0.0 min)
+[imagenet_c_shot_noise_5] tiny_a 0.00%  tiny_b 0.00%  (5 sets, 0.0 min)
+[imagenet_c_gaussian_noise_4] tiny_a 0.00%  tiny_b 0.00%  (6 sets, 0.0 min)
+[imagenet_c_impulse_noise_3] tiny_a 0.00%  tiny_b 0.00%  (7 sets, 0.0 min)
+[imagenet_c_impulse_noise_4] tiny_a 0.00%  tiny_b 0.00%  (8 sets, 0.0 min)
+[imagenet_c_gaussian_noise_5] tiny_a 0.00%  tiny_b 0.00%  (9 sets, 0.0 min)
+[imagenet_c_shot_noise_4] tiny_a 0.00%  tiny_b 0.00%  (10 sets, 0.0 min)
+[imagenet_c_impulse_noise_1] tiny_a 0.00%  tiny_b 0.00%  (11 sets, 0.0 min)
+[imagenet_c_shot_noise_3] tiny_a 0.00%  tiny_b 0.00%  (12 sets, 0.0 min)
+[imagenet_c_shot_noise_2] tiny_a 0.00%  tiny_b 0.00%  (13 sets, 0.0 min)
+[imagenet_c_shot_noise_1] tiny_a 0.00%  tiny_b 0.00%  (14 sets, 0.0 min)
+[imagenet_c_impulse_noise_2] tiny_a 0.00%  tiny_b 0.00%  (15 sets, 0.0 min)
+    600/600 images  514 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 23.6 MB/s
+[noise] archive read: 0.03 GB in 0.0 min (23.6 MB/s), MD5 bb44e9bdb0e0dbe21b6a5cdc9577f634
+[noise] MD5 verified; 30 files moved to /tmp/tmps1okls2s/out/raw_logits
+manifest: 30 prediction files, 0.00 GB -> /tmp/tmps1okls2s/rep/manifest.csv
+===== IMAGENET-C NOISE RESULTS =====
+ImageNet-C noise | gaussian_noise, shot_noise, impulse_noise x severities 1-5 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+archive: http://127.0.0.1:42921/noise.tar | 0.03 GB in 0 min | reconnects 0 | MD5 bb44e9bdb0e0dbe21b6a5cdc9577f634 (matches Zenodo)
+archive format tar | tar headers 604 | files 602 | images used 600 | other files 2 | unknown images 0
+
+TOP-1 ACCURACY (%)
+model                    tiny_a  tiny_b
+corruption     severity                
+gaussian_noise 1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+shot_noise     1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+impulse_noise  1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+
+Mean over this family's sets (top-1 %): tiny_a 0.00; tiny_b 0.00
+
+MEAN TOP-1 CONFIDENCE (mean largest softmax probability)
+model                    tiny_a  tiny_b
+corruption     severity                
+gaussian_noise 1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+shot_noise     1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+impulse_noise  1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+
+PROTOCOL CHECK (tiny_a, first 10 validation images of every set; top-1 %, and the change against the main run in points)
+                         main  fp32 (change)  gpu_decode (change)  resize_crop (change)  fast_decoder (change)
+corruption     severity                                                                                       
+gaussian_noise 1          0.0            0.0                  0.0                   0.0                    0.0
+               2          0.0            0.0                  0.0                   0.0                    0.0
+               3          0.0            0.0                  0.0                   0.0                    0.0
+               4          0.0            0.0                  0.0                   0.0                    0.0
+               5          0.0            0.0                  0.0                   0.0                    0.0
+impulse_noise  1          0.0            0.0                  0.0                   0.0                    0.0
+               2          0.0            0.0                  0.0                   0.0                    0.0
+               3          0.0            0.0                  0.0                   0.0                    0.0
+               4          0.0            0.0                  0.0                   0.0                    0.0
+               5          0.0            0.0                  0.0                   0.0                    0.0
+shot_noise     1          0.0            0.0                  0.0                   0.0                    0.0
+               2          0.0            0.0                  0.0                   0.0                    0.0
+               3          0.0            0.0                  0.0                   0.0                    0.0
+               4          0.0            0.0                  0.0                   0.0                    0.0
+               5          0.0            0.0                  0.0                   0.0                    0.0
+Mean change over all sets (points): fp32 +0.00 (agreement with main 1.0000); gpu_decode +0.00 (agreement with main 1.0000); resize_crop +0.00 (agreement with main 1.0000); fast_decoder +0.00 (agreement with main 1.0000)
+Mean absolute pixel difference, gpu_decode against PIL: 13.006 (0-255 scale)
+Mean absolute pixel difference, fast_decoder against PIL: 13.019 (0-255 scale)
+Largest |logit| difference fp32 against fp16 logits: 0.0005
+Per corruption, mean over severities: gaussian_noise: main 0.00, fp32 0.00, gpu_decode 0.00, resize_crop 0.00, fast_decoder 0.00 || impulse_noise: main 0.00, fp32 0.00, gpu_decode 0.00, resize_crop 0.00, fast_decoder 0.00 || shot_noise: main 0.00, fp32 0.00, gpu_decode 0.00, resize_crop 0.00, fast_decoder 0.00
+
+CHECKS
+  ok    archive MD5 and size equal Zenodo: bb44e9bdb0e0dbe21b6a5cdc9577f634 vs bb44e9bdb0e0dbe21b6a5cdc9577f634; 27740160 vs 27740160 bytes
+  ok    all corruption-severity sets complete: 15 of 15
+  ok    each set holds every validation image once: duplicates 0, images not in the validation set 0
+  ok    class folders equal validation labels: 0 mismatches
+  ok    every tar header valid: 0 bytes skipped in 0 places (first bytes there: [])
+  ok    no decoding failures: 0 images
+  ok    all images 224 x 224: 0 images resized
+  ok    accuracy falls with every severity step: 0 increases
+===== END IMAGENET-C NOISE RESULTS =====
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /tmp/tmps1okls2s/input/imagenet-object-localization-challenge | 40 validation images
+[noise] checking the archive source
+  source check: http://127.0.0.1:40507/noise.tar
+    {"status": 206, "final_url": "http://127.0.0.1:40507/noise.tar", "content_type": "application/octet-stream", "content_length": "65536", "content_range": "bytes 0-65535/27740160", "content_encoding": null, "content_disposition": null, "total_bytes": 27740160, "format": "tar", "first_bytes_hex": "2e2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "first_bytes_text": "./\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00000064", "ok": true}
+[noise] using http://127.0.0.1:40507/noise.tar (format: tar)
+  loaded tiny_a on cuda:0 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+  loaded tiny_b on cuda:1 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+[noise] streaming http://127.0.0.1:40507/noise.tar (0.0 GB); 15 sets to do
+    64/600 images  775 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 46.3 MB/s
+    128/600 images  803 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 50.0 MB/s
+    192/600 images  807 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 51.2 MB/s
+    256/600 images  841 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 40.3 MB/s
+    320/600 images  843 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 43.3 MB/s
+    384/600 images  842 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 45.2 MB/s
+    448/600 images  858 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 39.5 MB/s
+    512/600 images  857 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 41.5 MB/s
+[imagenet_c_gaussian_noise_3] tiny_a 0.00%  tiny_b 0.00%  (1 sets, 0.0 min)
+[imagenet_c_gaussian_noise_1] tiny_a 0.00%  tiny_b 0.00%  (2 sets, 0.0 min)
+[imagenet_c_impulse_noise_5] tiny_a 0.00%  tiny_b 0.00%  (3 sets, 0.0 min)
+    576/600 images  837 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 39.8 MB/s
+[imagenet_c_gaussian_noise_2] tiny_a 0.00%  tiny_b 0.00%  (4 sets, 0.0 min)
+[imagenet_c_shot_noise_5] tiny_a 0.00%  tiny_b 0.00%  (5 sets, 0.0 min)
+[imagenet_c_gaussian_noise_4] tiny_a 0.00%  tiny_b 0.00%  (6 sets, 0.0 min)
+[imagenet_c_impulse_noise_3] tiny_a 0.00%  tiny_b 0.00%  (7 sets, 0.0 min)
+[imagenet_c_impulse_noise_4] tiny_a 0.00%  tiny_b 0.00%  (8 sets, 0.0 min)
+[imagenet_c_gaussian_noise_5] tiny_a 0.00%  tiny_b 0.00%  (9 sets, 0.0 min)
+[imagenet_c_shot_noise_4] tiny_a 0.00%  tiny_b 0.00%  (10 sets, 0.0 min)
+[imagenet_c_impulse_noise_1] tiny_a 0.00%  tiny_b 0.00%  (11 sets, 0.0 min)
+[imagenet_c_shot_noise_3] tiny_a 0.00%  tiny_b 0.00%  (12 sets, 0.0 min)
+[imagenet_c_shot_noise_2] tiny_a 0.00%  tiny_b 0.00%  (13 sets, 0.0 min)
+[imagenet_c_shot_noise_1] tiny_a 0.00%  tiny_b 0.00%  (14 sets, 0.0 min)
+[imagenet_c_impulse_noise_2] tiny_a 0.00%  tiny_b 0.00%  (15 sets, 0.0 min)
+    600/600 images  799 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 36.5 MB/s
+[noise] archive read: 0.03 GB in 0.0 min (36.5 MB/s), MD5 bb44e9bdb0e0dbe21b6a5cdc9577f634
+[noise] MD5 verified; 30 files moved to /tmp/tmps1okls2s/plain/out/raw_logits
+manifest: 30 prediction files, 0.00 GB -> /tmp/tmps1okls2s/plain/rep/manifest.csv
+===== IMAGENET-C NOISE RESULTS =====
+ImageNet-C noise | gaussian_noise, shot_noise, impulse_noise x severities 1-5 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+archive: http://127.0.0.1:40507/noise.tar | 0.03 GB in 0 min | reconnects 0 | MD5 bb44e9bdb0e0dbe21b6a5cdc9577f634 (matches Zenodo)
+archive format tar | tar headers 604 | files 602 | images used 600 | other files 2 | unknown images 0
+
+TOP-1 ACCURACY (%)
+model                    tiny_a  tiny_b
+corruption     severity                
+gaussian_noise 1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+shot_noise     1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+impulse_noise  1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+
+Mean over this family's sets (top-1 %): tiny_a 0.00; tiny_b 0.00
+
+MEAN TOP-1 CONFIDENCE (mean largest softmax probability)
+model                    tiny_a  tiny_b
+corruption     severity                
+gaussian_noise 1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+shot_noise     1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+impulse_noise  1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+
+CHECKS
+  ok    archive MD5 and size equal Zenodo: bb44e9bdb0e0dbe21b6a5cdc9577f634 vs bb44e9bdb0e0dbe21b6a5cdc9577f634; 27740160 vs 27740160 bytes
+  ok    all corruption-severity sets complete: 15 of 15
+  ok    each set holds every validation image once: duplicates 0, images not in the validation set 0
+  ok    class folders equal validation labels: 0 mismatches
+  ok    every tar header valid: 0 bytes skipped in 0 places (first bytes there: [])
+  ok    no decoding failures: 0 images
+  ok    all images 224 x 224: 0 images resized
+  ok    accuracy falls with every severity step: 0 increases
+===== END IMAGENET-C NOISE RESULTS =====
+PASS test_protocol_check (4.8s)
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /tmp/tmpi6ex6i1x/input/imagenet-object-localization-challenge | 40 validation images
+[noise] protocol check only: tiny_a on the first 10 validation images of every set; no predictions are saved
+  source check: http://127.0.0.1:39437/noise.tar
+    {"status": 206, "final_url": "http://127.0.0.1:39437/noise.tar", "content_type": "application/octet-stream", "content_length": "65536", "content_range": "bytes 0-65535/27729920", "content_encoding": null, "content_disposition": null, "total_bytes": 27729920, "format": "tar", "first_bytes_hex": "2e2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "first_bytes_text": "./\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00000064", "ok": true}
+  loaded tiny_a on cuda:0; variants: fp32 = fp32 instead of fp16 autocast (same pixels); gpu_decode = JPEG decoded on the GPU (nvJPEG via torchvision) instead of PIL; resize_crop = resized to 256 and centre-cropped to 224 before the model (standard ImageNet preprocessing); fast_decoder = fast integer IDCT and simple chroma upsampling (libjpeg-turbo options, via simplejpeg)
+    64/150 images  131 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 55.4 MB/s
+    128/150 images  187 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 39.9 MB/s
+    150/150 images  189 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 34.4 MB/s
+[noise] archive read: 0.03 GB in 0.0 min, MD5 d6da94376db58d35485d78d62e3328f7
+===== IMAGENET-C NOISE PROTOCOL CHECK =====
+ImageNet-C noise | protocol check only, no predictions saved | runtime 0 min | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | PIL 13.0.0
+archive: http://127.0.0.1:39437/noise.tar | 0.03 GB in 0 min | reconnects 0 | MD5 d6da94376db58d35485d78d62e3328f7 (matches Zenodo)
+archive format tar | files 602 | images checked by name 600 | images decoded 150
+
+PROTOCOL CHECK (tiny_a, first 10 validation images of every set; top-1 %, and the change against the main run in points)
+                         main  fp32 (change)  gpu_decode (change)  resize_crop (change)  fast_decoder (change)
+corruption     severity                                                                                       
+gaussian_noise 1          0.0            0.0                  0.0                   0.0                    0.0
+               2          0.0            0.0                  0.0                   0.0                    0.0
+               3          0.0            0.0                  0.0                   0.0                    0.0
+               4          0.0            0.0                  0.0                   0.0                    0.0
+               5          0.0            0.0                  0.0                   0.0                    0.0
+impulse_noise  1          0.0            0.0                  0.0                   0.0                    0.0
+               2          0.0            0.0                  0.0                   0.0                    0.0
+               3          0.0            0.0                  0.0                   0.0                    0.0
+               4          0.0            0.0                  0.0                   0.0                    0.0
+               5          0.0            0.0                  0.0                   0.0                    0.0
+shot_noise     1          0.0            0.0                  0.0                   0.0                    0.0
+               2          0.0            0.0                  0.0                   0.0                    0.0
+               3          0.0            0.0                  0.0                   0.0                    0.0
+               4          0.0            0.0                  0.0                   0.0                    0.0
+               5          0.0            0.0                  0.0                   0.0                    0.0
+Mean change over all sets (points): fp32 +0.00 (agreement with main 1.0000); gpu_decode +0.00 (agreement with main 1.0000); resize_crop +0.00 (agreement with main 1.0000); fast_decoder +0.00 (agreement with main 1.0000)
+Mean absolute pixel difference, gpu_decode against PIL: 12.997 (0-255 scale)
+Mean absolute pixel difference, fast_decoder against PIL: 13.010 (0-255 scale)
+Largest |logit| difference fp32 against fp16 logits: 0.0005
+Per corruption, mean over severities: gaussian_noise: main 0.00, fp32 0.00, gpu_decode 0.00, resize_crop 0.00, fast_decoder 0.00 || impulse_noise: main 0.00, fp32 0.00, gpu_decode 0.00, resize_crop 0.00, fast_decoder 0.00 || shot_noise: main 0.00, fp32 0.00, gpu_decode 0.00, resize_crop 0.00, fast_decoder 0.00
+
+CHECKS
+  ok    archive MD5 and size equal Zenodo: d6da94376db58d35485d78d62e3328f7 vs d6da94376db58d35485d78d62e3328f7; 27729920 vs 27729920 bytes
+  ok    all corruption-severity sets complete (checked by name): 15 of 15
+  ok    each set holds every validation image once: duplicates 0, images not in the validation set 0
+  ok    class folders equal validation labels: 0 mismatches
+  ok    every tar header valid: 0 bytes skipped
+  ok    no decoding failures (checked images): 0 images
+===== END IMAGENET-C NOISE PROTOCOL CHECK =====
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /tmp/tmpi6ex6i1x/input/imagenet-object-localization-challenge | 40 validation images
+[noise] protocol check only: tiny_a on the first 10 validation images of every set; no predictions are saved
+  source check: http://127.0.0.1:39437/missing.tar
+    {"status": 206, "final_url": "http://127.0.0.1:39437/missing.tar", "content_type": "application/octet-stream", "content_length": "65536", "content_range": "bytes 0-65535/27688960", "content_encoding": null, "content_disposition": null, "total_bytes": 27688960, "format": "tar", "first_bytes_hex": "2e2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "first_bytes_text": "./\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00000064", "ok": true}
+  loaded tiny_a on cuda:0; variants: fp32 = fp32 instead of fp16 autocast (same pixels); gpu_decode = JPEG decoded on the GPU (nvJPEG via torchvision) instead of PIL; resize_crop = resized to 256 and centre-cropped to 224 before the model (standard ImageNet preprocessing); fast_decoder = fast integer IDCT and simple chroma upsampling (libjpeg-turbo options, via simplejpeg)
+    64/150 images  152 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 58.2 MB/s
+    128/150 images  193 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 41.2 MB/s
+    150/150 images  208 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 37.8 MB/s
+[noise] archive read: 0.03 GB in 0.0 min, MD5 303c7e082bd4fc923f87eb13e07550ea
+===== IMAGENET-C NOISE PROTOCOL CHECK =====
+ImageNet-C noise | protocol check only, no predictions saved | runtime 0 min | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | PIL 13.0.0
+archive: http://127.0.0.1:39437/missing.tar | 0.03 GB in 0 min | reconnects 0 | MD5 303c7e082bd4fc923f87eb13e07550ea (matches Zenodo)
+archive format tar | files 601 | images checked by name 599 | images decoded 150
+
+PROTOCOL CHECK (tiny_a, first 10 validation images of every set; top-1 %, and the change against the main run in points)
+                         main  fp32 (change)  gpu_decode (change)  resize_crop (change)  fast_decoder (change)
+corruption     severity                                                                                       
+gaussian_noise 1          0.0            0.0                  0.0                   0.0                    0.0
+               2          0.0            0.0                  0.0                   0.0                    0.0
+               3          0.0            0.0                  0.0                   0.0                    0.0
+               4          0.0            0.0                  0.0                   0.0                    0.0
+               5          0.0            0.0                  0.0                   0.0                    0.0
+impulse_noise  1          0.0            0.0                  0.0                   0.0                    0.0
+               2          0.0            0.0                  0.0                   0.0                    0.0
+               3          0.0            0.0                  0.0                   0.0                    0.0
+               4          0.0            0.0                  0.0                   0.0                    0.0
+               5          0.0            0.0                  0.0                   0.0                    0.0
+shot_noise     1          0.0            0.0                  0.0                   0.0                    0.0
+               2          0.0            0.0                  0.0                   0.0                    0.0
+               3          0.0            0.0                  0.0                   0.0                    0.0
+               4          0.0            0.0                  0.0                   0.0                    0.0
+               5          0.0            0.0                  0.0                   0.0                    0.0
+Mean change over all sets (points): fp32 +0.00 (agreement with main 1.0000); gpu_decode +0.00 (agreement with main 1.0000); resize_crop +0.00 (agreement with main 1.0000); fast_decoder +0.00 (agreement with main 1.0000)
+Mean absolute pixel difference, gpu_decode against PIL: 13.002 (0-255 scale)
+Mean absolute pixel difference, fast_decoder against PIL: 13.015 (0-255 scale)
+Largest |logit| difference fp32 against fp16 logits: 0.0005
+Per corruption, mean over severities: gaussian_noise: main 0.00, fp32 0.00, gpu_decode 0.00, resize_crop 0.00, fast_decoder 0.00 || impulse_noise: main 0.00, fp32 0.00, gpu_decode 0.00, resize_crop 0.00, fast_decoder 0.00 || shot_noise: main 0.00, fp32 0.00, gpu_decode 0.00, resize_crop 0.00, fast_decoder 0.00
+
+CHECKS
+  ok    archive MD5 and size equal Zenodo: 303c7e082bd4fc923f87eb13e07550ea vs 303c7e082bd4fc923f87eb13e07550ea; 27688960 vs 27688960 bytes
+  CHECK all corruption-severity sets complete (checked by name): 14 of 15
+  ok    each set holds every validation image once: duplicates 0, images not in the validation set 0
+  ok    class folders equal validation labels: 0 mismatches
+  ok    every tar header valid: 0 bytes skipped
+  ok    no decoding failures (checked images): 0 images
+===== END IMAGENET-C NOISE PROTOCOL CHECK =====
+RUN NOT COMPLETE: 14 of 15 sets complete
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /tmp/tmpi6ex6i1x/input/imagenet-object-localization-challenge | 40 validation images
+[noise] protocol check only: tiny_a on the first 10 validation images of every set; no predictions are saved
+  source check: http://127.0.0.1:39437/wrong_label.tar
+    {"status": 206, "final_url": "http://127.0.0.1:39437/wrong_label.tar", "content_type": "application/octet-stream", "content_length": "65536", "content_range": "bytes 0-65535/27729920", "content_encoding": null, "content_disposition": null, "total_bytes": 27729920, "format": "tar", "first_bytes_hex": "2e2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "first_bytes_text": "./\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00000064", "ok": true}
+  loaded tiny_a on cuda:0; variants: fp32 = fp32 instead of fp16 autocast (same pixels); gpu_decode = JPEG decoded on the GPU (nvJPEG via torchvision) instead of PIL; resize_crop = resized to 256 and centre-cropped to 224 before the model (standard ImageNet preprocessing); fast_decoder = fast integer IDCT and simple chroma upsampling (libjpeg-turbo options, via simplejpeg)
+    64/150 images  148 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 47.3 MB/s
+    128/150 images  194 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 41.5 MB/s
+    150/150 images  208 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 37.9 MB/s
+[noise] archive read: 0.03 GB in 0.0 min, MD5 0b6ca2f7006f50f78909f0446de3651a
+===== IMAGENET-C NOISE PROTOCOL CHECK =====
+ImageNet-C noise | protocol check only, no predictions saved | runtime 0 min | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | PIL 13.0.0
+archive: http://127.0.0.1:39437/wrong_label.tar | 0.03 GB in 0 min | reconnects 0 | MD5 0b6ca2f7006f50f78909f0446de3651a (matches Zenodo)
+archive format tar | files 602 | images checked by name 600 | images decoded 150
+
+PROTOCOL CHECK (tiny_a, first 10 validation images of every set; top-1 %, and the change against the main run in points)
+                         main  fp32 (change)  gpu_decode (change)  resize_crop (change)  fast_decoder (change)
+corruption     severity                                                                                       
+gaussian_noise 1          0.0            0.0                  0.0                   0.0                    0.0
+               2          0.0            0.0                  0.0                   0.0                    0.0
+               3          0.0            0.0                  0.0                   0.0                    0.0
+               4          0.0            0.0                  0.0                   0.0                    0.0
+               5          0.0            0.0                  0.0                   0.0                    0.0
+impulse_noise  1          0.0            0.0                  0.0                   0.0                    0.0
+               2          0.0            0.0                  0.0                   0.0                    0.0
+               3          0.0            0.0                  0.0                   0.0                    0.0
+               4          0.0            0.0                  0.0                   0.0                    0.0
+               5          0.0            0.0                  0.0                   0.0                    0.0
+shot_noise     1          0.0            0.0                  0.0                   0.0                    0.0
+               2          0.0            0.0                  0.0                   0.0                    0.0
+               3          0.0            0.0                  0.0                   0.0                    0.0
+               4          0.0            0.0                  0.0                   0.0                    0.0
+               5          0.0            0.0                  0.0                   0.0                    0.0
+Mean change over all sets (points): fp32 +0.00 (agreement with main 1.0000); gpu_decode +0.00 (agreement with main 1.0000); resize_crop +0.00 (agreement with main 1.0000); fast_decoder +0.00 (agreement with main 1.0000)
+Mean absolute pixel difference, gpu_decode against PIL: 13.007 (0-255 scale)
+Mean absolute pixel difference, fast_decoder against PIL: 13.020 (0-255 scale)
+Largest |logit| difference fp32 against fp16 logits: 0.0004
+Per corruption, mean over severities: gaussian_noise: main 0.00, fp32 0.00, gpu_decode 0.00, resize_crop 0.00, fast_decoder 0.00 || impulse_noise: main 0.00, fp32 0.00, gpu_decode 0.00, resize_crop 0.00, fast_decoder 0.00 || shot_noise: main 0.00, fp32 0.00, gpu_decode 0.00, resize_crop 0.00, fast_decoder 0.00
+
+CHECKS
+  ok    archive MD5 and size equal Zenodo: 0b6ca2f7006f50f78909f0446de3651a vs 0b6ca2f7006f50f78909f0446de3651a; 27729920 vs 27729920 bytes
+  ok    all corruption-severity sets complete (checked by name): 15 of 15
+  ok    each set holds every validation image once: duplicates 0, images not in the validation set 0
+  CHECK class folders equal validation labels: 1 mismatches
+  ok    every tar header valid: 0 bytes skipped
+  ok    no decoding failures (checked images): 0 images
+===== END IMAGENET-C NOISE PROTOCOL CHECK =====
+RUN NOT COMPLETE: 0 duplicates, 1 label mismatches, 0 unknown images
+PASS test_protocol_only_mode (5.7s)
+No pretrained weights loaded for model 'ViT-B-16'. Model initialized randomly.
+PASS test_real_models_normalization_and_input_size (3.3s)
+PASS test_stream_reconnects_and_hashes (11.0s)
+PASS test_tar_reader_matches_tarfile_for_all_formats (0.2s)
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /tmp/tmp401ikkgb/input/imagenet-object-localization-challenge | 40 validation images
+[noise] checking the archive source
+  source check: http://127.0.0.1:34863/noise.tar
+    {"status": 206, "final_url": "http://127.0.0.1:34863/noise.tar", "content_type": "application/octet-stream", "content_length": "65536", "content_range": "bytes 0-65535/2570240", "content_encoding": null, "content_disposition": null, "total_bytes": 2570240, "format": "tar", "first_bytes_hex": "696d616765732f676175737369616e5f6e6f6973655f302e4a504547000000000000000000000000000000000000000000000000000000000000000000000000", "first_bytes_text": "images/gaussian_noise_0.JPEG\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x000000644\\x000000000\\x000000000\\x0000000000003\\x0000000000000\\x00013100\\x00 0\\x00\\x00\\", "ok": true}
+[noise] using http://127.0.0.1:34863/noise.tar (format: tar)
+  loaded tiny_a on cuda:0 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+  loaded tiny_b on cuda:1 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+[noise] streaming http://127.0.0.1:34863/noise.tar (0.0 GB); 15 sets to do
+[noise] archive read: 0.00 GB in 0.0 min (60.5 MB/s), MD5 2fa109242ae8899b466ac11b94a82e7b
+PASS test_unknown_layout_stops_early (0.7s)
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /tmp/tmpy2pr300f/input/imagenet-object-localization-challenge | 40 validation images
+[noise] checking the archive source
+  source check: http://127.0.0.1:36521/noise.tar
+    {"status": 206, "final_url": "http://127.0.0.1:36521/noise.tar", "content_type": "application/octet-stream", "content_length": "65536", "content_range": "bytes 0-65535/27729920", "content_encoding": null, "content_disposition": null, "total_bytes": 27729920, "format": "tar", "first_bytes_hex": "2e2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "first_bytes_text": "./\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00000064", "ok": true}
+[noise] using http://127.0.0.1:36521/noise.tar (format: tar)
+  loaded tiny_a on cuda:0 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+  loaded tiny_b on cuda:1 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+[noise] streaming http://127.0.0.1:36521/noise.tar (0.0 GB); 15 sets to do
+    64/600 images  776 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 45.9 MB/s
+    128/600 images  795 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 49.4 MB/s
+    192/600 images  814 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 51.4 MB/s
+    256/600 images  839 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 40.1 MB/s
+    320/600 images  849 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 43.5 MB/s
+    384/600 images  845 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 45.2 MB/s
+    448/600 images  855 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 39.3 MB/s
+    512/600 images  855 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 41.4 MB/s
+[imagenet_c_gaussian_noise_4] tiny_a 0.00%  tiny_b 0.00%  (1 sets, 0.0 min)
+[imagenet_c_impulse_noise_3] tiny_a 0.00%  tiny_b 0.00%  (2 sets, 0.0 min)
+    576/600 images  845 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 40.2 MB/s
+[imagenet_c_shot_noise_4] tiny_a 0.00%  tiny_b 0.00%  (3 sets, 0.0 min)
+[imagenet_c_impulse_noise_2] tiny_a 0.00%  tiny_b 0.00%  (4 sets, 0.0 min)
+[imagenet_c_gaussian_noise_1] tiny_a 0.00%  tiny_b 0.00%  (5 sets, 0.0 min)
+[imagenet_c_shot_noise_5] tiny_a 0.00%  tiny_b 0.00%  (6 sets, 0.0 min)
+[imagenet_c_shot_noise_2] tiny_a 0.00%  tiny_b 0.00%  (7 sets, 0.0 min)
+[imagenet_c_shot_noise_3] tiny_a 0.00%  tiny_b 0.00%  (8 sets, 0.0 min)
+[imagenet_c_gaussian_noise_2] tiny_a 0.00%  tiny_b 0.00%  (9 sets, 0.0 min)
+[imagenet_c_impulse_noise_5] tiny_a 0.00%  tiny_b 0.00%  (10 sets, 0.0 min)
+[imagenet_c_shot_noise_1] tiny_a 0.00%  tiny_b 0.00%  (11 sets, 0.0 min)
+[imagenet_c_impulse_noise_1] tiny_a 0.00%  tiny_b 0.00%  (12 sets, 0.0 min)
+[imagenet_c_gaussian_noise_3] tiny_a 0.00%  tiny_b 0.00%  (13 sets, 0.0 min)
+[imagenet_c_impulse_noise_4] tiny_a 0.00%  tiny_b 0.00%  (14 sets, 0.0 min)
+[imagenet_c_gaussian_noise_5] tiny_a 0.00%  tiny_b 0.00%  (15 sets, 0.0 min)
+    600/600 images  801 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 36.6 MB/s
+[noise] archive read: 0.03 GB in 0.0 min (36.6 MB/s), MD5 1c3f7e5f6e3bbde65cb90362b3faaa40
+[noise] MD5 NOT verified; 0 files moved to /tmp/tmpy2pr300f/case0/out/raw_logits; files left in /tmp/tmpy2pr300f/case0/out/raw_logits/pending
+manifest: 0 prediction files, 0.00 GB -> /tmp/tmpy2pr300f/case0/rep/manifest.csv
+===== IMAGENET-C NOISE RESULTS =====
+ImageNet-C noise | gaussian_noise, shot_noise, impulse_noise x severities 1-5 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+archive: http://127.0.0.1:36521/noise.tar | 0.03 GB in 0 min | reconnects 0 | MD5 1c3f7e5f6e3bbde65cb90362b3faaa40 (DOES NOT MATCH 00000000000000000000000000000000)
+archive format tar | tar headers 604 | files 602 | images used 600 | other files 2 | unknown images 0
+
+TOP-1 ACCURACY (%)
+model                    tiny_a  tiny_b
+corruption     severity                
+gaussian_noise 1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+shot_noise     1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+impulse_noise  1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+
+Mean over this family's sets (top-1 %): tiny_a 0.00; tiny_b 0.00
+
+MEAN TOP-1 CONFIDENCE (mean largest softmax probability)
+model                    tiny_a  tiny_b
+corruption     severity                
+gaussian_noise 1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+shot_noise     1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+impulse_noise  1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+
+CHECKS
+  CHECK archive MD5 and size equal Zenodo: 1c3f7e5f6e3bbde65cb90362b3faaa40 vs 00000000000000000000000000000000; 27729920 vs 27729920 bytes
+  ok    all corruption-severity sets complete: 15 of 15
+  ok    each set holds every validation image once: duplicates 0, images not in the validation set 0
+  ok    class folders equal validation labels: 0 mismatches
+  ok    every tar header valid: 0 bytes skipped in 0 places (first bytes there: [])
+  ok    no decoding failures: 0 images
+  ok    all images 224 x 224: 0 images resized
+  ok    accuracy falls with every severity step: 0 increases
+===== END IMAGENET-C NOISE RESULTS =====
+RUN NOT COMPLETE: archive MD5 does not match
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /tmp/tmpy2pr300f/input/imagenet-object-localization-challenge | 40 validation images
+[noise] checking the archive source
+  source check: http://127.0.0.1:36521/wrong_label.tar
+    {"status": 206, "final_url": "http://127.0.0.1:36521/wrong_label.tar", "content_type": "application/octet-stream", "content_length": "65536", "content_range": "bytes 0-65535/27729920", "content_encoding": null, "content_disposition": null, "total_bytes": 27729920, "format": "tar", "first_bytes_hex": "2e2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "first_bytes_text": "./\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00000064", "ok": true}
+[noise] using http://127.0.0.1:36521/wrong_label.tar (format: tar)
+  loaded tiny_a on cuda:0 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+  loaded tiny_b on cuda:1 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+[noise] streaming http://127.0.0.1:36521/wrong_label.tar (0.0 GB); 15 sets to do
+    64/600 images  763 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 44.4 MB/s
+    128/600 images  825 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 50.7 MB/s
+    192/600 images  856 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 53.6 MB/s
+    256/600 images  876 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 41.6 MB/s
+    320/600 images  879 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 44.8 MB/s
+    384/600 images  878 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 46.8 MB/s
+    448/600 images  892 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 40.9 MB/s
+    512/600 images  895 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 43.2 MB/s
+[imagenet_c_shot_noise_3] tiny_a 0.00%  tiny_b 0.00%  (1 sets, 0.0 min)
+    576/600 images  894 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 42.4 MB/s
+[imagenet_c_shot_noise_4] tiny_a 0.00%  tiny_b 0.00%  (2 sets, 0.0 min)
+[imagenet_c_gaussian_noise_2] tiny_a 0.00%  tiny_b 0.00%  (3 sets, 0.0 min)
+[imagenet_c_shot_noise_2] tiny_a 0.00%  tiny_b 0.00%  (4 sets, 0.0 min)
+[imagenet_c_gaussian_noise_5] tiny_a 0.00%  tiny_b 0.00%  (5 sets, 0.0 min)
+[imagenet_c_shot_noise_1] tiny_a 0.00%  tiny_b 0.00%  (6 sets, 0.0 min)
+[imagenet_c_impulse_noise_2] tiny_a 0.00%  tiny_b 0.00%  (7 sets, 0.0 min)
+[imagenet_c_impulse_noise_5] tiny_a 0.00%  tiny_b 0.00%  (8 sets, 0.0 min)
+[imagenet_c_impulse_noise_4] tiny_a 0.00%  tiny_b 0.00%  (9 sets, 0.0 min)
+[imagenet_c_shot_noise_5] tiny_a 0.00%  tiny_b 0.00%  (10 sets, 0.0 min)
+[imagenet_c_impulse_noise_1] tiny_a 0.00%  tiny_b 0.00%  (11 sets, 0.0 min)
+[imagenet_c_gaussian_noise_4] tiny_a 0.00%  tiny_b 0.00%  (12 sets, 0.0 min)
+[imagenet_c_impulse_noise_3] tiny_a 0.00%  tiny_b 0.00%  (13 sets, 0.0 min)
+[imagenet_c_gaussian_noise_1] tiny_a 0.00%  tiny_b 0.00%  (14 sets, 0.0 min)
+[imagenet_c_gaussian_noise_3] tiny_a 0.00%  tiny_b 0.00%  (15 sets, 0.0 min)
+    600/600 images  837 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 38.1 MB/s
+[noise] archive read: 0.03 GB in 0.0 min (38.1 MB/s), MD5 da43331f66dded2018ad6afa02e9bbf5
+[noise] MD5 verified; 0 files moved to /tmp/tmpy2pr300f/case1/out/raw_logits; files left in /tmp/tmpy2pr300f/case1/out/raw_logits/pending
+manifest: 0 prediction files, 0.00 GB -> /tmp/tmpy2pr300f/case1/rep/manifest.csv
+===== IMAGENET-C NOISE RESULTS =====
+ImageNet-C noise | gaussian_noise, shot_noise, impulse_noise x severities 1-5 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+archive: http://127.0.0.1:36521/wrong_label.tar | 0.03 GB in 0 min | reconnects 0 | MD5 da43331f66dded2018ad6afa02e9bbf5 (matches Zenodo)
+archive format tar | tar headers 604 | files 602 | images used 600 | other files 2 | unknown images 0
+
+TOP-1 ACCURACY (%)
+model                    tiny_a  tiny_b
+corruption     severity                
+gaussian_noise 1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+shot_noise     1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+impulse_noise  1            0.0     0.0
+               2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+
+Mean over this family's sets (top-1 %): tiny_a 0.00; tiny_b 0.00
+
+MEAN TOP-1 CONFIDENCE (mean largest softmax probability)
+model                    tiny_a  tiny_b
+corruption     severity                
+gaussian_noise 1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+shot_noise     1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+impulse_noise  1          0.002   0.002
+               2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+
+CHECKS
+  ok    archive MD5 and size equal Zenodo: da43331f66dded2018ad6afa02e9bbf5 vs da43331f66dded2018ad6afa02e9bbf5; 27729920 vs 27729920 bytes
+  ok    all corruption-severity sets complete: 15 of 15
+  ok    each set holds every validation image once: duplicates 0, images not in the validation set 0
+  CHECK class folders equal validation labels: 1 mismatches
+  ok    every tar header valid: 0 bytes skipped in 0 places (first bytes there: [])
+  ok    no decoding failures: 0 images
+  ok    all images 224 x 224: 0 images resized
+  ok    accuracy falls with every severity step: 0 increases
+  CHECK run problem: 1 label mismatches, 0 duplicates
+===== END IMAGENET-C NOISE RESULTS =====
+RUN NOT COMPLETE: 1 label mismatches, 0 duplicates
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /tmp/tmpy2pr300f/input/imagenet-object-localization-challenge | 40 validation images
+[noise] checking the archive source
+  source check: http://127.0.0.1:36521/missing.tar
+    {"status": 206, "final_url": "http://127.0.0.1:36521/missing.tar", "content_type": "application/octet-stream", "content_length": "65536", "content_range": "bytes 0-65535/27678720", "content_encoding": null, "content_disposition": null, "total_bytes": 27678720, "format": "tar", "first_bytes_hex": "2e2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "first_bytes_text": "./\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00000064", "ok": true}
+[noise] using http://127.0.0.1:36521/missing.tar (format: tar)
+  loaded tiny_a on cuda:0 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+  loaded tiny_b on cuda:1 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+[noise] streaming http://127.0.0.1:36521/missing.tar (0.0 GB); 15 sets to do
+    64/600 images  735 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 43.2 MB/s
+    128/600 images  762 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 47.1 MB/s
+    192/600 images  756 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 47.7 MB/s
+    256/600 images  790 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 37.7 MB/s
+    320/600 images  790 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 40.4 MB/s
+    384/600 images  785 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 42.0 MB/s
+    448/600 images  797 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 36.7 MB/s
+    512/600 images  793 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 38.4 MB/s
+[imagenet_c_shot_noise_5] tiny_a 0.00%  tiny_b 0.00%  (1 sets, 0.0 min)
+[imagenet_c_shot_noise_1] tiny_a 0.00%  tiny_b 0.00%  (2 sets, 0.0 min)
+[imagenet_c_impulse_noise_2] tiny_a 0.00%  tiny_b 0.00%  (3 sets, 0.0 min)
+    576/600 images  775 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 36.8 MB/s
+[imagenet_c_impulse_noise_3] tiny_a 0.00%  tiny_b 0.00%  (4 sets, 0.0 min)
+[imagenet_c_shot_noise_4] tiny_a 0.00%  tiny_b 0.00%  (5 sets, 0.0 min)
+[imagenet_c_gaussian_noise_2] tiny_a 0.00%  tiny_b 0.00%  (6 sets, 0.0 min)
+[imagenet_c_impulse_noise_5] tiny_a 0.00%  tiny_b 0.00%  (7 sets, 0.0 min)
+[imagenet_c_gaussian_noise_4] tiny_a 0.00%  tiny_b 0.00%  (8 sets, 0.0 min)
+[imagenet_c_shot_noise_3] tiny_a 0.00%  tiny_b 0.00%  (9 sets, 0.0 min)
+[imagenet_c_gaussian_noise_3] tiny_a 0.00%  tiny_b 0.00%  (10 sets, 0.0 min)
+[imagenet_c_gaussian_noise_5] tiny_a 0.00%  tiny_b 0.00%  (11 sets, 0.0 min)
+[imagenet_c_impulse_noise_4] tiny_a 0.00%  tiny_b 0.00%  (12 sets, 0.0 min)
+[imagenet_c_shot_noise_2] tiny_a 0.00%  tiny_b 0.00%  (13 sets, 0.0 min)
+[imagenet_c_impulse_noise_1] tiny_a 0.00%  tiny_b 0.00%  (14 sets, 0.0 min)
+    599/600 images  721 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 32.9 MB/s
+[noise] archive read: 0.03 GB in 0.0 min (32.9 MB/s), MD5 16c936ac706b5b81b3ade49afba43e69
+[noise] MD5 verified; 0 files moved to /tmp/tmpy2pr300f/case2/out/raw_logits; files left in /tmp/tmpy2pr300f/case2/out/raw_logits/pending
+manifest: 0 prediction files, 0.00 GB -> /tmp/tmpy2pr300f/case2/rep/manifest.csv
+===== IMAGENET-C NOISE RESULTS =====
+ImageNet-C noise | gaussian_noise, shot_noise, impulse_noise x severities 1-5 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+archive: http://127.0.0.1:36521/missing.tar | 0.03 GB in 0 min | reconnects 0 | MD5 16c936ac706b5b81b3ade49afba43e69 (matches Zenodo)
+archive format tar | tar headers 603 | files 601 | images used 599 | other files 2 | unknown images 0
+
+TOP-1 ACCURACY (%)
+model                    tiny_a  tiny_b
+corruption     severity                
+gaussian_noise 2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+shot_noise     2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+               1            0.0     0.0
+impulse_noise  2            0.0     0.0
+               3            0.0     0.0
+               4            0.0     0.0
+               5            0.0     0.0
+               1            0.0     0.0
+
+Mean over this family's sets (top-1 %): tiny_a 0.00; tiny_b 0.00
+
+MEAN TOP-1 CONFIDENCE (mean largest softmax probability)
+model                    tiny_a  tiny_b
+corruption     severity                
+gaussian_noise 2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+shot_noise     2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+               1          0.002   0.002
+impulse_noise  2          0.002   0.002
+               3          0.002   0.002
+               4          0.002   0.002
+               5          0.002   0.002
+               1          0.002   0.002
+
+CHECKS
+  ok    archive MD5 and size equal Zenodo: 16c936ac706b5b81b3ade49afba43e69 vs 16c936ac706b5b81b3ade49afba43e69; 27678720 vs 27678720 bytes
+  CHECK all corruption-severity sets complete: 14 of 15
+  ok    each set holds every validation image once: duplicates 0, images not in the validation set 0
+  ok    class folders equal validation labels: 0 mismatches
+  ok    every tar header valid: 0 bytes skipped in 0 places (first bytes there: [])
+  ok    no decoding failures: 0 images
+  ok    all images 224 x 224: 0 images resized
+  ok    accuracy falls with every severity step: 0 increases
+  CHECK run problem: sets missing or incomplete: imagenet_c_gaussian_noise_1
+===== END IMAGENET-C NOISE RESULTS =====
+RUN NOT COMPLETE: sets missing or incomplete: imagenet_c_gaussian_noise_1
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /tmp/tmpy2pr300f/input/imagenet-object-localization-challenge | 40 validation images
+[noise] checking the archive source
+  source check: http://127.0.0.1:36521/noise.tar
+    {"status": 206, "final_url": "http://127.0.0.1:36521/noise.tar", "content_type": "application/octet-stream", "content_length": "65536", "content_range": "bytes 0-65535/27729920", "content_encoding": null, "content_disposition": null, "total_bytes": 27729920, "format": "tar", "first_bytes_hex": "2e2f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "first_bytes_text": "./\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00000064", "ok": true}
+[noise] using http://127.0.0.1:36521/noise.tar (format: tar)
+  loaded tiny_a on cuda:0 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+  loaded tiny_b on cuda:1 (0s) | normalization ((0.0, 0.0, 0.0), (1.0, 1.0, 1.0))
+[noise] streaming http://127.0.0.1:36521/noise.tar (0.0 GB); 15 sets to do
+    64/600 images  766 img/s  ETA 0 min | archive 0.0 of 0.0 GB, 43.7 MB/s
+[noise] archive read: 0.00 GB in 0.0 min (43.6 MB/s), MD5 5b9d753a32bbc9b1ec3bbe6c1598e2b5
+time budget reached - stopping; re-run to continue
+[noise] MD5 NOT verified; 0 files moved to /tmp/tmpy2pr300f/budget/out/raw_logits; files left in /tmp/tmpy2pr300f/budget/out/raw_logits/pending
+manifest: 0 prediction files, 0.00 GB -> /tmp/tmpy2pr300f/budget/rep/manifest.csv
+===== IMAGENET-C NOISE RESULTS =====
+ImageNet-C noise | gaussian_noise, shot_noise, impulse_noise x severities 1-5 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+archive: http://127.0.0.1:36521/noise.tar | 0.00 GB in 0 min | reconnects 0 | MD5 5b9d753a32bbc9b1ec3bbe6c1598e2b5 (DOES NOT MATCH 1c3f7e5f6e3bbde65cb90362b3faaa40)
+archive format tar | tar headers 76 | files 73 | images used 0 | other files 1 | unknown images 0
+
+
+CHECKS
+  CHECK archive MD5 and size equal Zenodo: 5b9d753a32bbc9b1ec3bbe6c1598e2b5 vs 1c3f7e5f6e3bbde65cb90362b3faaa40; 4194304 vs 27729920 bytes
+  CHECK all corruption-severity sets complete: 0 of 15
+  CHECK each set holds every validation image once: duplicates 0, images not in the validation set 0
+  ok    class folders equal validation labels: 0 mismatches
+  ok    every tar header valid: 0 bytes skipped in 0 places (first bytes there: [])
+  ok    no decoding failures: 0 images
+  ok    all images 224 x 224: 0 images resized
+  ok    accuracy falls with every severity step: 0 increases
+  CHECK run problem: time budget reached; unfinished sets not saved
+  CHECK run problem: sets missing or incomplete: imagenet_c_gaussian_noise_1, imagenet_c_gaussian_noise_2, imagenet_c_gaussian_noise_3, imagenet_c_gaussian_noise_4, imagenet_c_gaussian_noise_5, imagenet_c_shot_noise_1, imagenet_c_shot_noise_2, imagenet_c_shot_noise_3, imagenet_c_shot_noise_4, imagenet_c_shot_noise_5, imagenet_c_impulse_noise_1, imagenet_c_impulse_noise_2, imagenet_c_impulse_noise_3, imagenet_c_impulse_noise_4, imagenet_c_impulse_noise_5
+===== END IMAGENET-C NOISE RESULTS =====
+RUN NOT COMPLETE: time budget reached; unfinished sets not saved; sets missing or incomplete: imagenet_c_gaussian_noise_1, imagenet_c_gaussian_noise_2, imagenet_c_gaussian_noise_3, imagenet_c_gaussian_noise_4, imagenet_c_gaussian_noise_5, imagenet_c_shot_noise_1, imagenet_c_shot_noise_2, imagenet_c_shot_noise_3, imagenet_c_shot_noise_4, imagenet_c_shot_noise_5, imagenet_c_impulse_noise_1, imagenet_c_impulse_noise_2, imagenet_c_impulse_noise_3, imagenet_c_impulse_noise_4, imagenet_c_impulse_noise_5
+PASS test_wrong_md5_label_mismatch_missing_image_and_time_budget (7.3s)
+$ python build_imagenet_c.py --family digital --protocol-check 10000 --out-dir . --imagenet-root /kaggle/input/competitions/imagenet-object-localization-challenge --report-dir results/imagenet_c_digital --batch-size 256
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /kaggle/input/competitions/imagenet-object-localization-challenge | 50000 validation images
+[digital] checking the archive source
+  source check: https://zenodo.org/records/2235448/files/digital.tar?download=1
+    {"status": 206, "final_url": "https://zenodo.org/records/2235448/files/digital.tar?download=1", "content_type": "application/octet-stream", "content_length": "65536", "content_range": "bytes 0-65535/7757510705", "content_encoding": null, "content_disposition": "attachment; filename=digital.tar", "total_bytes": 7757510705, "format": "gzip", "first_bytes_hex": "1f8b08006cf1e65a0003ecfd057424cd932708a69859256666666666666666ac12abc4cccccccccccccc0c2566d6d5f7ef9d7b3d3b7b7bb3f7aefbddecb5e985", "first_bytes_text": "\\x1f\\x8b\\x08\\x00l\\xf1\\xe6Z\\x00\\x03\\xec\\xfd\\x05t$\\xcd\\x93'\\x08\\xa6\\x98Y%ffffffff\\xac\\x12\\xab\\xc4\\xcc\\xcc\\xcc\\xcc\\xcc\\xcc\\xcc\\x0c%f\\xd6\\xd5\\xf7\\xef\\x9d{=;{{\\xb3\\xf7\\xae\\xfb\\xdd\\xec\\xb5\\xe9\\x85\"\\xd3-\\xdc\\xdc<-\"\\xd3\\xdd~n\\xe6\\xc6\\xf6v.N\\x86\\xce.\\xf4\\x80\\xff8b\\xf8K\\xec\\xec\\xac\\xff\\x9c\\x99\\x98X\\xfeuffgb\\xfaW\\xf9\\xffF\\x00Ff&66\\x16v&v\\x16v\\x00\\x03##\\x13\\x13;\\x80\\x80\\xf5?P\\xa7\\xff'\\xb9:\\xbb\\x18:\\x11\\x10\\x0", "ok": true}
+[digital] using https://zenodo.org/records/2235448/files/digital.tar?download=1 (format: gzip)
+Downloading: "https://download.pytorch.org/models/vit_b_16-c867db91.pth" to /root/.cache/torch/hub/checkpoints/vit_b_16-c867db91.pth
+
+  0%|          | 0.00/330M [00:00<?, ?B/s]
+  2%|▏         | 7.50M/330M [00:00<00:04, 78.4MB/s]
+  8%|▊         | 26.4M/330M [00:00<00:02, 148MB/s] 
+ 14%|█▍        | 46.5M/330M [00:00<00:01, 176MB/s]
+ 20%|██        | 66.8M/330M [00:00<00:01, 190MB/s]
+ 26%|██▋       | 86.9M/330M [00:00<00:01, 198MB/s]
+ 32%|███▏      | 107M/330M [00:00<00:01, 202MB/s] 
+ 38%|███▊      | 127M/330M [00:00<00:01, 204MB/s]
+ 44%|████▍     | 146M/330M [00:00<00:00, 204MB/s]
+ 50%|█████     | 166M/330M [00:00<00:00, 204MB/s]
+ 56%|█████▌    | 186M/330M [00:01<00:00, 205MB/s]
+ 62%|██████▏   | 206M/330M [00:01<00:00, 206MB/s]
+ 68%|██████▊   | 226M/330M [00:01<00:00, 205MB/s]
+ 74%|███████▍  | 245M/330M [00:01<00:00, 205MB/s]
+ 80%|████████  | 265M/330M [00:01<00:00, 205MB/s]
+ 86%|████████▌ | 284M/330M [00:01<00:00, 205MB/s]
+ 92%|█████████▏| 304M/330M [00:01<00:00, 206MB/s]
+ 99%|█████████▊| 326M/330M [00:01<00:00, 210MB/s]
+100%|██████████| 330M/330M [00:01<00:00, 200MB/s]
+  loaded vit_b_16 on cuda:0 (3s) | normalization ((0.485, 0.456, 0.406), (0.229, 0.224, 0.225))
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  loaded clip_vit_b16 on cuda:1 (48s) | normalization ((0.48145466, 0.4578275, 0.40821073), (0.26862954, 0.26130258, 0.27577711))
+Downloading: "https://download.pytorch.org/models/convnext_tiny-983f1562.pth" to /root/.cache/torch/hub/checkpoints/convnext_tiny-983f1562.pth
+
+  0%|          | 0.00/109M [00:00<?, ?B/s]
+  4%|▍         | 4.25M/109M [00:00<00:02, 44.2MB/s]
+  9%|▉         | 10.0M/109M [00:00<00:01, 53.0MB/s]
+ 23%|██▎       | 25.4M/109M [00:00<00:00, 101MB/s] 
+ 44%|████▍     | 47.8M/109M [00:00<00:00, 153MB/s]
+ 66%|██████▌   | 71.8M/109M [00:00<00:00, 188MB/s]
+ 87%|████████▋ | 95.2M/109M [00:00<00:00, 208MB/s]
+100%|██████████| 109M/109M [00:00<00:00, 172MB/s] 
+  loaded convnext_tiny on cuda:0 (1s) | normalization ((0.485, 0.456, 0.406), (0.229, 0.224, 0.225))
+Downloading: "https://download.pytorch.org/models/resnet50-0676ba61.pth" to /root/.cache/torch/hub/checkpoints/resnet50-0676ba61.pth
+
+  0%|          | 0.00/97.8M [00:00<?, ?B/s]
+  3%|▎         | 3.38M/97.8M [00:00<00:02, 33.5MB/s]
+ 20%|█▉        | 19.2M/97.8M [00:00<00:00, 110MB/s] 
+ 36%|███▌      | 35.1M/97.8M [00:00<00:00, 135MB/s]
+ 56%|█████▌    | 54.8M/97.8M [00:00<00:00, 163MB/s]
+ 77%|███████▋  | 75.1M/97.8M [00:00<00:00, 181MB/s]
+100%|██████████| 97.8M/97.8M [00:00<00:00, 170MB/s]
+  loaded resnet50 on cuda:1 (1s) | normalization ((0.485, 0.456, 0.406), (0.229, 0.224, 0.225))
+protocol check: resnet50 on the first 10000 validation images of every set; variants: fp32 = fp32 instead of fp16 autocast (same pixels); gpu_decode = JPEG decoded on the GPU (nvJPEG via torchvision) instead of PIL; resize_crop = resized to 256 and centre-cropped to 224 before the model (standard ImageNet preprocessing); fast_decoder = fast integer IDCT and simple chroma upsampling (libjpeg-turbo options, via simplejpeg)
+[digital] streaming https://zenodo.org/records/2235448/files/digital.tar?download=1 (7.8 GB); 20 sets to do
+[imagenet_c_contrast_3] resnet50 45.65%  vit_b_16 70.40%  convnext_tiny 70.00%  clip_vit_b16 56.32%  (1 sets, 10.4 min)
+    50176/1000000 images  80 img/s  ETA 198 min | archive 0.3 of 7.8 GB, 0.4 MB/s
+[imagenet_c_contrast_4] resnet50 20.37%  vit_b_16 53.43%  convnext_tiny 57.84%  clip_vit_b16 42.37%  (2 sets, 16.1 min)
+    100096/1000000 images  104 img/s  ETA 144 min | archive 0.4 of 7.8 GB, 0.4 MB/s
+[imagenet_c_contrast_1] resnet50 64.39%  vit_b_16 76.91%  convnext_tiny 74.97%  clip_vit_b16 63.13%  (3 sets, 21.5 min)
+    150016/1000000 images  116 img/s  ETA 122 min | archive 0.8 of 7.8 GB, 0.6 MB/s
+[imagenet_c_contrast_5] resnet50 5.39%  vit_b_16 18.33%  convnext_tiny 33.04%  clip_vit_b16 18.70%  (4 sets, 27.0 min)
+    200192/1000000 images  124 img/s  ETA 108 min | archive 0.9 of 7.8 GB, 0.5 MB/s
+[imagenet_c_contrast_2] resnet50 57.97%  vit_b_16 74.87%  convnext_tiny 73.42%  clip_vit_b16 61.04%  (5 sets, 32.5 min)
+    250112/1000000 images  128 img/s  ETA 97 min | archive 1.2 of 7.8 GB, 0.6 MB/s
+[imagenet_c_elastic_transform_4] resnet50 41.43%  vit_b_16 64.44%  convnext_tiny 52.59%  clip_vit_b16 39.89%  (6 sets, 37.8 min)
+    300032/1000000 images  132 img/s  ETA 88 min | archive 1.8 of 7.8 GB, 0.8 MB/s
+[imagenet_c_elastic_transform_3] resnet50 54.99%  vit_b_16 71.82%  convnext_tiny 64.87%  clip_vit_b16 52.92%  (7 sets, 43.3 min)
+    350208/1000000 images  135 img/s  ETA 80 min | archive 2.3 of 7.8 GB, 0.9 MB/s
+[imagenet_c_elastic_transform_2] resnet50 44.52%  vit_b_16 54.99%  convnext_tiny 55.99%  clip_vit_b16 40.69%  (8 sets, 48.7 min)
+    400128/1000000 images  137 img/s  ETA 73 min | archive 2.9 of 7.8 GB, 1.0 MB/s
+[imagenet_c_elastic_transform_5] resnet50 16.53%  vit_b_16 42.31%  convnext_tiny 24.71%  clip_vit_b16 14.80%  (9 sets, 54.0 min)
+    450048/1000000 images  139 img/s  ETA 66 min | archive 3.5 of 7.8 GB, 1.1 MB/s
+[imagenet_c_elastic_transform_1] resnet50 66.38%  vit_b_16 74.11%  convnext_tiny 73.56%  clip_vit_b16 60.40%  (10 sets, 59.5 min)
+    500224/1000000 images  140 img/s  ETA 59 min | archive 4.0 of 7.8 GB, 1.1 MB/s
+[imagenet_c_pixelate_1] resnet50 63.91%  vit_b_16 76.84%  convnext_tiny 68.82%  clip_vit_b16 61.46%  (11 sets, 64.8 min)
+    550144/1000000 images  142 img/s  ETA 53 min | archive 4.6 of 7.8 GB, 1.2 MB/s
+[imagenet_c_pixelate_5] resnet50 20.89%  vit_b_16 40.17%  convnext_tiny 20.73%  clip_vit_b16 35.59%  (12 sets, 70.1 min)
+    600064/1000000 images  143 img/s  ETA 47 min | archive 5.0 of 7.8 GB, 1.2 MB/s
+[imagenet_c_pixelate_2] resnet50 63.74%  vit_b_16 74.92%  convnext_tiny 60.55%  clip_vit_b16 59.09%  (13 sets, 75.4 min)
+    650240/1000000 images  144 img/s  ETA 41 min | archive 5.5 of 7.8 GB, 1.2 MB/s
+[imagenet_c_pixelate_3] resnet50 46.24%  vit_b_16 69.30%  convnext_tiny 55.16%  clip_vit_b16 53.17%  (14 sets, 80.8 min)
+    700160/1000000 images  145 img/s  ETA 35 min | archive 6.1 of 7.8 GB, 1.3 MB/s
+[imagenet_c_pixelate_4] resnet50 29.03%  vit_b_16 55.81%  convnext_tiny 38.63%  clip_vit_b16 44.17%  (15 sets, 86.1 min)
+    750080/1000000 images  145 img/s  ETA 29 min | archive 6.6 of 7.8 GB, 1.3 MB/s
+[imagenet_c_jpeg_compression_1] resnet50 65.87%  vit_b_16 73.28%  convnext_tiny 70.95%  clip_vit_b16 60.08%  (16 sets, 91.4 min)
+    800256/1000000 images  146 img/s  ETA 23 min | archive 6.9 of 7.8 GB, 1.3 MB/s
+[imagenet_c_jpeg_compression_2] resnet50 62.39%  vit_b_16 70.81%  convnext_tiny 68.35%  clip_vit_b16 57.16%  (17 sets, 96.7 min)
+    850176/1000000 images  147 img/s  ETA 17 min | archive 7.2 of 7.8 GB, 1.2 MB/s
+[imagenet_c_jpeg_compression_5] resnet50 32.62%  vit_b_16 52.19%  convnext_tiny 49.75%  clip_vit_b16 35.68%  (18 sets, 102.0 min)
+    900096/1000000 images  147 img/s  ETA 11 min | archive 7.3 of 7.8 GB, 1.2 MB/s
+[imagenet_c_jpeg_compression_4] resnet50 48.16%  vit_b_16 62.17%  convnext_tiny 59.53%  clip_vit_b16 46.28%  (19 sets, 107.3 min)
+    950016/1000000 images  148 img/s  ETA 6 min | archive 7.5 of 7.8 GB, 1.2 MB/s
+[imagenet_c_jpeg_compression_3] resnet50 59.31%  vit_b_16 68.78%  convnext_tiny 66.20%  clip_vit_b16 54.55%  (20 sets, 112.7 min)
+[digital] archive read: 7.76 GB in 112.7 min (1.1 MB/s), MD5 89157860d7b10d5797849337ca2e5c03
+[digital] MD5 verified; 80 files moved to raw_logits
+manifest: 80 prediction files, 8.38 GB -> results/imagenet_c_digital/manifest.csv
+===== IMAGENET-C DIGITAL RESULTS =====
+ImageNet-C digital | contrast, elastic_transform, pixelate, jpeg_compression x severities 1-5 | runtime 114 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+archive: https://zenodo.org/records/2235448/files/digital.tar?download=1 | 7.76 GB in 113 min | reconnects 0 | MD5 89157860d7b10d5797849337ca2e5c03 (matches Zenodo)
+archive format gzip | tar headers 1020024 | files 1000000 | images used 1000000 | other files 0 | unknown images 0
+
+TOP-1 ACCURACY (%)
+model                       resnet50  vit_b_16  convnext_tiny  clip_vit_b16
+corruption        severity                                                 
+contrast          1            64.39     76.91          74.97         63.13
+                  2            57.97     74.87          73.42         61.04
+                  3            45.65     70.40          70.00         56.32
+                  4            20.37     53.43          57.84         42.37
+                  5             5.39     18.33          33.04         18.70
+elastic_transform 1            66.38     74.11          73.56         60.40
+                  2            44.52     54.99          55.99         40.69
+                  3            54.99     71.82          64.87         52.92
+                  4            41.43     64.44          52.59         39.89
+                  5            16.53     42.31          24.71         14.80
+pixelate          1            63.91     76.84          68.82         61.46
+                  2            63.74     74.92          60.55         59.09
+                  3            46.24     69.30          55.16         53.17
+                  4            29.03     55.81          38.63         44.17
+                  5            20.89     40.17          20.73         35.59
+jpeg_compression  1            65.87     73.28          70.95         60.08
+                  2            62.39     70.81          68.35         57.16
+                  3            59.31     68.78          66.20         54.55
+                  4            48.16     62.17          59.53         46.28
+                  5            32.62     52.19          49.75         35.68
+
+Mean over this family's sets (top-1 %): clip_vit_b16 47.87; convnext_tiny 56.98; resnet50 45.49; vit_b_16 62.29
+
+MEAN TOP-1 CONFIDENCE (mean largest softmax probability)
+model                       resnet50  vit_b_16  convnext_tiny  clip_vit_b16
+corruption        severity                                                 
+contrast          1            0.687     0.684          0.519         0.599
+                  2            0.629     0.583          0.506         0.567
+                  3            0.520     0.352          0.471         0.512
+                  4            0.298     0.130          0.370         0.373
+                  5            0.128     0.061          0.207         0.177
+elastic_transform 1            0.690     0.704          0.579         0.587
+                  2            0.535     0.585          0.472         0.428
+                  3            0.612     0.688          0.518         0.527
+                  4            0.524     0.640          0.447         0.427
+                  5            0.424     0.516          0.340         0.230
+pixelate          1            0.704     0.714          0.497         0.590
+                  2            0.702     0.699          0.441         0.571
+                  3            0.561     0.665          0.409         0.489
+                  4            0.420     0.571          0.283         0.405
+                  5            0.355     0.446          0.164         0.329
+jpeg_compression  1            0.709     0.699          0.568         0.620
+                  2            0.679     0.681          0.548         0.586
+                  3            0.653     0.666          0.532         0.563
+                  4            0.556     0.622          0.482         0.492
+                  5            0.424     0.551          0.411         0.393
+
+PROTOCOL CHECK (resnet50, first 10000 validation images of every set; top-1 %, and the change against the main run in points)
+                             main  fp32 (change)  gpu_decode (change)  resize_crop (change)  fast_decoder (change)
+corruption        severity                                                                                        
+contrast          1         65.09           0.02                 0.37                 -2.72                   0.51
+                  2         58.59          -0.01                 0.55                 -3.40                   0.61
+                  3         46.08          -0.02                 0.28                 -4.31                   0.47
+                  4         20.30          -0.02                 0.22                 -3.43                   0.02
+                  5          5.45          -0.01                -0.07                 -1.10                   0.02
+elastic_transform 1         67.59          -0.01                 0.10                 -1.28                   0.11
+                  2         45.08          -0.02                 0.33                 -0.50                   0.33
+                  3         56.09           0.01                 0.35                 -3.64                   0.30
+                  4         42.27           0.00                 0.76                 -3.34                   0.73
+                  5         16.69          -0.01                 0.33                 -2.06                   0.39
+jpeg_compression  1         66.24          -0.03                 0.35                 -2.40                   0.06
+                  2         62.30           0.01                 0.14                 -2.00                  -0.18
+                  3         59.13           0.01                 0.11                 -1.72                   0.08
+                  4         48.33           0.01                -0.58                 -0.12                  -0.65
+                  5         32.99           0.02                -0.99                  2.09                  -0.89
+pixelate          1         64.83           0.03                 0.15                 -1.33                  -0.12
+                  2         64.04           0.05                 0.43                 -3.18                   0.23
+                  3         46.32           0.01                -0.11                  2.83                  -0.16
+                  4         29.28          -0.01                -0.13                  3.53                  -0.09
+                  5         20.68          -0.01                -0.23                  2.31                  -0.26
+Mean change over all sets (points): fp32 +0.00 (agreement with main 0.9977); gpu_decode +0.12 (agreement with main 0.9573); resize_crop -1.29 (agreement with main 0.6912); fast_decoder +0.08 (agreement with main 0.9160)
+Mean absolute pixel difference, gpu_decode against PIL: 0.540 (0-255 scale)
+Mean absolute pixel difference, fast_decoder against PIL: 1.251 (0-255 scale)
+Largest |logit| difference fp32 against fp16 logits: 0.1711
+Per corruption, mean over severities: contrast: main 39.10, fp32 39.09, gpu_decode 39.37, resize_crop 36.11, fast_decoder 39.43 | reference 39 || elastic_transform: main 45.54, fp32 45.54, gpu_decode 45.92, resize_crop 43.38, fast_decoder 45.92 | reference 45 || jpeg_compression: main 53.80, fp32 53.80, gpu_decode 53.60, resize_crop 52.97, fast_decoder 53.48 | reference 53 || pixelate: main 45.03, fp32 45.04, gpu_decode 45.05, resize_crop 45.86, fast_decoder 44.95 | reference 45
+
+CHECKS
+  ok    archive MD5 and size equal Zenodo: 89157860d7b10d5797849337ca2e5c03 vs 89157860d7b10d5797849337ca2e5c03; 7757510705 vs 7757510705 bytes
+  ok    all corruption-severity sets complete: 20 of 20
+  ok    each set holds every validation image once: duplicates 0, images not in the validation set 0
+  ok    class folders equal validation labels: 0 mismatches
+  ok    every tar header valid: 0 bytes skipped in 0 places (first bytes there: [])
+  ok    no decoding failures: 0 images
+  ok    all images 224 x 224: 0 images resized
+  ok    ResNet-50 contrast vs Rusak et al. 2020 (within 1.0): 38.75 vs 39
+  ok    ResNet-50 elastic_transform vs Rusak et al. 2020 (within 1.0): 44.77 vs 45
+  ok    ResNet-50 pixelate vs Rusak et al. 2020 (within 1.0): 44.76 vs 45
+  ok    ResNet-50 jpeg_compression vs Rusak et al. 2020 (within 1.0): 53.67 vs 53
+  CHECK accuracy falls with every severity step: 4 increases
+===== END IMAGENET-C DIGITAL RESULTS =====

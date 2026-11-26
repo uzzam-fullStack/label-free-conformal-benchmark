@@ -1,0 +1,51 @@
+{
+ "source": "https://zenodo.org/records/2235448/files/digital.tar?download=1",
+ "members": 1000000,
+ "parsed": 1000000,
+ "images": 1000000,
+ "other_members": 0,
+ "unknown_images": 0,
+ "skipped_done": 0,
+ "duplicates": 0,
+ "label_mismatches": 0,
+ "bytes": 7757510705,
+ "seconds": 6760.7,
+ "reconnects": 0,
+ "md5": "89157860d7b10d5797849337ca2e5c03",
+ "examples_other": [],
+ "examples_unknown": [],
+ "headers": 1020024,
+ "bad_blocks": 0,
+ "skipped_bytes": 0,
+ "examples_bad": [],
+ "format": "gzip",
+ "probes": [
+  {
+   "source": "https://zenodo.org/records/2235448/files/digital.tar?download=1",
+   "status": 206,
+   "final_url": "https://zenodo.org/records/2235448/files/digital.tar?download=1",
+   "content_type": "application/octet-stream",
+   "content_length": "65536",
+   "content_range": "bytes 0-65535/7757510705",
+   "content_encoding": null,
+   "content_disposition": "attachment; filename=digital.tar",
+   "total_bytes": 7757510705,
+   "format": "gzip",
+   "first_bytes_hex": "1f8b08006cf1e65a0003ecfd057424cd932708a69859256666666666666666ac12abc4cccccccccccccc0c2566d6d5f7ef9d7b3d3b7b7bb3f7aefbddecb5e985",
+   "first_bytes_text": "\\x1f\\x8b\\x08\\x00l\\xf1\\xe6Z\\x00\\x03\\xec\\xfd\\x05t$\\xcd\\x93'\\x08\\xa6\\x98Y%ffffffff\\xac\\x12\\xab\\xc4\\xcc\\xcc\\xcc\\xcc\\xcc\\xcc\\xcc\\x0c%f\\xd6\\xd5\\xf7\\xef\\x9d{=;{{\\xb3\\xf7\\xae\\xfb\\xdd\\xec\\xb5\\xe9\\x85\"\\xd3-\\xdc\\xdc<-\"\\xd3\\xdd~n\\xe6\\xc6\\xf6v.N\\x86\\xce.\\xf4\\x80\\xff8b\\xf8K\\xec\\xec\\xac\\xff\\x9c\\x99\\x98X\\xfeuffgb\\xfaW\\xf9\\xffF\\x00Ff&66\\x16v&v\\x16v\\x00\\x03##\\x13\\x13;\\x80\\x80\\xf5?P\\xa7\\xff'\\xb9:\\xbb\\x18:\\x11\\x10\\x0",
+   "ok": true
+  }
+ ],
+ "failed_decodes": 0,
+ "end_marker": true,
+ "total_bytes": 7757510705,
+ "response": {
+  "status": 200,
+  "final_url": "https://zenodo.org/records/2235448/files/digital.tar?download=1",
+  "content_type": "application/octet-stream",
+  "content_length": "7757510705",
+  "content_range": null,
+  "content_encoding": null,
+  "content_disposition": "attachment; filename=digital.tar"
+ }
+}

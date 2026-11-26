@@ -1,0 +1,57 @@
+{
+ "source": "https://huggingface.co/datasets/pangwei/wilds-rxrx1/resolve/017ef63deb7ef69acef18df0ad3eff4d82e7c173/rxrx1_v1.0.tar.gz",
+ "format": "gzip",
+ "probes": [
+  {
+   "source": "https://huggingface.co/datasets/pangwei/wilds-rxrx1/resolve/017ef63deb7ef69acef18df0ad3eff4d82e7c173/rxrx1_v1.0.tar.gz",
+   "status": 206,
+   "final_url": "https://us.gcp.cdn.hf.co/xet-bridge-us/6af0470b22e8aefe3225dca5/9c276f169f8dac7be3f947b9212620a23a3d9999beb377dc89b2ff22a5bb03b1",
+   "content_type": "application/gzip",
+   "content_length": "65536",
+   "content_range": "bytes 0-65535/7407885783",
+   "content_encoding": null,
+   "content_disposition": "inline; filename*=UTF-8''rxrx1_v1.0.tar.gz; filename=\"rxrx1_v1.0.tar.gz\";",
+   "total_bytes": 7407885783,
+   "format": "gzip",
+   "first_bytes_hex": "1f8b0800aef28d660003ec7c075813e7ff385a2b1a6bebb62e38b52a68886c15548c21405a08c850511c4772819324177309cb016addb5aebab775d45deba8d6",
+   "first_bytes_text": "\\x1f\\x8b\\x08\\x00\\xae\\xf2\\x8df\\x00\\x03\\xec|\\x07X\\x13\\xe7\\xff8Z+\\x1ak\\xeb\\xb6.8\\xb5*h\\x88l\\x15T\\x8c!@Z\\x08\\xc8PQ\\x1cGr\\x81\\x93$\\x17s\\t\\xcb\\x01j\\xdd\\xb5\\xae\\xba\\xb7u\\xd4]\\xeb\\xa8\\xd6:[k\\xdd\\x8a{\\xd7\\xbdpk\\xdd\\xf4\\xf7\\x8e\\xbb\\xcb]\\x12\\xb0\\xfd\\xfe\\xbe\\xed\\xef\\xff<\\xff\\xe6yZI\\xee\\xee\\xf3\\xbe\\x9f=\\xdfS\\xb4\\xf6\\xf8\\xdb?\\xfe\\xe0\\xd3&$\\xc4\\xa3\\x10\\xfc\\x1dy\\xa4B:\\xfe\\xb7|9\\x7f\\xc7\\xc7# \\xd8?(( ($00\\x10\\xdc\\x",
+   "ok": true
+  }
+ ],
+ "members": 125514,
+ "images": 125510,
+ "other_files": 2,
+ "headers": 125771,
+ "bad_blocks": 0,
+ "skipped_bytes": 0,
+ "examples_bad": [],
+ "modes": {
+  "RGB 256x256": 125510
+ },
+ "failed": 0,
+ "end_marker": true,
+ "bytes": 7407885783,
+ "total_bytes": 7407885783,
+ "seconds": 428.4,
+ "reconnects": 0,
+ "sha256": "56917c89524634dacc0b483c6318a4b9ef6818a184cfd1c92fe8d4d0311e5eaa",
+ "response": {
+  "status": 200,
+  "final_url": "https://us.gcp.cdn.hf.co/xet-bridge-us/6af0470b22e8aefe3225dca5/9c276f169f8dac7be3f947b9212620a23a3d9999beb377dc89b2ff22a5bb03b1",
+  "content_type": "application/gzip",
+  "content_length": "7407885783",
+  "content_range": null,
+  "content_encoding": null,
+  "content_disposition": "inline; filename*=UTF-8''rxrx1_v1.0.tar.gz; filename=\"rxrx1_v1.0.tar.gz\";"
+ },
+ "hash_ok": true,
+ "duplicates": 0,
+ "missing": 0,
+ "extra_images": 0,
+ "split_counts": {
+  "train": 40612,
+  "val": 9854,
+  "test": 34432,
+  "id_test": 40612
+ }
+}

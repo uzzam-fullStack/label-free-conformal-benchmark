@@ -1,0 +1,100 @@
+G4 STATUS: COMPLETE | notebook runtime 116 min
+===== IMAGENET-C DIGITAL RESULTS =====
+ImageNet-C digital | contrast, elastic_transform, pixelate, jpeg_compression x severities 1-5 | runtime 114 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+archive: https://zenodo.org/records/2235448/files/digital.tar?download=1 | 7.76 GB in 113 min | reconnects 0 | MD5 89157860d7b10d5797849337ca2e5c03 (matches Zenodo)
+archive format gzip | tar headers 1020024 | files 1000000 | images used 1000000 | other files 0 | unknown images 0
+
+TOP-1 ACCURACY (%)
+model                       resnet50  vit_b_16  convnext_tiny  clip_vit_b16
+corruption        severity                                                 
+contrast          1            64.39     76.91          74.97         63.13
+                  2            57.97     74.87          73.42         61.04
+                  3            45.65     70.40          70.00         56.32
+                  4            20.37     53.43          57.84         42.37
+                  5             5.39     18.33          33.04         18.70
+elastic_transform 1            66.38     74.11          73.56         60.40
+                  2            44.52     54.99          55.99         40.69
+                  3            54.99     71.82          64.87         52.92
+                  4            41.43     64.44          52.59         39.89
+                  5            16.53     42.31          24.71         14.80
+pixelate          1            63.91     76.84          68.82         61.46
+                  2            63.74     74.92          60.55         59.09
+                  3            46.24     69.30          55.16         53.17
+                  4            29.03     55.81          38.63         44.17
+                  5            20.89     40.17          20.73         35.59
+jpeg_compression  1            65.87     73.28          70.95         60.08
+                  2            62.39     70.81          68.35         57.16
+                  3            59.31     68.78          66.20         54.55
+                  4            48.16     62.17          59.53         46.28
+                  5            32.62     52.19          49.75         35.68
+
+Mean over this family's sets (top-1 %): clip_vit_b16 47.87; convnext_tiny 56.98; resnet50 45.49; vit_b_16 62.29
+
+MEAN TOP-1 CONFIDENCE (mean largest softmax probability)
+model                       resnet50  vit_b_16  convnext_tiny  clip_vit_b16
+corruption        severity                                                 
+contrast          1            0.687     0.684          0.519         0.599
+                  2            0.629     0.583          0.506         0.567
+                  3            0.520     0.352          0.471         0.512
+                  4            0.298     0.130          0.370         0.373
+                  5            0.128     0.061          0.207         0.177
+elastic_transform 1            0.690     0.704          0.579         0.587
+                  2            0.535     0.585          0.472         0.428
+                  3            0.612     0.688          0.518         0.527
+                  4            0.524     0.640          0.447         0.427
+                  5            0.424     0.516          0.340         0.230
+pixelate          1            0.704     0.714          0.497         0.590
+                  2            0.702     0.699          0.441         0.571
+                  3            0.561     0.665          0.409         0.489
+                  4            0.420     0.571          0.283         0.405
+                  5            0.355     0.446          0.164         0.329
+jpeg_compression  1            0.709     0.699          0.568         0.620
+                  2            0.679     0.681          0.548         0.586
+                  3            0.653     0.666          0.532         0.563
+                  4            0.556     0.622          0.482         0.492
+                  5            0.424     0.551          0.411         0.393
+
+PROTOCOL CHECK (resnet50, first 10000 validation images of every set; top-1 %, and the change against the main run in points)
+                             main  fp32 (change)  gpu_decode (change)  resize_crop (change)  fast_decoder (change)
+corruption        severity                                                                                        
+contrast          1         65.09           0.02                 0.37                 -2.72                   0.51
+                  2         58.59          -0.01                 0.55                 -3.40                   0.61
+                  3         46.08          -0.02                 0.28                 -4.31                   0.47
+                  4         20.30          -0.02                 0.22                 -3.43                   0.02
+                  5          5.45          -0.01                -0.07                 -1.10                   0.02
+elastic_transform 1         67.59          -0.01                 0.10                 -1.28                   0.11
+                  2         45.08          -0.02                 0.33                 -0.50                   0.33
+                  3         56.09           0.01                 0.35                 -3.64                   0.30
+                  4         42.27           0.00                 0.76                 -3.34                   0.73
+                  5         16.69          -0.01                 0.33                 -2.06                   0.39
+jpeg_compression  1         66.24          -0.03                 0.35                 -2.40                   0.06
+                  2         62.30           0.01                 0.14                 -2.00                  -0.18
+                  3         59.13           0.01                 0.11                 -1.72                   0.08
+                  4         48.33           0.01                -0.58                 -0.12                  -0.65
+                  5         32.99           0.02                -0.99                  2.09                  -0.89
+pixelate          1         64.83           0.03                 0.15                 -1.33                  -0.12
+                  2         64.04           0.05                 0.43                 -3.18                   0.23
+                  3         46.32           0.01                -0.11                  2.83                  -0.16
+                  4         29.28          -0.01                -0.13                  3.53                  -0.09
+                  5         20.68          -0.01                -0.23                  2.31                  -0.26
+Mean change over all sets (points): fp32 +0.00 (agreement with main 0.9977); gpu_decode +0.12 (agreement with main 0.9573); resize_crop -1.29 (agreement with main 0.6912); fast_decoder +0.08 (agreement with main 0.9160)
+Mean absolute pixel difference, gpu_decode against PIL: 0.540 (0-255 scale)
+Mean absolute pixel difference, fast_decoder against PIL: 1.251 (0-255 scale)
+Largest |logit| difference fp32 against fp16 logits: 0.1711
+Per corruption, mean over severities: contrast: main 39.10, fp32 39.09, gpu_decode 39.37, resize_crop 36.11, fast_decoder 39.43 | reference 39 || elastic_transform: main 45.54, fp32 45.54, gpu_decode 45.92, resize_crop 43.38, fast_decoder 45.92 | reference 45 || jpeg_compression: main 53.80, fp32 53.80, gpu_decode 53.60, resize_crop 52.97, fast_decoder 53.48 | reference 53 || pixelate: main 45.03, fp32 45.04, gpu_decode 45.05, resize_crop 45.86, fast_decoder 44.95 | reference 45
+
+CHECKS
+  ok    archive MD5 and size equal Zenodo: 89157860d7b10d5797849337ca2e5c03 vs 89157860d7b10d5797849337ca2e5c03; 7757510705 vs 7757510705 bytes
+  ok    all corruption-severity sets complete: 20 of 20
+  ok    each set holds every validation image once: duplicates 0, images not in the validation set 0
+  ok    class folders equal validation labels: 0 mismatches
+  ok    every tar header valid: 0 bytes skipped in 0 places (first bytes there: [])
+  ok    no decoding failures: 0 images
+  ok    all images 224 x 224: 0 images resized
+  ok    ResNet-50 contrast vs Rusak et al. 2020 (within 1.0): 38.75 vs 39
+  ok    ResNet-50 elastic_transform vs Rusak et al. 2020 (within 1.0): 44.77 vs 45
+  ok    ResNet-50 pixelate vs Rusak et al. 2020 (within 1.0): 44.76 vs 45
+  ok    ResNet-50 jpeg_compression vs Rusak et al. 2020 (within 1.0): 53.67 vs 53
+  CHECK accuracy falls with every severity step: 4 increases
+===== END IMAGENET-C DIGITAL RESULTS =====
+

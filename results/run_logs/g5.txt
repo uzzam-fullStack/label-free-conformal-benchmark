@@ -1,0 +1,687 @@
+$ python test_cpshift.py
+PASS test_check_probs_and_cache_roundtrip (0.0s)
+    50k x 1000: score matrix 4.7s, 0.08s per split
+PASS test_large_pool_speed (6.3s)
+PASS test_quantile_matches_bruteforce (0.0s)
+PASS test_scores_match_bruteforce (0.0s)
+PASS test_set_membership_and_aps_monotone (0.0s)
+PASS test_synthetic_bayes_classifier (0.4s)
+PASS test_theory_matches_simulation (3.7s)
+PASS test_ties_make_lac_conservative_and_randomization_fixes_it (0.2s)
+all 8 tests passed
+$ python test_wilds.py
+PASS test_checkpoint_saved_with_numpy1_names_loads_safely (10.3s)
+PASS test_checkpoint_with_numpy_scalar_loads_safely (0.4s)
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": null, "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"], "sklearn": "1.6.1"}
+[rxrx1] https://huggingface.co/datasets/pangwei/wilds-rxrx1/resolve/017ef63deb7ef69acef18df0ad3eff4d82e7c173/rxrx1_v1.0.tar.gz
+  [rxrx1] erm: bundle 0x7d33860545b64acca5047396d42c0ea0, epoch 3, 7 classes, on cuda:0
+  [rxrx1] deepcoral: bundle 0x62ff9b5f4074426984f55a9296b29b1e, epoch 3, 7 classes, on cuda:1
+  [rxrx1] irm: bundle 0xb0213fc41cbe447dbd831421c7b08d06, epoch 3, 7 classes, on cuda:0
+  [rxrx1] groupdro: bundle 0x604d77dde3794ae2b6666b006101f91e, epoch 3, 7 classes, on cuda:1
+  [rxrx1] checking the archive source
+  source check: http://127.0.0.1:37111/rxrx1.tar.gz
+    {"status": 200, "final_url": "http://127.0.0.1:37111/rxrx1.tar.gz", "content_type": "application/gzip", "content_length": "189905", "content_range": null, "content_encoding": null, "content_disposition": null, "total_bytes": 189905, "format": "gzip", "first_bytes_hex": "1f8b080038a2036b02ffecbc55701dddb6a5b9f7d61633333333339345165bcc2c4bb2c8b2d8228b99999999999999999925f7a98a8ebe15fd58d55df7dca87f", "first_bytes_text": "\\x1f\\x8b\\x08\\x008\\xa2\\x03k\\x02\\xff\\xec\\xbcUp\\x1d\\xdd\\xb6\\xa5\\xb9\\xf7\\xd6\\x1633333\\x93E\\x16[\\xcc,K\\xb2\\xc8\\xb2\\xd8\"\\x8b\\x99\\x99\\x99\\x99\\x99\\x99\\x99\\x99\\x99%\\xf7\\xa9\\x8a\\x8e\\xbe\\x15\\xfdX\\xd5]\\xf7\\xdc\\xa8\\x7fDd\\xce\\x95\\xb9\\x1e\\xf2!c<|s\\x8eL'w'wV\\x03WV&\\x16\\xe6\\xaf\\x92_$EU%\\xff\\xfb\\x05\\x93\\xb3\\xbb3\\xe0\\xff+\\xb1\\xfcK\\\\\\x1c\\x1c\\xff\\xbd\\xfeK\\xff\\xef\\xfa/q\\xff\\x0f\\xeb\\x7f\\xddgec\\xe5\\xe4\\x06\\x90\\xb0\\x00\\xf", "ok": true}
+  [rxrx1] archive read: 0.00 GB in 0.2 min, SHA-256 e55a13ea8ade8a09adc460e727edf84bb0c085db3e4c993d4c0ae4daca4d1bcb (matches the published value)
+  [rxrx1] done in 0.2 min; splits {'train': 15, 'val': 10, 'test': 20, 'id_test': 15}
+[iwildcam] https://huggingface.co/datasets/pangwei/wilds-iwildcam/resolve/78b5e7d858adb01cb5661c7b5f8666a4e91be2cb/iwildcam_v2.0.tar.gz
+  [iwildcam] erm: bundle 0xc006392d35404899bf248d8f3dc8a8f2, epoch 3, 6 classes, on cuda:0
+  [iwildcam] deepcoral: bundle 0xc2c4a715a1854dc8b6a8818588afa267, epoch 3, 6 classes, on cuda:1
+  [iwildcam] irm: bundle 0x466af6d839d64982bbe4271098b358c4, epoch 3, 6 classes, on cuda:0
+  [iwildcam] groupdro: bundle 0xdbc4fb15438644148285e10ec0abb0a6, epoch 3, 6 classes, on cuda:1
+  [iwildcam] checking the archive source
+  source check: http://127.0.0.1:37111/iwildcam.tar.gz
+    {"status": 200, "final_url": "http://127.0.0.1:37111/iwildcam.tar.gz", "content_type": "application/gzip", "content_length": "158867", "content_range": null, "content_encoding": null, "content_disposition": null, "total_bytes": 158867, "format": "gzip", "first_bytes_hex": "1f8b08003aa2036b02ffecbc075453dfbeef1b545004447a13547a4be84540fc8b0408187aafd20921203520208a82742434094d7aef090142910ea14987d004", "first_bytes_text": "\\x1f\\x8b\\x08\\x00:\\xa2\\x03k\\x02\\xff\\xec\\xbc\\x07TS\\xdf\\xbe\\xef\\x1bTP\\x04Dz\\x13TzK\\xe8E@\\xfc\\x8b\\x04\\x08\\x18z\\xaf\\xd2\\t! 5  \\x8a\\x82t$4\\tMz\\xef\\t\\x01B\\x91\\x0e\\xa1I\\x87\\xd0\\x04\\x01\\xa57\\xa5#\\xd7\\xbd\\xf7\\xb8\\xaf\\x9cs\\xc6=\\xef\\xbdq\\xde\\x1ew\\xec\\xe37\\x19Y\\x19k\\xad$\\xf3\\x97\\xac\\x99\\xf5\\xfd|\\xc7\\x9a\\x13\\x86\\x84\\xb9\\xd8\\xd9Z#\\xac|\\xc4A\\xa2\"\\xba\\xe0\\xa7\\xe0\\xc7z`+\\x1f1\\x90(\\xc8\\xcb\\xd7\\x0b\\xf0_\"\\xd1\\xdf\\x92\\", "ok": true}
+  [iwildcam] archive read: 0.00 GB in 0.0 min, SHA-256 b0593dc394edcc059b6359d95601f8018be9185137e78d108679f97a057dfc7b (matches the published value)
+  [iwildcam] done in 0.1 min; splits {'train': 20, 'val': 10, 'test': 14, 'id_val': 8, 'id_test': 9}
+===== WILDS RESULTS =====
+G5 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | PIL 13.0.0
+rxrx1: 0.00 GB in 0 min, 60 images, format gzip, reconnects 0, SHA-256 matches; split sizes {'train': 15, 'val': 10, 'test': 20, 'id_test': 15}
+iwildcam: 0.00 GB in 0 min, 61 images, format gzip, reconnects 0, SHA-256 matches; split sizes {'train': 20, 'val': 10, 'test': 14, 'id_val': 8, 'id_test': 9}
+
+CHECKPOINTS (official WILDS runs, seed 0)
+ dataset     model                             bundle  epoch  n_classes                                                           sha256
+   rxrx1       erm 0x7d33860545b64acca5047396d42c0ea0      3          7 db2ba3c8c08ea2b26b8f98ad3791e49104854ef42c4da61399d48b77f4177ebb
+   rxrx1 deepcoral 0x62ff9b5f4074426984f55a9296b29b1e      3          7 006707c9094db124a7acf1701903f513f49e9dede1ecf494a37ff37a9ee33648
+   rxrx1       irm 0xb0213fc41cbe447dbd831421c7b08d06      3          7 7648291a2dcfb031a634f6d599a67dc747fe2b70b5d86ed21987bcb00d6925a5
+   rxrx1  groupdro 0x604d77dde3794ae2b6666b006101f91e      3          7 7f2f3882b96bb78ec1d1183e2b3b4d848b58e40b6705c9ecc97c88eca2930107
+iwildcam       erm 0xc006392d35404899bf248d8f3dc8a8f2      3          6 cb2eaaf058d5d208a3856256354b9cf1a476bb94ebcd80fa13a2ad601ab6b953
+iwildcam deepcoral 0xc2c4a715a1854dc8b6a8818588afa267      3          6 701523038def1e6fb761d9cbe5c243407728423500bdc02773db146771eca8f5
+iwildcam       irm 0x466af6d839d64982bbe4271098b358c4      3          6 255c37f8e19d60b18b861c3cf1418bfd49ce2af6a85d5b84c13f60618861d3bb
+iwildcam  groupdro 0xdbc4fb15438644148285e10ec0abb0a6      3          6 ba6cb81e80303c1d50611095531bf66aeef410275adff87b23840c1116059874
+
+TOP-1 ACCURACY (%)
+model               erm  deepcoral    irm  groupdro
+dataset  split                                     
+rxrx1    train    20.00      20.00   6.67      6.67
+         val      20.00      20.00  30.00     20.00
+         test      5.00      15.00  20.00     15.00
+         id_test  33.33      13.33   6.67     13.33
+iwildcam train    20.00      25.00  20.00     10.00
+         val      30.00      30.00  20.00     10.00
+         test     28.57      21.43  21.43     21.43
+         id_test  22.22      22.22  11.11     33.33
+         id_val   12.50      12.50  12.50     25.00
+
+iWildCam MACRO F1 (%)
+model     erm  deepcoral   irm  groupdro
+split                                   
+train    5.56      14.22  5.56      3.03
+val      7.69      13.89  5.56      3.03
+test     7.41      16.43  5.88      5.88
+id_val   4.44      20.00  4.44      8.00
+id_test  6.06      11.11  3.33      8.33
+
+MEAN TOP-1 CONFIDENCE
+model               erm  deepcoral    irm  groupdro
+dataset  split                                     
+rxrx1    train    0.243      0.217  0.207     0.196
+         val      0.239      0.225  0.201     0.194
+         test     0.239      0.220  0.201     0.197
+         id_test  0.243      0.216  0.198     0.197
+iwildcam train    0.215      0.198  0.216     0.285
+         val      0.214      0.197  0.217     0.281
+         test     0.218      0.198  0.214     0.277
+         id_test  0.216      0.198  0.211     0.289
+         id_val   0.218      0.198  0.219     0.284
+
+REPRODUCTION: ours minus official, points (checkpoint epoch row of the official eval csv)
+model                              erm  deepcoral  irm  groupdro
+key                                                             
+rxrx1 val acc_avg                  0.0        0.0  0.0       0.0
+rxrx1 test acc_avg                 0.0        0.0  0.0       0.0
+rxrx1 id_test acc_avg              0.0        0.0  0.0       0.0
+iwildcam val acc_avg               0.0        0.0  0.0       0.0
+iwildcam val F1-macro_all          0.0        0.0  0.0       0.0
+iwildcam val recall-macro_all      0.0        0.0  0.0       0.0
+iwildcam test acc_avg              0.0        0.0  0.0       0.0
+iwildcam test F1-macro_all         0.0        0.0  0.0       0.0
+iwildcam test recall-macro_all     0.0        0.0  0.0       0.0
+iwildcam id_val acc_avg            0.0        0.0  0.0       0.0
+iwildcam id_val F1-macro_all       0.0        0.0  0.0       0.0
+iwildcam id_val recall-macro_all   0.0        0.0  0.0       0.0
+iwildcam id_test acc_avg           0.0        0.0  0.0       0.0
+iwildcam id_test F1-macro_all      0.0        0.0  0.0       0.0
+iwildcam id_test recall-macro_all  0.0        0.0  0.0       0.0
+
+RxRx1 AGREEMENT WITH THE OFFICIAL PREDICTIONS (share of images with the same class)
+model    erm  deepcoral  irm  groupdro
+split                                 
+val      1.0        1.0  1.0       1.0
+test     1.0        1.0  1.0       1.0
+id_test  1.0        1.0  1.0       1.0
+
+CHECKS
+  ok    rxrx1: archive SHA-256 and size equal the published values: e55a13ea8ade8a09adc460e727edf84bb0c085db3e4c993d4c0ae4daca4d1bcb; 189905 bytes
+  ok    rxrx1: every metadata image read once: missing 0, duplicates 0, extra images 0
+  ok    rxrx1: no decoding failures: 0 images
+  ok    rxrx1: every image stored as RGB: 0 images converted
+  ok    rxrx1: every image 32 x 32: 0 images of another size
+  ok    rxrx1: every tar header valid: 0 bytes skipped
+  ok    iwildcam: archive SHA-256 and size equal the published values: b0593dc394edcc059b6359d95601f8018be9185137e78d108679f97a057dfc7b; 158867 bytes
+  ok    iwildcam: every metadata image read once: missing 0, duplicates 0, extra images 0
+  ok    iwildcam: no decoding failures: 0 images
+  ok    iwildcam: every image stored as RGB: 0 images converted
+  ok    iwildcam: every tar header valid: 0 bytes skipped
+  ok    reproduction of the official metrics (accuracy within 0.5, macro F1 and recall within 1.0 points): 60 of 60 within tolerance; largest |diff| 0.000 points
+  ok    RxRx1: predictions equal the official ones image by image (at least 99%): lowest agreement 1.0000, mean 1.0000
+===== END WILDS RESULTS =====
+PASS test_end_to_end_reproduces_official_results (20.7s)
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": null, "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"], "sklearn": "1.6.1"}
+[rxrx1] https://huggingface.co/datasets/pangwei/wilds-rxrx1/resolve/017ef63deb7ef69acef18df0ad3eff4d82e7c173/rxrx1_v1.0.tar.gz
+  [rxrx1] erm: bundle 0x7d33860545b64acca5047396d42c0ea0, epoch 3, 7 classes, on cuda:0
+  [rxrx1] deepcoral: bundle 0x62ff9b5f4074426984f55a9296b29b1e, epoch 3, 7 classes, on cuda:1
+  [rxrx1] irm: bundle 0xb0213fc41cbe447dbd831421c7b08d06, epoch 3, 7 classes, on cuda:0
+  [rxrx1] groupdro: bundle 0x604d77dde3794ae2b6666b006101f91e, epoch 3, 7 classes, on cuda:1
+  [rxrx1] checking the archive source
+  source check: http://127.0.0.1:41429/rxrx1.tar.gz
+    {"status": 200, "final_url": "http://127.0.0.1:41429/rxrx1.tar.gz", "content_type": "application/gzip", "content_length": "189946", "content_range": null, "content_encoding": null, "content_disposition": null, "total_bytes": 189946, "format": "gzip", "first_bytes_hex": "1f8b08004ca2036b02ffecdc65501ddfbb2ff8bd371b7777777777777708102058804070770d8400c1dd09eeb2717777777777c8fddd5b537366e6e5393367ce", "first_bytes_text": "\\x1f\\x8b\\x08\\x00L\\xa2\\x03k\\x02\\xff\\xec\\xdceP\\x1d\\xdf\\xbb/\\xf8\\xbd7\\x1bwwwwwww\\x08\\x10 X\\x80@pw\\r\\x84\\x00\\xc1\\xdd\\t\\xee\\xb2qwwwww\\xc8\\xfd\\xdd[Ssf\\xe6\\xe593g\\xce\\xbd\\xf7\\xff\\xad\\xea^\\xab\\xbb_\\xf4\\x8b\\xae\\xa7V\\x7fz\\xadj'\\x0f'\\x0fv\\x137v\\x166V\\ri%iqM\\xe9\\xffq\\xc0\\xe2\\xe2\\xe1\\x02\\xf8\\x7f+l\\xff\\x84\\x87\\x8b\\xeb\\x7f\\xb4\\xff\\xe4\\xff\\xd9\\xfe\\x13\\xde\\xffK\\xff\\x9f\\xf3\\xec\\x1c\\xec\\xdc\\xbc\\x0026\\xc0\\x7fB\\\\\\x9d]", "ok": true}
+  [rxrx1] archive read: 0.00 GB in 0.0 min, SHA-256 e3a1fabfd3b171090576bdb0ba293cab7ed890fba673f2df8ed955cf81db7d87 (matches the published value)
+  [rxrx1] done in 0.1 min; splits {'train': 15, 'val': 10, 'test': 20, 'id_test': 15}
+[iwildcam] https://huggingface.co/datasets/pangwei/wilds-iwildcam/resolve/78b5e7d858adb01cb5661c7b5f8666a4e91be2cb/iwildcam_v2.0.tar.gz
+  [iwildcam] erm: bundle 0xc006392d35404899bf248d8f3dc8a8f2, epoch 3, 6 classes, on cuda:0
+  [iwildcam] deepcoral: bundle 0xc2c4a715a1854dc8b6a8818588afa267, epoch 3, 6 classes, on cuda:1
+  [iwildcam] irm: bundle 0x466af6d839d64982bbe4271098b358c4, epoch 3, 6 classes, on cuda:0
+  [iwildcam] groupdro: bundle 0xdbc4fb15438644148285e10ec0abb0a6, epoch 3, 6 classes, on cuda:1
+  [iwildcam] checking the archive source
+  source check: http://127.0.0.1:41429/iwildcam.tar.gz
+    {"status": 200, "final_url": "http://127.0.0.1:41429/iwildcam.tar.gz", "content_type": "application/gzip", "content_length": "149234", "content_range": null, "content_encoding": null, "content_disposition": null, "total_bytes": 149234, "format": "gzip", "first_bytes_hex": "1f8b08004ea2036b02ffecbc075053efa32d1a152ba0d2aba8106ae82528553a0169416a28d2091090de4551902e04123a48093d2090840e4a87004a68129a74", "first_bytes_text": "\\x1f\\x8b\\x08\\x00N\\xa2\\x03k\\x02\\xff\\xec\\xbc\\x07PS\\xef\\xa3-\\x1a\\x15+\\xa0\\xd2\\xab\\xa8\\x10j\\xe8%(U:\\x01iAj(\\xd2\\t\\x10\\x90\\xdeEQ\\x90.\\x04\\x12:H\\t= \\x90\\x84\\x0eJ\\x87\\x00Jh\\x12\\x9at)\\xa1\\n\\x88\\xa8\\xbc\\xdf\\xff\\x9cw\\xef{\\xef\\xdc\\xfb\\xde}\\xf7\\xcdyg\\xe6\\xfe\\xcfoeO\\xbe=\\xd9;\\xc9\\xb7f\\xcf7\\xb3\\xd6\\xdak6<\\x10\\xee\\xe1\\xe8`\\x87\\xb0\\r\\x90\\x14\\x15\\x17\\x83j<\\xd6P1\\xd6\\xb0\\r\\x90\\x10\\x15\\x17\\xf5\\x0b\\xf2\\x03\\xfc\\xbb@\\x", "ok": true}
+  [iwildcam] archive read: 0.00 GB in 0.0 min, SHA-256 dadd608601080f375f59de0db23cbd6bbf7d5338751ffe3d75a4778369b6cf5a (matches the published value)
+  [iwildcam] done in 0.1 min; splits {'train': 20, 'val': 10, 'test': 14, 'id_val': 8, 'id_test': 9}
+===== WILDS RESULTS =====
+G5 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | PIL 13.0.0
+rxrx1: 0.00 GB in 0 min, 60 images, format gzip, reconnects 0, SHA-256 matches; split sizes {'train': 15, 'val': 10, 'test': 20, 'id_test': 15}
+iwildcam: 0.00 GB in 0 min, 61 images, format gzip, reconnects 0, SHA-256 matches; split sizes {'train': 20, 'val': 10, 'test': 14, 'id_val': 8, 'id_test': 9}
+
+CHECKPOINTS (official WILDS runs, seed 0)
+ dataset     model                             bundle  epoch  n_classes                                                           sha256
+   rxrx1       erm 0x7d33860545b64acca5047396d42c0ea0      3          7 db2ba3c8c08ea2b26b8f98ad3791e49104854ef42c4da61399d48b77f4177ebb
+   rxrx1 deepcoral 0x62ff9b5f4074426984f55a9296b29b1e      3          7 006707c9094db124a7acf1701903f513f49e9dede1ecf494a37ff37a9ee33648
+   rxrx1       irm 0xb0213fc41cbe447dbd831421c7b08d06      3          7 7648291a2dcfb031a634f6d599a67dc747fe2b70b5d86ed21987bcb00d6925a5
+   rxrx1  groupdro 0x604d77dde3794ae2b6666b006101f91e      3          7 7f2f3882b96bb78ec1d1183e2b3b4d848b58e40b6705c9ecc97c88eca2930107
+iwildcam       erm 0xc006392d35404899bf248d8f3dc8a8f2      3          6 cb2eaaf058d5d208a3856256354b9cf1a476bb94ebcd80fa13a2ad601ab6b953
+iwildcam deepcoral 0xc2c4a715a1854dc8b6a8818588afa267      3          6 701523038def1e6fb761d9cbe5c243407728423500bdc02773db146771eca8f5
+iwildcam       irm 0x466af6d839d64982bbe4271098b358c4      3          6 255c37f8e19d60b18b861c3cf1418bfd49ce2af6a85d5b84c13f60618861d3bb
+iwildcam  groupdro 0xdbc4fb15438644148285e10ec0abb0a6      3          6 ba6cb81e80303c1d50611095531bf66aeef410275adff87b23840c1116059874
+
+TOP-1 ACCURACY (%)
+model               erm  deepcoral    irm  groupdro
+dataset  split                                     
+rxrx1    train    33.33      13.33  13.33      6.67
+         val      20.00      20.00  20.00     10.00
+         test     15.00      10.00  15.00     20.00
+         id_test  20.00       6.67   6.67     13.33
+iwildcam train    20.00      10.00  10.00     20.00
+         val      40.00      30.00   0.00     10.00
+         test     14.29       0.00  28.57     14.29
+         id_test   0.00      11.11  11.11     33.33
+         id_val   25.00      25.00  12.50     25.00
+
+iWildCam MACRO F1 (%)
+model      erm  deepcoral   irm  groupdro
+split                                    
+train     5.56       6.06  3.03      5.56
+val      11.43      16.43  0.00      3.64
+test      4.44       0.00  7.41      4.17
+id_val   10.00      11.11  5.56     10.00
+id_test   0.00       6.67  4.00     10.00
+
+MEAN TOP-1 CONFIDENCE
+model               erm  deepcoral    irm  groupdro
+dataset  split                                     
+rxrx1    train    0.239      0.217  0.204     0.199
+         val      0.242      0.217  0.198     0.199
+         test     0.242      0.216  0.206     0.196
+         id_test  0.233      0.222  0.201     0.198
+iwildcam train    0.216      0.196  0.217     0.285
+         val      0.218      0.197  0.218     0.282
+         test     0.214      0.199  0.217     0.284
+         id_test  0.215      0.197  0.215     0.287
+         id_val   0.216      0.198  0.215     0.288
+
+REPRODUCTION: ours minus official, points (checkpoint epoch row of the official eval csv)
+model                              erm  deepcoral  irm  groupdro
+key                                                             
+rxrx1 val acc_avg                  0.0        0.0  0.0       0.0
+rxrx1 test acc_avg                 0.0        0.0  0.0       0.0
+rxrx1 id_test acc_avg              0.0        0.0  0.0       0.0
+iwildcam val acc_avg               0.0        0.0  0.0       0.0
+iwildcam val F1-macro_all          0.0        0.0  0.0       0.0
+iwildcam val recall-macro_all      0.0        0.0  0.0       0.0
+iwildcam test acc_avg              0.0        0.0 -2.0       0.0
+iwildcam test F1-macro_all         0.0        0.0  0.0       0.0
+iwildcam test recall-macro_all     0.0        0.0  0.0       0.0
+iwildcam id_val acc_avg            0.0        0.0  0.0       0.0
+iwildcam id_val F1-macro_all       0.0        0.0  0.0       0.0
+iwildcam id_val recall-macro_all   0.0        0.0  0.0       0.0
+iwildcam id_test acc_avg           0.0        0.0  0.0       0.0
+iwildcam id_test F1-macro_all      0.0        0.0  0.0       0.0
+iwildcam id_test recall-macro_all  0.0        0.0  0.0       0.0
+
+RxRx1 AGREEMENT WITH THE OFFICIAL PREDICTIONS (share of images with the same class)
+model    erm  deepcoral  irm  groupdro
+split                                 
+val      1.0        1.0  1.0       1.0
+test     1.0        1.0  1.0       1.0
+id_test  1.0        1.0  1.0       1.0
+
+CHECKS
+  ok    rxrx1: archive SHA-256 and size equal the published values: e3a1fabfd3b171090576bdb0ba293cab7ed890fba673f2df8ed955cf81db7d87; 189946 bytes
+  ok    rxrx1: every metadata image read once: missing 0, duplicates 0, extra images 0
+  ok    rxrx1: no decoding failures: 0 images
+  ok    rxrx1: every image stored as RGB: 0 images converted
+  ok    rxrx1: every image 32 x 32: 0 images of another size
+  ok    rxrx1: every tar header valid: 0 bytes skipped
+  ok    iwildcam: archive SHA-256 and size equal the published values: dadd608601080f375f59de0db23cbd6bbf7d5338751ffe3d75a4778369b6cf5a; 149234 bytes
+  ok    iwildcam: every metadata image read once: missing 0, duplicates 0, extra images 0
+  ok    iwildcam: no decoding failures: 0 images
+  ok    iwildcam: every image stored as RGB: 0 images converted
+  ok    iwildcam: every tar header valid: 0 bytes skipped
+  CHECK reproduction of the official metrics (accuracy within 0.5, macro F1 and recall within 1.0 points): 59 of 60 within tolerance; largest |diff| 2.000 points
+  ok    RxRx1: predictions equal the official ones image by image (at least 99%): lowest agreement 1.0000, mean 1.0000
+===== END WILDS RESULTS =====
+RUN NOT COMPLETE: reproduction of the official metrics (accuracy within 0.5, macro F1 and recall within 1.0 points)
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": null, "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"], "sklearn": "1.6.1"}
+[rxrx1] https://huggingface.co/datasets/pangwei/wilds-rxrx1/resolve/017ef63deb7ef69acef18df0ad3eff4d82e7c173/rxrx1_v1.0.tar.gz
+  [rxrx1] erm: bundle 0x7d33860545b64acca5047396d42c0ea0, epoch 3, 7 classes, on cuda:0
+  [rxrx1] deepcoral: bundle 0x62ff9b5f4074426984f55a9296b29b1e, epoch 3, 7 classes, on cuda:1
+  [rxrx1] irm: bundle 0xb0213fc41cbe447dbd831421c7b08d06, epoch 3, 7 classes, on cuda:0
+  [rxrx1] groupdro: bundle 0x604d77dde3794ae2b6666b006101f91e, epoch 3, 7 classes, on cuda:1
+  [rxrx1] checking the archive source
+  source check: http://127.0.0.1:43655/rxrx1.tar.gz
+    {"status": 200, "final_url": "http://127.0.0.1:43655/rxrx1.tar.gz", "content_type": "application/gzip", "content_length": "189946", "content_range": null, "content_encoding": null, "content_disposition": null, "total_bytes": 189946, "format": "gzip", "first_bytes_hex": "1f8b080056a2036b02ffecdc65501ddfbb2ff8bd371b7777777777777708102058804070770d8400c1dd09eeb2717777777777c8fddd5b537366e6e5393367ce", "first_bytes_text": "\\x1f\\x8b\\x08\\x00V\\xa2\\x03k\\x02\\xff\\xec\\xdceP\\x1d\\xdf\\xbb/\\xf8\\xbd7\\x1bwwwwwww\\x08\\x10 X\\x80@pw\\r\\x84\\x00\\xc1\\xdd\\t\\xee\\xb2qwwwww\\xc8\\xfd\\xdd[Ssf\\xe6\\xe593g\\xce\\xbd\\xf7\\xff\\xad\\xea^\\xab\\xbb_\\xf4\\x8b\\xae\\xa7V\\x7fz\\xadj'\\x0f'\\x0fv\\x137v\\x166V\\ri%iqM\\xe9\\xffq\\xc0\\xe2\\xe2\\xe1\\x02\\xf8\\x7f+l\\xff\\x84\\x87\\x8b\\xeb\\x7f\\xb4\\xff\\xe4\\xff\\xd9\\xfe\\x13\\xde\\xffK\\xff\\x9f\\xf3\\xec\\x1c\\xec\\xdc\\xbc\\x0026\\xc0\\x7fB\\\\\\x9d]", "ok": true}
+  [rxrx1] archive read: 0.00 GB in 0.0 min, SHA-256 9243b7c4789ce55ee1af7576806d0b73f11871560e06254570e09233526dae14 (DOES NOT MATCH the published value)
+  [rxrx1] done in 0.1 min; splits {'train': 15, 'val': 10, 'test': 20, 'id_test': 15}
+[iwildcam] https://huggingface.co/datasets/pangwei/wilds-iwildcam/resolve/78b5e7d858adb01cb5661c7b5f8666a4e91be2cb/iwildcam_v2.0.tar.gz
+  [iwildcam] erm: bundle 0xc006392d35404899bf248d8f3dc8a8f2, epoch 3, 6 classes, on cuda:0
+  [iwildcam] deepcoral: bundle 0xc2c4a715a1854dc8b6a8818588afa267, epoch 3, 6 classes, on cuda:1
+  [iwildcam] irm: bundle 0x466af6d839d64982bbe4271098b358c4, epoch 3, 6 classes, on cuda:0
+  [iwildcam] groupdro: bundle 0xdbc4fb15438644148285e10ec0abb0a6, epoch 3, 6 classes, on cuda:1
+  [iwildcam] checking the archive source
+  source check: http://127.0.0.1:43655/iwildcam.tar.gz
+    {"status": 200, "final_url": "http://127.0.0.1:43655/iwildcam.tar.gz", "content_type": "application/gzip", "content_length": "149234", "content_range": null, "content_encoding": null, "content_disposition": null, "total_bytes": 149234, "format": "gzip", "first_bytes_hex": "1f8b080057a2036b02ffecbc075053efa32d1a152ba0d2aba8106ae82528553a0169416a28d2091090de4551902e04123a48093d2090840e4a87004a68129a74", "first_bytes_text": "\\x1f\\x8b\\x08\\x00W\\xa2\\x03k\\x02\\xff\\xec\\xbc\\x07PS\\xef\\xa3-\\x1a\\x15+\\xa0\\xd2\\xab\\xa8\\x10j\\xe8%(U:\\x01iAj(\\xd2\\t\\x10\\x90\\xdeEQ\\x90.\\x04\\x12:H\\t= \\x90\\x84\\x0eJ\\x87\\x00Jh\\x12\\x9at)\\xa1\\n\\x88\\xa8\\xbc\\xdf\\xff\\x9cw\\xef{\\xef\\xdc\\xfb\\xde}\\xf7\\xcdyg\\xe6\\xfe\\xcfoeO\\xbe=\\xd9;\\xc9\\xb7f\\xcf7\\xb3\\xd6\\xdak6<\\x10\\xee\\xe1\\xe8`\\x87\\xb0\\r\\x90\\x14\\x15\\x17\\x83j<\\xd6P1\\xd6\\xb0\\r\\x90\\x10\\x15\\x17\\xf5\\x0b\\xf2\\x03\\xfc\\xbb@\\x", "ok": true}
+  [iwildcam] archive read: 0.00 GB in 0.0 min, SHA-256 8925fac32c9a091bc5baba4ec361612f8de6b4d97028d10911d447afd26845d5 (matches the published value)
+  [iwildcam] done in 0.1 min; splits {'train': 20, 'val': 10, 'test': 14, 'id_val': 8, 'id_test': 9}
+===== WILDS RESULTS =====
+G5 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | PIL 13.0.0
+rxrx1: 0.00 GB in 0 min, 60 images, format gzip, reconnects 0, SHA-256 DOES NOT MATCH; split sizes {'train': 15, 'val': 10, 'test': 20, 'id_test': 15}
+iwildcam: 0.00 GB in 0 min, 61 images, format gzip, reconnects 0, SHA-256 matches; split sizes {'train': 20, 'val': 10, 'test': 14, 'id_val': 8, 'id_test': 9}
+
+CHECKPOINTS (official WILDS runs, seed 0)
+ dataset     model                             bundle  epoch  n_classes                                                           sha256
+   rxrx1       erm 0x7d33860545b64acca5047396d42c0ea0      3          7 db2ba3c8c08ea2b26b8f98ad3791e49104854ef42c4da61399d48b77f4177ebb
+   rxrx1 deepcoral 0x62ff9b5f4074426984f55a9296b29b1e      3          7 006707c9094db124a7acf1701903f513f49e9dede1ecf494a37ff37a9ee33648
+   rxrx1       irm 0xb0213fc41cbe447dbd831421c7b08d06      3          7 7648291a2dcfb031a634f6d599a67dc747fe2b70b5d86ed21987bcb00d6925a5
+   rxrx1  groupdro 0x604d77dde3794ae2b6666b006101f91e      3          7 7f2f3882b96bb78ec1d1183e2b3b4d848b58e40b6705c9ecc97c88eca2930107
+iwildcam       erm 0xc006392d35404899bf248d8f3dc8a8f2      3          6 cb2eaaf058d5d208a3856256354b9cf1a476bb94ebcd80fa13a2ad601ab6b953
+iwildcam deepcoral 0xc2c4a715a1854dc8b6a8818588afa267      3          6 701523038def1e6fb761d9cbe5c243407728423500bdc02773db146771eca8f5
+iwildcam       irm 0x466af6d839d64982bbe4271098b358c4      3          6 255c37f8e19d60b18b861c3cf1418bfd49ce2af6a85d5b84c13f60618861d3bb
+iwildcam  groupdro 0xdbc4fb15438644148285e10ec0abb0a6      3          6 ba6cb81e80303c1d50611095531bf66aeef410275adff87b23840c1116059874
+
+TOP-1 ACCURACY (%)
+model               erm  deepcoral    irm  groupdro
+dataset  split                                     
+rxrx1    train    33.33      13.33  13.33      6.67
+         val      20.00      20.00  20.00     10.00
+         test     15.00      10.00  15.00     20.00
+         id_test  20.00       6.67   6.67     13.33
+iwildcam train    20.00      10.00  10.00     20.00
+         val      40.00      30.00   0.00     10.00
+         test     14.29       0.00  28.57     14.29
+         id_test   0.00      11.11  11.11     33.33
+         id_val   25.00      25.00  12.50     25.00
+
+iWildCam MACRO F1 (%)
+model      erm  deepcoral   irm  groupdro
+split                                    
+train     5.56       6.06  3.03      5.56
+val      11.43      16.43  0.00      3.64
+test      4.44       0.00  7.41      4.17
+id_val   10.00      11.11  5.56     10.00
+id_test   0.00       6.67  4.00     10.00
+
+MEAN TOP-1 CONFIDENCE
+model               erm  deepcoral    irm  groupdro
+dataset  split                                     
+rxrx1    train    0.239      0.217  0.204     0.199
+         val      0.242      0.217  0.198     0.199
+         test     0.242      0.216  0.206     0.196
+         id_test  0.233      0.222  0.201     0.198
+iwildcam train    0.216      0.196  0.217     0.285
+         val      0.218      0.197  0.218     0.282
+         test     0.214      0.199  0.217     0.284
+         id_test  0.215      0.197  0.215     0.287
+         id_val   0.216      0.198  0.215     0.288
+
+REPRODUCTION: ours minus official, points (checkpoint epoch row of the official eval csv)
+model                              erm  deepcoral  irm  groupdro
+key                                                             
+rxrx1 val acc_avg                  0.0        0.0  0.0       0.0
+rxrx1 test acc_avg                 0.0        0.0  0.0       0.0
+rxrx1 id_test acc_avg              0.0        0.0  0.0       0.0
+iwildcam val acc_avg               0.0        0.0  0.0       0.0
+iwildcam val F1-macro_all          0.0        0.0  0.0       0.0
+iwildcam val recall-macro_all      0.0        0.0  0.0       0.0
+iwildcam test acc_avg              0.0        0.0  0.0       0.0
+iwildcam test F1-macro_all         0.0        0.0  0.0       0.0
+iwildcam test recall-macro_all     0.0        0.0  0.0       0.0
+iwildcam id_val acc_avg            0.0        0.0  0.0       0.0
+iwildcam id_val F1-macro_all       0.0        0.0  0.0       0.0
+iwildcam id_val recall-macro_all   0.0        0.0  0.0       0.0
+iwildcam id_test acc_avg           0.0        0.0  0.0       0.0
+iwildcam id_test F1-macro_all      0.0        0.0  0.0       0.0
+iwildcam id_test recall-macro_all  0.0        0.0  0.0       0.0
+
+RxRx1 AGREEMENT WITH THE OFFICIAL PREDICTIONS (share of images with the same class)
+model    erm  deepcoral  irm  groupdro
+split                                 
+val      1.0        1.0  1.0       1.0
+test     1.0        1.0  1.0       1.0
+id_test  1.0        1.0  1.0       1.0
+
+CHECKS
+  CHECK rxrx1: archive SHA-256 and size equal the published values: 9243b7c4789ce55ee1af7576806d0b73f11871560e06254570e09233526dae14; 189946 bytes
+  ok    rxrx1: every metadata image read once: missing 0, duplicates 0, extra images 0
+  ok    rxrx1: no decoding failures: 0 images
+  ok    rxrx1: every image stored as RGB: 0 images converted
+  ok    rxrx1: every image 32 x 32: 0 images of another size
+  ok    rxrx1: every tar header valid: 0 bytes skipped
+  ok    iwildcam: archive SHA-256 and size equal the published values: 8925fac32c9a091bc5baba4ec361612f8de6b4d97028d10911d447afd26845d5; 149234 bytes
+  ok    iwildcam: every metadata image read once: missing 0, duplicates 0, extra images 0
+  ok    iwildcam: no decoding failures: 0 images
+  ok    iwildcam: every image stored as RGB: 0 images converted
+  ok    iwildcam: every tar header valid: 0 bytes skipped
+  ok    reproduction of the official metrics (accuracy within 0.5, macro F1 and recall within 1.0 points): 60 of 60 within tolerance; largest |diff| 0.000 points
+  ok    RxRx1: predictions equal the official ones image by image (at least 99%): lowest agreement 1.0000, mean 1.0000
+  CHECK run problem: rxrx1: archive SHA-256 or size does not match
+===== END WILDS RESULTS =====
+RUN NOT COMPLETE: rxrx1: archive SHA-256 and size equal the published values; rxrx1: archive SHA-256 or size does not match
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": null, "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"], "sklearn": "1.6.1"}
+[rxrx1] https://huggingface.co/datasets/pangwei/wilds-rxrx1/resolve/017ef63deb7ef69acef18df0ad3eff4d82e7c173/rxrx1_v1.0.tar.gz
+  [rxrx1] erm: bundle 0x7d33860545b64acca5047396d42c0ea0, epoch 3, 7 classes, on cuda:0
+  [rxrx1] deepcoral: bundle 0x62ff9b5f4074426984f55a9296b29b1e, epoch 3, 7 classes, on cuda:1
+  [rxrx1] irm: bundle 0xb0213fc41cbe447dbd831421c7b08d06, epoch 3, 7 classes, on cuda:0
+  [rxrx1] groupdro: bundle 0x604d77dde3794ae2b6666b006101f91e, epoch 3, 7 classes, on cuda:1
+  [rxrx1] checking the archive source
+  source check: http://127.0.0.1:36813/rxrx1.tar.gz
+    {"status": 200, "final_url": "http://127.0.0.1:36813/rxrx1.tar.gz", "content_type": "application/gzip", "content_length": "189946", "content_range": null, "content_encoding": null, "content_disposition": null, "total_bytes": 189946, "format": "gzip", "first_bytes_hex": "1f8b080062a2036b02ffecdc65501ddfbb2ff8bd371b7777777777777708102058804070770d8400c1dd09eeb2717777777777c8fddd5b537366e6e5393367ce", "first_bytes_text": "\\x1f\\x8b\\x08\\x00b\\xa2\\x03k\\x02\\xff\\xec\\xdceP\\x1d\\xdf\\xbb/\\xf8\\xbd7\\x1bwwwwwww\\x08\\x10 X\\x80@pw\\r\\x84\\x00\\xc1\\xdd\\t\\xee\\xb2qwwwww\\xc8\\xfd\\xdd[Ssf\\xe6\\xe593g\\xce\\xbd\\xf7\\xff\\xad\\xea^\\xab\\xbb_\\xf4\\x8b\\xae\\xa7V\\x7fz\\xadj'\\x0f'\\x0fv\\x137v\\x166V\\ri%iqM\\xe9\\xffq\\xc0\\xe2\\xe2\\xe1\\x02\\xf8\\x7f+l\\xff\\x84\\x87\\x8b\\xeb\\x7f\\xb4\\xff\\xe4\\xff\\xd9\\xfe\\x13\\xde\\xffK\\xff\\x9f\\xf3\\xec\\x1c\\xec\\xdc\\xbc\\x0026\\xc0\\x7fB\\\\\\x9d]", "ok": true}
+  [rxrx1] archive read: 0.00 GB in 0.0 min, SHA-256 dd7d439b5a179914a68f860ad3e441ec0481139eff2a31d058846065446eac63 (matches the published value)
+  [rxrx1] done in 0.1 min; splits {'train': 15, 'val': 10, 'test': 20, 'id_test': 15}
+[iwildcam] https://huggingface.co/datasets/pangwei/wilds-iwildcam/resolve/78b5e7d858adb01cb5661c7b5f8666a4e91be2cb/iwildcam_v2.0.tar.gz
+  [iwildcam] erm: bundle 0xc006392d35404899bf248d8f3dc8a8f2, epoch 3, 6 classes, on cuda:0
+  [iwildcam] deepcoral: bundle 0xc2c4a715a1854dc8b6a8818588afa267, epoch 3, 6 classes, on cuda:1
+  [iwildcam] irm: bundle 0x466af6d839d64982bbe4271098b358c4, epoch 3, 6 classes, on cuda:0
+  [iwildcam] groupdro: bundle 0xdbc4fb15438644148285e10ec0abb0a6, epoch 3, 6 classes, on cuda:1
+  [iwildcam] checking the archive source
+  source check: http://127.0.0.1:36813/iwildcam.tar.gz
+    {"status": 200, "final_url": "http://127.0.0.1:36813/iwildcam.tar.gz", "content_type": "application/gzip", "content_length": "146406", "content_range": null, "content_encoding": null, "content_disposition": null, "total_bytes": 146406, "format": "gzip", "first_bytes_hex": "1f8b080063a2036b02ffecbd0754535fbf2d1a116c800ad241540835744290222a4809bd480d453a2184de8b0505a50a81840e52420f0824a183d23b129a8426", "first_bytes_text": "\\x1f\\x8b\\x08\\x00c\\xa2\\x03k\\x02\\xff\\xec\\xbd\\x07TS_\\xbf-\\x1a\\x11l\\x80\\n\\xd2AT\\x085tB\\x90\"*H\\t\\xbdH\\rE:!\\x84\\xde\\x8b\\x05\\x05\\xa5\\n\\x81\\x84\\x0eRB\\x0f\\x08$\\xa1\\x83\\xd2;\\x12\\x9a\\x84&U)\\xa1\\n\\x08\\xa8\\xbc\\xff\\xf7}\\xef\\xde\\xf7\\xde9\\xef\\xdcs\\xdf{\\xe7\\x9d1\\xeew\\x9c{\\x8f\\xbd\\xf6\\xc8\\xde\\xc9^sd\\xac1\\xe6\\x9c\\xeb7\\xd6\\x86\\x07\\xc0\\xdd\\x1c\\xecm\\x916\\xfeRb\\x12\\xe2\\x86\\xaa\\xda\\xaa\\x0f\\x8dTm\\xfc%\\xc5$\\xc4|\\x03}\\x01\\x", "ok": true}
+  [iwildcam] archive read: 0.00 GB in 0.0 min, SHA-256 ae4e6d74ba6f0e33881a0a09f5ed62b05f7aa61ce09fd5c85dc1aabae210b090 (matches the published value)
+===== WILDS RESULTS =====
+G5 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | PIL 13.0.0
+rxrx1: 0.00 GB in 0 min, 60 images, format gzip, reconnects 0, SHA-256 matches; split sizes {'train': 15, 'val': 10, 'test': 20, 'id_test': 15}
+iwildcam: 0.00 GB in 0 min, 60 images, format gzip, reconnects 0, SHA-256 matches; split sizes None
+
+CHECKPOINTS (official WILDS runs, seed 0)
+ dataset     model                             bundle  epoch  n_classes                                                           sha256
+   rxrx1       erm 0x7d33860545b64acca5047396d42c0ea0      3          7 db2ba3c8c08ea2b26b8f98ad3791e49104854ef42c4da61399d48b77f4177ebb
+   rxrx1 deepcoral 0x62ff9b5f4074426984f55a9296b29b1e      3          7 006707c9094db124a7acf1701903f513f49e9dede1ecf494a37ff37a9ee33648
+   rxrx1       irm 0xb0213fc41cbe447dbd831421c7b08d06      3          7 7648291a2dcfb031a634f6d599a67dc747fe2b70b5d86ed21987bcb00d6925a5
+   rxrx1  groupdro 0x604d77dde3794ae2b6666b006101f91e      3          7 7f2f3882b96bb78ec1d1183e2b3b4d848b58e40b6705c9ecc97c88eca2930107
+iwildcam       erm 0xc006392d35404899bf248d8f3dc8a8f2      3          6 cb2eaaf058d5d208a3856256354b9cf1a476bb94ebcd80fa13a2ad601ab6b953
+iwildcam deepcoral 0xc2c4a715a1854dc8b6a8818588afa267      3          6 701523038def1e6fb761d9cbe5c243407728423500bdc02773db146771eca8f5
+iwildcam       irm 0x466af6d839d64982bbe4271098b358c4      3          6 255c37f8e19d60b18b861c3cf1418bfd49ce2af6a85d5b84c13f60618861d3bb
+iwildcam  groupdro 0xdbc4fb15438644148285e10ec0abb0a6      3          6 ba6cb81e80303c1d50611095531bf66aeef410275adff87b23840c1116059874
+
+TOP-1 ACCURACY (%)
+model              erm  deepcoral    irm  groupdro
+dataset split                                     
+rxrx1   train    33.33      13.33  13.33      6.67
+        val      20.00      20.00  20.00     10.00
+        test     15.00      10.00  15.00     20.00
+        id_test  20.00       6.67   6.67     13.33
+
+MEAN TOP-1 CONFIDENCE
+model              erm  deepcoral    irm  groupdro
+dataset split                                     
+rxrx1   train    0.239      0.217  0.204     0.199
+        val      0.242      0.217  0.198     0.199
+        test     0.242      0.216  0.206     0.196
+        id_test  0.233      0.222  0.201     0.198
+
+REPRODUCTION: ours minus official, points (checkpoint epoch row of the official eval csv)
+model                  erm  deepcoral  irm  groupdro
+key                                                 
+rxrx1 val acc_avg      0.0        0.0  0.0       0.0
+rxrx1 test acc_avg     0.0        0.0  0.0       0.0
+rxrx1 id_test acc_avg  0.0        0.0  0.0       0.0
+
+RxRx1 AGREEMENT WITH THE OFFICIAL PREDICTIONS (share of images with the same class)
+model    erm  deepcoral  irm  groupdro
+split                                 
+val      1.0        1.0  1.0       1.0
+test     1.0        1.0  1.0       1.0
+id_test  1.0        1.0  1.0       1.0
+
+CHECKS
+  ok    rxrx1: archive SHA-256 and size equal the published values: dd7d439b5a179914a68f860ad3e441ec0481139eff2a31d058846065446eac63; 189946 bytes
+  ok    rxrx1: every metadata image read once: missing 0, duplicates 0, extra images 0
+  ok    rxrx1: no decoding failures: 0 images
+  ok    rxrx1: every image stored as RGB: 0 images converted
+  ok    rxrx1: every image 32 x 32: 0 images of another size
+  ok    rxrx1: every tar header valid: 0 bytes skipped
+  ok    iwildcam: archive SHA-256 and size equal the published values: ae4e6d74ba6f0e33881a0a09f5ed62b05f7aa61ce09fd5c85dc1aabae210b090; 146406 bytes
+  CHECK iwildcam: every metadata image read once: missing 1, duplicates 0, extra images 0
+  ok    iwildcam: no decoding failures: 0 images
+  ok    iwildcam: every image stored as RGB: 0 images converted
+  ok    iwildcam: every tar header valid: 0 bytes skipped
+  ok    reproduction of the official metrics (accuracy within 0.5, macro F1 and recall within 1.0 points): 12 of 12 within tolerance; largest |diff| 0.000 points
+  ok    RxRx1: predictions equal the official ones image by image (at least 99%): lowest agreement 1.0000, mean 1.0000
+  CHECK run problem: iwildcam: 1 metadata images missing, 0 duplicates, 0 decoding failures
+===== END WILDS RESULTS =====
+RUN NOT COMPLETE: iwildcam: every metadata image read once; iwildcam: 1 metadata images missing, 0 duplicates, 0 decoding failures
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": null, "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"], "sklearn": "1.6.1"}
+[rxrx1] https://huggingface.co/datasets/pangwei/wilds-rxrx1/resolve/017ef63deb7ef69acef18df0ad3eff4d82e7c173/rxrx1_v1.0.tar.gz
+  [rxrx1] erm: bundle 0x7d33860545b64acca5047396d42c0ea0, epoch 3, 7 classes, on cuda:0
+  [rxrx1] deepcoral: bundle 0x62ff9b5f4074426984f55a9296b29b1e, epoch 3, 7 classes, on cuda:1
+  [rxrx1] irm: bundle 0xb0213fc41cbe447dbd831421c7b08d06, epoch 3, 7 classes, on cuda:0
+Traceback (most recent call last):
+  File "/kaggle/working/build_wilds.py", line 568, in main
+    infos.append(run_dataset(d, args, raw, report_dir))
+                 ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/build_wilds.py", line 292, in run_dataset
+    m = WildsModel(name, path, dev, arch=args.arch)
+  File "/kaggle/working/build_wilds.py", line 208, in __init__
+    raise ValueError(f"{name}: checkpoint does not fit {arch}: missing {missing[:5]}, unexpected {unexpected[:5]}")
+ValueError: groupdro: checkpoint does not fit resnet18: missing [], unexpected ['layer1.2.conv1.weight', 'layer1.2.bn1.weight', 'layer1.2.bn1.bias', 'layer1.2.bn1.running_mean', 'layer1.2.bn1.running_var']
+[iwildcam] https://huggingface.co/datasets/pangwei/wilds-iwildcam/resolve/78b5e7d858adb01cb5661c7b5f8666a4e91be2cb/iwildcam_v2.0.tar.gz
+  [iwildcam] erm: bundle 0xc006392d35404899bf248d8f3dc8a8f2, epoch 3, 6 classes, on cuda:0
+  [iwildcam] deepcoral: bundle 0xc2c4a715a1854dc8b6a8818588afa267, epoch 3, 6 classes, on cuda:1
+  [iwildcam] irm: bundle 0x466af6d839d64982bbe4271098b358c4, epoch 3, 6 classes, on cuda:0
+  [iwildcam] groupdro: bundle 0xdbc4fb15438644148285e10ec0abb0a6, epoch 3, 6 classes, on cuda:1
+  [iwildcam] checking the archive source
+  source check: http://127.0.0.1:41951/iwildcam.tar.gz
+    {"status": 200, "final_url": "http://127.0.0.1:41951/iwildcam.tar.gz", "content_type": "application/gzip", "content_length": "149234", "content_range": null, "content_encoding": null, "content_disposition": null, "total_bytes": 149234, "format": "gzip", "first_bytes_hex": "1f8b08006da2036b02ffecbc075053efa32d1a152ba0d2aba8106ae82528553a0169416a28d2091090de4551902e04123a48093d2090840e4a87004a68129a74", "first_bytes_text": "\\x1f\\x8b\\x08\\x00m\\xa2\\x03k\\x02\\xff\\xec\\xbc\\x07PS\\xef\\xa3-\\x1a\\x15+\\xa0\\xd2\\xab\\xa8\\x10j\\xe8%(U:\\x01iAj(\\xd2\\t\\x10\\x90\\xdeEQ\\x90.\\x04\\x12:H\\t= \\x90\\x84\\x0eJ\\x87\\x00Jh\\x12\\x9at)\\xa1\\n\\x88\\xa8\\xbc\\xdf\\xff\\x9cw\\xef{\\xef\\xdc\\xfb\\xde}\\xf7\\xcdyg\\xe6\\xfe\\xcfoeO\\xbe=\\xd9;\\xc9\\xb7f\\xcf7\\xb3\\xd6\\xdak6<\\x10\\xee\\xe1\\xe8`\\x87\\xb0\\r\\x90\\x14\\x15\\x17\\x83j<\\xd6P1\\xd6\\xb0\\r\\x90\\x10\\x15\\x17\\xf5\\x0b\\xf2\\x03\\xfc\\xbb@\\x", "ok": true}
+  [iwildcam] archive read: 0.00 GB in 0.0 min, SHA-256 53b32224f25258b308917c97afda42f611b3f6c7f36744c5f3e3c0ffe133cbc3 (matches the published value)
+  [iwildcam] done in 0.1 min; splits {'train': 20, 'val': 10, 'test': 14, 'id_val': 8, 'id_test': 9}
+===== WILDS RESULTS =====
+G5 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | PIL 13.0.0
+rxrx1: 0.00 GB in 0 min, None images, format None, reconnects None, SHA-256 DOES NOT MATCH; split sizes None
+iwildcam: 0.00 GB in 0 min, 61 images, format gzip, reconnects 0, SHA-256 matches; split sizes {'train': 20, 'val': 10, 'test': 14, 'id_val': 8, 'id_test': 9}
+
+CHECKPOINTS (official WILDS runs, seed 0)
+ dataset     model                             bundle  epoch  n_classes                                                           sha256
+iwildcam       erm 0xc006392d35404899bf248d8f3dc8a8f2      3          6 cb2eaaf058d5d208a3856256354b9cf1a476bb94ebcd80fa13a2ad601ab6b953
+iwildcam deepcoral 0xc2c4a715a1854dc8b6a8818588afa267      3          6 701523038def1e6fb761d9cbe5c243407728423500bdc02773db146771eca8f5
+iwildcam       irm 0x466af6d839d64982bbe4271098b358c4      3          6 255c37f8e19d60b18b861c3cf1418bfd49ce2af6a85d5b84c13f60618861d3bb
+iwildcam  groupdro 0xdbc4fb15438644148285e10ec0abb0a6      3          6 ba6cb81e80303c1d50611095531bf66aeef410275adff87b23840c1116059874
+
+TOP-1 ACCURACY (%)
+model               erm  deepcoral    irm  groupdro
+dataset  split                                     
+iwildcam train    20.00      10.00  10.00     20.00
+         val      40.00      30.00   0.00     10.00
+         test     14.29       0.00  28.57     14.29
+         id_val   25.00      25.00  12.50     25.00
+         id_test   0.00      11.11  11.11     33.33
+
+iWildCam MACRO F1 (%)
+model      erm  deepcoral   irm  groupdro
+split                                    
+train     5.56       6.06  3.03      5.56
+val      11.43      16.43  0.00      3.64
+test      4.44       0.00  7.41      4.17
+id_val   10.00      11.11  5.56     10.00
+id_test   0.00       6.67  4.00     10.00
+
+MEAN TOP-1 CONFIDENCE
+model               erm  deepcoral    irm  groupdro
+dataset  split                                     
+iwildcam train    0.216      0.196  0.217     0.285
+         val      0.218      0.197  0.218     0.282
+         test     0.214      0.199  0.217     0.284
+         id_val   0.216      0.198  0.215     0.288
+         id_test  0.215      0.197  0.215     0.287
+
+REPRODUCTION: ours minus official, points (checkpoint epoch row of the official eval csv)
+model                              erm  deepcoral  irm  groupdro
+key                                                             
+iwildcam val acc_avg               0.0        0.0  0.0       0.0
+iwildcam val F1-macro_all          0.0        0.0  0.0       0.0
+iwildcam val recall-macro_all      0.0        0.0  0.0       0.0
+iwildcam test acc_avg              0.0        0.0  0.0       0.0
+iwildcam test F1-macro_all         0.0        0.0  0.0       0.0
+iwildcam test recall-macro_all     0.0        0.0  0.0       0.0
+iwildcam id_val acc_avg            0.0        0.0  0.0       0.0
+iwildcam id_val F1-macro_all       0.0        0.0  0.0       0.0
+iwildcam id_val recall-macro_all   0.0        0.0  0.0       0.0
+iwildcam id_test acc_avg           0.0        0.0  0.0       0.0
+iwildcam id_test F1-macro_all      0.0        0.0  0.0       0.0
+iwildcam id_test recall-macro_all  0.0        0.0  0.0       0.0
+
+CHECKS
+  CHECK rxrx1: archive SHA-256 and size equal the published values: None; None bytes
+  CHECK rxrx1: every metadata image read once: missing None, duplicates None, extra images None
+  CHECK rxrx1: no decoding failures: None images
+  ok    rxrx1: every image stored as RGB: 0 images converted
+  ok    rxrx1: every image 32 x 32: 0 images of another size
+  ok    rxrx1: every tar header valid: 0 bytes skipped
+  ok    iwildcam: archive SHA-256 and size equal the published values: 53b32224f25258b308917c97afda42f611b3f6c7f36744c5f3e3c0ffe133cbc3; 149234 bytes
+  ok    iwildcam: every metadata image read once: missing 0, duplicates 0, extra images 0
+  ok    iwildcam: no decoding failures: 0 images
+  ok    iwildcam: every image stored as RGB: 0 images converted
+  ok    iwildcam: every tar header valid: 0 bytes skipped
+  ok    reproduction of the official metrics (accuracy within 0.5, macro F1 and recall within 1.0 points): 48 of 48 within tolerance; largest |diff| 0.000 points
+  CHECK run problem: rxrx1: ValueError("groupdro: checkpoint does not fit resnet18: missing [], unexpected ['layer1.2.conv1.weight', 'layer1.2.bn1.weight', 'layer1.2.bn1.bias', 'layer1.2.bn1.running_mean', 'layer1.2.bn1.running_var']")
+===== END WILDS RESULTS =====
+RUN NOT COMPLETE: rxrx1: archive SHA-256 and size equal the published values; rxrx1: every metadata image read once; rxrx1: no decoding failures; rxrx1: ValueError("groupdro: checkpoint does not fit resnet18: missing [], unexpected ['layer1.2.conv1.weight', 'layer1.2.bn1.weight', 'layer1.2.bn1.bias', 'layer1.2.bn1.running_mean', 'layer1.2.bn1.running_var']")
+PASS test_failures_are_reported (38.7s)
+PASS test_metrics_follow_wilds (0.0s)
+PASS test_preprocessing_equals_wilds_transforms (0.1s)
+PASS test_splits_keys_and_member_paths (0.0s)
+PASS test_state_dict_layouts_load_exactly (0.9s)
+$ python build_wilds.py --out-dir . --report-dir results/wilds --batch-size 128
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": null, "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"], "sklearn": "1.6.1"}
+[rxrx1] https://huggingface.co/datasets/pangwei/wilds-rxrx1/resolve/017ef63deb7ef69acef18df0ad3eff4d82e7c173/rxrx1_v1.0.tar.gz
+  [rxrx1] erm: bundle 0x7d33860545b64acca5047396d42c0ea0, epoch 83, 1139 classes, on cuda:0
+  [rxrx1] deepcoral: bundle 0x62ff9b5f4074426984f55a9296b29b1e, epoch 79, 1139 classes, on cuda:1
+  [rxrx1] irm: bundle 0xb0213fc41cbe447dbd831421c7b08d06, epoch 67, 1139 classes, on cuda:0
+  [rxrx1] groupdro: bundle 0x604d77dde3794ae2b6666b006101f91e, epoch 83, 1139 classes, on cuda:1
+  [rxrx1] checking the archive source
+  source check: https://huggingface.co/datasets/pangwei/wilds-rxrx1/resolve/017ef63deb7ef69acef18df0ad3eff4d82e7c173/rxrx1_v1.0.tar.gz
+    {"status": 206, "final_url": "https://us.gcp.cdn.hf.co/xet-bridge-us/6af0470b22e8aefe3225dca5/9c276f169f8dac7be3f947b9212620a23a3d9999beb377dc89b2ff22a5bb03b1", "content_type": "application/gzip", "content_length": "65536", "content_range": "bytes 0-65535/7407885783", "content_encoding": null, "content_disposition": "inline; filename*=UTF-8''rxrx1_v1.0.tar.gz; filename=\"rxrx1_v1.0.tar.gz\";", "total_bytes": 7407885783, "format": "gzip", "first_bytes_hex": "1f8b0800aef28d660003ec7c075813e7ff385a2b1a6bebb62e38b52a68886c15548c21405a08c850511c4772819324177309cb016addb5aebab775d45deba8d6", "first_bytes_text": "\\x1f\\x8b\\x08\\x00\\xae\\xf2\\x8df\\x00\\x03\\xec|\\x07X\\x13\\xe7\\xff8Z+\\x1ak\\xeb\\xb6.8\\xb5*h\\x88l\\x15T\\x8c!@Z\\x08\\xc8PQ\\x1cGr\\x81\\x93$\\x17s\\t\\xcb\\x01j\\xdd\\xb5\\xae\\xba\\xb7u\\xd4]\\xeb\\xa8\\xd6:[k\\xdd\\x8a{\\xd7\\xbdpk\\xdd\\xf4\\xf7\\x8e\\xbb\\xcb]\\x12\\xb0\\xfd\\xfe\\xbe\\xed\\xef\\xff<\\xff\\xe6yZI\\xee\\xee\\xf3\\xbe\\x9f=\\xdfS\\xb4\\xf6\\xf8\\xdb?\\xfe\\xe0\\xd3&$\\xc4\\xa3\\x10\\xfc\\x1dy\\xa4B:\\xfe\\xb7|9\\x7f\\xc7\\xc7# \\xd8?(( ($00\\x10\\xdc\\x", "ok": true}
+    10112 images  271 img/s | archive 0.6 of 7.4 GB
+    20096 images  285 img/s | archive 1.1 of 7.4 GB
+    30080 images  284 img/s | archive 1.7 of 7.4 GB
+    40064 images  289 img/s | archive 2.3 of 7.4 GB
+    50048 images  290 img/s | archive 2.9 of 7.4 GB
+    60032 images  291 img/s | archive 3.5 of 7.4 GB
+    70016 images  292 img/s | archive 4.1 of 7.4 GB
+    80000 images  293 img/s | archive 4.8 of 7.4 GB
+    90112 images  293 img/s | archive 5.3 of 7.4 GB
+    100096 images  294 img/s | archive 5.9 of 7.4 GB
+    110080 images  294 img/s | archive 6.5 of 7.4 GB
+    120064 images  294 img/s | archive 7.1 of 7.4 GB
+  [rxrx1] archive read: 7.41 GB in 7.1 min, SHA-256 56917c89524634dacc0b483c6318a4b9ef6818a184cfd1c92fe8d4d0311e5eaa (matches the published value)
+  [rxrx1] done in 8.3 min; splits {'train': 40612, 'val': 9854, 'test': 34432, 'id_test': 40612}
+[iwildcam] https://huggingface.co/datasets/pangwei/wilds-iwildcam/resolve/78b5e7d858adb01cb5661c7b5f8666a4e91be2cb/iwildcam_v2.0.tar.gz
+  [iwildcam] erm: bundle 0xc006392d35404899bf248d8f3dc8a8f2, epoch 8, 182 classes, on cuda:0
+  [iwildcam] deepcoral: bundle 0xc2c4a715a1854dc8b6a8818588afa267, epoch 8, 182 classes, on cuda:1
+  [iwildcam] irm: bundle 0x466af6d839d64982bbe4271098b358c4, epoch 8, 182 classes, on cuda:0
+  [iwildcam] groupdro: bundle 0xdbc4fb15438644148285e10ec0abb0a6, epoch 3, 182 classes, on cuda:1
+  [iwildcam] checking the archive source
+  source check: https://huggingface.co/datasets/pangwei/wilds-iwildcam/resolve/78b5e7d858adb01cb5661c7b5f8666a4e91be2cb/iwildcam_v2.0.tar.gz
+    {"status": 206, "final_url": "https://us.gcp.cdn.hf.co/xet-bridge-us/6af0c2fa5e2e4ff623d54a75/e578cb0775c3ddd6b4858d6551410899fe7420bed6f0083edc4a593a19913996", "content_type": "application/gzip", "content_length": "65536", "content_range": "bytes 0-65535/11957415473", "content_encoding": null, "content_disposition": "inline; filename*=UTF-8''iwildcam_v2.0.tar.gz; filename=\"iwildcam_v2.0.tar.gz\";", "total_bytes": 11957415473, "format": "gzip", "first_bytes_hex": "1f8b080033e28b660003ecf7556c5d4dd405085ec7cc31333333536cc71c33fb9a99ae991962c7cc103333c335333333333373e6fb5bd33d2ffd30dd9a6e8d34", "first_bytes_text": "\\x1f\\x8b\\x08\\x003\\xe2\\x8bf\\x00\\x03\\xec\\xf7Ul]M\\xd4\\x05\\x08^\\xc7\\xcc1333Sl\\xc7\\x1c3\\xfb\\x9a\\x99\\xae\\x99\\x19b\\xc7\\xcc\\x1033\\xc3533333s\\xe6\\xfb[\\xd3=/\\xfd0\\xdd\\x9an\\x8d4\\xb3\\xcfCIU\\xa5S\\xb5\\xf6Z\\xb5\\x81\\x99\\x05\\xf0\\x7f\\xb9\\xb1\\xb2\\xb2\\xb2\\xf3pq\\xfd7rr\\xf0pr\\xff\\xcf\\xc8\\xc3\\xc6\\xf3?\\xe3\\xfff\\x006NVv6VvNv.\\x9e\\xff\\xe6\\xb9\\xd9\\xb8\\xd9\\x00\\xa4\\\\\\xff\\xd7_\\r\\x00puv1r\"%\\xfd\\xbf\\xe3\\xa8\\xffo4f\\x16\\x17'#+\\xbb", "ok": true}
+    10112 images  83 img/s | archive 0.6 of 12.0 GB
+    20096 images  87 img/s | archive 1.1 of 12.0 GB
+    30080 images  88 img/s | archive 1.7 of 12.0 GB
+    40064 images  89 img/s | archive 2.2 of 12.0 GB
+    50048 images  90 img/s | archive 2.8 of 12.0 GB
+    60032 images  90 img/s | archive 3.3 of 12.0 GB
+    70016 images  90 img/s | archive 3.9 of 12.0 GB
+    80000 images  90 img/s | archive 4.4 of 12.0 GB
+    90112 images  90 img/s | archive 5.0 of 12.0 GB
+    100096 images  91 img/s | archive 5.5 of 12.0 GB
+    110080 images  91 img/s | archive 6.1 of 12.0 GB
+    120064 images  91 img/s | archive 6.6 of 12.0 GB
+    130048 images  91 img/s | archive 7.2 of 12.0 GB
+    140032 images  91 img/s | archive 7.7 of 12.0 GB
+    150016 images  91 img/s | archive 8.3 of 12.0 GB
+    160000 images  91 img/s | archive 8.8 of 12.0 GB
+    170112 images  91 img/s | archive 9.4 of 12.0 GB
+    180096 images  91 img/s | archive 9.9 of 12.0 GB
+    190080 images  91 img/s | archive 10.5 of 12.0 GB
+    200064 images  91 img/s | archive 11.0 of 12.0 GB
+    210048 images  91 img/s | archive 11.6 of 12.0 GB
+  [iwildcam] archive read: 11.96 GB in 39.8 min, SHA-256 05c872f46eee44315f79bc90f4098c69ae3799a2b95116db02292ea1b4e370d2 (matches the published value)
+  [iwildcam] done in 40.7 min; splits {'train': 129809, 'val': 14961, 'test': 42791, 'id_val': 7314, 'id_test': 8154}
+===== WILDS RESULTS =====
+G5 | runtime 49 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | PIL 13.0.0
+rxrx1: 7.41 GB in 7 min, 125510 images, format gzip, reconnects 0, SHA-256 matches; split sizes {'train': 40612, 'val': 9854, 'test': 34432, 'id_test': 40612}
+iwildcam: 11.96 GB in 40 min, 217640 images, format gzip, reconnects 0, SHA-256 matches; split sizes {'train': 129809, 'val': 14961, 'test': 42791, 'id_val': 7314, 'id_test': 8154}
+
+CHECKPOINTS (official WILDS runs, seed 0)
+ dataset     model                             bundle  epoch  n_classes                                                           sha256
+   rxrx1       erm 0x7d33860545b64acca5047396d42c0ea0     83       1139 c41c9c892d0153398ec446e57792b261086619b131bad7945f6ab9000f9f9117
+   rxrx1 deepcoral 0x62ff9b5f4074426984f55a9296b29b1e     79       1139 cf26a2c50f6531c65359de1b3d06ad92b069f340ac8d5ca10769da0e94fadb19
+   rxrx1       irm 0xb0213fc41cbe447dbd831421c7b08d06     67       1139 5ced42362171db25ddc63f63f81693fcc8f4e278dcfc6cf57cff6cc8c6341a62
+   rxrx1  groupdro 0x604d77dde3794ae2b6666b006101f91e     83       1139 caf2a2e42720f621d1e4e01001a1437c003ef4648f52b23c6869e703cdee7755
+iwildcam       erm 0xc006392d35404899bf248d8f3dc8a8f2      8        182 6c77b2aa8a8f26762ce9a9bca7d2f894b3371bdb9cd3eb5df531e70c98572d13
+iwildcam deepcoral 0xc2c4a715a1854dc8b6a8818588afa267      8        182 eb90978aefcf9a70db819ce714c04614aca4a3198554d005ee66dc87f19ca048
+iwildcam       irm 0x466af6d839d64982bbe4271098b358c4      8        182 794eca6c2fe63a665e7d08ec064322bbfb97acaf327f2b73241ec830d6eec77c
+iwildcam  groupdro 0xdbc4fb15438644148285e10ec0abb0a6      3        182 26cc3c503588ae055dd017fb1765c40b78f236032cd13ad28228a82d548937aa
+
+TOP-1 ACCURACY (%)
+model                erm  deepcoral    irm  groupdro
+dataset  split                                      
+rxrx1    train    100.00     100.00  24.03    100.00
+         val       19.13      18.82   5.73     15.16
+         test      29.68      28.80   8.15     22.91
+         id_test   35.93      34.14   9.55     28.39
+iwildcam train     99.32      96.95  77.10     84.61
+         val       61.13      63.01  57.79     60.32
+         test      70.18      68.32  64.04     70.70
+         id_test   76.05      74.18  69.17     68.54
+         id_val    82.31      81.90  77.48     74.61
+
+iWildCam MACRO F1 (%)
+model      erm  deepcoral    irm  groupdro
+split                                     
+train    81.40      74.76  28.87     43.63
+val      36.43      38.20  28.82     26.54
+test     32.19      32.55  20.76     21.44
+id_val   47.86      48.31  33.25     39.64
+id_test  47.38      42.08  30.68     35.31
+
+MEAN TOP-1 CONFIDENCE
+model               erm  deepcoral    irm  groupdro
+dataset  split                                     
+rxrx1    train    0.999      0.999  0.262     0.996
+         val      0.601      0.512  0.179     0.597
+         test     0.631      0.549  0.248     0.622
+         id_test  0.634      0.555  0.233     0.620
+iwildcam train    0.993      0.947  0.746     0.803
+         val      0.806      0.682  0.611     0.683
+         test     0.837      0.812  0.686     0.714
+         id_test  0.903      0.810  0.720     0.740
+         id_val   0.933      0.845  0.756     0.715
+
+REPRODUCTION: ours minus official, points (checkpoint epoch row of the official eval csv)
+model                                erm  deepcoral    irm  groupdro
+key                                                                 
+rxrx1 val acc_avg                 -0.010     -0.010  0.030    -0.000
+rxrx1 test acc_avg                 0.000      0.006  0.012    -0.003
+rxrx1 id_test acc_avg              0.015      0.005  0.002     0.015
+iwildcam val acc_avg               0.040      0.053 -0.100    -0.033
+iwildcam val F1-macro_all          0.010     -0.169  0.013     0.027
+iwildcam val recall-macro_all      0.092     -0.038  0.037     0.036
+iwildcam test acc_avg             -0.122     -0.026  0.019    -0.005
+iwildcam test F1-macro_all        -0.174     -0.136  0.007    -0.069
+iwildcam test recall-macro_all    -0.052     -0.196  0.039    -0.020
+iwildcam id_val acc_avg           -0.027      0.014 -0.068    -0.178
+iwildcam id_val F1-macro_all      -0.323      0.006 -0.551    -0.241
+iwildcam id_val recall-macro_all  -0.397      0.012 -0.465    -0.351
+iwildcam id_test acc_avg           0.049     -0.025 -0.061    -0.135
+iwildcam id_test F1-macro_all      0.245      0.161 -0.565    -0.261
+iwildcam id_test recall-macro_all  0.076      0.415 -0.383     0.033
+
+RxRx1 AGREEMENT WITH THE OFFICIAL PREDICTIONS (share of images with the same class)
+model       erm  deepcoral     irm  groupdro
+split                                       
+val      0.9977     0.9973  0.9948    0.9951
+test     0.9968     0.9967  0.9967    0.9942
+id_test  0.9974     0.9973  0.9968    0.9942
+
+CHECKS
+  ok    rxrx1: archive SHA-256 and size equal the published values: 56917c89524634dacc0b483c6318a4b9ef6818a184cfd1c92fe8d4d0311e5eaa; 7407885783 bytes
+  ok    rxrx1: every metadata image read once: missing 0, duplicates 0, extra images 0
+  ok    rxrx1: no decoding failures: 0 images
+  ok    rxrx1: every image stored as RGB: 0 images converted
+  ok    rxrx1: every image 256 x 256: 0 images of another size
+  ok    rxrx1: every tar header valid: 0 bytes skipped
+  ok    iwildcam: archive SHA-256 and size equal the published values: 05c872f46eee44315f79bc90f4098c69ae3799a2b95116db02292ea1b4e370d2; 11957415473 bytes
+  ok    iwildcam: every metadata image read once: missing 0, duplicates 0, extra images 14611
+  ok    iwildcam: no decoding failures: 0 images
+  ok    iwildcam: every image stored as RGB: 0 images converted
+  ok    iwildcam: every tar header valid: 0 bytes skipped
+  ok    reproduction of the official metrics (accuracy within 0.5, macro F1 and recall within 1.0 points): 60 of 60 within tolerance; largest |diff| 0.565 points
+  ok    RxRx1: predictions equal the official ones image by image (at least 99%): lowest agreement 0.9942, mean 0.9963
+===== END WILDS RESULTS =====
