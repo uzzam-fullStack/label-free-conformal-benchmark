@@ -1,0 +1,8 @@
+method,score,qualifying,restored,fuc_ge_010,share,meets_75
+qtc,lac,26,13,6,0.46153846153846156,False
+ecp1,lac,26,7,6,0.8571428571428571,True
+ecp2,lac,26,10,7,0.7,False
+pc_hard,margin,26,0,0,,
+pc_st,margin,26,22,5,0.22727272727272727,False
+wcp,lac,26,5,5,1.0,True
+sfcp,lac,26,0,0,,

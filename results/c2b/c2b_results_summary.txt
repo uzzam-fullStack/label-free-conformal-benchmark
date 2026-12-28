@@ -1,0 +1,129 @@
+===== C2b RESULTS =====
+C2b (pre-registration 2, osf.io/584gf): E4b | 35 settings | 100 trials | alphas [0.1, 0.05, 0.2] | runtime 85 min | 4 workers | numpy 2.1.3
+Conf-OT is not in C2: it enters after its reproduction gate (section 10), in C4. The Holm adjustment below is provisional, over the tests of this part only; the combined C2 report gives it over all of C2's tests; the E4b family is final when Conf-OT's E4b-H1 test is added (8 tests, or 7 if the gate fails).
+
+BUILT-IN LIMITS (N1 identities; every trial and alpha; must all be 0)
+  pc_hard_above_accuracy       0 of 10500 trial-alpha pairs
+  sfcp_outside_oracle          0 of 10500 trial-alpha pairs
+  ecp_below_split              0 of 10500 trial-alpha pairs
+  ecp_not_split_at_u_le_1      0 of 10500 trial-alpha pairs
+  PC-hard thresholds that were infinite (identity not applicable): 0
+  LS-CP EM runs stopped at 1,000 iterations without reaching 1e-8: 45
+
+DAMAGE (E3's exact test, LAC, alpha 0.1, whole source holdout; Holm within group; group A keeps E4's flags)
+  group A+      : 2 damaged of 3
+  group D       : 6 damaged of 8
+  group E       : 4 damaged of 8
+  group F       : 3 damaged of 16
+
+COVERAGE AT 90% (mean over trials; * = restored, >= 0.88; d = damaged)
+setting                                         split     QTC   ECP-1   ECP-2 PC-hard   PC-ST     WCP    SFCP   LS-CP  Mondr.  oracle
+A+:har/catboost                             d  0.824   0.967*  0.824   0.824   0.842   0.997*  0.823   0.846   0.821   0.810   0.900*
+A+:isolet/catboost                             0.903*  0.907*  0.903*  0.903*  0.888*  0.899*  0.913*  0.887*  0.902*  0.909*  0.899*
+A+:shoppers/catboost                        d  0.820   0.924*  0.820   0.820   0.795   0.839   0.803   0.795   0.827   0.861   0.900*
+D:iwildcam/ood/deepcoral                    d  0.837   0.879   0.883*  0.911*  0.646   0.906*  0.854   0.656   0.800   0.819   0.900*
+D:iwildcam/ood/erm                          d  0.876   0.991*  0.897*  0.915*  0.658   0.994*  0.881*  0.666   0.864   0.833   0.900*
+D:iwildcam/ood/groupdro                        0.900*  0.937*  0.932*  0.952*  0.653   0.967*  0.905*  0.677   0.925*  0.903*  0.900*
+D:iwildcam/ood/irm                             0.896*  0.952*  0.937*  0.956*  0.605   0.980*  0.921*  0.653   0.911*  0.862   0.900*
+D:rxrx1/ood/deepcoral                       d  0.829   0.863   0.876   0.913*  0.256   0.821   0.831   0.292   0.819   0.875   0.900*
+D:rxrx1/ood/erm                             d  0.811   0.854   0.845   0.873   0.263   0.762   0.814   0.288   0.804   0.862   0.900*
+D:rxrx1/ood/groupdro                        d  0.824   0.853   0.854   0.879   0.204   0.771   0.824   0.225   0.818   0.870   0.900*
+D:rxrx1/ood/irm                             d  0.857   0.862   0.937*  0.973*  0.072   0.853   0.857   0.138   0.741   0.895*  0.900*
+E:amazon/ood/deepcoral                      d  0.886*  0.901*  0.886*  0.886*  0.669   0.916*  0.886*  0.670   0.873   0.884*  0.900*
+E:amazon/ood/erm                            d  0.881*  0.898*  0.881*  0.881*  0.675   0.936*  0.883*  0.676   0.883*  0.881*  0.900*
+E:amazon/ood/groupdro                       d  0.882*  0.896*  0.882*  0.882*  0.658   0.929*  0.885*  0.661   0.889*  0.884*  0.900*
+E:amazon/ood/irm                            d  0.883*  0.901*  0.883*  0.883*  0.664   0.922*  0.884*  0.666   0.880   0.883*  0.900*
+E:civilcomments/test/deepcoral                 0.899*  0.900*  0.899*  0.899*  0.837   0.906*  0.900*  0.837   0.908*  0.898*  0.900*
+E:civilcomments/test/erm                       0.900*  0.902*  0.900*  0.900*  0.859   0.904*  0.901*  0.859   0.899*  0.898*  0.900*
+E:civilcomments/test/groupdro                  0.899*  0.902*  0.899*  0.899*  0.855   0.904*  0.900*  0.855   0.906*  0.898*  0.900*
+E:civilcomments/test/irm                       0.896*  0.899*  0.896*  0.896*  0.831   0.900*  0.896*  0.831   0.903*  0.896*  0.900*
+F:mmlu-humanities/falcon3_3b_base              0.911*  0.974*  0.956*  0.974*  0.452   0.914*  0.894*  0.490   0.892*  0.906*  0.900*
+F:mmlu-humanities/phi4_mini_instruct        d  0.859   0.940*  0.882*  0.901*  0.607   0.899*  0.881*  0.615   0.857   0.864   0.899*
+F:mmlu-humanities/qwen3_1p7b_base           d  0.856   0.973*  0.914*  0.951*  0.507   0.903*  0.865   0.547   0.860   0.854   0.902*
+F:mmlu-humanities/qwen3_4b_base             d  0.824   0.953*  0.868   0.905*  0.593   0.923*  0.868   0.610   0.826   0.830   0.901*
+F:mmlu-other/falcon3_3b_base                   0.901*  0.875   0.939*  0.964*  0.587   0.900*  0.903*  0.617   0.897*  0.905*  0.900*
+F:mmlu-other/phi4_mini_instruct                0.901*  0.871   0.912*  0.923*  0.682   0.893*  0.895*  0.688   0.898*  0.901*  0.900*
+F:mmlu-other/qwen3_1p7b_base                   0.906*  0.855   0.938*  0.956*  0.635   0.887*  0.899*  0.658   0.906*  0.904*  0.901*
+F:mmlu-other/qwen3_4b_base                     0.907*  0.889*  0.924*  0.939*  0.720   0.883*  0.895*  0.727   0.907*  0.906*  0.899*
+F:mmlu-social_sciences/falcon3_3b_base         0.899*  0.859   0.929*  0.953*  0.623   0.890*  0.906*  0.645   0.899*  0.893*  0.901*
+F:mmlu-social_sciences/phi4_mini_instruct      0.929*  0.884*  0.932*  0.934*  0.758   0.889*  0.919*  0.760   0.929*  0.928*  0.899*
+F:mmlu-social_sciences/qwen3_1p7b_base         0.919*  0.871   0.938*  0.951*  0.686   0.890*  0.915*  0.704   0.920*  0.917*  0.900*
+F:mmlu-social_sciences/qwen3_4b_base           0.933*  0.900*  0.937*  0.942*  0.784   0.860   0.910*  0.791   0.934*  0.930*  0.900*
+F:mmlu-stem/falcon3_3b_base                    0.887*  0.889*  0.933*  0.962*  0.518   0.904*  0.889*  0.562   0.879   0.892*  0.900*
+F:mmlu-stem/phi4_mini_instruct                 0.913*  0.981*  0.936*  0.952*  0.576   0.921*  0.908*  0.604   0.909*  0.912*  0.899*
+F:mmlu-stem/qwen3_1p7b_base                    0.920*  0.940*  0.953*  0.973*  0.583   0.927*  0.919*  0.628   0.921*  0.919*  0.898*
+F:mmlu-stem/qwen3_4b_base                      0.930*  0.943*  0.948*  0.962*  0.721   0.905*  0.924*  0.733   0.928*  0.928*  0.900*
+
+CONFIRMATORY PREDICTIONS (pre-registration 2, section 7; E4b)
+E4b-H2  QTC      (lac   ) n= 15 mean delta coverage vs split CP, damaged settings of A+, D, E, F: +0.0603 | p 3.1e-05 | provisional Holm 0.00018 | SUPPORTED
+E4b-H2  ECP-1    (lac   ) n= 15 mean delta coverage vs split CP, damaged settings of A+, D, E, F: +0.0252 | p 0.002 | provisional Holm 0.0098 | SUPPORTED
+E4b-H2  ECP-2    (lac   ) n= 15 mean delta coverage vs split CP, damaged settings of A+, D, E, F: +0.0430 | p 0.002 | provisional Holm 0.0098 | SUPPORTED
+E4b-H2  PC-ST    (margin) n= 15 mean delta coverage vs split CP, damaged settings of A+, D, E, F: +0.0389 | p 0.0084 | provisional Holm 0.025 | SUPPORTED
+E4b-H2  WCP      (lac   ) n= 15 mean delta coverage vs split CP, damaged settings of A+, D, E, F: +0.0058 | p 0.055 | provisional Holm 0.11 | NOT supported
+E4b-H4  QTC      (lac   ) n= 35 Spearman rho (QTC coverage error vs delta_cal), all settings of A+, D, E, F: -0.1291 | p 0.77 | provisional Holm 0.77 | NOT supported
+E4b-H3  QTC      (lac   ) n= 15 damaged settings efficiently restored (restored, R <= 1.5): 9 [9 of 15; 95% CI 0.32-0.84] | NOT supported
+E4b-H3  ECP-1    (lac   ) n= 15 damaged settings efficiently restored (restored, R <= 1.5): 9 [9 of 15; 95% CI 0.32-0.84] | NOT supported
+E4b-H3  ECP-2    (lac   ) n= 15 damaged settings efficiently restored (restored, R <= 1.5): 10 [10 of 15; 95% CI 0.38-0.88] | NOT supported
+E4b-H3  PC-hard  (margin) n= 15 damaged settings efficiently restored (restored, R <= 1.5): 0 [0 of 15; 95% CI 0.00-0.22] | SUPPORTED
+E4b-H3  PC-ST    (margin) n= 15 damaged settings efficiently restored (restored, R <= 1.5): 8 [8 of 15; 95% CI 0.27-0.79] | NOT supported
+E4b-H3  WCP      (lac   ) n= 15 damaged settings efficiently restored (restored, R <= 1.5): 6 [6 of 15; 95% CI 0.16-0.68] | SUPPORTED
+E4b-H3  SFCP     (lac   ) n= 15 damaged settings efficiently restored (restored, R <= 1.5): 0 [0 of 15; 95% CI 0.00-0.22] | SUPPORTED
+E4b-H5  QTC      (lac   ) n= 20 undamaged settings with coverage >= 0.88 and size <= 1.25 x split: 12 [min coverage 0.855; max size ratio 2.01] | NOT supported
+E4b-H5  ECP-1    (lac   ) n= 20 undamaged settings with coverage >= 0.88 and size <= 1.25 x split: 18 [min coverage 0.896; max size ratio 1.61] | NOT supported
+E4b-H5  ECP-2    (lac   ) n= 20 undamaged settings with coverage >= 0.88 and size <= 1.25 x split: 16 [min coverage 0.896; max size ratio 2.52] | NOT supported
+E4b-H5  PC-ST    (margin) n= 20 undamaged settings with coverage >= 0.88 and size <= 1.25 x split: 17 [min coverage 0.860; max size ratio 6.30] | NOT supported
+E4b-H5  WCP      (lac   ) n= 20 undamaged settings with coverage >= 0.88 and size <= 1.25 x split: 19 [min coverage 0.889; max size ratio 1.26] | NOT supported
+
+SECONDARY AND SENSITIVITY (not confirmatory)
+E4b-H2 at other alpha/score                          QTC      aps    alpha 0.1  n= 15: +0.0451 | p 3.1e-05
+E4b-H2 at other alpha/score                          WCP      aps    alpha 0.1  n= 15: -0.0058 | p 0.88
+E4b-H2 at other alpha/score                          QTC      raps   alpha 0.1  n= 15: +0.0462 | p 3.1e-05
+E4b-H2 at other alpha/score                          WCP      raps   alpha 0.1  n= 15: -0.0030 | p 0.69
+E4b-H2 at other alpha/score                          QTC      lac    alpha 0.05 n= 15: +0.0346 | p 3.1e-05
+E4b-H2 at other alpha/score                          ECP-1    lac    alpha 0.05 n= 15: +0.0146 | p 0.002
+E4b-H2 at other alpha/score                          ECP-2    lac    alpha 0.05 n= 15: +0.0243 | p 0.002
+E4b-H2 at other alpha/score                          PC-ST    margin alpha 0.05 n= 15: +0.0137 | p 0.0086
+E4b-H2 at other alpha/score                          WCP      lac    alpha 0.05 n= 15: -0.0034 | p 0.88
+E4b-H2 at other alpha/score                          QTC      aps    alpha 0.05 n= 15: +0.0292 | p 3.1e-05
+E4b-H2 at other alpha/score                          WCP      aps    alpha 0.05 n= 15: -0.0038 | p 0.89
+E4b-H2 at other alpha/score                          QTC      raps   alpha 0.05 n= 15: +0.0324 | p 3.1e-05
+E4b-H2 at other alpha/score                          WCP      raps   alpha 0.05 n= 15: -0.0006 | p 0.6
+E4b-H2 at other alpha/score                          QTC      lac    alpha 0.2  n= 15: +0.0787 | p 3.1e-05
+E4b-H2 at other alpha/score                          ECP-1    lac    alpha 0.2  n= 15: +0.0354 | p 0.002
+E4b-H2 at other alpha/score                          ECP-2    lac    alpha 0.2  n= 15: +0.0619 | p 0.002
+E4b-H2 at other alpha/score                          PC-ST    margin alpha 0.2  n= 15: +0.0607 | p 0.055
+E4b-H2 at other alpha/score                          WCP      lac    alpha 0.2  n= 15: +0.0295 | p 0.00018
+E4b-H2 at other alpha/score                          QTC      aps    alpha 0.2  n= 15: +0.0626 | p 3.1e-05
+E4b-H2 at other alpha/score                          WCP      aps    alpha 0.2  n= 15: -0.0056 | p 0.77
+E4b-H2 at other alpha/score                          QTC      raps   alpha 0.2  n= 15: +0.0596 | p 3.1e-05
+E4b-H2 at other alpha/score                          WCP      raps   alpha 0.2  n= 15: -0.0042 | p 0.62
+E4b-H2 without group A+                              QTC      lac    alpha 0.1  n= 13: +0.0505 | p 0.00012
+E4b-H2 without group A+                              ECP-1    lac    alpha 0.1  n= 13: +0.0291 | p 0.002
+E4b-H2 without group A+                              ECP-2    lac    alpha 0.1  n= 13: +0.0496 | p 0.002
+E4b-H2 without group A+                              PC-ST    margin alpha 0.1  n= 13: +0.0305 | p 0.021
+E4b-H2 without group A+                              WCP      lac    alpha 0.1  n= 13: +0.0081 | p 0.00073
+E4b-H4 without group A+                              QTC      lac    alpha 0.1  n= 32: -0.0920 | p 0.69
+E4b-H2 without group D                               QTC      lac    alpha 0.1  n=  9: +0.0706 | p 0.002
+E4b-H2 without group D                               ECP-1    lac    alpha 0.1  n=  9: +0.0137 | p 0.12
+E4b-H2 without group D                               ECP-2    lac    alpha 0.1  n=  9: +0.0240 | p 0.12
+E4b-H2 without group D                               PC-ST    margin alpha 0.1  n=  9: +0.0566 | p 0.002
+E4b-H2 without group D                               WCP      lac    alpha 0.1  n=  9: +0.0068 | p 0.13
+E4b-H4 without group D                               QTC      lac    alpha 0.1  n= 27: -0.5061 | p 1
+E4b-H2 without group E                               QTC      lac    alpha 0.1  n= 11: +0.0765 | p 0.00049
+E4b-H2 without group E                               ECP-1    lac    alpha 0.1  n= 11: +0.0344 | p 0.002
+E4b-H2 without group E                               ECP-2    lac    alpha 0.1  n= 11: +0.0587 | p 0.002
+E4b-H2 without group E                               PC-ST    margin alpha 0.1  n= 11: +0.0375 | p 0.046
+E4b-H2 without group E                               WCP      lac    alpha 0.1  n= 11: +0.0075 | p 0.07
+E4b-H4 without group E                               QTC      lac    alpha 0.1  n= 27: -0.0726 | p 0.64
+E4b-H2 without group F                               QTC      lac    alpha 0.1  n= 12: +0.0481 | p 0.00024
+E4b-H2 without group F                               ECP-1    lac    alpha 0.1  n= 12: +0.0213 | p 0.016
+E4b-H2 without group F                               ECP-2    lac    alpha 0.1  n= 12: +0.0357 | p 0.016
+E4b-H2 without group F                               PC-ST    margin alpha 0.1  n= 12: +0.0359 | p 0.034
+E4b-H2 without group F                               WCP      lac    alpha 0.1  n= 12: +0.0010 | p 0.26
+E4b-H4 without group F                               QTC      lac    alpha 0.1  n= 19: +0.3439 | p 0.075
+E4b-H2 dataset level (sign test)                     QTC      lac    alpha 0.1  n=  6: +0.0796 | p 0.016
+E4b-H2 dataset level (sign test)                     ECP-1    lac    alpha 0.1  n=  6: +0.0203 | p 0.66
+E4b-H2 dataset level (sign test)                     ECP-2    lac    alpha 0.1  n=  6: +0.0346 | p 0.66
+E4b-H2 dataset level (sign test)                     PC-ST    margin alpha 0.1  n=  6: +0.0574 | p 0.11
+E4b-H2 dataset level (sign test)                     WCP      lac    alpha 0.1  n=  6: +0.0033 | p 0.34
+===== END C2b RESULTS =====

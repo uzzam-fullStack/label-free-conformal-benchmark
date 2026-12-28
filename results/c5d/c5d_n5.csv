@@ -1,0 +1,43 @@
+alpha,score,n,guide_total,single_total,supported,full_tree,full_value,single_full,single_full_value
+0.1,primary,420,74,86,False,"if S6 <= 0.25:
+  if S2 <= 0.3796:
+    -> QTC
+  else:
+    -> ECP-1
+else:
+  if n_classes <= 600:
+    -> PC-ST
+  else:
+    -> ECP-2",210,qtc,113
+0.05,primary,37,12,14,False,"if S1 <= 0.03061:
+  -> ECP-2
+else:
+  if S1 <= 0.1499:
+    -> QTC
+  else:
+    -> PC-ST",28,qtc,21
+0.2,primary,37,16,16,True,"if n_classes <= 94:
+  -> QTC
+else:
+  if f1 <= 3.149:
+    -> ECP-2
+  else:
+    -> ECP-1",20,qtc,16
+0.05,aps,37,24,23,True,"if f1 <= 1:
+  -> QTC
+else:
+  if f1 <= 3.473:
+    -> WCP
+  else:
+    -> QTC",26,qtc,23
+0.1,aps,37,19,19,True,-> QTC,19,qtc,19
+0.2,aps,37,19,19,True,-> QTC,19,qtc,19
+0.05,raps,37,22,23,False,"if n_classes <= 600:
+  if S4 <= 0.03884:
+    -> QTC
+  else:
+    -> WCP
+else:
+  -> QTC",24,qtc,23
+0.1,raps,37,20,20,True,-> QTC,20,qtc,20
+0.2,raps,37,23,23,True,-> QTC,23,qtc,23

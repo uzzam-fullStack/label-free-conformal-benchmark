@@ -1,0 +1,4 @@
+hypothesis,prediction,result,supported
+E11-H1,"AUROC(S4, LAC failure) <= 0.60 and AUROC(S5, APS failure) >= 0.75",S4 0.772; S5 0.684,False
+E11-H2,"AUROC(S1, LAC failure) >= 0.80",S1 0.972,True
+E11-H3,"AUROC(S6) > AUROC(S1), LAC failure (cluster bootstrap, 1 test)","S6 0.979 vs S1 0.972; delta +0.007 [-0.005, +0.020]; p 0.119",False

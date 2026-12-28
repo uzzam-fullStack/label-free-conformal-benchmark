@@ -1,0 +1,7 @@
+run,settings,trials,pc_hard_above_accuracy,sfcp_outside_oracle,ecp_below_split,ecp_not_split_at_u_le_1,pc_hard_infinite_threshold,lscp_em_not_converged,checks_passed
+"C1 (E5, E6, E9)",456.0,136800.0,0.0,0.0,0.0,0.0,0.0,131.0,
+C2 (E4b),84.0,25200.0,0.0,0.0,0.0,0.0,0.0,81.0,
+C3 (E8),34.0,68700.0,25.0,0.0,0.0,0.0,0.0,2112.0,
+C4a-C5b (E7),300.0,7500.0,0.0,0.0,0.0,0.0,0.0,278.0,
+C5c (group B),88.0,2200.0,0.0,0.0,0.0,0.0,0.0,73.0,
+"C3 (E12, simulated)",,,,,,,,,7 of 7

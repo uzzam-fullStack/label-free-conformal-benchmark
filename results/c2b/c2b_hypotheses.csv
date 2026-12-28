@@ -1,0 +1,19 @@
+hypothesis,method,score,n,statistic,value,p,kind,two_sided,p_holm_provisional,supported,detail
+E4b-H2,qtc,lac,15,"mean delta coverage vs split CP, damaged settings of A+, D, E, F",0.06025002464650693,3.0517578125e-05,test,False,0.00018310546875,True,
+E4b-H2,ecp1,lac,15,"mean delta coverage vs split CP, damaged settings of A+, D, E, F",0.025240579687793547,0.001953125,test,False,0.009765625,True,
+E4b-H2,ecp2,lac,15,"mean delta coverage vs split CP, damaged settings of A+, D, E, F",0.04302009276397731,0.001953125,test,False,0.009765625,True,
+E4b-H2,pc_st,margin,15,"mean delta coverage vs split CP, damaged settings of A+, D, E, F",0.03888079129785113,0.00836181640625,test,False,0.02508544921875,True,
+E4b-H2,wcp,lac,15,"mean delta coverage vs split CP, damaged settings of A+, D, E, F",0.005811031724747299,0.054962158203125,test,False,0.10992431640625,False,
+E4b-H4,qtc,lac,35,"Spearman rho (QTC coverage error vs delta_cal), all settings of A+, D, E, F",-0.12913165266106444,0.7716322836771632,test,False,0.7716322836771632,False,
+E4b-H3,qtc,lac,15,"damaged settings efficiently restored (restored, R <= 1.5)",9.0,,count,,,False,9 of 15; 95% CI 0.32-0.84
+E4b-H3,ecp1,lac,15,"damaged settings efficiently restored (restored, R <= 1.5)",9.0,,count,,,False,9 of 15; 95% CI 0.32-0.84
+E4b-H3,ecp2,lac,15,"damaged settings efficiently restored (restored, R <= 1.5)",10.0,,count,,,False,10 of 15; 95% CI 0.38-0.88
+E4b-H3,pc_hard,margin,15,"damaged settings efficiently restored (restored, R <= 1.5)",0.0,,count,,,True,0 of 15; 95% CI 0.00-0.22
+E4b-H3,pc_st,margin,15,"damaged settings efficiently restored (restored, R <= 1.5)",8.0,,count,,,False,8 of 15; 95% CI 0.27-0.79
+E4b-H3,wcp,lac,15,"damaged settings efficiently restored (restored, R <= 1.5)",6.0,,count,,,True,6 of 15; 95% CI 0.16-0.68
+E4b-H3,sfcp,lac,15,"damaged settings efficiently restored (restored, R <= 1.5)",0.0,,count,,,True,0 of 15; 95% CI 0.00-0.22
+E4b-H5,qtc,lac,20,undamaged settings with coverage >= 0.88 and size <= 1.25 x split,12.0,,count,,,False,min coverage 0.855; max size ratio 2.01
+E4b-H5,ecp1,lac,20,undamaged settings with coverage >= 0.88 and size <= 1.25 x split,18.0,,count,,,False,min coverage 0.896; max size ratio 1.61
+E4b-H5,ecp2,lac,20,undamaged settings with coverage >= 0.88 and size <= 1.25 x split,16.0,,count,,,False,min coverage 0.896; max size ratio 2.52
+E4b-H5,pc_st,margin,20,undamaged settings with coverage >= 0.88 and size <= 1.25 x split,17.0,,count,,,False,min coverage 0.860; max size ratio 6.30
+E4b-H5,wcp,lac,20,undamaged settings with coverage >= 0.88 and size <= 1.25 x split,19.0,,count,,,False,min coverage 0.889; max size ratio 1.26

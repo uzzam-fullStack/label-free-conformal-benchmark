@@ -1,0 +1,135 @@
+===== C5d RESULTS =====
+C5d (pre-registration 2, osf.io/584gf): E10, E11, N1, N5 | 432 settings in the pass + group B from C5c | runtime 138 min | 4 workers | numpy 2.1.3
+
+BUILT-IN CHECK: the pass's ECP f(u) equals the saved runs' in every setting and alpha: yes (1392 of 1392; largest relative difference 0.0e+00)
+S6 families with the same labels in every model: 108 of 108
+
+E10: CLASSES (damaged settings of A, A+, D, E with >= 5 eligible classes: 26)
+  QTC       restored in  13; FUC >= 0.10 in   6 (46%)
+  ECP-1     restored in   7; FUC >= 0.10 in   6 (86%)
+  ECP-2     restored in  10; FUC >= 0.10 in   7 (70%)
+  PC-hard   restored in   0; FUC >= 0.10 in   0 (nothing to judge)
+  PC-ST     restored in  22; FUC >= 0.10 in   5 (23%)
+  WCP       restored in   5; FUC >= 0.10 in   5 (100%)
+  SFCP      restored in   0; FUC >= 0.10 in   0 (nothing to judge)
+E10-H1 (count): every label-free method has FUC >= 0.10 in >= 75% of its restored settings | NOT supported
+E10-H2 (sign-flip, 1 test): mean FUC split CP 0.719, Mondrian 0.624; Mondrian lower in 24 of 26; p 1e-05 | SUPPORTED
+  sensitivity, dataset level (exact sign test): 7 of 7 shifts; p 0.00781
+  secondary/sensitivity alpha 0.05 LAC: n 26; H1 not; H2 mean delta +0.095, p 0.00039
+  secondary/sensitivity alpha 0.05 APS: n 26; H1 not; H2 mean delta +0.104, p 1e-05
+  secondary/sensitivity alpha 0.05 RAPS: n 26; H1 not; H2 mean delta +0.099, p 2e-05
+  secondary/sensitivity alpha 0.1 APS: n 26; H1 not; H2 mean delta +0.086, p 1e-05
+  secondary/sensitivity alpha 0.1 RAPS: n 26; H1 not; H2 mean delta +0.078, p 7e-05
+  secondary/sensitivity alpha 0.2 LAC: n 26; H1 not; H2 mean delta +0.061, p 0.00483
+  secondary/sensitivity alpha 0.2 APS: n 26; H1 not; H2 mean delta +0.061, p 0.00115
+  secondary/sensitivity alpha 0.2 RAPS: n 26; H1 not; H2 mean delta +0.057, p 0.00111
+  secondary/sensitivity training seeds 1-2 (tabular): n 22; H1 not; H2 mean delta +0.096, p 9.54e-07
+
+E11: WARNING SIGNALS (every setting of groups A, A+, B, C, D, E, F; AUROC with 95% cluster-bootstrap intervals)
+  LAC failure (407 of 448) S1: 0.972 [0.948, 0.987]
+  LAC failure (407 of 448) S2: 0.973 [0.954, 0.987]
+  LAC failure (407 of 448) S3: 0.911 [0.860, 0.948]
+  LAC failure (407 of 448) S4: 0.772 [0.577, 0.865]
+  LAC failure (407 of 448) S5: 0.958 [0.926, 0.982]
+  LAC failure (407 of 448) S6: 0.979 [0.956, 0.992]
+  APS failure (216 of 448) S1: 0.735 [0.672, 0.856]
+  APS failure (216 of 448) S2: 0.691 [0.623, 0.856]
+  APS failure (216 of 448) S3: 0.689 [0.610, 0.815]
+  APS failure (216 of 448) S4: 0.619 [0.449, 0.729]
+  APS failure (216 of 448) S5: 0.684 [0.595, 0.817]
+  APS failure (216 of 448) S6: 0.775 [0.725, 0.858]
+E11-H1: AUROC(S4, LAC failure) <= 0.60 and AUROC(S5, APS failure) >= 0.75 | S4 0.772; S5 0.684 | NOT supported
+E11-H2: AUROC(S1, LAC failure) >= 0.80 | S1 0.972 | SUPPORTED
+E11-H3: AUROC(S6) > AUROC(S1), LAC failure (cluster bootstrap, 1 test) | S6 0.979 vs S1 0.972; delta +0.007 [-0.005, +0.020]; p 0.119 | NOT supported
+  sensitivity, leave one group out (AUROC for LAC failure unless marked; E11-H3 p):
+    without A  : S4 0.790, S5 (APS) 0.684, S1 0.977, S6 0.982; delta +0.006, p 0.161
+    without A+ : S4 0.774, S5 (APS) 0.684, S1 0.973, S6 0.980; delta +0.007, p 0.106
+    without B  : S4 0.840, S5 (APS) 0.689, S1 0.971, S6 0.978; delta +0.006, p 0.113
+    without C  : S4 0.516, S5 (APS) 0.861, S1 0.952, S6 0.958; delta +0.006, p 0.328
+    without D  : S4 0.785, S5 (APS) 0.696, S1 0.979, S6 0.988; delta +0.008, p 0.0245
+    without E  : S4 0.766, S5 (APS) 0.673, S1 0.967, S6 0.974; delta +0.007, p 0.185
+    without F  : S4 0.768, S5 (APS) 0.666, S1 0.977, S6 0.981; delta +0.004, p 0.191
+  sensitivity, training seeds 1-2 for the tabular settings: LAC S1 0.971; LAC S4 0.765; LAC S5 0.956; LAC S6 0.975; APS S1 0.732; APS S4 0.616; APS S5 0.683; APS S6 0.770
+
+N1: BUILT-IN LIMITS
+  C1 (E5, E6, E9): 456 settings, 136,800 trial-levels | PC-hard above accuracy 0, SFCP outside the oracle 0, ECP below split 0, ECP not split at u <= 1 0
+  C2 (E4b): 84 settings, 25,200 trial-levels | PC-hard above accuracy 0, SFCP outside the oracle 0, ECP below split 0, ECP not split at u <= 1 0
+  C3 (E8): 34 settings, 68,700 trial-levels | PC-hard above accuracy 25, SFCP outside the oracle 0, ECP below split 0, ECP not split at u <= 1 0
+  C4a-C5b (E7): 300 settings, 7,500 trial-levels | PC-hard above accuracy 0, SFCP outside the oracle 0, ECP below split 0, ECP not split at u <= 1 0
+  C5c (group B): 88 settings, 2,200 trial-levels | PC-hard above accuracy 0, SFCP outside the oracle 0, ECP below split 0, ECP not split at u <= 1 0
+  C3 (E12, simulated): checks passed 7 of 7
+N1-P1 (count): ECP restored agrees with f(u) >= tau_S / tau_O in its median trial, >= 90% of damaged settings | ECP-1 375 of 420 (89.3%); ECP-2 388 of 420 (92.4%) | NOT supported
+N1-P2 (count): where the domain classifier's mean AUC <= 0.6, |C(WCP) - C(split CP)| <= 0.01 in >= 90% | 72 of 135 (53.3%) | NOT supported
+  by group: A 0/4; B 0/21; C 8/38; D 5/7; E 8/8; F 7/9; G 44/48
+  secondary alpha 0.05: N1-P1 ECP-1 64.9% of 37, ECP-2 70.3%; N1-P2 65 of 76
+  secondary alpha 0.2: N1-P1 ECP-1 100.0% of 37, ECP-2 91.9%; N1-P2 57 of 76
+
+N5: DECISION GUIDE (damaged settings of A to F: 420; depth <= 2; leaves >= 10 settings)
+  held out A   ( 22): guide  13, single best (ECP-1)   2 | if S6 <= 0.25: |   if S2 <= 0.3796: |     -> QTC |   else: |     -> ECP-1 | else: |   if n_classes <= 600: |     -> PC-ST |   else: |     -> ECP-2
+  held out A+  (  2): guide   2, single best (QTC)   2 | if S6 <= 0.25: |   if S2 <= 0.3796: |     -> QTC |   else: |     -> ECP-1 | else: |   if n_classes <= 600: |     -> PC-ST |   else: |     -> ECP-2
+  held out B   ( 88): guide  17, single best (ECP-1)  12 | if S6 <= 0.09641: |   if S2 <= 0.3299: |     -> QTC |   else: |     -> WCP | else: |   if S6 <= 0.25: |     -> ECP-1 |   else: |     -> ECP-2
+  held out C   (295): guide  36, single best (QTC)  63 | if S3 <= 0.6508: |   if S5 <= 0.5685: |     -> ECP-1 |   else: |     -> ECP-2 | else: |   if S1 <= 0.2271: |     -> QTC |   else: |     -> PC-ST
+  held out D   (  6): guide   0, single best (QTC)   0 | if S6 <= 0.25: |   if S2 <= 0.3796: |     -> QTC |   else: |     -> ECP-1 | else: |   if n_classes <= 600: |     -> PC-ST |   else: |     -> ECP-2
+  held out E   (  4): guide   4, single best (QTC)   4 | if S6 <= 0.25: |   if S2 <= 0.3796: |     -> QTC |   else: |     -> ECP-1 | else: |   if n_classes <= 600: |     -> PC-ST |   else: |     -> ECP-2
+  held out F   (  3): guide   2, single best (QTC)   3 | if S6 <= 0.25: |   if S1 <= 0.08045: |     -> QTC |   else: |     -> ECP-1 | else: |   if n_classes <= 600: |     -> PC-ST |   else: |     -> ECP-2
+N5-P (count): guide efficiently restored at least as often as the single best method on the held-out groups | 74 vs 86 | NOT supported
+  the guide fitted on all groups (efficiently restored in 210 of 420; single best QTC 113):
+    if S6 <= 0.25:
+      if S2 <= 0.3796:
+        -> QTC
+      else:
+        -> ECP-1
+    else:
+      if n_classes <= 600:
+        -> PC-ST
+      else:
+        -> ECP-2
+  secondary alpha 0.05 primary: guide 12 vs single best 14 (not)
+  secondary alpha 0.2 primary: guide 16 vs single best 16 (held)
+  secondary alpha 0.05 aps: guide 24 vs single best 23 (held)
+  secondary alpha 0.1 aps: guide 19 vs single best 19 (held)
+  secondary alpha 0.2 aps: guide 19 vs single best 19 (held)
+  secondary alpha 0.05 raps: guide 22 vs single best 23 (not)
+  secondary alpha 0.1 raps: guide 20 vs single best 20 (held)
+  secondary alpha 0.2 raps: guide 23 vs single best 23 (held)
+
+N2, DESCRIBED ONLY: split CP's target coverage against source accuracy
+  LLMs, mmlu-without-humanities: accuracy 0.612-0.782; coverage 0.824-0.911
+  LLMs, mmlu-without-other: accuracy 0.550-0.724; coverage 0.901-0.907
+  LLMs, mmlu-without-social_sciences: accuracy 0.541-0.703; coverage 0.899-0.933
+  LLMs, mmlu-without-stem: accuracy 0.571-0.723; coverage 0.887-0.930
+  tabular, har (12 models): accuracy 0.933-0.945; coverage 0.818-0.886
+  tabular, isolet (12 models): accuracy 0.940-0.954; coverage 0.897-0.914
+  tabular, shoppers (12 models): accuracy 0.914-0.925; coverage 0.818-0.826
+
+SENSITIVITY, ONE CORRECTION: the 23 tests that ran, Holm together
+  E4b  E4b-H1 SFCP                      p 0.902 | Holm (all) 1 | in family not | together not
+  E4b  E4b-H2 QTC                       p 3.05e-05 | Holm (all) 0.00048 | in family held | together held
+  E4b  E4b-H2 ECP-1                     p 0.00195 | Holm (all) 0.0254 | in family held | together held
+  E4b  E4b-H2 ECP-2                     p 0.00195 | Holm (all) 0.0254 | in family held | together held
+  E4b  E4b-H2 PC-ST                     p 0.00836 | Holm (all) 0.092 | in family held | together not  CHANGED
+  E4b  E4b-H2 WCP                       p 0.055 | Holm (all) 0.55 | in family not | together not
+  E4b  E4b-H4 QTC                       p 0.772 | Holm (all) 1 | in family not | together not
+  E7   E7-H1 split CP (lac)             p 1 | Holm (all) 1 | in family not | together not
+  E7   E7-H1 split CP (aps)             p 1e-05 | Holm (all) 0.00023 | in family held | together held
+  E7   E7-H2 QTC (lac)                  p 1 | Holm (all) 1 | in family not | together not
+  E7   E7-H2 ECP-1 (lac)                p 1e-05 | Holm (all) 0.00023 | in family held | together held
+  E7   E7-H2 ECP-2 (lac)                p 1e-05 | Holm (all) 0.00023 | in family held | together held
+  E7   E7-H2 WCP (lac)                  p 1e-05 | Holm (all) 0.00023 | in family held | together held
+  E7   E7-H2 PC-ST (margin)             p 1 | Holm (all) 1 | in family not | together not
+  E7   E7-H3 QTC (lac)                  p 0.341 | Holm (all) 1 | in family not | together not
+  E9   E9-H1 QTC                        p 1e-05 | Holm (all) 0.00023 | in family held | together held
+  E9   E9-H1 ECP-1                      p 0.00066 | Holm (all) 0.00924 | in family held | together held
+  E9   E9-H1 ECP-2                      p 3e-05 | Holm (all) 0.00048 | in family held | together held
+  E9   E9-H1 PC-ST                      p 1e-05 | Holm (all) 0.00023 | in family held | together held
+  E10  E10-H2                           p 1e-05 | Holm (all) 0.00023 | in family held | together held
+  E11  E11-H3                           p 0.119 | Holm (all) 1 | in family not | together not
+  N3   N3-H1                            p 1 | Holm (all) 1 | in family not | together not
+  N3   N3-H2                            p 1 | Holm (all) 1 | in family not | together not
+
+SENSITIVITY, E4b LEAVING OUT ONE GROUP (C2's code)
+  without A+: held E4b-H2 QTC, E4b-H2 ECP-1, E4b-H2 ECP-2, E4b-H2 WCP, E4b-H3 PC-hard, E4b-H3 WCP, E4b-H3 SFCP
+  without D: held E4b-H2 QTC, E4b-H2 PC-ST, E4b-H3 PC-hard, E4b-H3 SFCP, E4b-H5 ECP-1, E4b-H5 WCP
+  without E: held E4b-H2 QTC, E4b-H2 ECP-1, E4b-H2 ECP-2, E4b-H3 QTC, E4b-H3 ECP-1, E4b-H3 PC-hard, E4b-H3 PC-ST, E4b-H3 WCP, E4b-H3 SFCP
+  without F: held E4b-H2 QTC, E4b-H3 PC-hard, E4b-H3 PC-ST, E4b-H3 WCP, E4b-H3 SFCP
+===== END C5d RESULTS =====
