@@ -1,0 +1,15 @@
+analysis,hypothesis,method,score,n,mean_rho,p
+dose = drop in accuracy,E7-H1,split,lac,60,0.5033333333333333,1.0
+dose = drop in accuracy,E7-H1,split,aps,60,0.9933333333333333,9.99990000099999e-06
+dose = drop in accuracy,E7-H2,qtc,lac,60,-0.8862446572413483,1.0
+dose = drop in accuracy,E7-H2,ecp1,lac,60,0.9983333333333332,9.99990000099999e-06
+dose = drop in accuracy,E7-H2,ecp2,lac,60,0.9849999999999999,9.99990000099999e-06
+dose = drop in accuracy,E7-H2,wcp,lac,60,0.9349999999999999,9.99990000099999e-06
+dose = drop in accuracy,E7-H2,pc_st,margin,60,-0.8166666666666665,1.0
+without snow and elastic transform,E7-H1,split,lac,52,0.45961538461538454,1.0
+without snow and elastic transform,E7-H1,split,aps,52,0.9961538461538461,9.99990000099999e-06
+without snow and elastic transform,E7-H2,qtc,lac,52,-0.9745130660477094,1.0
+without snow and elastic transform,E7-H2,ecp1,lac,52,0.9999999999999999,9.99990000099999e-06
+without snow and elastic transform,E7-H2,ecp2,lac,52,0.9846153846153844,9.99990000099999e-06
+without snow and elastic transform,E7-H2,wcp,lac,52,0.9269230769230767,9.99990000099999e-06
+without snow and elastic transform,E7-H2,pc_st,margin,52,-0.7923076923076923,1.0

@@ -1,0 +1,9 @@
+hypothesis,method,score,value,n,mean_rho,predicted,in_direction,p
+E7-H1,split,lac,size_mean,16,0.6124999999999999,< 0,3.0,
+E7-H1,split,aps,size_mean,16,0.9562499999999998,> 0,16.0,
+E7-H2,qtc,lac,shortfall,16,-0.8875,> 0,0.0,
+E7-H2,ecp1,lac,shortfall,16,0.9749999999999999,> 0,16.0,
+E7-H2,ecp2,lac,shortfall,16,0.9687499999999998,> 0,16.0,
+E7-H2,wcp,lac,shortfall,16,0.8874999999999998,> 0,16.0,
+E7-H2,pc_st,margin,R,16,-0.4937499999999999,> 0,4.0,
+E7-H3,qtc,lac,coverage - 0.9 vs delta_cal,80,0.37137834036568224,> 0,,

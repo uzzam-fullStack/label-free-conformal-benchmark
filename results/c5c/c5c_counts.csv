@@ -1,0 +1,6 @@
+hypothesis,prediction,result,count,needed,supported,of
+N2-H1,"R^2 >= 0.8 on V2, Sketch, R (coverage line)",V2 0.497; Sketch 0.041; R 0.012,0,3.0,False,
+N2-H2,"R^2 >= 0.8 on V2, Sketch, R (set size line)",V2 0.976; Sketch 0.229; R 0.837,2,3.0,False,
+N2-H3,zero-shot CLIP above the N2-H1 line in >= 7 of 9 pairs,9 of 9 above,9,7.0,True,
+N3-H3,ALine-CP efficiently restored in at least half of the damaged pool settings,,1,,False,68.0
+N3-H4,ALine-CP over-covers for the 3 CLIP models in >= 7 of 9 pairs,,6,,False,9.0

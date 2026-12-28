@@ -1,0 +1,88 @@
+C5c STATUS: COMPLETE | notebook runtime 148 min
+===== C5c RESULTS =====
+C5c (pre-registration 2, osf.io/584gf): group B, N2 and N3 | 88 settings | 25 trials | alpha 0.1 | runtime 146 min | 4 workers | numpy 2.1.3
+Images: the 22 models' prediction files hold the same images, ids and labels in every set: yes
+
+BUILT-IN LIMITS (N1 identities; every trial; must all be 0)
+  pc_hard_above_accuracy       0 of 2200 trials
+  sfcp_outside_oracle          0 of 2200 trials
+  ecp_below_split              0 of 2200 trials
+  ecp_not_split_at_u_le_1      0 of 2200 trials
+  PC-hard thresholds that were infinite: 0
+  LS-CP EM runs stopped at 1,000 iterations without reaching 1e-8: 73
+
+DAMAGE (E3's exact test, Holm over the 88 settings of group B): 88 damaged; pool models 68 of 68
+
+N2: COVERAGE ON THE LINE (17 ImageNet-1k models; split CP; probit scale; 95% bootstrap intervals)
+  coverage  V2      slope -0.060 [-0.085, -0.015]  intercept +0.924 [+0.888, +0.940]  R^2 0.497 [0.042, 0.797]
+  set size  V2      slope +0.850 [+0.760, +0.908]  intercept +0.834 [+0.691, +1.064]  R^2 0.976 [0.940, 0.996]
+  coverage  Sketch  slope +0.062 [-0.159, +0.167]  intercept -0.317 [-0.393, -0.143]  R^2 0.041 [0.000, 0.352]
+  set size  Sketch  slope +0.304 [-0.076, +0.566]  intercept +3.457 [+2.808, +4.476]  R^2 0.229 [0.001, 0.718]
+  coverage  R       slope -0.030 [-0.139, +0.175]  intercept -0.427 [-0.748, -0.287]  R^2 0.012 [0.000, 0.364]
+  set size  R       slope +0.904 [+0.775, +1.064]  intercept +2.142 [+1.818, +2.389]  R^2 0.837 [0.636, 0.970]
+  coverage  A       slope +0.717 [-0.045, +2.367]  intercept -2.726 [-5.429, -1.658]  R^2 0.112 [0.001, 0.839]  (no prediction)
+  set size  A       slope +0.926 [+0.836, +1.038]  intercept +1.818 [+1.621, +1.951]  R^2 0.920 [0.814, 0.981]  (no prediction)
+N2-H1: R^2 >= 0.8 on V2, Sketch, R (coverage line) | V2 0.497; Sketch 0.041; R 0.012 | NOT supported
+N2-H2: R^2 >= 0.8 on V2, Sketch, R (set size line) | V2 0.976; Sketch 0.229; R 0.837 | NOT supported
+N2-H3: zero-shot CLIP above the N2-H1 line in >= 7 of 9 pairs | 9 of 9 above | SUPPORTED
+
+N3: ALINE-CP AGAINST QTC (LAC; damaged settings of the 17 ImageNet-1k models; Holm over 2)
+N3-H1 (sign-flip): n 68 | statistic -0.1163 | 5 of 68 settings with a smaller error for ALine-CP | p 1 | Holm 1 | NOT supported
+N3-H2 (exact one-sided McNemar): n 68 | statistic -23 | ALine-CP only 0, QTC only 23 (efficiently restored) | p 1 | Holm 1 | NOT supported
+N3-H3: ALine-CP efficiently restored in at least half of the damaged pool settings | 1 of 68 | NOT supported
+N3-H4: ALine-CP over-covers for the 3 CLIP models in >= 7 of 9 pairs | 6 of 9 | NOT supported
+  sensitivity, N3-H1 dataset level (exact sign test over shifts): n 4 | mean -0.1163 | p 1 | A -0.207; R -0.108; Sketch -0.140; V2 -0.010
+
+EVERY METHOD ON THE DAMAGED SETTINGS (descriptive; alpha 0.1)
+  settings       method    score    n  mean C  |err|   med R restored effic.  over
+  all damaged    split CP  lac     88   0.443  0.457    0.01        0      0     0
+  all damaged    QTC       lac     88   0.882  0.057    0.83       51     32    24
+  all damaged    ECP-1     lac     88   0.561  0.341    0.05       12     12     2
+  all damaged    ECP-2     lac     88   0.669  0.249    0.15       27     13    16
+  all damaged    PC-hard   margin  88   0.387  0.513    0.01        0      0     0
+  all damaged    PC-ST     margin  88   0.956  0.063    1.67       82     31    72
+  all damaged    WCP       lac     88   0.665  0.236    0.19        1      0     1
+  all damaged    SFCP      lac     88   0.442  0.458    0.02        0      0     0
+  all damaged    LS-CP     lac     88   0.494  0.406    0.04        0      0     0
+  all damaged    Mondrian  lac     88   0.479  0.421    0.11        0      0     0
+  all damaged    ALine-CP  lac     88   0.766  0.144    0.34       17     10     7
+  all damaged    split CP  aps     88   0.737  0.164    0.56       10     10     1
+  all damaged    ALine-CP  aps     88   0.792  0.114    0.71       27     26     7
+  all damaged    oracle    lac     88   0.900  0.001    1.00       88     88     0
+  damaged, pool  split CP  lac     68   0.397  0.503    0.01        0      0     0
+  damaged, pool  QTC       lac     68   0.864  0.061    0.78       31     24    11
+  damaged, pool  ECP-1     lac     68   0.504  0.397    0.03        9      9     0
+  damaged, pool  ECP-2     lac     68   0.617  0.297    0.08       17      8    10
+  damaged, pool  PC-hard   margin  68   0.344  0.556    0.01        0      0     0
+  damaged, pool  PC-ST     margin  68   0.944  0.054    1.44       62     31    52
+  damaged, pool  WCP       lac     68   0.621  0.279    0.10        0      0     0
+  damaged, pool  SFCP      lac     68   0.397  0.503    0.02        0      0     0
+  damaged, pool  LS-CP     lac     68   0.458  0.442    0.02        0      0     0
+  damaged, pool  Mondrian  lac     68   0.441  0.459    0.06        0      0     0
+  damaged, pool  ALine-CP  lac     68   0.723  0.177    0.26        1      1     0
+  damaged, pool  split CP  aps     68   0.702  0.198    0.51        2      2     0
+  damaged, pool  ALine-CP  aps     68   0.759  0.141    0.62        9      9     0
+  damaged, pool  oracle    lac     68   0.900  0.001    1.00       68     68     0
+
+MEAN COVERAGE BY SHIFT (mean over models; LAC unless marked)
+  shift   models    split CP         QTC       ECP-1       ECP-2     PC-hard       PC-ST         WCP        SFCP       LS-CP    Mondrian    ALine-CP split CP/APS ALine-CP/APS      oracle
+  A       extra        0.308       0.991       0.552       0.707       0.412       0.996       0.722       0.473       0.332       0.332       0.880       0.789       0.867       0.901
+  A       pool         0.066       0.897       0.185       0.341       0.122       0.910       0.412       0.173       0.095       0.134       0.606       0.545       0.642       0.899
+  R       extra        0.587       0.942       0.775       0.862       0.679       0.998       0.866       0.724       0.587       0.599       0.950       0.900       0.932       0.900
+  R       pool         0.320       0.840       0.439       0.553       0.378       0.946       0.638       0.438       0.399       0.365       0.725       0.747       0.784       0.900
+  Sketch  extra        0.664       0.943       0.788       0.873       0.425       0.996       0.800       0.529       0.717       0.656       0.918       0.852       0.917       0.900
+  Sketch  pool         0.393       0.834       0.513       0.647       0.252       0.937       0.581       0.315       0.532       0.435       0.688       0.647       0.733       0.900
+  V2      extra        0.839       0.897       0.898       0.935       0.612       0.993       0.871       0.661       0.816       0.851       0.899       0.880       0.894       0.901
+  V2      pool         0.810       0.884       0.879       0.928       0.622       0.982       0.851       0.661       0.809       0.829       0.874       0.869       0.878       0.901
+
+ALINE-CP'S AGREEMENT LINE AGAINST THE COVERAGE LINE (reported without a prediction; mean over trials of slope / intercept at the median of the 17 pool models' ALine-CP thresholds)
+  Sketch  aps  t 0.882: agreement line +0.957 / -0.257 (R^2 0.905); coverage line +0.690 / -0.563 (R^2 0.878)
+  Sketch  lac  t 0.00104: agreement line +0.699 / -0.200 (R^2 0.823); coverage line +0.686 / -0.965 (R^2 0.842)
+  V2      aps  t 0.837: agreement line +1.028 / -0.090 (R^2 0.989); coverage line +0.932 / -0.097 (R^2 0.991)
+  V2      lac  t 0.0102: agreement line +0.955 / -0.194 (R^2 0.991); coverage line +0.889 / -0.231 (R^2 0.989)
+  A       aps  t 0.915: agreement line +1.256 / -0.699 (R^2 0.678); coverage line +1.924 / -2.721 (R^2 0.677)
+  A       lac  t 0.00393: agreement line +0.607 / -0.187 (R^2 0.499); coverage line +2.144 / -4.878 (R^2 0.859)
+  R       aps  t 0.907: agreement line +1.094 / -0.326 (R^2 0.693); coverage line +1.018 / -0.702 (R^2 0.569)
+  R       lac  t 0.00441: agreement line +0.652 / -0.304 (R^2 0.741); coverage line +0.900 / -1.550 (R^2 0.882)
+===== END C5c RESULTS =====
+

@@ -1,0 +1,30 @@
+C4c STATUS: COMPLETE | notebook runtime 390 min
+===== C4C RESULTS =====
+C4C (pre-registration 2, osf.io/584gf): Conf-OT reproduction gate | ResNet-50, 15 distortions x severities 1, 3, 5 | 100 trials | alpha 0.1 | runtime 387 min | 4 workers | numpy 2.1.3
+
+CONF-OT REPRODUCTION GATE (registered, section 10): FAIL
+  FF (f, U), weighted-CDF bound: 9 of 45 configurations within 0.02 of the paper's Table 6 (no label shift); mean |difference| 0.043, largest 0.093
+  -> Conf-OT is reported as not reproduced and enters no confirmatory test.
+
+PER CONFIGURATION, FF (f, U): coverage in %, paper / ours (100 trials)  [* = within 0.02]
+  severity 1: Gauss 93.1/85.9  Shot 91.1/86.0  Impul 88.6/84.2  Defoc 94.2/90.2  Glass 91.4/87.0  Motion 94.5/89.8  Zoom 91.7/86.6  Snow 90.6/84.8  Frost 93.4/88.1  Fog 94.3/88.2  Bright 95.6/87.5  Contr 94.4/88.7  Elastic 95.0/90.0  Pixel 93.6/84.8  Jpeg 93.9/87.3
+  severity 3: Gauss 87.9/83.9  Shot 86.1/81.9  Impul 86.9/82.9  Defoc 95.0/94.9*  Glass 80.0/80.0*  Motion 91.3/88.4  Zoom 89.0/85.2  Snow 86.0/80.1  Frost 85.6/83.5  Fog 93.4/88.0  Bright 97.0/87.7  Contr 94.1/89.9  Elastic 94.2/87.2  Pixel 92.1/85.0  Jpeg 95.6/87.7
+  severity 5: Gauss 66.2/69.4  Shot 61.7/61.9*  Impul 65.8/67.5*  Defoc 92.9/94.3*  Glass 81.2/83.5  Motion 79.9/80.7*  Zoom 81.8/80.4*  Snow 74.9/73.9*  Frost 80.3/79.3*  Fog 81.5/78.0  Bright 96.0/89.9  Contr 88.5/91.4  Elastic 69.8/64.3  Pixel 83.0/78.9  Jpeg 88.2/85.4
+
+EXPLORATORY (no decision)
+  uncorrected (split CP, 300 clean): 7 of 45 within 0.02; mean difference +0.029, mean |difference| 0.029
+  oracle (300 labelled distorted): 45 of 45 within 0.02; mean difference +0.002, mean |difference| 0.004
+  FF (min, max): 0 of 45 within 0.02; mean difference -0.403, mean |difference| 0.403
+  gain of FF (f, U) over uncorrected, ours against the paper's: 5 of 45 within 0.02; mean difference -0.066, mean |difference| 0.067
+  readings of open details (trials 0-9, paired with the main variant): mean coverage change
+    confot_fU_wbw              vs confot_fU      -0.0147 (range -0.221 to +0.087)
+    confot_fU_redraw           vs confot_fU      +0.0182 (range -0.009 to +0.075)
+    confot_fU_nodensgrad       vs confot_fU      +0.0150 (range -0.002 to +0.046)
+    confot_minmax_nodensgrad   vs confot_minmax  +0.3064 (range +0.121 to +0.581)
+
+CHECKS
+  oracle against the exact law (n = 300, 30,000 test images): mean 0.89967 vs 0.90033; |z| > 3 in 0 of 45; largest 2.65
+  Conf-OT: bound lower at the end than at the start in 10125 of 10800 optimizations; infinite thresholds 0
+  clean accuracy 0.7413 (the same file for every setting)
+===== END C4C RESULTS =====
+

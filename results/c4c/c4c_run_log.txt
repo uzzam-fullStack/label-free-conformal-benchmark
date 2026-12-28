@@ -1,0 +1,285 @@
+$ python test_cpshift.py
+PASS test_check_probs_and_cache_roundtrip (0.0s)
+    50k x 1000: score matrix 4.2s, 0.07s per split
+PASS test_large_pool_speed (5.8s)
+PASS test_quantile_matches_bruteforce (0.0s)
+PASS test_scores_match_bruteforce (0.0s)
+PASS test_set_membership_and_aps_monotone (0.0s)
+PASS test_synthetic_bayes_classifier (0.3s)
+PASS test_theory_matches_simulation (3.3s)
+PASS test_ties_make_lac_conservative_and_randomization_fixes_it (0.2s)
+all 8 tests passed
+$ python test_methods.py
+PASS test_domain_classifier_recovers_ratio (0.6s)
+PASS test_ecp_matches_paper_rule_and_contains_split_sets (0.1s)
+PASS test_margin_scores_and_hard_pseudo_calibration (0.0s)
+PASS test_qtc_no_shift_and_shift (0.4s)
+PASS test_qtc_quantile_matches_definition (0.1s)
+PASS test_source_tuned_reaches_target_level_without_shift (0.2s)
+PASS test_weighted_cp_true_weights_restore_coverage (0.6s)
+PASS test_weighted_unit_weights_equal_split_cp (0.0s)
+$ python test_methods_c.py
+ok   test_em_recovers_priors
+ok   test_label_shift_coverage_simulation
+ok   test_lscp_brute_force
+ok   test_mondrian_brute_force
+ok   test_sfcp_inside_oracle
+ok   test_temper
+all 6 methods_c tests passed in 0.3s
+$ python test_conf_ot.py
+PASS test_objective_matches_brute_force (5.1s)
+PASS test_gradient_matches_finite_differences_fixed_bandwidth (0.0s)
+PASS test_gradient_matches_finite_differences_weighted_bandwidth (0.2s)
+PASS test_kernel_integrates_to_one (0.0s)
+PASS test_aux_scores (0.0s)
+PASS test_ecdf_on_grid (0.0s)
+PASS test_unit_weights_give_split_cp (0.0s)
+PASS test_adam_matches_pytorch_formula (0.0s)
+    mean coverage change, fU: +0.309
+    mean coverage change, minmax: -0.040
+PASS test_bound_falls_under_shift (11.5s)
+PASS test_no_shift_stays_near_split_cp (7.5s)
+PASS test_variants_run_and_are_reproducible (1.9s)
+    n = 300, K = 1000: 0.86 ms per step (fixed bandwidth)
+    weighted bandwidth: 29.19 ms per step
+PASS test_speed (1.9s)
+all 12 tests passed
+$ python -W ignore test_c4c.py
+ok   test_compare_and_gains_known_answers (0.1s)
+46 prediction files found and verified against the registered manifests (SHA-256)
+c4c: all 46 input files found and match the registered manifests
+46 prediction files found and verified against the registered manifests (SHA-256)
+c4c: 45 settings, 3 trials each (2 with the exploratory readings), 2 workers
+[1/45] C/shot_noise_5/resnet50: 1s | elapsed 0.0 min
+[2/45] C/gaussian_noise_5/resnet50: 1s | elapsed 0.0 min
+[3/45] C/impulse_noise_5/resnet50: 2s | elapsed 0.1 min
+[4/45] C/defocus_blur_5/resnet50: 2s | elapsed 0.1 min
+[5/45] C/glass_blur_5/resnet50: 1s | elapsed 0.1 min
+[6/45] C/motion_blur_5/resnet50: 1s | elapsed 0.1 min
+[7/45] C/zoom_blur_5/resnet50: 1s | elapsed 0.1 min
+[8/45] C/snow_5/resnet50: 1s | elapsed 0.1 min
+[9/45] C/frost_5/resnet50: 1s | elapsed 0.1 min
+[10/45] C/fog_5/resnet50: 1s | elapsed 0.1 min
+[11/45] C/contrast_5/resnet50: 1s | elapsed 0.2 min
+[12/45] C/brightness_5/resnet50: 2s | elapsed 0.2 min
+[13/45] C/elastic_transform_5/resnet50: 1s | elapsed 0.2 min
+[14/45] C/pixelate_5/resnet50: 1s | elapsed 0.2 min
+[15/45] C/gaussian_noise_3/resnet50: 1s | elapsed 0.2 min
+[16/45] C/jpeg_compression_5/resnet50: 2s | elapsed 0.2 min
+[17/45] C/shot_noise_3/resnet50: 1s | elapsed 0.2 min
+[18/45] C/impulse_noise_3/resnet50: 1s | elapsed 0.2 min
+[19/45] C/defocus_blur_3/resnet50: 1s | elapsed 0.2 min
+[20/45] C/glass_blur_3/resnet50: 1s | elapsed 0.2 min
+[21/45] C/motion_blur_3/resnet50: 1s | elapsed 0.3 min
+[22/45] C/zoom_blur_3/resnet50: 1s | elapsed 0.3 min
+[23/45] C/snow_3/resnet50: 1s | elapsed 0.3 min
+[24/45] C/frost_3/resnet50: 1s | elapsed 0.3 min
+[25/45] C/fog_3/resnet50: 1s | elapsed 0.3 min
+[26/45] C/brightness_3/resnet50: 1s | elapsed 0.3 min
+[27/45] C/contrast_3/resnet50: 1s | elapsed 0.3 min
+[28/45] C/elastic_transform_3/resnet50: 1s | elapsed 0.3 min
+[29/45] C/pixelate_3/resnet50: 1s | elapsed 0.3 min
+[30/45] C/jpeg_compression_3/resnet50: 1s | elapsed 0.3 min
+[31/45] C/gaussian_noise_1/resnet50: 1s | elapsed 0.4 min
+[32/45] C/shot_noise_1/resnet50: 1s | elapsed 0.4 min
+[33/45] C/impulse_noise_1/resnet50: 1s | elapsed 0.4 min
+[34/45] C/defocus_blur_1/resnet50: 1s | elapsed 0.4 min
+[35/45] C/glass_blur_1/resnet50: 1s | elapsed 0.4 min
+[36/45] C/motion_blur_1/resnet50: 1s | elapsed 0.4 min
+[37/45] C/snow_1/resnet50: 1s | elapsed 0.4 min
+[38/45] C/zoom_blur_1/resnet50: 1s | elapsed 0.4 min
+[39/45] C/frost_1/resnet50: 1s | elapsed 0.4 min
+[40/45] C/fog_1/resnet50: 1s | elapsed 0.4 min
+[41/45] C/brightness_1/resnet50: 1s | elapsed 0.4 min
+[42/45] C/contrast_1/resnet50: 1s | elapsed 0.4 min
+[43/45] C/elastic_transform_1/resnet50: 1s | elapsed 0.4 min
+[44/45] C/pixelate_1/resnet50: 1s | elapsed 0.4 min
+[45/45] C/jpeg_compression_1/resnet50: 1s | elapsed 0.5 min
+===== C4C RESULTS =====
+C4C (pre-registration 2, osf.io/584gf): Conf-OT reproduction gate | ResNet-50, 15 distortions x severities 1, 3, 5 | 3 trials | alpha 0.1 | runtime 0 min | 2 workers | numpy 2.1.3
+
+CONF-OT REPRODUCTION GATE (registered, section 10): FAIL
+  FF (f, U), weighted-CDF bound: 3 of 45 configurations within 0.02 of the paper's Table 6 (no label shift); mean |difference| 0.224, largest 0.584
+  -> Conf-OT is reported as not reproduced and enters no confirmatory test.
+
+PER CONFIGURATION, FF (f, U): coverage in %, paper / ours (3 trials)  [* = within 0.02]
+  severity 1: Gauss 93.1/91.1  Shot 91.1/89.5*  Impul 88.6/88.5*  Defoc 94.2/91.1  Glass 91.4/89.0  Motion 94.5/86.9  Zoom 91.7/89.2  Snow 90.6/92.3*  Frost 93.4/90.9  Fog 94.3/90.3  Bright 95.6/88.7  Contr 94.4/90.5  Elastic 95.0/91.0  Pixel 93.6/89.7  Jpeg 93.9/86.8
+  severity 3: Gauss 87.9/70.9  Shot 86.1/70.7  Impul 86.9/66.3  Defoc 95.0/68.9  Glass 80.0/65.9  Motion 91.3/66.1  Zoom 89.0/64.5  Snow 86.0/71.3  Frost 85.6/71.7  Fog 93.4/65.7  Bright 97.0/64.6  Contr 94.1/75.3  Elastic 94.2/70.0  Pixel 92.1/67.8  Jpeg 95.6/64.8
+  severity 5: Gauss 66.2/37.1  Shot 61.7/39.6  Impul 65.8/35.4  Defoc 92.9/34.7  Glass 81.2/37.9  Motion 79.9/35.4  Zoom 81.8/39.8  Snow 74.9/40.5  Frost 80.3/37.8  Fog 81.5/40.2  Bright 96.0/37.6  Contr 88.5/40.5  Elastic 69.8/40.1  Pixel 83.0/37.5  Jpeg 88.2/33.1
+
+EXPLORATORY (no decision)
+  uncorrected (split CP, 300 clean): 7 of 45 within 0.02; mean difference +0.077, mean |difference| 0.128
+  oracle (300 labelled distorted): 26 of 45 within 0.02; mean difference +0.016, mean |difference| 0.018
+  FF (min, max): 9 of 45 within 0.02; mean difference -0.190, mean |difference| 0.190
+  gain of FF (f, U) over uncorrected, ours against the paper's: 0 of 45 within 0.02; mean difference -0.300, mean |difference| 0.300
+  readings of open details (trials 0-1, paired with the main variant): mean coverage change
+    confot_fU_wbw              vs confot_fU      +0.0000 (range +0.000 to +0.000)
+    confot_fU_redraw           vs confot_fU      -0.0000 (range -0.004 to +0.003)
+    confot_fU_nodensgrad       vs confot_fU      -0.0012 (range -0.011 to +0.000)
+    confot_minmax_nodensgrad   vs confot_minmax  +0.0076 (range +0.000 to +0.032)
+
+CHECKS
+  oracle against the exact law (n = 100, 500 test images): mean 0.91370 vs 0.90099; |z| > 3 in 0 of 45; largest 2.69
+  Conf-OT: bound lower at the end than at the start in 494 of 630 optimizations; infinite thresholds 0
+  clean accuracy 0.6925 (the same file for every setting)
+===== END C4C RESULTS =====
+46 prediction files found and verified against the registered manifests (SHA-256)
+c4c: 45 settings, 3 trials each (2 with the exploratory readings), 1 workers
+[1/45] C/gaussian_noise_5/resnet50: 1s | elapsed 0.0 min
+[2/45] C/shot_noise_5/resnet50: 1s | elapsed 0.0 min
+[3/45] C/impulse_noise_5/resnet50: 1s | elapsed 0.1 min
+[4/45] C/defocus_blur_5/resnet50: 1s | elapsed 0.1 min
+[5/45] C/glass_blur_5/resnet50: 1s | elapsed 0.1 min
+[6/45] C/motion_blur_5/resnet50: 1s | elapsed 0.1 min
+[7/45] C/zoom_blur_5/resnet50: 1s | elapsed 0.2 min
+[8/45] C/snow_5/resnet50: 1s | elapsed 0.2 min
+[9/45] C/frost_5/resnet50: 1s | elapsed 0.2 min
+[10/45] C/fog_5/resnet50: 1s | elapsed 0.2 min
+[11/45] C/brightness_5/resnet50: 1s | elapsed 0.2 min
+[12/45] C/contrast_5/resnet50: 1s | elapsed 0.3 min
+[13/45] C/elastic_transform_5/resnet50: 1s | elapsed 0.3 min
+[14/45] C/pixelate_5/resnet50: 1s | elapsed 0.3 min
+[15/45] C/jpeg_compression_5/resnet50: 1s | elapsed 0.3 min
+[16/45] C/gaussian_noise_3/resnet50: 1s | elapsed 0.4 min
+[17/45] C/shot_noise_3/resnet50: 1s | elapsed 0.4 min
+[18/45] C/impulse_noise_3/resnet50: 1s | elapsed 0.4 min
+[19/45] C/defocus_blur_3/resnet50: 1s | elapsed 0.4 min
+[20/45] C/glass_blur_3/resnet50: 1s | elapsed 0.4 min
+[21/45] C/motion_blur_3/resnet50: 1s | elapsed 0.4 min
+[22/45] C/zoom_blur_3/resnet50: 1s | elapsed 0.5 min
+[23/45] C/snow_3/resnet50: 1s | elapsed 0.5 min
+[24/45] C/frost_3/resnet50: 1s | elapsed 0.5 min
+[25/45] C/fog_3/resnet50: 1s | elapsed 0.5 min
+[26/45] C/brightness_3/resnet50: 1s | elapsed 0.5 min
+[27/45] C/contrast_3/resnet50: 1s | elapsed 0.5 min
+[28/45] C/elastic_transform_3/resnet50: 1s | elapsed 0.6 min
+[29/45] C/pixelate_3/resnet50: 1s | elapsed 0.6 min
+[30/45] C/jpeg_compression_3/resnet50: 1s | elapsed 0.6 min
+[31/45] C/gaussian_noise_1/resnet50: 1s | elapsed 0.6 min
+[32/45] C/shot_noise_1/resnet50: 1s | elapsed 0.6 min
+[33/45] C/impulse_noise_1/resnet50: 1s | elapsed 0.6 min
+[34/45] C/defocus_blur_1/resnet50: 1s | elapsed 0.6 min
+[35/45] C/glass_blur_1/resnet50: 1s | elapsed 0.6 min
+[36/45] C/motion_blur_1/resnet50: 1s | elapsed 0.7 min
+[37/45] C/zoom_blur_1/resnet50: 1s | elapsed 0.7 min
+[38/45] C/snow_1/resnet50: 1s | elapsed 0.7 min
+[39/45] C/frost_1/resnet50: 1s | elapsed 0.7 min
+[40/45] C/fog_1/resnet50: 1s | elapsed 0.7 min
+[41/45] C/brightness_1/resnet50: 1s | elapsed 0.7 min
+[42/45] C/contrast_1/resnet50: 1s | elapsed 0.7 min
+[43/45] C/elastic_transform_1/resnet50: 1s | elapsed 0.7 min
+[44/45] C/pixelate_1/resnet50: 1s | elapsed 0.8 min
+[45/45] C/jpeg_compression_1/resnet50: 1s | elapsed 0.8 min
+===== C4C RESULTS =====
+C4C (pre-registration 2, osf.io/584gf): Conf-OT reproduction gate | ResNet-50, 15 distortions x severities 1, 3, 5 | 3 trials | alpha 0.1 | runtime 1 min | 1 workers | numpy 2.1.3
+
+CONF-OT REPRODUCTION GATE (registered, section 10): FAIL
+  FF (f, U), weighted-CDF bound: 3 of 45 configurations within 0.02 of the paper's Table 6 (no label shift); mean |difference| 0.224, largest 0.584
+  -> Conf-OT is reported as not reproduced and enters no confirmatory test.
+
+PER CONFIGURATION, FF (f, U): coverage in %, paper / ours (3 trials)  [* = within 0.02]
+  severity 1: Gauss 93.1/91.1  Shot 91.1/89.5*  Impul 88.6/88.5*  Defoc 94.2/91.1  Glass 91.4/89.0  Motion 94.5/86.9  Zoom 91.7/89.2  Snow 90.6/92.3*  Frost 93.4/90.9  Fog 94.3/90.3  Bright 95.6/88.7  Contr 94.4/90.5  Elastic 95.0/91.0  Pixel 93.6/89.7  Jpeg 93.9/86.8
+  severity 3: Gauss 87.9/70.9  Shot 86.1/70.7  Impul 86.9/66.3  Defoc 95.0/68.9  Glass 80.0/65.9  Motion 91.3/66.1  Zoom 89.0/64.5  Snow 86.0/71.3  Frost 85.6/71.7  Fog 93.4/65.7  Bright 97.0/64.6  Contr 94.1/75.3  Elastic 94.2/70.0  Pixel 92.1/67.8  Jpeg 95.6/64.8
+  severity 5: Gauss 66.2/37.1  Shot 61.7/39.6  Impul 65.8/35.4  Defoc 92.9/34.7  Glass 81.2/37.9  Motion 79.9/35.4  Zoom 81.8/39.8  Snow 74.9/40.5  Frost 80.3/37.8  Fog 81.5/40.2  Bright 96.0/37.6  Contr 88.5/40.5  Elastic 69.8/40.1  Pixel 83.0/37.5  Jpeg 88.2/33.1
+
+EXPLORATORY (no decision)
+  uncorrected (split CP, 300 clean): 7 of 45 within 0.02; mean difference +0.077, mean |difference| 0.128
+  oracle (300 labelled distorted): 26 of 45 within 0.02; mean difference +0.016, mean |difference| 0.018
+  FF (min, max): 9 of 45 within 0.02; mean difference -0.190, mean |difference| 0.190
+  gain of FF (f, U) over uncorrected, ours against the paper's: 0 of 45 within 0.02; mean difference -0.300, mean |difference| 0.300
+  readings of open details (trials 0-1, paired with the main variant): mean coverage change
+    confot_fU_wbw              vs confot_fU      +0.0000 (range +0.000 to +0.000)
+    confot_fU_redraw           vs confot_fU      -0.0000 (range -0.004 to +0.003)
+    confot_fU_nodensgrad       vs confot_fU      -0.0012 (range -0.011 to +0.000)
+    confot_minmax_nodensgrad   vs confot_minmax  +0.0076 (range +0.000 to +0.032)
+
+CHECKS
+  oracle against the exact law (n = 100, 500 test images): mean 0.91370 vs 0.90099; |z| > 3 in 0 of 45; largest 2.69
+  Conf-OT: bound lower at the end than at the start in 494 of 630 optimizations; infinite thresholds 0
+  clean accuracy 0.6925 (the same file for every setting)
+===== END C4C RESULTS =====
+ok   test_end_to_end (75.7s)
+ok   test_eval_known_answers (0.0s)
+ok   test_gate_specs (0.0s)
+ok   test_image_parts (0.0s)
+ok   test_paper_table (0.0s)
+all 6 C4c tests passed in 75.8s
+$ python c4c_analyses.py --tag c4c --check-inputs --input-root /kaggle/input
+46 prediction files found and verified against the registered manifests (SHA-256)
+c4c: all 46 input files found and match the registered manifests
+$ python -W ignore c4c_analyses.py --tag c4c --input-root /kaggle/input --out-dir results/c4c
+46 prediction files found and verified against the registered manifests (SHA-256)
+c4c: 45 settings, 100 trials each (10 with the exploratory readings), 4 workers
+[1/45] C/gaussian_noise_5/resnet50: 3221s | elapsed 53.9 min
+[2/45] C/defocus_blur_5/resnet50: 3247s | elapsed 54.3 min
+[3/45] C/impulse_noise_5/resnet50: 3251s | elapsed 54.4 min
+[4/45] C/shot_noise_5/resnet50: 3268s | elapsed 54.7 min
+[5/45] C/glass_blur_5/resnet50: 3281s | elapsed 108.6 min
+[6/45] C/zoom_blur_5/resnet50: 3305s | elapsed 109.5 min
+[7/45] C/motion_blur_5/resnet50: 3313s | elapsed 109.6 min
+[8/45] C/snow_5/resnet50: 3318s | elapsed 110.0 min
+[9/45] C/frost_5/resnet50: 3340s | elapsed 164.3 min
+[10/45] C/contrast_5/resnet50: 3304s | elapsed 165.0 min
+[11/45] C/fog_5/resnet50: 3342s | elapsed 165.2 min
+[12/45] C/brightness_5/resnet50: 3435s | elapsed 166.8 min
+[13/45] C/gaussian_noise_3/resnet50: 2061s | elapsed 201.2 min
+[14/45] C/elastic_transform_5/resnet50: 3299s | elapsed 219.2 min
+[15/45] C/pixelate_5/resnet50: 3297s | elapsed 220.0 min
+[16/45] C/jpeg_compression_5/resnet50: 3362s | elapsed 221.2 min
+[17/45] C/shot_noise_3/resnet50: 2045s | elapsed 235.3 min
+[18/45] C/impulse_noise_3/resnet50: 2125s | elapsed 254.6 min
+[19/45] C/defocus_blur_3/resnet50: 2096s | elapsed 254.9 min
+[20/45] C/glass_blur_3/resnet50: 2094s | elapsed 256.1 min
+[21/45] C/motion_blur_3/resnet50: 2107s | elapsed 270.4 min
+[22/45] C/zoom_blur_3/resnet50: 2096s | elapsed 289.6 min
+[23/45] C/snow_3/resnet50: 2120s | elapsed 290.3 min
+[24/45] C/frost_3/resnet50: 2105s | elapsed 291.2 min
+[25/45] C/fog_3/resnet50: 2116s | elapsed 305.6 min
+[26/45] C/brightness_3/resnet50: 2102s | elapsed 324.6 min
+[27/45] C/contrast_3/resnet50: 2131s | elapsed 325.8 min
+[28/45] C/elastic_transform_3/resnet50: 2149s | elapsed 327.0 min
+[29/45] C/gaussian_noise_1/resnet50: 742s | elapsed 338.2 min
+[30/45] C/shot_noise_1/resnet50: 737s | elapsed 339.3 min
+[31/45] C/pixelate_3/resnet50: 2119s | elapsed 341.0 min
+[32/45] C/impulse_noise_1/resnet50: 744s | elapsed 350.6 min
+[33/45] C/defocus_blur_1/resnet50: 740s | elapsed 351.7 min
+[34/45] C/glass_blur_1/resnet50: 749s | elapsed 353.4 min
+[35/45] C/jpeg_compression_3/resnet50: 2088s | elapsed 359.4 min
+[36/45] C/motion_blur_1/resnet50: 747s | elapsed 363.0 min
+[37/45] C/zoom_blur_1/resnet50: 741s | elapsed 364.0 min
+[38/45] C/snow_1/resnet50: 730s | elapsed 365.6 min
+[39/45] C/frost_1/resnet50: 738s | elapsed 371.7 min
+[40/45] C/fog_1/resnet50: 733s | elapsed 375.2 min
+[41/45] C/brightness_1/resnet50: 736s | elapsed 376.3 min
+[42/45] C/contrast_1/resnet50: 742s | elapsed 378.0 min
+[43/45] C/elastic_transform_1/resnet50: 711s | elapsed 383.6 min
+[44/45] C/pixelate_1/resnet50: 633s | elapsed 385.8 min
+[45/45] C/jpeg_compression_1/resnet50: 617s | elapsed 386.6 min
+===== C4C RESULTS =====
+C4C (pre-registration 2, osf.io/584gf): Conf-OT reproduction gate | ResNet-50, 15 distortions x severities 1, 3, 5 | 100 trials | alpha 0.1 | runtime 387 min | 4 workers | numpy 2.1.3
+
+CONF-OT REPRODUCTION GATE (registered, section 10): FAIL
+  FF (f, U), weighted-CDF bound: 9 of 45 configurations within 0.02 of the paper's Table 6 (no label shift); mean |difference| 0.043, largest 0.093
+  -> Conf-OT is reported as not reproduced and enters no confirmatory test.
+
+PER CONFIGURATION, FF (f, U): coverage in %, paper / ours (100 trials)  [* = within 0.02]
+  severity 1: Gauss 93.1/85.9  Shot 91.1/86.0  Impul 88.6/84.2  Defoc 94.2/90.2  Glass 91.4/87.0  Motion 94.5/89.8  Zoom 91.7/86.6  Snow 90.6/84.8  Frost 93.4/88.1  Fog 94.3/88.2  Bright 95.6/87.5  Contr 94.4/88.7  Elastic 95.0/90.0  Pixel 93.6/84.8  Jpeg 93.9/87.3
+  severity 3: Gauss 87.9/83.9  Shot 86.1/81.9  Impul 86.9/82.9  Defoc 95.0/94.9*  Glass 80.0/80.0*  Motion 91.3/88.4  Zoom 89.0/85.2  Snow 86.0/80.1  Frost 85.6/83.5  Fog 93.4/88.0  Bright 97.0/87.7  Contr 94.1/89.9  Elastic 94.2/87.2  Pixel 92.1/85.0  Jpeg 95.6/87.7
+  severity 5: Gauss 66.2/69.4  Shot 61.7/61.9*  Impul 65.8/67.5*  Defoc 92.9/94.3*  Glass 81.2/83.5  Motion 79.9/80.7*  Zoom 81.8/80.4*  Snow 74.9/73.9*  Frost 80.3/79.3*  Fog 81.5/78.0  Bright 96.0/89.9  Contr 88.5/91.4  Elastic 69.8/64.3  Pixel 83.0/78.9  Jpeg 88.2/85.4
+
+EXPLORATORY (no decision)
+  uncorrected (split CP, 300 clean): 7 of 45 within 0.02; mean difference +0.029, mean |difference| 0.029
+  oracle (300 labelled distorted): 45 of 45 within 0.02; mean difference +0.002, mean |difference| 0.004
+  FF (min, max): 0 of 45 within 0.02; mean difference -0.403, mean |difference| 0.403
+  gain of FF (f, U) over uncorrected, ours against the paper's: 5 of 45 within 0.02; mean difference -0.066, mean |difference| 0.067
+  readings of open details (trials 0-9, paired with the main variant): mean coverage change
+    confot_fU_wbw              vs confot_fU      -0.0147 (range -0.221 to +0.087)
+    confot_fU_redraw           vs confot_fU      +0.0182 (range -0.009 to +0.075)
+    confot_fU_nodensgrad       vs confot_fU      +0.0150 (range -0.002 to +0.046)
+    confot_minmax_nodensgrad   vs confot_minmax  +0.3064 (range +0.121 to +0.581)
+
+CHECKS
+  oracle against the exact law (n = 300, 30,000 test images): mean 0.89967 vs 0.90033; |z| > 3 in 0 of 45; largest 2.65
+  Conf-OT: bound lower at the end than at the start in 10125 of 10800 optimizations; infinite thresholds 0
+  clean accuracy 0.7413 (the same file for every setting)
+===== END C4C RESULTS =====

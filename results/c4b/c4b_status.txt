@@ -1,0 +1,49 @@
+C4b STATUS: COMPLETE | notebook runtime 163 min
+===== C4B RESULTS =====
+C4B (pre-registration 2, osf.io/584gf): E7, group C | 80 settings | 25 trials | alpha 0.1 | runtime 160 min | 4 workers | numpy 2.1.3
+E7's registered tests run over all 60 series (15 distortions x 4 models), so in run C5, after weather and digital. This part reports the statistics of its own series only, labelled provisional, without p-values; damage is judged in C5 with the Holm family of all 300 settings.
+
+BUILT-IN LIMITS (N1 identities; every trial; must all be 0)
+  pc_hard_above_accuracy       0 of 2000 trials
+  sfcp_outside_oracle          0 of 2000 trials
+  ecp_below_split              0 of 2000 trials
+  ecp_not_split_at_u_le_1      0 of 2000 trials
+  PC-hard thresholds that were infinite: 0
+  LS-CP EM runs stopped at 1,000 iterations without reaching 1e-8: 100
+
+DAMAGE (raw p < 0.05 and under-covered, before the Holm family of C5): 80 of 80
+
+MEAN COVERAGE BY SEVERITY (mean over the models; alpha 0.1)
+distortion         sev     split split/APS       QTC     ECP-1     ECP-2     PC-ST       WCP      SFCP     LS-CP    oracle    acc
+defocus_blur         1     0.821     0.899     0.936     0.903     0.954     0.994     0.887     0.667     0.792     0.899  0.632
+defocus_blur         2     0.774     0.900     0.953     0.879     0.946     0.994     0.878     0.632     0.744     0.899  0.574
+defocus_blur         3     0.651     0.896     0.976     0.811     0.923     0.995     0.848     0.552     0.632     0.899  0.453
+defocus_blur         4     0.519     0.880     0.988     0.721     0.886     0.994     0.802     0.463     0.524     0.900  0.341
+defocus_blur         5     0.391     0.852     0.992     0.616     0.834     0.993     0.743     0.371     0.405     0.900  0.244
+glass_blur           1     0.802     0.891     0.925     0.887     0.943     0.993     0.871     0.648     0.772     0.900  0.611
+glass_blur           2     0.708     0.875     0.941     0.829     0.916     0.992     0.839     0.573     0.672     0.900  0.509
+glass_blur           3     0.427     0.793     0.961     0.605     0.785     0.983     0.688     0.359     0.418     0.900  0.269
+glass_blur           4     0.352     0.772     0.968     0.538     0.745     0.979     0.643     0.304     0.336     0.900  0.214
+glass_blur           5     0.274     0.752     0.983     0.466     0.706     0.977     0.601     0.254     0.243     0.900  0.163
+motion_blur          1     0.860     0.902     0.923     0.921     0.959     0.993     0.897     0.701     0.834     0.899  0.686
+motion_blur          2     0.806     0.901     0.943     0.893     0.949     0.994     0.884     0.660     0.771     0.899  0.617
+motion_blur          3     0.688     0.887     0.965     0.822     0.918     0.994     0.850     0.574     0.634     0.899  0.495
+motion_blur          4     0.517     0.852     0.978     0.698     0.853     0.992     0.776     0.446     0.443     0.900  0.343
+motion_blur          5     0.406     0.819     0.983     0.604     0.800     0.989     0.715     0.361     0.331     0.900  0.256
+zoom_blur            1     0.758     0.895     0.938     0.862     0.932     0.994     0.860     0.618     0.716     0.900  0.565
+zoom_blur            2     0.670     0.881     0.949     0.805     0.905     0.992     0.826     0.552     0.626     0.900  0.477
+zoom_blur            3     0.593     0.872     0.963     0.752     0.880     0.992     0.799     0.494     0.559     0.900  0.405
+zoom_blur            4     0.513     0.854     0.967     0.689     0.847     0.990     0.761     0.435     0.490     0.900  0.338
+zoom_blur            5     0.426     0.835     0.978     0.617     0.808     0.989     0.717     0.370     0.418     0.900  0.272
+
+E7 STATISTICS, PROVISIONAL (this part's series only; the tests run in C5)
+E7-H1  split CP (lac   ) size_mean                    mean rho +0.450 (predicted < 0, 4 of 16 series in direction)
+E7-H1  split CP (aps   ) size_mean                    mean rho +1.000 (predicted > 0, 16 of 16 series in direction)
+E7-H2  QTC      (lac   ) shortfall                    mean rho -0.994 (predicted > 0, 0 of 16 series in direction)
+E7-H2  ECP-1    (lac   ) shortfall                    mean rho +1.000 (predicted > 0, 16 of 16 series in direction)
+E7-H2  ECP-2    (lac   ) shortfall                    mean rho +1.000 (predicted > 0, 16 of 16 series in direction)
+E7-H2  WCP      (lac   ) shortfall                    mean rho +1.000 (predicted > 0, 16 of 16 series in direction)
+E7-H2  PC-ST    (margin) R                            mean rho -0.981 (predicted > 0, 0 of 16 series in direction)
+E7-H3  QTC      (lac   ) coverage - 0.9 vs delta_cal  mean rho +0.030 (predicted > 0)
+===== END C4B RESULTS =====
+

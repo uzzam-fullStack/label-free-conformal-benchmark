@@ -1,0 +1,9 @@
+hypothesis,method,score,value,n,mean_rho,predicted,in_direction,p,p_holm,supported
+E7-H1,split,lac,size_mean,60,0.48833333333333323,< 0,13.0,1.0,1.0,False
+E7-H1,split,aps,size_mean,60,0.9749999999999999,> 0,60.0,9.99990000099999e-06,7.999920000799993e-05,True
+E7-H2,qtc,lac,shortfall,60,-0.897911323908015,> 0,2.0,1.0,1.0,False
+E7-H2,ecp1,lac,shortfall,60,0.98,> 0,60.0,9.99990000099999e-06,7.999920000799993e-05,True
+E7-H2,ecp2,lac,shortfall,60,0.9666666666666666,> 0,60.0,9.99990000099999e-06,7.999920000799993e-05,True
+E7-H2,wcp,lac,shortfall,60,0.9166666666666665,> 0,59.0,9.99990000099999e-06,7.999920000799993e-05,True
+E7-H2,pc_st,margin,R,60,-0.7966666666666666,> 0,4.0,1.0,1.0,False
+E7-H3,qtc,lac,coverage - 0.9 vs delta_cal,300,0.023313905264310812,> 0,,0.34138658613413864,1.0,False

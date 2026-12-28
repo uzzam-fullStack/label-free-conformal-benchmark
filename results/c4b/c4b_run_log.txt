@@ -1,0 +1,803 @@
+$ python test_cpshift.py
+PASS test_check_probs_and_cache_roundtrip (0.0s)
+    50k x 1000: score matrix 4.2s, 0.07s per split
+PASS test_large_pool_speed (5.7s)
+PASS test_quantile_matches_bruteforce (0.0s)
+PASS test_scores_match_bruteforce (0.0s)
+PASS test_set_membership_and_aps_monotone (0.0s)
+PASS test_synthetic_bayes_classifier (0.3s)
+PASS test_theory_matches_simulation (3.3s)
+PASS test_ties_make_lac_conservative_and_randomization_fixes_it (0.2s)
+all 8 tests passed
+$ python test_methods.py
+PASS test_domain_classifier_recovers_ratio (0.6s)
+PASS test_ecp_matches_paper_rule_and_contains_split_sets (0.1s)
+PASS test_margin_scores_and_hard_pseudo_calibration (0.0s)
+PASS test_qtc_no_shift_and_shift (0.4s)
+PASS test_qtc_quantile_matches_definition (0.1s)
+PASS test_source_tuned_reaches_target_level_without_shift (0.2s)
+PASS test_weighted_cp_true_weights_restore_coverage (0.6s)
+PASS test_weighted_unit_weights_equal_split_cp (0.0s)
+$ python test_e4.py
+  har/target/m1: 20 trials | split LAC 0.764 | oracle LAC 0.903 | 1s
+  imagenet-a/target/m1: 20 trials | split LAC 0.340 | oracle LAC 0.904 | 1s
+  isolet/target/m1: 20 trials | split LAC 0.905 | oracle LAC 0.902 | 1s
+===== E4 RESULTS =====
+E4 label-free recalibration | 3 settings (2 damaged, 1 severe) | 20 trials | alphas [0.1, 0.2] | runtime 0 min | numpy 2.1.3
+
+COVERAGE AT 90% (mean over trials; * = restored, i.e. >= 0.88)
+setting                  split  QTC    ECP-1  ECP-2  PC-hd  PC-ST  WCP    oracle
+isolet/m1                0.905* 0.920* 0.915* 0.925* 0.692  0.923* 0.906* 0.902*
+har/m1                   0.764  0.908* 0.802  0.834  0.541  0.879  0.764  0.903*
+a/m1                     0.340  0.939* 0.740  0.941* 0.285  0.937* 0.570  0.904*
+
+SET SIZE AT 90%: mean size and ratio to the labelled-target oracle (same score)
+setting                  split          QTC            WCP            PC-ST(margin)  oracle
+isolet/m1                    1.5 (1.01)     1.6 (1.07)     1.5 (1.02)     1.7 (1.12)     1.5
+har/m1                       1.6 (0.70)     2.3 (1.03)     1.6 (0.70)     2.1 (0.93)     2.2
+a/m1                         1.2 (0.11)    15.0 (1.32)     3.2 (0.28)    13.2 (1.16)    11.3
+
+CONFIRMATORY HYPOTHESES (H1 and H3: Holm over 6 tests; H2 and H4: stated counts)
+H1 QTC      (lac   ) n= 2 mean delta coverage: +0.3711 | p 0.25 | Holm 1 | not supported
+H1 ECP-1    (lac   ) n= 2 mean delta coverage: +0.2184 | p 0.25 | Holm 1 | not supported
+H1 ECP-2    (lac   ) n= 2 mean delta coverage: +0.3351 | p 0.25 | Holm 1 | not supported
+H1 PC-ST    (margin) n= 2 mean delta coverage: +0.3012 | p 0.25 | Holm 1 | not supported
+H1 WCP      (lac   ) n= 2 mean delta coverage: +0.1146 | p 0.5 | Holm 1 | not supported
+H3 QTC      (lac   ) n= 3 Spearman rho (QTC coverage error vs delta_cal): -0.5000 | p 0.83 | Holm 1 | not supported
+H2 QTC      (lac   ) restored in 1 of 1 severe settings (95% CI 0.03-1.00) | consistent with H2
+H2 ECP-1    (lac   ) restored in 0 of 1 severe settings (95% CI 0.00-0.97) | consistent with H2
+H2 ECP-2    (lac   ) restored in 1 of 1 severe settings (95% CI 0.03-1.00) | consistent with H2
+H2 PC-hard  (margin) restored in 0 of 1 severe settings (95% CI 0.00-0.97) | consistent with H2
+H2 PC-ST    (margin) restored in 1 of 1 severe settings (95% CI 0.03-1.00) | consistent with H2
+H2 WCP      (lac   ) restored in 0 of 1 severe settings (95% CI 0.00-0.97) | consistent with H2
+H4 QTC      (lac   ) undamaged: min coverage 0.920, max size ratio vs split 1.06 | consistent with H4
+H4 ECP-1    (lac   ) undamaged: min coverage 0.915, max size ratio vs split 1.04 | consistent with H4
+H4 ECP-2    (lac   ) undamaged: min coverage 0.925, max size ratio vs split 1.08 | consistent with H4
+H4 PC-hard  (margin) undamaged: min coverage 0.692, max size ratio vs split 0.58 | NOT consistent with H4
+H4 PC-ST    (margin) undamaged: min coverage 0.923, max size ratio vs split 1.08 | consistent with H4
+H4 WCP      (lac   ) undamaged: min coverage 0.906, max size ratio vs split 1.00 | consistent with H4
+H2 overall (every method restores at most 5 of the 12 severe settings): SUPPORTED
+H4 overall (no method harms the undamaged settings): NOT supported
+
+SENSITIVITY AND SECONDARY (not confirmatory)
+H1 without ResNet-50 image settings    QTC      lac    alpha 0.1  n= 2: mean delta coverage +0.3711 | p 0.25
+H1 dataset level (sign test)           QTC      lac    alpha 0.1  n= 2: mean delta coverage +0.3711 | p 0.25
+H1 without ResNet-50 image settings    ECP-1    lac    alpha 0.1  n= 2: mean delta coverage +0.2184 | p 0.25
+H1 dataset level (sign test)           ECP-1    lac    alpha 0.1  n= 2: mean delta coverage +0.2184 | p 0.25
+H1 without ResNet-50 image settings    ECP-2    lac    alpha 0.1  n= 2: mean delta coverage +0.3351 | p 0.25
+H1 dataset level (sign test)           ECP-2    lac    alpha 0.1  n= 2: mean delta coverage +0.3351 | p 0.25
+H1 without ResNet-50 image settings    PC-ST    margin alpha 0.1  n= 2: mean delta coverage +0.3012 | p 0.25
+H1 dataset level (sign test)           PC-ST    margin alpha 0.1  n= 2: mean delta coverage +0.3012 | p 0.25
+H1 without ResNet-50 image settings    WCP      lac    alpha 0.1  n= 2: mean delta coverage +0.1146 | p 0.5
+H1 dataset level (sign test)           WCP      lac    alpha 0.1  n= 2: mean delta coverage +0.1146 | p 0.75
+H2 without ResNet-50 image settings    QTC      lac    alpha 0.1  n= 1: restored in 1
+H2 without ResNet-50 image settings    ECP-1    lac    alpha 0.1  n= 1: restored in 0
+H2 without ResNet-50 image settings    ECP-2    lac    alpha 0.1  n= 1: restored in 1
+H2 without ResNet-50 image settings    PC-hard  margin alpha 0.1  n= 1: restored in 0
+H2 without ResNet-50 image settings    PC-ST    margin alpha 0.1  n= 1: restored in 1
+H2 without ResNet-50 image settings    WCP      lac    alpha 0.1  n= 1: restored in 0
+H1 at secondary alpha                  QTC      lac    alpha 0.2  n= 2: mean delta coverage +0.3666 | p 0.25
+H1 at secondary alpha                  ECP-1    lac    alpha 0.2  n= 2: mean delta coverage +0.1973 | p 0.25
+H1 at secondary alpha                  ECP-2    lac    alpha 0.2  n= 2: mean delta coverage +0.3541 | p 0.25
+H1 at secondary alpha                  PC-ST    margin alpha 0.2  n= 2: mean delta coverage +0.4066 | p 0.25
+H1 at secondary alpha                  WCP      lac    alpha 0.2  n= 2: mean delta coverage +0.1089 | p 0.5
+H2 at secondary alpha                  QTC      lac    alpha 0.2  n= 1: restored in 1
+H2 at secondary alpha                  ECP-1    lac    alpha 0.2  n= 1: restored in 0
+H2 at secondary alpha                  ECP-2    lac    alpha 0.2  n= 1: restored in 1
+H2 at secondary alpha                  PC-hard  margin alpha 0.2  n= 1: restored in 0
+H2 at secondary alpha                  PC-ST    margin alpha 0.2  n= 1: restored in 1
+H2 at secondary alpha                  WCP      lac    alpha 0.2  n= 1: restored in 0
+H1 with secondary score                QTC      aps    alpha 0.1  n= 2: mean delta coverage +0.2191 | p 0.25
+H2 with secondary score                QTC      aps    alpha 0.1  n= 1: restored in 1
+H1 with secondary score                WCP      aps    alpha 0.1  n= 2: mean delta coverage -0.0210 | p 0.75
+H2 with secondary score                WCP      aps    alpha 0.1  n= 1: restored in 0
+H1 with secondary score                QTC      raps   alpha 0.1  n= 2: mean delta coverage +0.2233 | p 0.25
+H2 with secondary score                QTC      raps   alpha 0.1  n= 1: restored in 1
+H1 with secondary score                WCP      raps   alpha 0.1  n= 2: mean delta coverage -0.0137 | p 1
+H2 with secondary score                WCP      raps   alpha 0.1  n= 1: restored in 0
+===== END E4 RESULTS =====
+PASS test_e4_end_to_end_properties (3.8s)
+PASS test_sign_flip_exact_matches_brute_force (0.0s)
+PASS test_spearman_perm_and_clopper_pearson (0.0s)
+PASS test_target_halves_partition (0.0s)
+$ python test_methods_c.py
+ok   test_em_recovers_priors
+ok   test_label_shift_coverage_simulation
+ok   test_lscp_brute_force
+ok   test_mondrian_brute_force
+ok   test_sfcp_inside_oracle
+ok   test_temper
+all 6 methods_c tests passed in 0.3s
+$ python -W ignore test_c4.py
+144 prediction files found and verified against the registered manifests (SHA-256)
+c4a: 140 settings (noise, blur), 3 trials each, 2 workers
+[1/140] C/gaussian_noise_1/resnet50: 0s | elapsed 0.0 min
+[2/140] C/gaussian_noise_1/vit_b_16: 0s | elapsed 0.0 min
+[3/140] C/gaussian_noise_1/clip_vit_b16: 0s | elapsed 0.0 min
+[4/140] C/gaussian_noise_1/convnext_tiny: 0s | elapsed 0.0 min
+[5/140] C/gaussian_noise_2/vit_b_16: 0s | elapsed 0.0 min
+[6/140] C/gaussian_noise_2/resnet50: 0s | elapsed 0.0 min
+[7/140] C/gaussian_noise_2/convnext_tiny: 0s | elapsed 0.0 min
+[8/140] C/gaussian_noise_2/clip_vit_b16: 0s | elapsed 0.0 min
+[9/140] C/gaussian_noise_3/vit_b_16: 0s | elapsed 0.0 min
+[10/140] C/gaussian_noise_3/resnet50: 0s | elapsed 0.0 min
+[11/140] C/gaussian_noise_3/clip_vit_b16: 0s | elapsed 0.0 min
+[12/140] C/gaussian_noise_3/convnext_tiny: 0s | elapsed 0.0 min
+[13/140] C/gaussian_noise_4/vit_b_16: 0s | elapsed 0.1 min
+[14/140] C/gaussian_noise_4/resnet50: 0s | elapsed 0.1 min
+[15/140] C/gaussian_noise_4/convnext_tiny: 0s | elapsed 0.1 min
+[16/140] C/gaussian_noise_4/clip_vit_b16: 0s | elapsed 0.1 min
+[17/140] C/gaussian_noise_5/vit_b_16: 0s | elapsed 0.1 min
+[18/140] C/gaussian_noise_5/resnet50: 0s | elapsed 0.1 min
+[19/140] C/gaussian_noise_5/convnext_tiny: 0s | elapsed 0.1 min
+[20/140] C/gaussian_noise_5/clip_vit_b16: 0s | elapsed 0.1 min
+[21/140] C/shot_noise_1/vit_b_16: 0s | elapsed 0.1 min
+[22/140] C/shot_noise_1/resnet50: 0s | elapsed 0.1 min
+[23/140] C/shot_noise_1/convnext_tiny: 0s | elapsed 0.1 min
+[24/140] C/shot_noise_1/clip_vit_b16: 0s | elapsed 0.1 min
+[25/140] C/shot_noise_2/resnet50: 0s | elapsed 0.1 min
+[26/140] C/shot_noise_2/vit_b_16: 0s | elapsed 0.1 min
+[27/140] C/shot_noise_2/clip_vit_b16: 0s | elapsed 0.1 min
+[28/140] C/shot_noise_2/convnext_tiny: 1s | elapsed 0.1 min
+[29/140] C/shot_noise_3/vit_b_16: 0s | elapsed 0.1 min
+[30/140] C/shot_noise_3/resnet50: 1s | elapsed 0.1 min
+[31/140] C/shot_noise_3/convnext_tiny: 0s | elapsed 0.1 min
+[32/140] C/shot_noise_3/clip_vit_b16: 0s | elapsed 0.1 min
+[33/140] C/shot_noise_4/resnet50: 0s | elapsed 0.1 min
+[34/140] C/shot_noise_4/vit_b_16: 0s | elapsed 0.1 min
+[35/140] C/shot_noise_4/convnext_tiny: 0s | elapsed 0.1 min
+[36/140] C/shot_noise_4/clip_vit_b16: 0s | elapsed 0.1 min
+[37/140] C/shot_noise_5/resnet50: 0s | elapsed 0.1 min
+[38/140] C/shot_noise_5/vit_b_16: 0s | elapsed 0.1 min
+[39/140] C/shot_noise_5/convnext_tiny: 0s | elapsed 0.1 min
+[40/140] C/shot_noise_5/clip_vit_b16: 0s | elapsed 0.2 min
+[41/140] C/impulse_noise_1/resnet50: 0s | elapsed 0.2 min
+[42/140] C/impulse_noise_1/vit_b_16: 0s | elapsed 0.2 min
+[43/140] C/impulse_noise_1/convnext_tiny: 0s | elapsed 0.2 min
+[44/140] C/impulse_noise_1/clip_vit_b16: 0s | elapsed 0.2 min
+[45/140] C/impulse_noise_2/vit_b_16: 0s | elapsed 0.2 min
+[46/140] C/impulse_noise_2/resnet50: 0s | elapsed 0.2 min
+[47/140] C/impulse_noise_2/clip_vit_b16: 0s | elapsed 0.2 min
+[48/140] C/impulse_noise_2/convnext_tiny: 0s | elapsed 0.2 min
+[49/140] C/impulse_noise_3/vit_b_16: 0s | elapsed 0.2 min
+[50/140] C/impulse_noise_3/resnet50: 0s | elapsed 0.2 min
+[51/140] C/impulse_noise_3/convnext_tiny: 0s | elapsed 0.2 min
+[52/140] C/impulse_noise_3/clip_vit_b16: 0s | elapsed 0.2 min
+[53/140] C/impulse_noise_4/resnet50: 0s | elapsed 0.2 min
+[54/140] C/impulse_noise_4/vit_b_16: 0s | elapsed 0.2 min
+[55/140] C/impulse_noise_4/convnext_tiny: 0s | elapsed 0.2 min
+[56/140] C/impulse_noise_4/clip_vit_b16: 0s | elapsed 0.2 min
+[57/140] C/impulse_noise_5/resnet50: 0s | elapsed 0.2 min
+[58/140] C/impulse_noise_5/vit_b_16: 0s | elapsed 0.2 min
+[59/140] C/impulse_noise_5/convnext_tiny: 0s | elapsed 0.2 min
+[60/140] C/impulse_noise_5/clip_vit_b16: 0s | elapsed 0.2 min
+[61/140] C/defocus_blur_1/resnet50: 0s | elapsed 0.2 min
+[62/140] C/defocus_blur_1/vit_b_16: 0s | elapsed 0.2 min
+[63/140] C/defocus_blur_1/convnext_tiny: 0s | elapsed 0.2 min
+[64/140] C/defocus_blur_1/clip_vit_b16: 0s | elapsed 0.2 min
+[65/140] C/defocus_blur_2/resnet50: 0s | elapsed 0.2 min
+[66/140] C/defocus_blur_2/vit_b_16: 0s | elapsed 0.2 min
+[67/140] C/defocus_blur_2/convnext_tiny: 0s | elapsed 0.3 min
+[68/140] C/defocus_blur_2/clip_vit_b16: 0s | elapsed 0.3 min
+[69/140] C/defocus_blur_3/resnet50: 0s | elapsed 0.3 min
+[70/140] C/defocus_blur_3/vit_b_16: 0s | elapsed 0.3 min
+[71/140] C/defocus_blur_3/convnext_tiny: 0s | elapsed 0.3 min
+[72/140] C/defocus_blur_3/clip_vit_b16: 0s | elapsed 0.3 min
+[73/140] C/defocus_blur_4/resnet50: 0s | elapsed 0.3 min
+[74/140] C/defocus_blur_4/vit_b_16: 0s | elapsed 0.3 min
+[75/140] C/defocus_blur_4/clip_vit_b16: 0s | elapsed 0.3 min
+[76/140] C/defocus_blur_4/convnext_tiny: 0s | elapsed 0.3 min
+[77/140] C/defocus_blur_5/resnet50: 0s | elapsed 0.3 min
+[78/140] C/defocus_blur_5/vit_b_16: 0s | elapsed 0.3 min
+[79/140] C/defocus_blur_5/clip_vit_b16: 0s | elapsed 0.3 min
+[80/140] C/defocus_blur_5/convnext_tiny: 0s | elapsed 0.3 min
+[81/140] C/glass_blur_1/resnet50: 0s | elapsed 0.3 min
+[82/140] C/glass_blur_1/vit_b_16: 0s | elapsed 0.3 min
+[83/140] C/glass_blur_1/clip_vit_b16: 0s | elapsed 0.3 min
+[84/140] C/glass_blur_1/convnext_tiny: 0s | elapsed 0.3 min
+[85/140] C/glass_blur_2/resnet50: 0s | elapsed 0.3 min
+[86/140] C/glass_blur_2/vit_b_16: 0s | elapsed 0.3 min
+[87/140] C/glass_blur_2/convnext_tiny: 0s | elapsed 0.3 min
+[88/140] C/glass_blur_2/clip_vit_b16: 0s | elapsed 0.3 min
+[89/140] C/glass_blur_3/resnet50: 0s | elapsed 0.3 min
+[90/140] C/glass_blur_3/vit_b_16: 0s | elapsed 0.3 min
+[91/140] C/glass_blur_3/convnext_tiny: 0s | elapsed 0.3 min
+[92/140] C/glass_blur_3/clip_vit_b16: 0s | elapsed 0.3 min
+[93/140] C/glass_blur_4/resnet50: 0s | elapsed 0.4 min
+[94/140] C/glass_blur_4/vit_b_16: 0s | elapsed 0.4 min
+[95/140] C/glass_blur_4/clip_vit_b16: 0s | elapsed 0.4 min
+[96/140] C/glass_blur_4/convnext_tiny: 0s | elapsed 0.4 min
+[97/140] C/glass_blur_5/resnet50: 0s | elapsed 0.4 min
+[98/140] C/glass_blur_5/vit_b_16: 0s | elapsed 0.4 min
+[99/140] C/glass_blur_5/convnext_tiny: 0s | elapsed 0.4 min
+[100/140] C/glass_blur_5/clip_vit_b16: 0s | elapsed 0.4 min
+[101/140] C/motion_blur_1/resnet50: 0s | elapsed 0.4 min
+[102/140] C/motion_blur_1/vit_b_16: 0s | elapsed 0.4 min
+[103/140] C/motion_blur_1/clip_vit_b16: 0s | elapsed 0.4 min
+[104/140] C/motion_blur_1/convnext_tiny: 0s | elapsed 0.4 min
+[105/140] C/motion_blur_2/resnet50: 0s | elapsed 0.4 min
+[106/140] C/motion_blur_2/vit_b_16: 0s | elapsed 0.4 min
+[107/140] C/motion_blur_2/convnext_tiny: 0s | elapsed 0.4 min
+[108/140] C/motion_blur_2/clip_vit_b16: 0s | elapsed 0.4 min
+[109/140] C/motion_blur_3/resnet50: 0s | elapsed 0.4 min
+[110/140] C/motion_blur_3/vit_b_16: 0s | elapsed 0.4 min
+[111/140] C/motion_blur_3/clip_vit_b16: 0s | elapsed 0.4 min
+[112/140] C/motion_blur_3/convnext_tiny: 0s | elapsed 0.4 min
+[113/140] C/motion_blur_4/resnet50: 0s | elapsed 0.4 min
+[114/140] C/motion_blur_4/vit_b_16: 0s | elapsed 0.4 min
+[115/140] C/motion_blur_4/clip_vit_b16: 0s | elapsed 0.4 min
+[116/140] C/motion_blur_4/convnext_tiny: 0s | elapsed 0.4 min
+[117/140] C/motion_blur_5/resnet50: 0s | elapsed 0.4 min
+[118/140] C/motion_blur_5/vit_b_16: 0s | elapsed 0.4 min
+[119/140] C/motion_blur_5/convnext_tiny: 0s | elapsed 0.4 min
+[120/140] C/motion_blur_5/clip_vit_b16: 0s | elapsed 0.4 min
+[121/140] C/zoom_blur_1/vit_b_16: 0s | elapsed 0.5 min
+[122/140] C/zoom_blur_1/resnet50: 0s | elapsed 0.5 min
+[123/140] C/zoom_blur_1/convnext_tiny: 0s | elapsed 0.5 min
+[124/140] C/zoom_blur_1/clip_vit_b16: 0s | elapsed 0.5 min
+[125/140] C/zoom_blur_2/resnet50: 0s | elapsed 0.5 min
+[126/140] C/zoom_blur_2/vit_b_16: 0s | elapsed 0.5 min
+[127/140] C/zoom_blur_2/convnext_tiny: 0s | elapsed 0.5 min
+[128/140] C/zoom_blur_2/clip_vit_b16: 0s | elapsed 0.5 min
+[129/140] C/zoom_blur_3/resnet50: 0s | elapsed 0.5 min
+[130/140] C/zoom_blur_3/vit_b_16: 0s | elapsed 0.5 min
+[131/140] C/zoom_blur_3/convnext_tiny: 0s | elapsed 0.5 min
+[132/140] C/zoom_blur_3/clip_vit_b16: 0s | elapsed 0.5 min
+[133/140] C/zoom_blur_4/resnet50: 0s | elapsed 0.5 min
+[134/140] C/zoom_blur_4/vit_b_16: 0s | elapsed 0.5 min
+[135/140] C/zoom_blur_4/convnext_tiny: 0s | elapsed 0.5 min
+[136/140] C/zoom_blur_4/clip_vit_b16: 0s | elapsed 0.5 min
+[137/140] C/zoom_blur_5/resnet50: 0s | elapsed 0.5 min
+[138/140] C/zoom_blur_5/vit_b_16: 0s | elapsed 0.5 min
+[139/140] C/zoom_blur_5/convnext_tiny: 0s | elapsed 0.5 min
+[140/140] C/zoom_blur_5/clip_vit_b16: 0s | elapsed 0.5 min
+===== C4a RESULTS =====
+C4a (pre-registration 2, osf.io/584gf): E7, group C | 140 settings | 3 trials | alpha 0.1 | runtime 1 min | 2 workers | numpy 2.1.3
+E7's registered tests run over all 60 series (15 distortions x 4 models), so in run C5, after weather and digital. This part reports the statistics of its own series only, labelled provisional, without p-values; damage is judged in C5 with the Holm family of all 300 settings.
+
+BUILT-IN LIMITS (N1 identities; every trial; must all be 0)
+  pc_hard_above_accuracy       0 of 420 trials
+  sfcp_outside_oracle          0 of 420 trials
+  ecp_below_split              0 of 420 trials
+  ecp_not_split_at_u_le_1      0 of 420 trials
+  PC-hard thresholds that were infinite: 0
+  LS-CP EM runs stopped at 1,000 iterations without reaching 1e-8: 118
+
+DAMAGE (raw p < 0.05 and under-covered, before the Holm family of C5): 136 of 140
+
+MEAN COVERAGE BY SEVERITY (mean over the models; alpha 0.1)
+distortion         sev     split split/APS       QTC     ECP-1     ECP-2     PC-ST       WCP      SFCP     LS-CP    oracle    acc
+defocus_blur         1     0.872     0.938     0.938     0.988     1.000     0.992     0.913     0.789     0.868     0.901  0.792
+defocus_blur         2     0.789     0.915     0.938     0.977     0.999     0.993     0.892     0.722     0.779     0.906  0.698
+defocus_blur         3     0.629     0.821     0.886     0.922     0.991     0.970     0.760     0.551     0.598     0.890  0.515
+defocus_blur         4     0.466     0.632     0.816     0.782     0.954     0.856     0.588     0.398     0.455     0.907  0.331
+defocus_blur         5     0.313     0.400     0.631     0.614     0.840     0.427     0.428     0.234     0.292     0.889  0.203
+gaussian_noise       1     0.875     0.935     0.938     0.989     1.000     0.988     0.908     0.781     0.863     0.905  0.788
+gaussian_noise       2     0.787     0.927     0.942     0.977     0.999     0.993     0.890     0.721     0.752     0.905  0.699
+gaussian_noise       3     0.630     0.820     0.937     0.923     0.992     0.982     0.778     0.571     0.614     0.902  0.522
+gaussian_noise       4     0.444     0.630     0.846     0.798     0.952     0.859     0.589     0.374     0.408     0.895  0.319
+gaussian_noise       5     0.304     0.402     0.594     0.590     0.842     0.419     0.408     0.214     0.293     0.908  0.189
+glass_blur           1     0.875     0.936     0.939     0.987     1.000     0.982     0.913     0.780     0.858     0.903  0.775
+glass_blur           2     0.776     0.903     0.938     0.970     0.999     0.991     0.870     0.701     0.766     0.910  0.676
+glass_blur           3     0.617     0.794     0.871     0.902     0.990     0.962     0.744     0.549     0.613     0.905  0.492
+glass_blur           4     0.465     0.597     0.818     0.773     0.948     0.800     0.585     0.396     0.449     0.897  0.321
+glass_blur           5     0.287     0.385     0.566     0.576     0.820     0.362     0.418     0.217     0.286     0.900  0.186
+impulse_noise        1     0.860     0.925     0.932     0.987     1.000     0.991     0.900     0.780     0.847     0.909  0.762
+impulse_noise        2     0.760     0.899     0.933     0.964     0.999     0.978     0.859     0.690     0.760     0.917  0.649
+impulse_noise        3     0.596     0.760     0.843     0.894     0.981     0.934     0.709     0.500     0.552     0.902  0.467
+impulse_noise        4     0.432     0.562     0.747     0.739     0.913     0.684     0.550     0.353     0.402     0.895  0.304
+impulse_noise        5     0.302     0.373     0.512     0.570     0.797     0.266     0.419     0.218     0.311     0.897  0.177
+motion_blur          1     0.864     0.928     0.930     0.987     0.999     0.980     0.907     0.768     0.860     0.907  0.771
+motion_blur          2     0.784     0.894     0.919     0.967     0.998     0.986     0.855     0.692     0.755     0.911  0.656
+motion_blur          3     0.585     0.741     0.861     0.880     0.983     0.918     0.706     0.523     0.581     0.889  0.468
+motion_blur          4     0.451     0.575     0.773     0.758     0.914     0.705     0.557     0.361     0.445     0.907  0.304
+motion_blur          5     0.295     0.351     0.503     0.565     0.799     0.274     0.404     0.222     0.282     0.905  0.181
+shot_noise           1     0.868     0.940     0.943     0.989     1.000     0.979     0.909     0.779     0.864     0.893  0.789
+shot_noise           2     0.783     0.913     0.932     0.975     1.000     0.991     0.886     0.713     0.770     0.894  0.683
+shot_noise           3     0.625     0.793     0.888     0.904     0.989     0.965     0.754     0.561     0.604     0.906  0.508
+shot_noise           4     0.447     0.594     0.752     0.771     0.939     0.786     0.560     0.385     0.438     0.891  0.326
+shot_noise           5     0.299     0.384     0.655     0.602     0.820     0.367     0.426     0.238     0.296     0.893  0.190
+zoom_blur            1     0.850     0.920     0.925     0.984     1.000     0.980     0.892     0.761     0.842     0.901  0.757
+zoom_blur            2     0.745     0.869     0.899     0.954     0.997     0.978     0.824     0.660     0.733     0.910  0.633
+zoom_blur            3     0.597     0.736     0.850     0.868     0.974     0.885     0.708     0.517     0.597     0.888  0.456
+zoom_blur            4     0.417     0.524     0.712     0.713     0.903     0.620     0.528     0.343     0.408     0.886  0.278
+zoom_blur            5     0.302     0.363     0.551     0.566     0.780     0.231     0.430     0.222     0.304     0.895  0.176
+
+E7 STATISTICS, PROVISIONAL (this part's series only; the tests run in C5)
+E7-H1  split CP (lac   ) size_mean                    mean rho +0.926 (predicted < 0, 0 of 28 series in direction)
+E7-H1  split CP (aps   ) size_mean                    mean rho -0.107 (predicted > 0, 12 of 28 series in direction)
+E7-H2  QTC      (lac   ) shortfall                    mean rho +0.899 (predicted > 0, 28 of 28 series in direction)
+E7-H2  ECP-1    (lac   ) shortfall                    mean rho +1.000 (predicted > 0, 28 of 28 series in direction)
+E7-H2  ECP-2    (lac   ) shortfall                    mean rho +0.978 (predicted > 0, 28 of 28 series in direction)
+E7-H2  WCP      (lac   ) shortfall                    mean rho +0.993 (predicted > 0, 28 of 28 series in direction)
+E7-H2  PC-ST    (margin) R                            mean rho -0.954 (predicted > 0, 0 of 28 series in direction)
+E7-H3  QTC      (lac   ) coverage - 0.9 vs delta_cal  mean rho +0.873 (predicted > 0)
+===== END C4a RESULTS =====
+164 prediction files found and verified against the registered manifests (SHA-256)
+c5x: 160 settings (weather, digital), 3 trials each, 2 workers
+[1/160] C/snow_1/vit_b_16: 0s | elapsed 0.0 min
+[2/160] C/snow_1/resnet50: 0s | elapsed 0.0 min
+[3/160] C/snow_1/convnext_tiny: 0s | elapsed 0.0 min
+[4/160] C/snow_1/clip_vit_b16: 0s | elapsed 0.0 min
+[5/160] C/snow_2/resnet50: 0s | elapsed 0.0 min
+[6/160] C/snow_2/vit_b_16: 0s | elapsed 0.0 min
+[7/160] C/snow_2/convnext_tiny: 0s | elapsed 0.0 min
+[8/160] C/snow_2/clip_vit_b16: 0s | elapsed 0.0 min
+[9/160] C/snow_3/resnet50: 0s | elapsed 0.0 min
+[10/160] C/snow_3/vit_b_16: 0s | elapsed 0.0 min
+[11/160] C/snow_3/convnext_tiny: 0s | elapsed 0.0 min
+[12/160] C/snow_3/clip_vit_b16: 0s | elapsed 0.0 min
+[13/160] C/snow_4/vit_b_16: 0s | elapsed 0.1 min
+[14/160] C/snow_4/resnet50: 1s | elapsed 0.1 min
+[15/160] C/snow_4/convnext_tiny: 0s | elapsed 0.1 min
+[16/160] C/snow_4/clip_vit_b16: 0s | elapsed 0.1 min
+[17/160] C/snow_5/vit_b_16: 0s | elapsed 0.1 min
+[18/160] C/snow_5/resnet50: 0s | elapsed 0.1 min
+[19/160] C/snow_5/convnext_tiny: 0s | elapsed 0.1 min
+[20/160] C/snow_5/clip_vit_b16: 0s | elapsed 0.1 min
+[21/160] C/frost_1/resnet50: 0s | elapsed 0.1 min
+[22/160] C/frost_1/vit_b_16: 0s | elapsed 0.1 min
+[23/160] C/frost_1/clip_vit_b16: 0s | elapsed 0.1 min
+[24/160] C/frost_1/convnext_tiny: 0s | elapsed 0.1 min
+[25/160] C/frost_2/resnet50: 0s | elapsed 0.1 min
+[26/160] C/frost_2/vit_b_16: 0s | elapsed 0.1 min
+[27/160] C/frost_2/convnext_tiny: 0s | elapsed 0.1 min
+[28/160] C/frost_2/clip_vit_b16: 0s | elapsed 0.1 min
+[29/160] C/frost_3/resnet50: 0s | elapsed 0.1 min
+[30/160] C/frost_3/vit_b_16: 0s | elapsed 0.1 min
+[31/160] C/frost_3/convnext_tiny: 0s | elapsed 0.1 min
+[32/160] C/frost_3/clip_vit_b16: 0s | elapsed 0.1 min
+[33/160] C/frost_4/resnet50: 0s | elapsed 0.1 min
+[34/160] C/frost_4/vit_b_16: 0s | elapsed 0.1 min
+[35/160] C/frost_4/convnext_tiny: 0s | elapsed 0.1 min
+[36/160] C/frost_4/clip_vit_b16: 0s | elapsed 0.1 min
+[37/160] C/frost_5/resnet50: 0s | elapsed 0.1 min
+[38/160] C/frost_5/vit_b_16: 0s | elapsed 0.1 min
+[39/160] C/frost_5/clip_vit_b16: 0s | elapsed 0.2 min
+[40/160] C/frost_5/convnext_tiny: 0s | elapsed 0.2 min
+[41/160] C/fog_1/resnet50: 0s | elapsed 0.2 min
+[42/160] C/fog_1/vit_b_16: 0s | elapsed 0.2 min
+[43/160] C/fog_1/convnext_tiny: 0s | elapsed 0.2 min
+[44/160] C/fog_1/clip_vit_b16: 0s | elapsed 0.2 min
+[45/160] C/fog_2/resnet50: 0s | elapsed 0.2 min
+[46/160] C/fog_2/vit_b_16: 0s | elapsed 0.2 min
+[47/160] C/fog_2/convnext_tiny: 0s | elapsed 0.2 min
+[48/160] C/fog_2/clip_vit_b16: 0s | elapsed 0.2 min
+[49/160] C/fog_3/vit_b_16: 0s | elapsed 0.2 min
+[50/160] C/fog_3/resnet50: 1s | elapsed 0.2 min
+[51/160] C/fog_3/convnext_tiny: 0s | elapsed 0.2 min
+[52/160] C/fog_3/clip_vit_b16: 0s | elapsed 0.2 min
+[53/160] C/fog_4/resnet50: 0s | elapsed 0.2 min
+[54/160] C/fog_4/vit_b_16: 0s | elapsed 0.2 min
+[55/160] C/fog_4/convnext_tiny: 0s | elapsed 0.2 min
+[56/160] C/fog_4/clip_vit_b16: 0s | elapsed 0.2 min
+[57/160] C/fog_5/resnet50: 1s | elapsed 0.2 min
+[58/160] C/fog_5/vit_b_16: 0s | elapsed 0.2 min
+[59/160] C/fog_5/convnext_tiny: 0s | elapsed 0.2 min
+[60/160] C/fog_5/clip_vit_b16: 0s | elapsed 0.2 min
+[61/160] C/brightness_1/resnet50: 0s | elapsed 0.2 min
+[62/160] C/brightness_1/vit_b_16: 0s | elapsed 0.2 min
+[63/160] C/brightness_1/convnext_tiny: 0s | elapsed 0.2 min
+[64/160] C/brightness_1/clip_vit_b16: 0s | elapsed 0.2 min
+[65/160] C/brightness_2/resnet50: 0s | elapsed 0.3 min
+[66/160] C/brightness_2/vit_b_16: 0s | elapsed 0.3 min
+[67/160] C/brightness_2/clip_vit_b16: 0s | elapsed 0.3 min
+[68/160] C/brightness_2/convnext_tiny: 0s | elapsed 0.3 min
+[69/160] C/brightness_3/resnet50: 0s | elapsed 0.3 min
+[70/160] C/brightness_3/vit_b_16: 0s | elapsed 0.3 min
+[71/160] C/brightness_3/convnext_tiny: 0s | elapsed 0.3 min
+[72/160] C/brightness_3/clip_vit_b16: 0s | elapsed 0.3 min
+[73/160] C/brightness_4/vit_b_16: 0s | elapsed 0.3 min
+[74/160] C/brightness_4/resnet50: 0s | elapsed 0.3 min
+[75/160] C/brightness_4/clip_vit_b16: 0s | elapsed 0.3 min
+[76/160] C/brightness_4/convnext_tiny: 0s | elapsed 0.3 min
+[77/160] C/brightness_5/resnet50: 0s | elapsed 0.3 min
+[78/160] C/brightness_5/vit_b_16: 0s | elapsed 0.3 min
+[79/160] C/brightness_5/convnext_tiny: 0s | elapsed 0.3 min
+[80/160] C/brightness_5/clip_vit_b16: 0s | elapsed 0.3 min
+[81/160] C/contrast_1/resnet50: 0s | elapsed 0.3 min
+[82/160] C/contrast_1/vit_b_16: 0s | elapsed 0.3 min
+[83/160] C/contrast_1/convnext_tiny: 0s | elapsed 0.3 min
+[84/160] C/contrast_1/clip_vit_b16: 0s | elapsed 0.3 min
+[85/160] C/contrast_2/resnet50: 0s | elapsed 0.3 min
+[86/160] C/contrast_2/vit_b_16: 0s | elapsed 0.3 min
+[87/160] C/contrast_2/convnext_tiny: 0s | elapsed 0.3 min
+[88/160] C/contrast_2/clip_vit_b16: 0s | elapsed 0.3 min
+[89/160] C/contrast_3/resnet50: 0s | elapsed 0.3 min
+[90/160] C/contrast_3/vit_b_16: 0s | elapsed 0.3 min
+[91/160] C/contrast_3/convnext_tiny: 0s | elapsed 0.4 min
+[92/160] C/contrast_3/clip_vit_b16: 0s | elapsed 0.4 min
+[93/160] C/contrast_4/resnet50: 0s | elapsed 0.4 min
+[94/160] C/contrast_4/vit_b_16: 0s | elapsed 0.4 min
+[95/160] C/contrast_4/convnext_tiny: 0s | elapsed 0.4 min
+[96/160] C/contrast_4/clip_vit_b16: 0s | elapsed 0.4 min
+[97/160] C/contrast_5/resnet50: 0s | elapsed 0.4 min
+[98/160] C/contrast_5/vit_b_16: 0s | elapsed 0.4 min
+[99/160] C/contrast_5/convnext_tiny: 0s | elapsed 0.4 min
+[100/160] C/contrast_5/clip_vit_b16: 1s | elapsed 0.4 min
+[101/160] C/elastic_transform_1/resnet50: 0s | elapsed 0.4 min
+[102/160] C/elastic_transform_1/vit_b_16: 0s | elapsed 0.4 min
+[103/160] C/elastic_transform_1/convnext_tiny: 0s | elapsed 0.4 min
+[104/160] C/elastic_transform_1/clip_vit_b16: 0s | elapsed 0.4 min
+[105/160] C/elastic_transform_2/resnet50: 0s | elapsed 0.4 min
+[106/160] C/elastic_transform_2/vit_b_16: 0s | elapsed 0.4 min
+[107/160] C/elastic_transform_2/convnext_tiny: 0s | elapsed 0.4 min
+[108/160] C/elastic_transform_2/clip_vit_b16: 0s | elapsed 0.4 min
+[109/160] C/elastic_transform_3/resnet50: 0s | elapsed 0.4 min
+[110/160] C/elastic_transform_3/vit_b_16: 0s | elapsed 0.4 min
+[111/160] C/elastic_transform_3/convnext_tiny: 0s | elapsed 0.4 min
+[112/160] C/elastic_transform_3/clip_vit_b16: 0s | elapsed 0.4 min
+[113/160] C/elastic_transform_4/resnet50: 0s | elapsed 0.4 min
+[114/160] C/elastic_transform_4/vit_b_16: 0s | elapsed 0.4 min
+[115/160] C/elastic_transform_4/convnext_tiny: 0s | elapsed 0.4 min
+[116/160] C/elastic_transform_4/clip_vit_b16: 0s | elapsed 0.5 min
+[117/160] C/elastic_transform_5/resnet50: 0s | elapsed 0.5 min
+[118/160] C/elastic_transform_5/vit_b_16: 0s | elapsed 0.5 min
+[119/160] C/elastic_transform_5/convnext_tiny: 0s | elapsed 0.5 min
+[120/160] C/elastic_transform_5/clip_vit_b16: 0s | elapsed 0.5 min
+[121/160] C/pixelate_1/resnet50: 0s | elapsed 0.5 min
+[122/160] C/pixelate_1/vit_b_16: 0s | elapsed 0.5 min
+[123/160] C/pixelate_1/convnext_tiny: 0s | elapsed 0.5 min
+[124/160] C/pixelate_1/clip_vit_b16: 0s | elapsed 0.5 min
+[125/160] C/pixelate_2/resnet50: 0s | elapsed 0.5 min
+[126/160] C/pixelate_2/vit_b_16: 0s | elapsed 0.5 min
+[127/160] C/pixelate_2/convnext_tiny: 0s | elapsed 0.5 min
+[128/160] C/pixelate_2/clip_vit_b16: 0s | elapsed 0.5 min
+[129/160] C/pixelate_3/resnet50: 0s | elapsed 0.5 min
+[130/160] C/pixelate_3/vit_b_16: 0s | elapsed 0.5 min
+[131/160] C/pixelate_3/convnext_tiny: 0s | elapsed 0.5 min
+[132/160] C/pixelate_3/clip_vit_b16: 0s | elapsed 0.5 min
+[133/160] C/pixelate_4/resnet50: 0s | elapsed 0.5 min
+[134/160] C/pixelate_4/vit_b_16: 0s | elapsed 0.5 min
+[135/160] C/pixelate_4/convnext_tiny: 0s | elapsed 0.5 min
+[136/160] C/pixelate_4/clip_vit_b16: 0s | elapsed 0.5 min
+[137/160] C/pixelate_5/resnet50: 0s | elapsed 0.5 min
+[138/160] C/pixelate_5/vit_b_16: 0s | elapsed 0.5 min
+[139/160] C/pixelate_5/convnext_tiny: 0s | elapsed 0.5 min
+[140/160] C/pixelate_5/clip_vit_b16: 0s | elapsed 0.5 min
+[141/160] C/jpeg_compression_1/resnet50: 0s | elapsed 0.6 min
+[142/160] C/jpeg_compression_1/vit_b_16: 1s | elapsed 0.6 min
+[143/160] C/jpeg_compression_1/convnext_tiny: 0s | elapsed 0.6 min
+[144/160] C/jpeg_compression_1/clip_vit_b16: 0s | elapsed 0.6 min
+[145/160] C/jpeg_compression_2/resnet50: 0s | elapsed 0.6 min
+[146/160] C/jpeg_compression_2/vit_b_16: 0s | elapsed 0.6 min
+[147/160] C/jpeg_compression_2/convnext_tiny: 0s | elapsed 0.6 min
+[148/160] C/jpeg_compression_2/clip_vit_b16: 0s | elapsed 0.6 min
+[149/160] C/jpeg_compression_3/resnet50: 0s | elapsed 0.6 min
+[150/160] C/jpeg_compression_3/vit_b_16: 0s | elapsed 0.6 min
+[151/160] C/jpeg_compression_3/convnext_tiny: 0s | elapsed 0.6 min
+[152/160] C/jpeg_compression_3/clip_vit_b16: 0s | elapsed 0.6 min
+[153/160] C/jpeg_compression_4/resnet50: 0s | elapsed 0.6 min
+[154/160] C/jpeg_compression_4/vit_b_16: 0s | elapsed 0.6 min
+[155/160] C/jpeg_compression_4/convnext_tiny: 0s | elapsed 0.6 min
+[156/160] C/jpeg_compression_4/clip_vit_b16: 0s | elapsed 0.6 min
+[157/160] C/jpeg_compression_5/resnet50: 0s | elapsed 0.6 min
+[158/160] C/jpeg_compression_5/vit_b_16: 0s | elapsed 0.6 min
+[159/160] C/jpeg_compression_5/convnext_tiny: 0s | elapsed 0.6 min
+[160/160] C/jpeg_compression_5/clip_vit_b16: 0s | elapsed 0.6 min
+===== C5X RESULTS =====
+C5X (pre-registration 2, osf.io/584gf): E7, group C | 160 settings | 3 trials | alpha 0.1 | runtime 1 min | 2 workers | numpy 2.1.3
+E7's registered tests run over all 60 series (15 distortions x 4 models), so in run C5, after weather and digital. This part reports the statistics of its own series only, labelled provisional, without p-values; damage is judged in C5 with the Holm family of all 300 settings.
+
+BUILT-IN LIMITS (N1 identities; every trial; must all be 0)
+  pc_hard_above_accuracy       0 of 480 trials
+  sfcp_outside_oracle          0 of 480 trials
+  ecp_below_split              0 of 480 trials
+  ecp_not_split_at_u_le_1      0 of 480 trials
+  PC-hard thresholds that were infinite: 0
+  LS-CP EM runs stopped at 1,000 iterations without reaching 1e-8: 109
+
+DAMAGE (raw p < 0.05 and under-covered, before the Holm family of C5): 154 of 160
+
+MEAN COVERAGE BY SEVERITY (mean over the models; alpha 0.1)
+distortion         sev     split split/APS       QTC     ECP-1     ECP-2     PC-ST       WCP      SFCP     LS-CP    oracle    acc
+brightness           1     0.853     0.924     0.921     0.984     1.000     0.970     0.885     0.767     0.843     0.904  0.755
+brightness           2     0.753     0.879     0.909     0.955     0.996     0.966     0.839     0.676     0.755     0.908  0.633
+brightness           3     0.575     0.730     0.837     0.879     0.977     0.893     0.678     0.494     0.570     0.892  0.449
+brightness           4     0.408     0.518     0.677     0.722     0.915     0.583     0.527     0.329     0.407     0.902  0.282
+brightness           5     0.289     0.335     0.485     0.542     0.772     0.201     0.404     0.199     0.278     0.905  0.171
+contrast             1     0.869     0.942     0.938     0.994     1.000     0.991     0.907     0.784     0.859     0.902  0.789
+contrast             2     0.793     0.920     0.959     0.981     1.000     0.997     0.892     0.717     0.781     0.919  0.695
+contrast             3     0.637     0.833     0.935     0.917     0.992     0.974     0.787     0.581     0.637     0.897  0.522
+contrast             4     0.457     0.620     0.825     0.788     0.950     0.841     0.586     0.397     0.430     0.912  0.340
+contrast             5     0.312     0.430     0.579     0.617     0.860     0.427     0.435     0.235     0.302     0.915  0.200
+elastic_transform    1     0.876     0.942     0.949     0.991     1.000     0.994     0.913     0.772     0.871     0.904  0.773
+elastic_transform    2     0.769     0.908     0.935     0.973     0.999     0.987     0.873     0.693     0.764     0.909  0.672
+elastic_transform    3     0.632     0.800     0.880     0.911     0.987     0.954     0.753     0.566     0.618     0.915  0.496
+elastic_transform    4     0.446     0.597     0.777     0.771     0.938     0.797     0.572     0.375     0.414     0.899  0.317
+elastic_transform    5     0.301     0.373     0.508     0.573     0.802     0.334     0.407     0.242     0.298     0.907  0.189
+fog                  1     0.872     0.916     0.926     0.985     1.000     0.979     0.899     0.772     0.863     0.900  0.767
+fog                  2     0.763     0.879     0.912     0.957     1.000     0.983     0.849     0.686     0.736     0.895  0.661
+fog                  3     0.598     0.765     0.857     0.884     0.985     0.929     0.714     0.522     0.591     0.903  0.466
+fog                  4     0.440     0.558     0.661     0.721     0.910     0.670     0.535     0.350     0.427     0.896  0.297
+fog                  5     0.298     0.370     0.517     0.569     0.785     0.275     0.420     0.221     0.292     0.891  0.179
+frost                1     0.874     0.934     0.938     0.985     1.000     0.983     0.917     0.776     0.867     0.916  0.782
+frost                2     0.782     0.905     0.931     0.972     1.000     0.992     0.870     0.700     0.755     0.910  0.677
+frost                3     0.610     0.792     0.898     0.909     0.990     0.957     0.738     0.550     0.608     0.902  0.497
+frost                4     0.445     0.591     0.754     0.770     0.934     0.815     0.566     0.385     0.447     0.905  0.313
+frost                5     0.316     0.399     0.614     0.585     0.820     0.358     0.424     0.231     0.302     0.890  0.195
+jpeg_compression     1     0.845     0.917     0.921     0.984     0.999     0.979     0.886     0.758     0.841     0.899  0.749
+jpeg_compression     2     0.760     0.872     0.892     0.954     0.996     0.968     0.839     0.677     0.756     0.907  0.642
+jpeg_compression     3     0.565     0.711     0.819     0.864     0.975     0.866     0.675     0.485     0.561     0.891  0.441
+jpeg_compression     4     0.424     0.527     0.688     0.723     0.917     0.618     0.522     0.334     0.414     0.912  0.286
+jpeg_compression     5     0.279     0.340     0.431     0.529     0.761     0.191     0.412     0.202     0.269     0.887  0.178
+pixelate             1     0.858     0.920     0.942     0.985     1.000     0.985     0.902     0.781     0.842     0.904  0.766
+pixelate             2     0.755     0.880     0.927     0.957     0.998     0.984     0.847     0.687     0.753     0.904  0.652
+pixelate             3     0.595     0.748     0.863     0.873     0.983     0.920     0.706     0.504     0.556     0.888  0.462
+pixelate             4     0.443     0.571     0.706     0.750     0.918     0.695     0.556     0.370     0.432     0.895  0.316
+pixelate             5     0.291     0.353     0.529     0.551     0.782     0.332     0.394     0.213     0.284     0.895  0.170
+snow                 1     0.884     0.945     0.936     0.990     1.000     0.972     0.915     0.782     0.870     0.906  0.786
+snow                 2     0.790     0.908     0.934     0.972     0.999     0.991     0.885     0.709     0.762     0.901  0.682
+snow                 3     0.623     0.816     0.918     0.927     0.993     0.982     0.764     0.574     0.590     0.907  0.522
+snow                 4     0.467     0.626     0.764     0.792     0.942     0.813     0.591     0.397     0.440     0.896  0.340
+snow                 5     0.313     0.419     0.724     0.613     0.838     0.425     0.430     0.242     0.293     0.893  0.205
+
+E7 STATISTICS, PROVISIONAL (this part's series only; the tests run in C5)
+E7-H1  split CP (lac   ) size_mean                    mean rho +0.912 (predicted < 0, 0 of 32 series in direction)
+E7-H1  split CP (aps   ) size_mean                    mean rho -0.125 (predicted > 0, 16 of 32 series in direction)
+E7-H2  QTC      (lac   ) shortfall                    mean rho +0.877 (predicted > 0, 31 of 32 series in direction)
+E7-H2  ECP-1    (lac   ) shortfall                    mean rho +0.999 (predicted > 0, 32 of 32 series in direction)
+E7-H2  ECP-2    (lac   ) shortfall                    mean rho +0.983 (predicted > 0, 32 of 32 series in direction)
+E7-H2  WCP      (lac   ) shortfall                    mean rho +1.000 (predicted > 0, 32 of 32 series in direction)
+E7-H2  PC-ST    (margin) R                            mean rho -0.956 (predicted > 0, 0 of 32 series in direction)
+E7-H3  QTC      (lac   ) coverage - 0.9 vs delta_cal  mean rho +0.867 (predicted > 0)
+===== END C5X RESULTS =====
+144 prediction files found and verified against the registered manifests (SHA-256)
+c4a: all 144 input files found and match the registered manifests
+===== E7 RESULTS =====
+E7 (pre-registration 2, osf.io/584gf): E7, group C | 3 trials | alpha 0.1 | combined from c4a (noise+blur, 1 min), c5x (weather+digital, 1 min)
+
+BUILT-IN LIMITS (N1 identities; every trial; must all be 0)
+  pc_hard_above_accuracy       0 of 900 trials
+  sfcp_outside_oracle          0 of 900 trials
+  ecp_below_split              0 of 900 trials
+  ecp_not_split_at_u_le_1      0 of 900 trials
+  PC-hard thresholds that were infinite: 0
+  LS-CP EM runs stopped at 1,000 iterations without reaching 1e-8: 227
+
+DAMAGE (E3's exact test, Holm over the 300 settings): 248 damaged
+
+MEAN COVERAGE BY SEVERITY (mean over the models; alpha 0.1)
+distortion         sev     split split/APS       QTC     ECP-1     ECP-2     PC-ST       WCP      SFCP     LS-CP    oracle    acc
+brightness           1     0.853     0.924     0.921     0.984     1.000     0.970     0.885     0.767     0.843     0.904  0.755
+brightness           2     0.753     0.879     0.909     0.955     0.996     0.966     0.839     0.676     0.755     0.908  0.633
+brightness           3     0.575     0.730     0.837     0.879     0.977     0.893     0.678     0.494     0.570     0.892  0.449
+brightness           4     0.408     0.518     0.677     0.722     0.915     0.583     0.527     0.329     0.407     0.902  0.282
+brightness           5     0.289     0.335     0.485     0.542     0.772     0.201     0.404     0.199     0.278     0.905  0.171
+contrast             1     0.869     0.942     0.938     0.994     1.000     0.991     0.907     0.784     0.859     0.902  0.789
+contrast             2     0.793     0.920     0.959     0.981     1.000     0.997     0.892     0.717     0.781     0.919  0.695
+contrast             3     0.637     0.833     0.935     0.917     0.992     0.974     0.787     0.581     0.637     0.897  0.522
+contrast             4     0.457     0.620     0.825     0.788     0.950     0.841     0.586     0.397     0.430     0.912  0.340
+contrast             5     0.312     0.430     0.579     0.617     0.860     0.427     0.435     0.235     0.302     0.915  0.200
+defocus_blur         1     0.872     0.938     0.938     0.988     1.000     0.992     0.913     0.789     0.868     0.901  0.792
+defocus_blur         2     0.789     0.915     0.938     0.977     0.999     0.993     0.892     0.722     0.779     0.906  0.698
+defocus_blur         3     0.629     0.821     0.886     0.922     0.991     0.970     0.760     0.551     0.598     0.890  0.515
+defocus_blur         4     0.466     0.632     0.816     0.782     0.954     0.856     0.588     0.398     0.455     0.907  0.331
+defocus_blur         5     0.313     0.400     0.631     0.614     0.840     0.427     0.428     0.234     0.292     0.889  0.203
+elastic_transform    1     0.876     0.942     0.949     0.991     1.000     0.994     0.913     0.772     0.871     0.904  0.773
+elastic_transform    2     0.769     0.908     0.935     0.973     0.999     0.987     0.873     0.693     0.764     0.909  0.672
+elastic_transform    3     0.632     0.800     0.880     0.911     0.987     0.954     0.753     0.566     0.618     0.915  0.496
+elastic_transform    4     0.446     0.597     0.777     0.771     0.938     0.797     0.572     0.375     0.414     0.899  0.317
+elastic_transform    5     0.301     0.373     0.508     0.573     0.802     0.334     0.407     0.242     0.298     0.907  0.189
+fog                  1     0.872     0.916     0.926     0.985     1.000     0.979     0.899     0.772     0.863     0.900  0.767
+fog                  2     0.763     0.879     0.912     0.957     1.000     0.983     0.849     0.686     0.736     0.895  0.661
+fog                  3     0.598     0.765     0.857     0.884     0.985     0.929     0.714     0.522     0.591     0.903  0.466
+fog                  4     0.440     0.558     0.661     0.721     0.910     0.670     0.535     0.350     0.427     0.896  0.297
+fog                  5     0.298     0.370     0.517     0.569     0.785     0.275     0.420     0.221     0.292     0.891  0.179
+frost                1     0.874     0.934     0.938     0.985     1.000     0.983     0.917     0.776     0.867     0.916  0.782
+frost                2     0.782     0.905     0.931     0.972     1.000     0.992     0.870     0.700     0.755     0.910  0.677
+frost                3     0.610     0.792     0.898     0.909     0.990     0.957     0.738     0.550     0.608     0.902  0.497
+frost                4     0.445     0.591     0.754     0.770     0.934     0.815     0.566     0.385     0.447     0.905  0.313
+frost                5     0.316     0.399     0.614     0.585     0.820     0.358     0.424     0.231     0.302     0.890  0.195
+gaussian_noise       1     0.875     0.935     0.938     0.989     1.000     0.988     0.908     0.781     0.863     0.905  0.788
+gaussian_noise       2     0.787     0.927     0.942     0.977     0.999     0.993     0.890     0.721     0.752     0.905  0.699
+gaussian_noise       3     0.630     0.820     0.937     0.923     0.992     0.982     0.778     0.571     0.614     0.902  0.522
+gaussian_noise       4     0.444     0.630     0.846     0.798     0.952     0.859     0.589     0.374     0.408     0.895  0.319
+gaussian_noise       5     0.304     0.402     0.594     0.590     0.842     0.419     0.408     0.214     0.293     0.908  0.189
+glass_blur           1     0.875     0.936     0.939     0.987     1.000     0.982     0.913     0.780     0.858     0.903  0.775
+glass_blur           2     0.776     0.903     0.938     0.970     0.999     0.991     0.870     0.701     0.766     0.910  0.676
+glass_blur           3     0.617     0.794     0.871     0.902     0.990     0.962     0.744     0.549     0.613     0.905  0.492
+glass_blur           4     0.465     0.597     0.818     0.773     0.948     0.800     0.585     0.396     0.449     0.897  0.321
+glass_blur           5     0.287     0.385     0.566     0.576     0.820     0.362     0.418     0.217     0.286     0.900  0.186
+impulse_noise        1     0.860     0.925     0.932     0.987     1.000     0.991     0.900     0.780     0.847     0.909  0.762
+impulse_noise        2     0.760     0.899     0.933     0.964     0.999     0.978     0.859     0.690     0.760     0.917  0.649
+impulse_noise        3     0.596     0.760     0.843     0.894     0.981     0.934     0.709     0.500     0.552     0.902  0.467
+impulse_noise        4     0.432     0.562     0.747     0.739     0.913     0.684     0.550     0.353     0.402     0.895  0.304
+impulse_noise        5     0.302     0.373     0.512     0.570     0.797     0.266     0.419     0.218     0.311     0.897  0.177
+jpeg_compression     1     0.845     0.917     0.921     0.984     0.999     0.979     0.886     0.758     0.841     0.899  0.749
+jpeg_compression     2     0.760     0.872     0.892     0.954     0.996     0.968     0.839     0.677     0.756     0.907  0.642
+jpeg_compression     3     0.565     0.711     0.819     0.864     0.975     0.866     0.675     0.485     0.561     0.891  0.441
+jpeg_compression     4     0.424     0.527     0.688     0.723     0.917     0.618     0.522     0.334     0.414     0.912  0.286
+jpeg_compression     5     0.279     0.340     0.431     0.529     0.761     0.191     0.412     0.202     0.269     0.887  0.178
+motion_blur          1     0.864     0.928     0.930     0.987     0.999     0.980     0.907     0.768     0.860     0.907  0.771
+motion_blur          2     0.784     0.894     0.919     0.967     0.998     0.986     0.855     0.692     0.755     0.911  0.656
+motion_blur          3     0.585     0.741     0.861     0.880     0.983     0.918     0.706     0.523     0.581     0.889  0.468
+motion_blur          4     0.451     0.575     0.773     0.758     0.914     0.705     0.557     0.361     0.445     0.907  0.304
+motion_blur          5     0.295     0.351     0.503     0.565     0.799     0.274     0.404     0.222     0.282     0.905  0.181
+pixelate             1     0.858     0.920     0.942     0.985     1.000     0.985     0.902     0.781     0.842     0.904  0.766
+pixelate             2     0.755     0.880     0.927     0.957     0.998     0.984     0.847     0.687     0.753     0.904  0.652
+pixelate             3     0.595     0.748     0.863     0.873     0.983     0.920     0.706     0.504     0.556     0.888  0.462
+pixelate             4     0.443     0.571     0.706     0.750     0.918     0.695     0.556     0.370     0.432     0.895  0.316
+pixelate             5     0.291     0.353     0.529     0.551     0.782     0.332     0.394     0.213     0.284     0.895  0.170
+shot_noise           1     0.868     0.940     0.943     0.989     1.000     0.979     0.909     0.779     0.864     0.893  0.789
+shot_noise           2     0.783     0.913     0.932     0.975     1.000     0.991     0.886     0.713     0.770     0.894  0.683
+shot_noise           3     0.625     0.793     0.888     0.904     0.989     0.965     0.754     0.561     0.604     0.906  0.508
+shot_noise           4     0.447     0.594     0.752     0.771     0.939     0.786     0.560     0.385     0.438     0.891  0.326
+shot_noise           5     0.299     0.384     0.655     0.602     0.820     0.367     0.426     0.238     0.296     0.893  0.190
+snow                 1     0.884     0.945     0.936     0.990     1.000     0.972     0.915     0.782     0.870     0.906  0.786
+snow                 2     0.790     0.908     0.934     0.972     0.999     0.991     0.885     0.709     0.762     0.901  0.682
+snow                 3     0.623     0.816     0.918     0.927     0.993     0.982     0.764     0.574     0.590     0.907  0.522
+snow                 4     0.467     0.626     0.764     0.792     0.942     0.813     0.591     0.397     0.440     0.896  0.340
+snow                 5     0.313     0.419     0.724     0.613     0.838     0.425     0.430     0.242     0.293     0.893  0.205
+zoom_blur            1     0.850     0.920     0.925     0.984     1.000     0.980     0.892     0.761     0.842     0.901  0.757
+zoom_blur            2     0.745     0.869     0.899     0.954     0.997     0.978     0.824     0.660     0.733     0.910  0.633
+zoom_blur            3     0.597     0.736     0.850     0.868     0.974     0.885     0.708     0.517     0.597     0.888  0.456
+zoom_blur            4     0.417     0.524     0.712     0.713     0.903     0.620     0.528     0.343     0.408     0.886  0.278
+zoom_blur            5     0.302     0.363     0.551     0.566     0.780     0.231     0.430     0.222     0.304     0.895  0.176
+
+E7 CONFIRMATORY TESTS (sign-flip over the 60 series; Holm over 8)
+E7-H1  split CP (lac   ) size_mean                    mean rho +0.918 (predicted < 0, 0 of 60 series in direction) | p 1 | Holm 1 | NOT supported
+E7-H1  split CP (aps   ) size_mean                    mean rho -0.117 (predicted > 0, 28 of 60 series in direction) | p 0.99 | Holm 1 | NOT supported
+E7-H2  QTC      (lac   ) shortfall                    mean rho +0.887 (predicted > 0, 59 of 60 series in direction) | p 0.0005 | Holm 0.004 | SUPPORTED
+E7-H2  ECP-1    (lac   ) shortfall                    mean rho +1.000 (predicted > 0, 60 of 60 series in direction) | p 0.0005 | Holm 0.004 | SUPPORTED
+E7-H2  ECP-2    (lac   ) shortfall                    mean rho +0.981 (predicted > 0, 60 of 60 series in direction) | p 0.0005 | Holm 0.004 | SUPPORTED
+E7-H2  WCP      (lac   ) shortfall                    mean rho +0.997 (predicted > 0, 60 of 60 series in direction) | p 0.0005 | Holm 0.004 | SUPPORTED
+E7-H2  PC-ST    (margin) R                            mean rho -0.955 (predicted > 0, 0 of 60 series in direction) | p 1 | Holm 1 | NOT supported
+E7-H3  QTC      (lac   ) coverage - 0.9 vs delta_cal  mean rho +0.869 (predicted > 0) | p 0.0005 | Holm 0.004 | SUPPORTED
+
+E7 SENSITIVITY (not confirmatory)
+dose = drop in accuracy              E7-H1  split CP (lac   ) mean rho +0.918 | p 1
+dose = drop in accuracy              E7-H1  split CP (aps   ) mean rho -0.117 | p 0.99
+dose = drop in accuracy              E7-H2  QTC      (lac   ) mean rho +0.887 | p 0.0005
+dose = drop in accuracy              E7-H2  ECP-1    (lac   ) mean rho +1.000 | p 0.0005
+dose = drop in accuracy              E7-H2  ECP-2    (lac   ) mean rho +0.981 | p 0.0005
+dose = drop in accuracy              E7-H2  WCP      (lac   ) mean rho +0.997 | p 0.0005
+dose = drop in accuracy              E7-H2  PC-ST    (margin) mean rho -0.955 | p 1
+without snow and elastic transform   E7-H1  split CP (lac   ) mean rho +0.927 | p 1
+without snow and elastic transform   E7-H1  split CP (aps   ) mean rho -0.133 | p 0.99
+without snow and elastic transform   E7-H2  QTC      (lac   ) mean rho +0.905 | p 0.0005
+without snow and elastic transform   E7-H2  ECP-1    (lac   ) mean rho +1.000 | p 0.0005
+without snow and elastic transform   E7-H2  ECP-2    (lac   ) mean rho +0.980 | p 0.0005
+without snow and elastic transform   E7-H2  WCP      (lac   ) mean rho +0.996 | p 0.0005
+without snow and elastic transform   E7-H2  PC-ST    (margin) mean rho -0.958 | p 1
+===== END E7 RESULTS =====
+ok   test_end_to_end_and_combine (75.5s)
+ok   test_image_parts (0.1s)
+ok   test_loader_checks_alignment (0.1s)
+ok   test_no_shift_is_exact (15.1s)
+ok   test_rho_series_rules (0.0s)
+ok   test_thresholds_known_answers (0.3s)
+all 6 C4 tests passed in 91.1s
+$ python c4_analyses.py --categories blur --tag c4b --check-inputs --input-root /kaggle/input
+84 prediction files found and verified against the registered manifests (SHA-256)
+c4b: all 84 input files found and match the registered manifests
+$ python -W ignore c4_analyses.py --categories blur --tag c4b --input-root /kaggle/input --out-dir results/c4b
+84 prediction files found and verified against the registered manifests (SHA-256)
+c4b: 80 settings (blur), 25 trials each, 4 workers
+[1/80] C/defocus_blur_1/vit_b_16: 330s | elapsed 5.9 min
+[2/80] C/defocus_blur_1/resnet50: 373s | elapsed 6.6 min
+[3/80] C/defocus_blur_1/convnext_tiny: 459s | elapsed 8.1 min
+[4/80] C/defocus_blur_1/clip_vit_b16: 513s | elapsed 8.9 min
+[5/80] C/defocus_blur_2/vit_b_16: 332s | elapsed 12.1 min
+[6/80] C/defocus_blur_2/resnet50: 383s | elapsed 12.3 min
+[7/80] C/defocus_blur_2/convnext_tiny: 450s | elapsed 15.6 min
+[8/80] C/defocus_blur_2/clip_vit_b16: 485s | elapsed 17.0 min
+[9/80] C/defocus_blur_3/vit_b_16: 360s | elapsed 18.3 min
+[10/80] C/defocus_blur_3/resnet50: 526s | elapsed 20.9 min
+[11/80] C/defocus_blur_3/convnext_tiny: 545s | elapsed 24.7 min
+[12/80] C/defocus_blur_3/clip_vit_b16: 529s | elapsed 25.9 min
+[13/80] C/defocus_blur_4/vit_b_16: 355s | elapsed 26.8 min
+[14/80] C/defocus_blur_4/resnet50: 538s | elapsed 27.3 min
+[15/80] C/defocus_blur_5/vit_b_16: 386s | elapsed 33.7 min
+[16/80] C/defocus_blur_4/convnext_tiny: 591s | elapsed 34.5 min
+[17/80] C/defocus_blur_4/clip_vit_b16: 579s | elapsed 35.5 min
+[18/80] C/defocus_blur_5/resnet50: 565s | elapsed 36.2 min
+[19/80] C/glass_blur_1/vit_b_16: 318s | elapsed 41.5 min
+[20/80] C/glass_blur_1/resnet50: 376s | elapsed 41.8 min
+[21/80] C/defocus_blur_5/convnext_tiny: 612s | elapsed 43.9 min
+[22/80] C/defocus_blur_5/clip_vit_b16: 703s | elapsed 46.2 min
+[23/80] C/glass_blur_1/convnext_tiny: 461s | elapsed 49.2 min
+[24/80] C/glass_blur_2/resnet50: 413s | elapsed 50.8 min
+[25/80] C/glass_blur_1/clip_vit_b16: 539s | elapsed 50.8 min
+[26/80] C/glass_blur_2/vit_b_16: 338s | elapsed 51.9 min
+[27/80] C/glass_blur_2/convnext_tiny: 503s | elapsed 57.6 min
+[28/80] C/glass_blur_3/vit_b_16: 377s | elapsed 58.2 min
+[29/80] C/glass_blur_3/resnet50: 494s | elapsed 59.0 min
+[30/80] C/glass_blur_2/clip_vit_b16: 578s | elapsed 60.4 min
+[31/80] C/glass_blur_3/convnext_tiny: 517s | elapsed 66.3 min
+[32/80] C/glass_blur_4/vit_b_16: 411s | elapsed 67.3 min
+[33/80] C/glass_blur_4/resnet50: 515s | elapsed 67.6 min
+[34/80] C/glass_blur_3/clip_vit_b16: 646s | elapsed 68.9 min
+[35/80] C/glass_blur_5/vit_b_16: 412s | elapsed 75.8 min
+[36/80] C/glass_blur_4/convnext_tiny: 595s | elapsed 76.2 min
+[37/80] C/glass_blur_5/resnet50: 539s | elapsed 76.6 min
+[38/80] C/glass_blur_4/clip_vit_b16: 683s | elapsed 78.6 min
+[39/80] C/motion_blur_1/resnet50: 353s | elapsed 82.5 min
+[40/80] C/motion_blur_1/vit_b_16: 341s | elapsed 84.3 min
+[41/80] C/glass_blur_5/convnext_tiny: 603s | elapsed 85.8 min
+[42/80] C/glass_blur_5/clip_vit_b16: 690s | elapsed 87.7 min
+[43/80] C/motion_blur_1/convnext_tiny: 375s | elapsed 88.7 min
+[44/80] C/motion_blur_1/clip_vit_b16: 472s | elapsed 92.2 min
+[45/80] C/motion_blur_2/resnet50: 383s | elapsed 92.2 min
+[46/80] C/motion_blur_2/vit_b_16: 327s | elapsed 93.1 min
+[47/80] C/motion_blur_2/convnext_tiny: 480s | elapsed 96.7 min
+[48/80] C/motion_blur_3/resnet50: 387s | elapsed 98.7 min
+[49/80] C/motion_blur_3/vit_b_16: 366s | elapsed 99.2 min
+[50/80] C/motion_blur_2/clip_vit_b16: 523s | elapsed 100.9 min
+[51/80] C/motion_blur_3/convnext_tiny: 485s | elapsed 104.8 min
+[52/80] C/motion_blur_4/resnet50: 460s | elapsed 106.9 min
+[53/80] C/motion_blur_4/vit_b_16: 362s | elapsed 106.9 min
+[54/80] C/motion_blur_3/clip_vit_b16: 530s | elapsed 107.5 min
+[55/80] C/motion_blur_5/vit_b_16: 348s | elapsed 113.3 min
+[56/80] C/motion_blur_5/resnet50: 453s | elapsed 114.5 min
+[57/80] C/motion_blur_4/convnext_tiny: 585s | elapsed 114.6 min
+[58/80] C/motion_blur_4/clip_vit_b16: 602s | elapsed 116.9 min
+[59/80] C/zoom_blur_1/resnet50: 416s | elapsed 121.5 min
+[60/80] C/zoom_blur_1/vit_b_16: 351s | elapsed 122.8 min
+[61/80] C/motion_blur_5/convnext_tiny: 613s | elapsed 123.5 min
+[62/80] C/motion_blur_5/clip_vit_b16: 653s | elapsed 125.4 min
+[63/80] C/zoom_blur_1/convnext_tiny: 465s | elapsed 129.2 min
+[64/80] C/zoom_blur_2/resnet50: 404s | elapsed 130.3 min
+[65/80] C/zoom_blur_2/vit_b_16: 331s | elapsed 130.9 min
+[66/80] C/zoom_blur_1/clip_vit_b16: 535s | elapsed 131.7 min
+[67/80] C/zoom_blur_2/convnext_tiny: 508s | elapsed 137.7 min
+[68/80] C/zoom_blur_3/resnet50: 412s | elapsed 137.8 min
+[69/80] C/zoom_blur_3/vit_b_16: 366s | elapsed 137.8 min
+[70/80] C/zoom_blur_2/clip_vit_b16: 564s | elapsed 139.7 min
+[71/80] C/zoom_blur_4/resnet50: 426s | elapsed 144.9 min
+[72/80] C/zoom_blur_3/convnext_tiny: 467s | elapsed 145.5 min
+[73/80] C/zoom_blur_4/vit_b_16: 354s | elapsed 145.6 min
+[74/80] C/zoom_blur_3/clip_vit_b16: 551s | elapsed 147.0 min
+[75/80] C/zoom_blur_5/resnet50: 411s | elapsed 152.4 min
+[76/80] C/zoom_blur_5/vit_b_16: 351s | elapsed 152.8 min
+[77/80] C/zoom_blur_4/convnext_tiny: 477s | elapsed 152.8 min
+[78/80] C/zoom_blur_4/clip_vit_b16: 623s | elapsed 155.9 min
+[79/80] C/zoom_blur_5/convnext_tiny: 412s | elapsed 159.3 min
+[80/80] C/zoom_blur_5/clip_vit_b16: 416s | elapsed 159.8 min
+===== C4B RESULTS =====
+C4B (pre-registration 2, osf.io/584gf): E7, group C | 80 settings | 25 trials | alpha 0.1 | runtime 160 min | 4 workers | numpy 2.1.3
+E7's registered tests run over all 60 series (15 distortions x 4 models), so in run C5, after weather and digital. This part reports the statistics of its own series only, labelled provisional, without p-values; damage is judged in C5 with the Holm family of all 300 settings.
+
+BUILT-IN LIMITS (N1 identities; every trial; must all be 0)
+  pc_hard_above_accuracy       0 of 2000 trials
+  sfcp_outside_oracle          0 of 2000 trials
+  ecp_below_split              0 of 2000 trials
+  ecp_not_split_at_u_le_1      0 of 2000 trials
+  PC-hard thresholds that were infinite: 0
+  LS-CP EM runs stopped at 1,000 iterations without reaching 1e-8: 100
+
+DAMAGE (raw p < 0.05 and under-covered, before the Holm family of C5): 80 of 80
+
+MEAN COVERAGE BY SEVERITY (mean over the models; alpha 0.1)
+distortion         sev     split split/APS       QTC     ECP-1     ECP-2     PC-ST       WCP      SFCP     LS-CP    oracle    acc
+defocus_blur         1     0.821     0.899     0.936     0.903     0.954     0.994     0.887     0.667     0.792     0.899  0.632
+defocus_blur         2     0.774     0.900     0.953     0.879     0.946     0.994     0.878     0.632     0.744     0.899  0.574
+defocus_blur         3     0.651     0.896     0.976     0.811     0.923     0.995     0.848     0.552     0.632     0.899  0.453
+defocus_blur         4     0.519     0.880     0.988     0.721     0.886     0.994     0.802     0.463     0.524     0.900  0.341
+defocus_blur         5     0.391     0.852     0.992     0.616     0.834     0.993     0.743     0.371     0.405     0.900  0.244
+glass_blur           1     0.802     0.891     0.925     0.887     0.943     0.993     0.871     0.648     0.772     0.900  0.611
+glass_blur           2     0.708     0.875     0.941     0.829     0.916     0.992     0.839     0.573     0.672     0.900  0.509
+glass_blur           3     0.427     0.793     0.961     0.605     0.785     0.983     0.688     0.359     0.418     0.900  0.269
+glass_blur           4     0.352     0.772     0.968     0.538     0.745     0.979     0.643     0.304     0.336     0.900  0.214
+glass_blur           5     0.274     0.752     0.983     0.466     0.706     0.977     0.601     0.254     0.243     0.900  0.163
+motion_blur          1     0.860     0.902     0.923     0.921     0.959     0.993     0.897     0.701     0.834     0.899  0.686
+motion_blur          2     0.806     0.901     0.943     0.893     0.949     0.994     0.884     0.660     0.771     0.899  0.617
+motion_blur          3     0.688     0.887     0.965     0.822     0.918     0.994     0.850     0.574     0.634     0.899  0.495
+motion_blur          4     0.517     0.852     0.978     0.698     0.853     0.992     0.776     0.446     0.443     0.900  0.343
+motion_blur          5     0.406     0.819     0.983     0.604     0.800     0.989     0.715     0.361     0.331     0.900  0.256
+zoom_blur            1     0.758     0.895     0.938     0.862     0.932     0.994     0.860     0.618     0.716     0.900  0.565
+zoom_blur            2     0.670     0.881     0.949     0.805     0.905     0.992     0.826     0.552     0.626     0.900  0.477
+zoom_blur            3     0.593     0.872     0.963     0.752     0.880     0.992     0.799     0.494     0.559     0.900  0.405
+zoom_blur            4     0.513     0.854     0.967     0.689     0.847     0.990     0.761     0.435     0.490     0.900  0.338
+zoom_blur            5     0.426     0.835     0.978     0.617     0.808     0.989     0.717     0.370     0.418     0.900  0.272
+
+E7 STATISTICS, PROVISIONAL (this part's series only; the tests run in C5)
+E7-H1  split CP (lac   ) size_mean                    mean rho +0.450 (predicted < 0, 4 of 16 series in direction)
+E7-H1  split CP (aps   ) size_mean                    mean rho +1.000 (predicted > 0, 16 of 16 series in direction)
+E7-H2  QTC      (lac   ) shortfall                    mean rho -0.994 (predicted > 0, 0 of 16 series in direction)
+E7-H2  ECP-1    (lac   ) shortfall                    mean rho +1.000 (predicted > 0, 16 of 16 series in direction)
+E7-H2  ECP-2    (lac   ) shortfall                    mean rho +1.000 (predicted > 0, 16 of 16 series in direction)
+E7-H2  WCP      (lac   ) shortfall                    mean rho +1.000 (predicted > 0, 16 of 16 series in direction)
+E7-H2  PC-ST    (margin) R                            mean rho -0.981 (predicted > 0, 0 of 16 series in direction)
+E7-H3  QTC      (lac   ) coverage - 0.9 vs delta_cal  mean rho +0.030 (predicted > 0)
+===== END C4B RESULTS =====

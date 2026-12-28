@@ -1,0 +1,831 @@
+$ python test_cpshift.py
+PASS test_check_probs_and_cache_roundtrip (0.0s)
+    50k x 1000: score matrix 4.2s, 0.07s per split
+PASS test_large_pool_speed (5.7s)
+PASS test_quantile_matches_bruteforce (0.0s)
+PASS test_scores_match_bruteforce (0.0s)
+PASS test_set_membership_and_aps_monotone (0.0s)
+PASS test_synthetic_bayes_classifier (0.3s)
+PASS test_theory_matches_simulation (3.2s)
+PASS test_ties_make_lac_conservative_and_randomization_fixes_it (0.2s)
+all 8 tests passed
+$ python test_methods.py
+PASS test_domain_classifier_recovers_ratio (0.6s)
+PASS test_ecp_matches_paper_rule_and_contains_split_sets (0.1s)
+PASS test_margin_scores_and_hard_pseudo_calibration (0.0s)
+PASS test_qtc_no_shift_and_shift (0.4s)
+PASS test_qtc_quantile_matches_definition (0.1s)
+PASS test_source_tuned_reaches_target_level_without_shift (0.2s)
+PASS test_weighted_cp_true_weights_restore_coverage (0.5s)
+PASS test_weighted_unit_weights_equal_split_cp (0.0s)
+$ python test_e4.py
+  har/target/m1: 20 trials | split LAC 0.764 | oracle LAC 0.903 | 1s
+  imagenet-a/target/m1: 20 trials | split LAC 0.340 | oracle LAC 0.904 | 1s
+  isolet/target/m1: 20 trials | split LAC 0.905 | oracle LAC 0.902 | 1s
+===== E4 RESULTS =====
+E4 label-free recalibration | 3 settings (2 damaged, 1 severe) | 20 trials | alphas [0.1, 0.2] | runtime 0 min | numpy 2.1.3
+
+COVERAGE AT 90% (mean over trials; * = restored, i.e. >= 0.88)
+setting                  split  QTC    ECP-1  ECP-2  PC-hd  PC-ST  WCP    oracle
+isolet/m1                0.905* 0.920* 0.915* 0.925* 0.692  0.923* 0.906* 0.902*
+har/m1                   0.764  0.908* 0.802  0.834  0.541  0.879  0.764  0.903*
+a/m1                     0.340  0.939* 0.740  0.941* 0.285  0.937* 0.570  0.904*
+
+SET SIZE AT 90%: mean size and ratio to the labelled-target oracle (same score)
+setting                  split          QTC            WCP            PC-ST(margin)  oracle
+isolet/m1                    1.5 (1.01)     1.6 (1.07)     1.5 (1.02)     1.7 (1.12)     1.5
+har/m1                       1.6 (0.70)     2.3 (1.03)     1.6 (0.70)     2.1 (0.93)     2.2
+a/m1                         1.2 (0.11)    15.0 (1.32)     3.2 (0.28)    13.2 (1.16)    11.3
+
+CONFIRMATORY HYPOTHESES (H1 and H3: Holm over 6 tests; H2 and H4: stated counts)
+H1 QTC      (lac   ) n= 2 mean delta coverage: +0.3711 | p 0.25 | Holm 1 | not supported
+H1 ECP-1    (lac   ) n= 2 mean delta coverage: +0.2184 | p 0.25 | Holm 1 | not supported
+H1 ECP-2    (lac   ) n= 2 mean delta coverage: +0.3351 | p 0.25 | Holm 1 | not supported
+H1 PC-ST    (margin) n= 2 mean delta coverage: +0.3012 | p 0.25 | Holm 1 | not supported
+H1 WCP      (lac   ) n= 2 mean delta coverage: +0.1146 | p 0.5 | Holm 1 | not supported
+H3 QTC      (lac   ) n= 3 Spearman rho (QTC coverage error vs delta_cal): -0.5000 | p 0.83 | Holm 1 | not supported
+H2 QTC      (lac   ) restored in 1 of 1 severe settings (95% CI 0.03-1.00) | consistent with H2
+H2 ECP-1    (lac   ) restored in 0 of 1 severe settings (95% CI 0.00-0.97) | consistent with H2
+H2 ECP-2    (lac   ) restored in 1 of 1 severe settings (95% CI 0.03-1.00) | consistent with H2
+H2 PC-hard  (margin) restored in 0 of 1 severe settings (95% CI 0.00-0.97) | consistent with H2
+H2 PC-ST    (margin) restored in 1 of 1 severe settings (95% CI 0.03-1.00) | consistent with H2
+H2 WCP      (lac   ) restored in 0 of 1 severe settings (95% CI 0.00-0.97) | consistent with H2
+H4 QTC      (lac   ) undamaged: min coverage 0.920, max size ratio vs split 1.06 | consistent with H4
+H4 ECP-1    (lac   ) undamaged: min coverage 0.915, max size ratio vs split 1.04 | consistent with H4
+H4 ECP-2    (lac   ) undamaged: min coverage 0.925, max size ratio vs split 1.08 | consistent with H4
+H4 PC-hard  (margin) undamaged: min coverage 0.692, max size ratio vs split 0.58 | NOT consistent with H4
+H4 PC-ST    (margin) undamaged: min coverage 0.923, max size ratio vs split 1.08 | consistent with H4
+H4 WCP      (lac   ) undamaged: min coverage 0.906, max size ratio vs split 1.00 | consistent with H4
+H2 overall (every method restores at most 5 of the 12 severe settings): SUPPORTED
+H4 overall (no method harms the undamaged settings): NOT supported
+
+SENSITIVITY AND SECONDARY (not confirmatory)
+H1 without ResNet-50 image settings    QTC      lac    alpha 0.1  n= 2: mean delta coverage +0.3711 | p 0.25
+H1 dataset level (sign test)           QTC      lac    alpha 0.1  n= 2: mean delta coverage +0.3711 | p 0.25
+H1 without ResNet-50 image settings    ECP-1    lac    alpha 0.1  n= 2: mean delta coverage +0.2184 | p 0.25
+H1 dataset level (sign test)           ECP-1    lac    alpha 0.1  n= 2: mean delta coverage +0.2184 | p 0.25
+H1 without ResNet-50 image settings    ECP-2    lac    alpha 0.1  n= 2: mean delta coverage +0.3351 | p 0.25
+H1 dataset level (sign test)           ECP-2    lac    alpha 0.1  n= 2: mean delta coverage +0.3351 | p 0.25
+H1 without ResNet-50 image settings    PC-ST    margin alpha 0.1  n= 2: mean delta coverage +0.3012 | p 0.25
+H1 dataset level (sign test)           PC-ST    margin alpha 0.1  n= 2: mean delta coverage +0.3012 | p 0.25
+H1 without ResNet-50 image settings    WCP      lac    alpha 0.1  n= 2: mean delta coverage +0.1146 | p 0.5
+H1 dataset level (sign test)           WCP      lac    alpha 0.1  n= 2: mean delta coverage +0.1146 | p 0.75
+H2 without ResNet-50 image settings    QTC      lac    alpha 0.1  n= 1: restored in 1
+H2 without ResNet-50 image settings    ECP-1    lac    alpha 0.1  n= 1: restored in 0
+H2 without ResNet-50 image settings    ECP-2    lac    alpha 0.1  n= 1: restored in 1
+H2 without ResNet-50 image settings    PC-hard  margin alpha 0.1  n= 1: restored in 0
+H2 without ResNet-50 image settings    PC-ST    margin alpha 0.1  n= 1: restored in 1
+H2 without ResNet-50 image settings    WCP      lac    alpha 0.1  n= 1: restored in 0
+H1 at secondary alpha                  QTC      lac    alpha 0.2  n= 2: mean delta coverage +0.3666 | p 0.25
+H1 at secondary alpha                  ECP-1    lac    alpha 0.2  n= 2: mean delta coverage +0.1973 | p 0.25
+H1 at secondary alpha                  ECP-2    lac    alpha 0.2  n= 2: mean delta coverage +0.3541 | p 0.25
+H1 at secondary alpha                  PC-ST    margin alpha 0.2  n= 2: mean delta coverage +0.4066 | p 0.25
+H1 at secondary alpha                  WCP      lac    alpha 0.2  n= 2: mean delta coverage +0.1089 | p 0.5
+H2 at secondary alpha                  QTC      lac    alpha 0.2  n= 1: restored in 1
+H2 at secondary alpha                  ECP-1    lac    alpha 0.2  n= 1: restored in 0
+H2 at secondary alpha                  ECP-2    lac    alpha 0.2  n= 1: restored in 1
+H2 at secondary alpha                  PC-hard  margin alpha 0.2  n= 1: restored in 0
+H2 at secondary alpha                  PC-ST    margin alpha 0.2  n= 1: restored in 1
+H2 at secondary alpha                  WCP      lac    alpha 0.2  n= 1: restored in 0
+H1 with secondary score                QTC      aps    alpha 0.1  n= 2: mean delta coverage +0.2191 | p 0.25
+H2 with secondary score                QTC      aps    alpha 0.1  n= 1: restored in 1
+H1 with secondary score                WCP      aps    alpha 0.1  n= 2: mean delta coverage -0.0210 | p 0.75
+H2 with secondary score                WCP      aps    alpha 0.1  n= 1: restored in 0
+H1 with secondary score                QTC      raps   alpha 0.1  n= 2: mean delta coverage +0.2233 | p 0.25
+H2 with secondary score                QTC      raps   alpha 0.1  n= 1: restored in 1
+H1 with secondary score                WCP      raps   alpha 0.1  n= 2: mean delta coverage -0.0137 | p 1
+H2 with secondary score                WCP      raps   alpha 0.1  n= 1: restored in 0
+===== END E4 RESULTS =====
+PASS test_e4_end_to_end_properties (3.9s)
+PASS test_sign_flip_exact_matches_brute_force (0.0s)
+PASS test_spearman_perm_and_clopper_pearson (0.0s)
+PASS test_target_halves_partition (0.0s)
+$ python test_methods_c.py
+ok   test_em_recovers_priors
+ok   test_label_shift_coverage_simulation
+ok   test_lscp_brute_force
+ok   test_mondrian_brute_force
+ok   test_sfcp_inside_oracle
+ok   test_temper
+all 6 methods_c tests passed in 0.3s
+$ python -W ignore test_aline.py
+ok test_grid
+ok test_counts_brute_force
+ok test_fit_lines
+ok test_choose
+ok test_pair_shares_brute_force
+shift 0.0: split CP 0.904, ALine-CP 0.896
+shift 0.6: split CP 0.665, ALine-CP 0.951
+ok test_no_shift_and_shift
+ok test_models_outside_pool_use_pool_lines
+ok test_signals
+ok test_disagreement
+all aline / e11 tests passed
+$ python -W ignore test_c5c.py
+ok test_specs (0.0s)
+ok test_e4_parts_are_e4s (0.0s)
+66 prediction files found and verified against the registered manifests (SHA-256)
+c5c: all 66 input files found and match the registered manifests
+66 prediction files found and verified against the registered manifests (SHA-256)
+c5c: 88 settings (4 shifts x 22 models), 3 trials, 2 workers
+[1 1/66] labels imagenet/resnet50: 0s | elapsed 0.0 min
+[1 2/66] labels imagenet/vit_b_16: 0s | elapsed 0.0 min
+[1 3/66] labels imagenet/alexnet: 0s | elapsed 0.0 min
+[1 4/66] labels imagenet/convnext_tiny: 0s | elapsed 0.0 min
+[1 5/66] labels imagenet/shufflenet_v2_x1_0: 0s | elapsed 0.0 min
+[1 6/66] labels imagenet/resnet18: 0s | elapsed 0.0 min
+[1 7/66] labels imagenet/vgg16_bn: 0s | elapsed 0.0 min
+[1 8/66] labels imagenet/mobilenet_v3_large: 0s | elapsed 0.0 min
+[1 9/66] labels imagenet/vit_b_32: 0s | elapsed 0.0 min
+[1 10/66] labels imagenet/densenet121: 0s | elapsed 0.0 min
+[1 11/66] labels imagenet/inception_v3: 0s | elapsed 0.0 min
+[1 12/66] labels imagenet/efficientnet_b0: 0s | elapsed 0.0 min
+[1 13/66] labels imagenet/resnet50_v2: 0s | elapsed 0.0 min
+[1 14/66] labels imagenet/swin_t: 0s | elapsed 0.0 min
+[1 15/66] labels imagenet/maxvit_t: 0s | elapsed 0.0 min
+[1 16/66] labels imagenet/convnext_base: 0s | elapsed 0.0 min
+[1 17/66] labels imagenet/efficientnet_v2_s: 0s | elapsed 0.0 min
+[1 18/66] labels imagenet/regnet_y_16gf_swag_lin: 0s | elapsed 0.0 min
+[1 19/66] labels imagenet/clip_rn50: 0s | elapsed 0.0 min
+[1 20/66] labels imagenet/vit_b_16_swag_e2e: 0s | elapsed 0.0 min
+[1 21/66] labels imagenet/clip_vit_b16: 0s | elapsed 0.0 min
+[1 22/66] labels imagenet/clip_vit_b32: 0s | elapsed 0.0 min
+[1 23/66] labels imagenet-r/resnet50: 0s | elapsed 0.0 min
+[1 24/66] labels imagenet-r/vit_b_16: 0s | elapsed 0.0 min
+[1 25/66] labels imagenet-r/alexnet: 0s | elapsed 0.0 min
+[1 26/66] labels imagenet-r/convnext_tiny: 0s | elapsed 0.0 min
+[1 27/66] labels imagenet-r/shufflenet_v2_x1_0: 0s | elapsed 0.0 min
+[1 28/66] labels imagenet-r/resnet18: 0s | elapsed 0.0 min
+[1 29/66] labels imagenet-r/vgg16_bn: 0s | elapsed 0.0 min
+[1 30/66] labels imagenet-r/mobilenet_v3_large: 0s | elapsed 0.0 min
+[1 31/66] labels imagenet-r/densenet121: 0s | elapsed 0.0 min
+[1 32/66] labels imagenet-r/vit_b_32: 0s | elapsed 0.0 min
+[1 33/66] labels imagenet-r/inception_v3: 0s | elapsed 0.0 min
+[1 34/66] labels imagenet-r/efficientnet_b0: 0s | elapsed 0.0 min
+[1 35/66] labels imagenet-r/resnet50_v2: 0s | elapsed 0.0 min
+[1 36/66] labels imagenet-r/swin_t: 0s | elapsed 0.0 min
+[1 37/66] labels imagenet-r/maxvit_t: 0s | elapsed 0.0 min
+[1 38/66] labels imagenet-r/convnext_base: 0s | elapsed 0.0 min
+[1 39/66] labels imagenet-r/efficientnet_v2_s: 0s | elapsed 0.0 min
+[1 40/66] labels imagenet-r/regnet_y_16gf_swag_lin: 0s | elapsed 0.0 min
+[1 41/66] labels imagenet-r/clip_rn50: 0s | elapsed 0.0 min
+[1 42/66] labels imagenet-r/vit_b_16_swag_e2e: 0s | elapsed 0.0 min
+[1 43/66] labels imagenet-r/clip_vit_b32: 0s | elapsed 0.0 min
+[1 44/66] labels imagenet-r/clip_vit_b16: 0s | elapsed 0.0 min
+[1 45/66] labels imagenet-a/resnet50: 0s | elapsed 0.0 min
+[1 46/66] labels imagenet-a/vit_b_16: 0s | elapsed 0.0 min
+[1 47/66] labels imagenet-a/convnext_tiny: 0s | elapsed 0.0 min
+[1 48/66] labels imagenet-a/alexnet: 0s | elapsed 0.0 min
+[1 49/66] labels imagenet-a/shufflenet_v2_x1_0: 0s | elapsed 0.0 min
+[1 50/66] labels imagenet-a/resnet18: 0s | elapsed 0.0 min
+[1 51/66] labels imagenet-a/mobilenet_v3_large: 0s | elapsed 0.0 min
+[1 52/66] labels imagenet-a/vgg16_bn: 0s | elapsed 0.0 min
+[1 53/66] labels imagenet-a/densenet121: 0s | elapsed 0.0 min
+[1 54/66] labels imagenet-a/vit_b_32: 0s | elapsed 0.0 min
+[1 55/66] labels imagenet-a/inception_v3: 0s | elapsed 0.0 min
+[1 56/66] labels imagenet-a/efficientnet_b0: 0s | elapsed 0.0 min
+[1 57/66] labels imagenet-a/swin_t: 0s | elapsed 0.0 min
+[1 58/66] labels imagenet-a/resnet50_v2: 0s | elapsed 0.0 min
+[1 59/66] labels imagenet-a/convnext_base: 0s | elapsed 0.0 min
+[1 60/66] labels imagenet-a/maxvit_t: 0s | elapsed 0.0 min
+[1 61/66] labels imagenet-a/efficientnet_v2_s: 0s | elapsed 0.0 min
+[1 62/66] labels imagenet-a/regnet_y_16gf_swag_lin: 0s | elapsed 0.0 min
+[1 63/66] labels imagenet-a/vit_b_16_swag_e2e: 0s | elapsed 0.0 min
+[1 64/66] labels imagenet-a/clip_rn50: 0s | elapsed 0.0 min
+[1 65/66] labels imagenet-a/clip_vit_b32: 0s | elapsed 0.0 min
+[1 66/66] labels imagenet-a/clip_vit_b16: 0s | elapsed 0.0 min
+[2 1/66] agreement imagenet/resnet50: 0s | elapsed 0.0 min
+[2 2/66] agreement imagenet/vit_b_16: 0s | elapsed 0.0 min
+[2 3/66] agreement imagenet/alexnet: 0s | elapsed 0.0 min
+[2 4/66] agreement imagenet/convnext_tiny: 0s | elapsed 0.0 min
+[2 5/66] agreement imagenet/shufflenet_v2_x1_0: 0s | elapsed 0.0 min
+[2 6/66] agreement imagenet/resnet18: 0s | elapsed 0.0 min
+[2 7/66] agreement imagenet/mobilenet_v3_large: 0s | elapsed 0.1 min
+[2 8/66] agreement imagenet/vgg16_bn: 0s | elapsed 0.1 min
+[2 9/66] agreement imagenet/densenet121: 0s | elapsed 0.1 min
+[2 10/66] agreement imagenet/vit_b_32: 0s | elapsed 0.1 min
+[2 11/66] agreement imagenet/inception_v3: 0s | elapsed 0.1 min
+[2 12/66] agreement imagenet/efficientnet_b0: 0s | elapsed 0.1 min
+[2 13/66] agreement imagenet/resnet50_v2: 0s | elapsed 0.1 min
+[2 14/66] agreement imagenet/swin_t: 0s | elapsed 0.1 min
+[2 15/66] agreement imagenet/maxvit_t: 0s | elapsed 0.1 min
+[2 16/66] agreement imagenet/convnext_base: 0s | elapsed 0.1 min
+[2 17/66] agreement imagenet/efficientnet_v2_s: 0s | elapsed 0.1 min
+[2 18/66] agreement imagenet/regnet_y_16gf_swag_lin: 0s | elapsed 0.1 min
+[2 19/66] agreement imagenet/vit_b_16_swag_e2e: 0s | elapsed 0.1 min
+[2 20/66] agreement imagenet/clip_rn50: 0s | elapsed 0.1 min
+[2 21/66] agreement imagenet/clip_vit_b32: 0s | elapsed 0.1 min
+[2 22/66] agreement imagenet/clip_vit_b16: 0s | elapsed 0.1 min
+[2 23/66] agreement imagenet-r/resnet50: 0s | elapsed 0.1 min
+[2 24/66] agreement imagenet-r/vit_b_16: 0s | elapsed 0.1 min
+[2 25/66] agreement imagenet-r/convnext_tiny: 0s | elapsed 0.1 min
+[2 26/66] agreement imagenet-r/alexnet: 0s | elapsed 0.1 min
+[2 27/66] agreement imagenet-r/shufflenet_v2_x1_0: 0s | elapsed 0.1 min
+[2 28/66] agreement imagenet-r/resnet18: 0s | elapsed 0.1 min
+[2 29/66] agreement imagenet-r/mobilenet_v3_large: 0s | elapsed 0.1 min
+[2 30/66] agreement imagenet-r/vgg16_bn: 0s | elapsed 0.1 min
+[2 31/66] agreement imagenet-r/vit_b_32: 0s | elapsed 0.1 min
+[2 32/66] agreement imagenet-r/densenet121: 0s | elapsed 0.1 min
+[2 33/66] agreement imagenet-r/inception_v3: 0s | elapsed 0.1 min
+[2 34/66] agreement imagenet-r/efficientnet_b0: 0s | elapsed 0.1 min
+[2 35/66] agreement imagenet-r/resnet50_v2: 0s | elapsed 0.1 min
+[2 36/66] agreement imagenet-r/swin_t: 0s | elapsed 0.1 min
+[2 37/66] agreement imagenet-r/maxvit_t: 0s | elapsed 0.1 min
+[2 38/66] agreement imagenet-r/convnext_base: 0s | elapsed 0.1 min
+[2 39/66] agreement imagenet-r/efficientnet_v2_s: 0s | elapsed 0.1 min
+[2 40/66] agreement imagenet-r/regnet_y_16gf_swag_lin: 0s | elapsed 0.1 min
+[2 41/66] agreement imagenet-r/vit_b_16_swag_e2e: 0s | elapsed 0.1 min
+[2 42/66] agreement imagenet-r/clip_rn50: 0s | elapsed 0.1 min
+[2 43/66] agreement imagenet-r/clip_vit_b32: 0s | elapsed 0.1 min
+[2 44/66] agreement imagenet-r/clip_vit_b16: 0s | elapsed 0.1 min
+[2 45/66] agreement imagenet-a/resnet50: 0s | elapsed 0.1 min
+[2 46/66] agreement imagenet-a/vit_b_16: 0s | elapsed 0.1 min
+[2 47/66] agreement imagenet-a/alexnet: 0s | elapsed 0.1 min
+[2 48/66] agreement imagenet-a/convnext_tiny: 0s | elapsed 0.1 min
+[2 49/66] agreement imagenet-a/shufflenet_v2_x1_0: 0s | elapsed 0.1 min
+[2 50/66] agreement imagenet-a/resnet18: 0s | elapsed 0.1 min
+[2 51/66] agreement imagenet-a/vgg16_bn: 0s | elapsed 0.1 min
+[2 52/66] agreement imagenet-a/mobilenet_v3_large: 0s | elapsed 0.1 min
+[2 53/66] agreement imagenet-a/densenet121: 0s | elapsed 0.1 min
+[2 54/66] agreement imagenet-a/vit_b_32: 0s | elapsed 0.1 min
+[2 55/66] agreement imagenet-a/inception_v3: 0s | elapsed 0.1 min
+[2 56/66] agreement imagenet-a/efficientnet_b0: 0s | elapsed 0.1 min
+[2 57/66] agreement imagenet-a/resnet50_v2: 0s | elapsed 0.1 min
+[2 58/66] agreement imagenet-a/swin_t: 0s | elapsed 0.1 min
+[2 59/66] agreement imagenet-a/maxvit_t: 0s | elapsed 0.1 min
+[2 60/66] agreement imagenet-a/convnext_base: 0s | elapsed 0.1 min
+[2 61/66] agreement imagenet-a/efficientnet_v2_s: 0s | elapsed 0.1 min
+[2 62/66] agreement imagenet-a/regnet_y_16gf_swag_lin: 0s | elapsed 0.1 min
+[2 63/66] agreement imagenet-a/vit_b_16_swag_e2e: 0s | elapsed 0.1 min
+[2 64/66] agreement imagenet-a/clip_rn50: 0s | elapsed 0.1 min
+[2 65/66] agreement imagenet-a/clip_vit_b32: 0s | elapsed 0.1 min
+[2 66/66] agreement imagenet-a/clip_vit_b16: 0s | elapsed 0.1 min
+[3 1/4] lines Sketch: 0s | elapsed 0.1 min
+[3 2/4] lines V2: 0s | elapsed 0.1 min
+[3 3/4] lines A: 0s | elapsed 0.1 min
+[3 4/4] lines R: 0s | elapsed 0.1 min
+[4 1/88] B/Sketch/vit_b_16: 0s | elapsed 0.1 min
+[4 2/88] B/Sketch/resnet50: 0s | elapsed 0.1 min
+[4 3/88] B/Sketch/convnext_tiny: 0s | elapsed 0.1 min
+[4 4/88] B/Sketch/alexnet: 0s | elapsed 0.1 min
+[4 5/88] B/Sketch/shufflenet_v2_x1_0: 0s | elapsed 0.1 min
+[4 6/88] B/Sketch/resnet18: 0s | elapsed 0.1 min
+[4 7/88] B/Sketch/vgg16_bn: 0s | elapsed 0.2 min
+[4 8/88] B/Sketch/mobilenet_v3_large: 0s | elapsed 0.2 min
+[4 9/88] B/Sketch/vit_b_32: 0s | elapsed 0.2 min
+[4 10/88] B/Sketch/densenet121: 1s | elapsed 0.2 min
+[4 11/88] B/Sketch/inception_v3: 0s | elapsed 0.2 min
+[4 12/88] B/Sketch/efficientnet_b0: 0s | elapsed 0.2 min
+[4 13/88] B/Sketch/swin_t: 0s | elapsed 0.2 min
+[4 14/88] B/Sketch/resnet50_v2: 1s | elapsed 0.2 min
+[4 15/88] B/Sketch/convnext_base: 0s | elapsed 0.2 min
+[4 16/88] B/Sketch/maxvit_t: 1s | elapsed 0.2 min
+[4 17/88] B/Sketch/efficientnet_v2_s: 0s | elapsed 0.2 min
+[4 18/88] B/Sketch/regnet_y_16gf_swag_lin: 0s | elapsed 0.2 min
+[4 19/88] B/Sketch/vit_b_16_swag_e2e: 0s | elapsed 0.2 min
+[4 20/88] B/Sketch/clip_rn50: 1s | elapsed 0.2 min
+[4 21/88] B/Sketch/clip_vit_b32: 1s | elapsed 0.2 min
+[4 22/88] B/Sketch/clip_vit_b16: 1s | elapsed 0.2 min
+[4 23/88] B/V2/vit_b_16: 0s | elapsed 0.2 min
+[4 24/88] B/V2/resnet50: 1s | elapsed 0.2 min
+[4 25/88] B/V2/alexnet: 0s | elapsed 0.2 min
+[4 26/88] B/V2/convnext_tiny: 1s | elapsed 0.2 min
+[4 27/88] B/V2/shufflenet_v2_x1_0: 1s | elapsed 0.2 min
+[4 28/88] B/V2/resnet18: 0s | elapsed 0.2 min
+[4 29/88] B/V2/vgg16_bn: 1s | elapsed 0.3 min
+[4 30/88] B/V2/mobilenet_v3_large: 0s | elapsed 0.3 min
+[4 31/88] B/V2/densenet121: 1s | elapsed 0.3 min
+[4 32/88] B/V2/vit_b_32: 0s | elapsed 0.3 min
+[4 33/88] B/V2/inception_v3: 0s | elapsed 0.3 min
+[4 34/88] B/V2/efficientnet_b0: 0s | elapsed 0.3 min
+[4 35/88] B/V2/resnet50_v2: 0s | elapsed 0.3 min
+[4 36/88] B/V2/swin_t: 0s | elapsed 0.3 min
+[4 37/88] B/V2/maxvit_t: 1s | elapsed 0.3 min
+[4 38/88] B/V2/convnext_base: 0s | elapsed 0.3 min
+[4 39/88] B/V2/regnet_y_16gf_swag_lin: 0s | elapsed 0.3 min
+[4 40/88] B/V2/efficientnet_v2_s: 1s | elapsed 0.3 min
+[4 41/88] B/V2/vit_b_16_swag_e2e: 0s | elapsed 0.3 min
+[4 42/88] B/V2/clip_rn50: 0s | elapsed 0.3 min
+[4 43/88] B/V2/clip_vit_b32: 1s | elapsed 0.3 min
+[4 44/88] B/V2/clip_vit_b16: 0s | elapsed 0.3 min
+[4 45/88] B/R/resnet50: 0s | elapsed 0.3 min
+[4 46/88] B/R/vit_b_16: 0s | elapsed 0.3 min
+[4 47/88] B/R/convnext_tiny: 0s | elapsed 0.3 min
+[4 48/88] B/R/alexnet: 0s | elapsed 0.3 min
+[4 49/88] B/R/shufflenet_v2_x1_0: 0s | elapsed 0.3 min
+[4 50/88] B/R/resnet18: 0s | elapsed 0.3 min
+[4 51/88] B/R/vgg16_bn: 0s | elapsed 0.4 min
+[4 52/88] B/R/mobilenet_v3_large: 0s | elapsed 0.4 min
+[4 53/88] B/R/densenet121: 0s | elapsed 0.4 min
+[4 54/88] B/R/vit_b_32: 1s | elapsed 0.4 min
+[4 55/88] B/R/inception_v3: 1s | elapsed 0.4 min
+[4 56/88] B/R/efficientnet_b0: 0s | elapsed 0.4 min
+[4 57/88] B/R/resnet50_v2: 0s | elapsed 0.4 min
+[4 58/88] B/R/swin_t: 0s | elapsed 0.4 min
+[4 59/88] B/R/maxvit_t: 1s | elapsed 0.4 min
+[4 60/88] B/R/convnext_base: 0s | elapsed 0.4 min
+[4 61/88] B/R/efficientnet_v2_s: 1s | elapsed 0.4 min
+[4 62/88] B/R/regnet_y_16gf_swag_lin: 0s | elapsed 0.4 min
+[4 63/88] B/R/vit_b_16_swag_e2e: 0s | elapsed 0.4 min
+[4 64/88] B/R/clip_rn50: 0s | elapsed 0.4 min
+[4 65/88] B/R/clip_vit_b32: 0s | elapsed 0.4 min
+[4 66/88] B/R/clip_vit_b16: 1s | elapsed 0.4 min
+[4 67/88] B/A/vit_b_16: 0s | elapsed 0.4 min
+[4 68/88] B/A/resnet50: 0s | elapsed 0.4 min
+[4 69/88] B/A/convnext_tiny: 0s | elapsed 0.4 min
+[4 70/88] B/A/alexnet: 0s | elapsed 0.4 min
+[4 71/88] B/A/shufflenet_v2_x1_0: 0s | elapsed 0.4 min
+[4 72/88] B/A/resnet18: 0s | elapsed 0.4 min
+[4 73/88] B/A/vgg16_bn: 0s | elapsed 0.4 min
+[4 74/88] B/A/mobilenet_v3_large: 0s | elapsed 0.4 min
+[4 75/88] B/A/densenet121: 0s | elapsed 0.5 min
+[4 76/88] B/A/vit_b_32: 0s | elapsed 0.5 min
+[4 77/88] B/A/inception_v3: 0s | elapsed 0.5 min
+[4 78/88] B/A/efficientnet_b0: 0s | elapsed 0.5 min
+[4 79/88] B/A/resnet50_v2: 0s | elapsed 0.5 min
+[4 80/88] B/A/swin_t: 0s | elapsed 0.5 min
+[4 81/88] B/A/maxvit_t: 0s | elapsed 0.5 min
+[4 82/88] B/A/convnext_base: 0s | elapsed 0.5 min
+[4 83/88] B/A/efficientnet_v2_s: 1s | elapsed 0.5 min
+[4 84/88] B/A/regnet_y_16gf_swag_lin: 0s | elapsed 0.5 min
+[4 85/88] B/A/vit_b_16_swag_e2e: 0s | elapsed 0.5 min
+[4 86/88] B/A/clip_rn50: 0s | elapsed 0.5 min
+[4 87/88] B/A/clip_vit_b32: 0s | elapsed 0.5 min
+[4 88/88] B/A/clip_vit_b16: 0s | elapsed 0.5 min
+===== C5c RESULTS =====
+C5c (pre-registration 2, osf.io/584gf): group B, N2 and N3 | 88 settings | 3 trials | alpha 0.1 | runtime 1 min | 2 workers | numpy 2.1.3
+Images: the 22 models' prediction files hold the same images, ids and labels in every set: yes
+
+BUILT-IN LIMITS (N1 identities; every trial; must all be 0)
+  pc_hard_above_accuracy       0 of 264 trials
+  sfcp_outside_oracle          0 of 264 trials
+  ecp_below_split              0 of 264 trials
+  ecp_not_split_at_u_le_1      0 of 264 trials
+  PC-hard thresholds that were infinite: 0
+  LS-CP EM runs stopped at 1,000 iterations without reaching 1e-8: 42
+
+DAMAGE (E3's exact test, Holm over the 88 settings of group B): 87 damaged; pool models 68 of 68
+  not damaged: V2/clip_rn50
+
+N2: COVERAGE ON THE LINE (17 ImageNet-1k models; split CP; probit scale; 95% bootstrap intervals)
+  coverage  V2      slope -0.150 [-0.283, -0.045]  intercept +0.582 [+0.532, +0.636]  R^2 0.381 [0.039, 0.825]
+  set size  V2      slope +0.942 [+0.899, +0.995]  intercept -0.084 [-0.218, -0.009]  R^2 0.991 [0.985, 0.997]
+  coverage  Sketch  slope -0.280 [-0.360, -0.204]  intercept -0.364 [-0.395, -0.324]  R^2 0.799 [0.626, 0.925]
+  set size  Sketch  slope +0.887 [+0.801, +0.984]  intercept -0.516 [-0.745, -0.369]  R^2 0.977 [0.966, 0.989]
+  coverage  R       slope -0.204 [-0.275, -0.143]  intercept +0.138 [+0.111, +0.170]  R^2 0.761 [0.560, 0.916]
+  set size  R       slope +0.740 [+0.651, +0.812]  intercept +0.034 [-0.078, +0.127]  R^2 0.968 [0.943, 0.986]
+  coverage  A       slope -0.185 [-0.239, -0.134]  intercept +0.144 [+0.107, +0.174]  R^2 0.636 [0.349, 0.857]  (no prediction)
+  set size  A       slope +0.732 [+0.646, +0.809]  intercept +0.050 [-0.072, +0.143]  R^2 0.969 [0.944, 0.988]  (no prediction)
+N2-H1: R^2 >= 0.8 on V2, Sketch, R (coverage line) | V2 0.381; Sketch 0.799; R 0.761 | NOT supported
+N2-H2: R^2 >= 0.8 on V2, Sketch, R (set size line) | V2 0.991; Sketch 0.977; R 0.968 | SUPPORTED
+N2-H3: zero-shot CLIP above the N2-H1 line in >= 7 of 9 pairs | 9 of 9 above | SUPPORTED
+
+N3: ALINE-CP AGAINST QTC (LAC; damaged settings of the 17 ImageNet-1k models; Holm over 2)
+N3-H1 (sign-flip): n 68 | statistic +0.3897 | 68 of 68 settings with a smaller error for ALine-CP | p 0.0005 | Holm 0.0005 | SUPPORTED
+N3-H2 (exact one-sided McNemar): n 68 | statistic +55 | ALine-CP only 55, QTC only 0 (efficiently restored) | p 2.78e-17 | Holm 5.55e-17 | SUPPORTED
+N3-H3: ALine-CP efficiently restored in at least half of the damaged pool settings | 55 of 68 | SUPPORTED
+N3-H4: ALine-CP over-covers for the 3 CLIP models in >= 7 of 9 pairs | 9 of 9 | SUPPORTED
+  sensitivity, N3-H1 dataset level (exact sign test over shifts): n 4 | mean +0.3897 | p 0.0625 | A +0.366; R +0.379; Sketch +0.637; V2 +0.176
+
+EVERY METHOD ON THE DAMAGED SETTINGS (descriptive; alpha 0.1)
+  settings       method    score    n  mean C  |err|   med R restored effic.  over
+  all damaged    split CP  lac     87   0.553  0.347    0.34        0      0     0
+  all damaged    QTC       lac     87   0.493  0.407    0.28        1      1     0
+  all damaged    ECP-1     lac     87   0.728  0.187    0.61       28     26    14
+  all damaged    ECP-2     lac     87   0.843  0.113    0.83       30      4    30
+  all damaged    PC-hard   margin  87   0.285  0.615    0.10        0      0     0
+  all damaged    PC-ST     margin  87   0.298  0.602    0.11        2      2     0
+  all damaged    WCP       lac     87   0.696  0.210    0.61        6      6     4
+  all damaged    SFCP      lac     87   0.332  0.568    0.13        0      0     0
+  all damaged    LS-CP     lac     87   0.553  0.347    0.38        0      0     0
+  all damaged    Mondrian  lac     87   0.684  0.216    0.63        7      5     1
+  all damaged    ALine-CP  lac     87   0.974  0.074    1.35       87     57    85
+  all damaged    split CP  aps     87   0.521  0.379    0.32        0      0     0
+  all damaged    ALine-CP  aps     87   0.981  0.081    1.39       87     56    85
+  all damaged    oracle    lac     87   0.898  0.015    1.00       72     72     9
+  damaged, pool  split CP  lac     68   0.537  0.363    0.34        0      0     0
+  damaged, pool  QTC       lac     68   0.442  0.458    0.27        0      0     0
+  damaged, pool  ECP-1     lac     68   0.709  0.203    0.59       17     17     9
+  damaged, pool  ECP-2     lac     68   0.830  0.113    0.79       17      4    17
+  damaged, pool  PC-hard   margin  68   0.214  0.686    0.09        0      0     0
+  damaged, pool  PC-ST     margin  68   0.220  0.680    0.10        0      0     0
+  damaged, pool  WCP       lac     68   0.682  0.225    0.58        6      6     4
+  damaged, pool  SFCP      lac     68   0.260  0.640    0.11        0      0     0
+  damaged, pool  LS-CP     lac     68   0.540  0.360    0.39        0      0     0
+  damaged, pool  Mondrian  lac     68   0.671  0.229    0.61        5      5     0
+  damaged, pool  ALine-CP  lac     68   0.968  0.068    1.28       68     55    66
+  damaged, pool  split CP  aps     68   0.480  0.420    0.30        0      0     0
+  damaged, pool  ALine-CP  aps     68   0.977  0.077    1.33       68     55    66
+  damaged, pool  oracle    lac     68   0.899  0.014    1.00       57     57     6
+
+MEAN COVERAGE BY SHIFT (mean over models; LAC unless marked)
+  shift   models    split CP         QTC       ECP-1       ECP-2     PC-hard       PC-ST         WCP        SFCP       LS-CP    Mondrian    ALine-CP split CP/APS ALine-CP/APS      oracle
+  A       extra        0.627       0.694       0.789       0.874       0.593       0.658       0.713       0.629       0.624       0.694       0.996       0.707       0.997       0.893
+  A       pool         0.533       0.460       0.682       0.806       0.241       0.246       0.589       0.285       0.537       0.600       0.973       0.483       0.973       0.896
+  R       extra        0.619       0.696       0.781       0.878       0.595       0.605       0.737       0.628       0.625       0.670       0.995       0.697       0.997       0.888
+  R       pool         0.526       0.444       0.684       0.811       0.256       0.260       0.581       0.296       0.526       0.604       0.976       0.482       0.975       0.896
+  Sketch  extra        0.479       0.535       0.707       0.836       0.365       0.373       0.744       0.426       0.466       0.702       0.993       0.498       1.000       0.906
+  Sketch  pool         0.366       0.197       0.546       0.716       0.095       0.095       0.847       0.119       0.373       0.625       0.965       0.265       1.000       0.901
+  V2      extra        0.780       0.822       0.949       0.996       0.653       0.712       0.815       0.712       0.718       0.888       0.988       0.811       0.988       0.905
+  V2      pool         0.721       0.667       0.922       0.986       0.262       0.280       0.711       0.341       0.723       0.858       0.958       0.690       0.961       0.901
+
+ALINE-CP'S AGREEMENT LINE AGAINST THE COVERAGE LINE (reported without a prediction; mean over trials of slope / intercept at the median of the 17 pool models' ALine-CP thresholds)
+  Sketch  aps  t 1: agreement line +1.000 / +0.000 (R^2 nan); coverage line +1.000 / +0.000 (R^2 nan)
+  Sketch  lac  t 0.000426: agreement line +0.052 / +1.095 (R^2 0.010); coverage line +1.000 / -1.866 (R^2 0.000)
+  V2      aps  t 0.967: agreement line +0.390 / +0.275 (R^2 0.404); coverage line +0.714 / +0.043 (R^2 0.479)
+  V2      lac  t 0.00762: agreement line +0.385 / +0.195 (R^2 0.415); coverage line +0.633 / +0.066 (R^2 0.450)
+  A       aps  t 0.997: agreement line +0.043 / +1.204 (R^2 0.029); coverage line +0.399 / +0.714 (R^2 0.159)
+  A       lac  t 0.00286: agreement line +0.024 / +1.202 (R^2 0.014); coverage line +0.350 / +0.804 (R^2 0.033)
+  R       aps  t 0.997: agreement line +0.065 / +1.141 (R^2 0.070); coverage line -0.030 / +2.229 (R^2 0.003)
+  R       lac  t 0.00303: agreement line +0.050 / +1.102 (R^2 0.079); coverage line +1.000 / -1.607 (R^2 0.000)
+===== END C5c RESULTS =====
+ok test_pipeline_and_known_answers (42.7s)
+ok test_n2_known_answer (0.1s)
+ok test_n3_known_answer (0.0s)
+66 prediction files found and verified against the registered manifests (SHA-256)
+c5c: 88 settings (4 shifts x 22 models), 2 trials, 1 workers
+[1 1/66] labels imagenet/resnet50: 0s | elapsed 0.0 min
+[1 2/66] labels imagenet/vit_b_16: 0s | elapsed 0.0 min
+[1 3/66] labels imagenet/convnext_tiny: 0s | elapsed 0.0 min
+[1 4/66] labels imagenet/alexnet: 0s | elapsed 0.0 min
+[1 5/66] labels imagenet/shufflenet_v2_x1_0: 0s | elapsed 0.0 min
+[1 6/66] labels imagenet/resnet18: 0s | elapsed 0.0 min
+[1 7/66] labels imagenet/vgg16_bn: 0s | elapsed 0.0 min
+[1 8/66] labels imagenet/mobilenet_v3_large: 0s | elapsed 0.0 min
+[1 9/66] labels imagenet/densenet121: 0s | elapsed 0.0 min
+[1 10/66] labels imagenet/vit_b_32: 0s | elapsed 0.0 min
+[1 11/66] labels imagenet/inception_v3: 0s | elapsed 0.0 min
+[1 12/66] labels imagenet/efficientnet_b0: 0s | elapsed 0.0 min
+[1 13/66] labels imagenet/resnet50_v2: 0s | elapsed 0.0 min
+[1 14/66] labels imagenet/swin_t: 0s | elapsed 0.0 min
+[1 15/66] labels imagenet/maxvit_t: 0s | elapsed 0.0 min
+[1 16/66] labels imagenet/convnext_base: 0s | elapsed 0.0 min
+[1 17/66] labels imagenet/efficientnet_v2_s: 0s | elapsed 0.0 min
+[1 18/66] labels imagenet/regnet_y_16gf_swag_lin: 0s | elapsed 0.0 min
+[1 19/66] labels imagenet/vit_b_16_swag_e2e: 0s | elapsed 0.0 min
+[1 20/66] labels imagenet/clip_rn50: 0s | elapsed 0.0 min
+[1 21/66] labels imagenet/clip_vit_b32: 0s | elapsed 0.0 min
+[1 22/66] labels imagenet/clip_vit_b16: 0s | elapsed 0.0 min
+[1 23/66] labels imagenet-r/resnet50: 0s | elapsed 0.0 min
+[1 24/66] labels imagenet-r/vit_b_16: 0s | elapsed 0.0 min
+[1 25/66] labels imagenet-r/convnext_tiny: 0s | elapsed 0.0 min
+[1 26/66] labels imagenet-r/alexnet: 0s | elapsed 0.0 min
+[1 27/66] labels imagenet-r/shufflenet_v2_x1_0: 0s | elapsed 0.0 min
+[1 28/66] labels imagenet-r/resnet18: 0s | elapsed 0.0 min
+[1 29/66] labels imagenet-r/vgg16_bn: 0s | elapsed 0.0 min
+[1 30/66] labels imagenet-r/mobilenet_v3_large: 0s | elapsed 0.0 min
+[1 31/66] labels imagenet-r/densenet121: 0s | elapsed 0.0 min
+[1 32/66] labels imagenet-r/vit_b_32: 0s | elapsed 0.0 min
+[1 33/66] labels imagenet-r/inception_v3: 0s | elapsed 0.0 min
+[1 34/66] labels imagenet-r/efficientnet_b0: 0s | elapsed 0.0 min
+[1 35/66] labels imagenet-r/resnet50_v2: 0s | elapsed 0.0 min
+[1 36/66] labels imagenet-r/swin_t: 0s | elapsed 0.0 min
+[1 37/66] labels imagenet-r/maxvit_t: 0s | elapsed 0.0 min
+[1 38/66] labels imagenet-r/convnext_base: 0s | elapsed 0.0 min
+[1 39/66] labels imagenet-r/efficientnet_v2_s: 0s | elapsed 0.0 min
+[1 40/66] labels imagenet-r/regnet_y_16gf_swag_lin: 0s | elapsed 0.0 min
+[1 41/66] labels imagenet-r/vit_b_16_swag_e2e: 0s | elapsed 0.0 min
+[1 42/66] labels imagenet-r/clip_rn50: 0s | elapsed 0.0 min
+[1 43/66] labels imagenet-r/clip_vit_b32: 0s | elapsed 0.0 min
+[1 44/66] labels imagenet-r/clip_vit_b16: 0s | elapsed 0.0 min
+[1 45/66] labels imagenet-a/resnet50: 0s | elapsed 0.0 min
+[1 46/66] labels imagenet-a/vit_b_16: 0s | elapsed 0.0 min
+[1 47/66] labels imagenet-a/convnext_tiny: 0s | elapsed 0.0 min
+[1 48/66] labels imagenet-a/alexnet: 0s | elapsed 0.0 min
+[1 49/66] labels imagenet-a/shufflenet_v2_x1_0: 0s | elapsed 0.0 min
+[1 50/66] labels imagenet-a/resnet18: 0s | elapsed 0.0 min
+[1 51/66] labels imagenet-a/vgg16_bn: 0s | elapsed 0.0 min
+[1 52/66] labels imagenet-a/mobilenet_v3_large: 0s | elapsed 0.0 min
+[1 53/66] labels imagenet-a/densenet121: 0s | elapsed 0.0 min
+[1 54/66] labels imagenet-a/vit_b_32: 0s | elapsed 0.0 min
+[1 55/66] labels imagenet-a/inception_v3: 0s | elapsed 0.0 min
+[1 56/66] labels imagenet-a/efficientnet_b0: 0s | elapsed 0.0 min
+[1 57/66] labels imagenet-a/resnet50_v2: 0s | elapsed 0.0 min
+[1 58/66] labels imagenet-a/swin_t: 0s | elapsed 0.0 min
+[1 59/66] labels imagenet-a/maxvit_t: 0s | elapsed 0.0 min
+[1 60/66] labels imagenet-a/convnext_base: 0s | elapsed 0.0 min
+[1 61/66] labels imagenet-a/efficientnet_v2_s: 0s | elapsed 0.0 min
+[1 62/66] labels imagenet-a/regnet_y_16gf_swag_lin: 0s | elapsed 0.0 min
+[1 63/66] labels imagenet-a/vit_b_16_swag_e2e: 0s | elapsed 0.0 min
+[1 64/66] labels imagenet-a/clip_rn50: 0s | elapsed 0.0 min
+[1 65/66] labels imagenet-a/clip_vit_b32: 0s | elapsed 0.0 min
+[1 66/66] labels imagenet-a/clip_vit_b16: 0s | elapsed 0.0 min
+the models' prediction files do not hold the same images and labels; stopping
+ok test_identity_mismatch_stops (1.1s)
+all C5c tests passed
+$ python c5c_analyses.py --check-inputs --input-root /kaggle/input
+66 prediction files found and verified against the registered manifests (SHA-256)
+c5c: all 66 input files found and match the registered manifests
+$ python -W ignore c5c_analyses.py --input-root /kaggle/input --out-dir results/c5c --work-dir c5c_work
+66 prediction files found and verified against the registered manifests (SHA-256)
+c5c: 88 settings (4 shifts x 22 models), 25 trials, 4 workers
+[1 1/66] labels imagenet/vit_b_16: 5s | elapsed 0.4 min
+[1 2/66] labels imagenet/alexnet: 5s | elapsed 0.4 min
+[1 3/66] labels imagenet/convnext_tiny: 5s | elapsed 0.4 min
+[1 4/66] labels imagenet/resnet50: 6s | elapsed 0.4 min
+[1 5/66] labels imagenet/resnet18: 5s | elapsed 0.5 min
+[1 6/66] labels imagenet/mobilenet_v3_large: 5s | elapsed 0.5 min
+[1 7/66] labels imagenet/shufflenet_v2_x1_0: 6s | elapsed 0.5 min
+[1 8/66] labels imagenet/vgg16_bn: 6s | elapsed 0.5 min
+[1 9/66] labels imagenet/densenet121: 6s | elapsed 0.5 min
+[1 10/66] labels imagenet/vit_b_32: 5s | elapsed 0.5 min
+[1 11/66] labels imagenet/inception_v3: 5s | elapsed 0.6 min
+[1 12/66] labels imagenet/efficientnet_b0: 5s | elapsed 0.6 min
+[1 13/66] labels imagenet/resnet50_v2: 5s | elapsed 0.6 min
+[1 14/66] labels imagenet/convnext_base: 5s | elapsed 0.6 min
+[1 15/66] labels imagenet/swin_t: 5s | elapsed 0.6 min
+[1 16/66] labels imagenet/maxvit_t: 5s | elapsed 0.6 min
+[1 17/66] labels imagenet/efficientnet_v2_s: 5s | elapsed 0.7 min
+[1 18/66] labels imagenet/clip_rn50: 5s | elapsed 0.7 min
+[1 19/66] labels imagenet/vit_b_16_swag_e2e: 6s | elapsed 0.7 min
+[1 20/66] labels imagenet/regnet_y_16gf_swag_lin: 6s | elapsed 0.7 min
+[1 21/66] labels imagenet-r/resnet50: 1s | elapsed 0.7 min
+[1 22/66] labels imagenet-r/vit_b_16: 1s | elapsed 0.7 min
+[1 23/66] labels imagenet-r/convnext_tiny: 0s | elapsed 0.8 min
+[1 24/66] labels imagenet-r/alexnet: 1s | elapsed 0.8 min
+[1 25/66] labels imagenet-r/shufflenet_v2_x1_0: 0s | elapsed 0.8 min
+[1 26/66] labels imagenet-r/resnet18: 1s | elapsed 0.8 min
+[1 27/66] labels imagenet-r/vgg16_bn: 1s | elapsed 0.8 min
+[1 28/66] labels imagenet-r/mobilenet_v3_large: 0s | elapsed 0.8 min
+[1 29/66] labels imagenet-r/densenet121: 0s | elapsed 0.8 min
+[1 30/66] labels imagenet-r/vit_b_32: 1s | elapsed 0.8 min
+[1 31/66] labels imagenet-r/inception_v3: 1s | elapsed 0.8 min
+[1 32/66] labels imagenet-r/efficientnet_b0: 1s | elapsed 0.8 min
+[1 33/66] labels imagenet-r/resnet50_v2: 1s | elapsed 0.8 min
+[1 34/66] labels imagenet-r/swin_t: 0s | elapsed 0.8 min
+[1 35/66] labels imagenet-r/maxvit_t: 1s | elapsed 0.8 min
+[1 36/66] labels imagenet-r/convnext_base: 0s | elapsed 0.8 min
+[1 37/66] labels imagenet/clip_vit_b32: 6s | elapsed 0.8 min
+[1 38/66] labels imagenet-r/efficientnet_v2_s: 1s | elapsed 0.8 min
+[1 39/66] labels imagenet-r/regnet_y_16gf_swag_lin: 1s | elapsed 0.8 min
+[1 40/66] labels imagenet/clip_vit_b16: 6s | elapsed 0.8 min
+[1 41/66] labels imagenet-r/vit_b_16_swag_e2e: 1s | elapsed 0.8 min
+[1 42/66] labels imagenet-r/clip_rn50: 1s | elapsed 0.8 min
+[1 43/66] labels imagenet-r/clip_vit_b32: 1s | elapsed 0.8 min
+[1 44/66] labels imagenet-a/resnet50: 0s | elapsed 0.8 min
+[1 45/66] labels imagenet-a/vit_b_16: 0s | elapsed 0.8 min
+[1 46/66] labels imagenet-r/clip_vit_b16: 1s | elapsed 0.8 min
+[1 47/66] labels imagenet-a/convnext_tiny: 0s | elapsed 0.8 min
+[1 48/66] labels imagenet-a/alexnet: 0s | elapsed 0.8 min
+[1 49/66] labels imagenet-a/resnet18: 0s | elapsed 0.8 min
+[1 50/66] labels imagenet-a/shufflenet_v2_x1_0: 0s | elapsed 0.8 min
+[1 51/66] labels imagenet-a/vgg16_bn: 0s | elapsed 0.8 min
+[1 52/66] labels imagenet-a/mobilenet_v3_large: 0s | elapsed 0.9 min
+[1 53/66] labels imagenet-a/densenet121: 0s | elapsed 0.9 min
+[1 54/66] labels imagenet-a/vit_b_32: 0s | elapsed 0.9 min
+[1 55/66] labels imagenet-a/inception_v3: 0s | elapsed 0.9 min
+[1 56/66] labels imagenet-a/efficientnet_b0: 0s | elapsed 0.9 min
+[1 57/66] labels imagenet-a/swin_t: 0s | elapsed 0.9 min
+[1 58/66] labels imagenet-a/resnet50_v2: 0s | elapsed 0.9 min
+[1 59/66] labels imagenet-a/maxvit_t: 0s | elapsed 0.9 min
+[1 60/66] labels imagenet-a/convnext_base: 0s | elapsed 0.9 min
+[1 61/66] labels imagenet-a/regnet_y_16gf_swag_lin: 0s | elapsed 0.9 min
+[1 62/66] labels imagenet-a/efficientnet_v2_s: 0s | elapsed 0.9 min
+[1 63/66] labels imagenet-a/vit_b_16_swag_e2e: 0s | elapsed 0.9 min
+[1 64/66] labels imagenet-a/clip_rn50: 0s | elapsed 0.9 min
+[1 65/66] labels imagenet-a/clip_vit_b16: 0s | elapsed 0.9 min
+[1 66/66] labels imagenet-a/clip_vit_b32: 0s | elapsed 0.9 min
+[2 1/66] agreement imagenet/vit_b_16: 19s | elapsed 1.2 min
+[2 2/66] agreement imagenet/resnet50: 19s | elapsed 1.2 min
+[2 3/66] agreement imagenet/convnext_tiny: 19s | elapsed 1.2 min
+[2 4/66] agreement imagenet/alexnet: 19s | elapsed 1.2 min
+[2 5/66] agreement imagenet/shufflenet_v2_x1_0: 19s | elapsed 1.5 min
+[2 6/66] agreement imagenet/mobilenet_v3_large: 18s | elapsed 1.5 min
+[2 7/66] agreement imagenet/resnet18: 19s | elapsed 1.5 min
+[2 8/66] agreement imagenet/vgg16_bn: 19s | elapsed 1.5 min
+[2 9/66] agreement imagenet/densenet121: 19s | elapsed 1.8 min
+[2 10/66] agreement imagenet/vit_b_32: 19s | elapsed 1.8 min
+[2 11/66] agreement imagenet/inception_v3: 19s | elapsed 1.8 min
+[2 12/66] agreement imagenet/efficientnet_b0: 19s | elapsed 1.8 min
+[2 13/66] agreement imagenet/resnet50_v2: 19s | elapsed 2.1 min
+[2 14/66] agreement imagenet/swin_t: 19s | elapsed 2.1 min
+[2 15/66] agreement imagenet/maxvit_t: 19s | elapsed 2.1 min
+[2 16/66] agreement imagenet/convnext_base: 19s | elapsed 2.2 min
+[2 17/66] agreement imagenet/efficientnet_v2_s: 18s | elapsed 2.4 min
+[2 18/66] agreement imagenet/regnet_y_16gf_swag_lin: 18s | elapsed 2.4 min
+[2 19/66] agreement imagenet/clip_rn50: 18s | elapsed 2.5 min
+[2 20/66] agreement imagenet/vit_b_16_swag_e2e: 18s | elapsed 2.5 min
+[2 21/66] agreement imagenet-r/resnet50: 1s | elapsed 2.5 min
+[2 22/66] agreement imagenet-r/vit_b_16: 2s | elapsed 2.5 min
+[2 23/66] agreement imagenet-r/convnext_tiny: 1s | elapsed 2.5 min
+[2 24/66] agreement imagenet-r/alexnet: 1s | elapsed 2.5 min
+[2 25/66] agreement imagenet-r/shufflenet_v2_x1_0: 1s | elapsed 2.5 min
+[2 26/66] agreement imagenet-r/resnet18: 1s | elapsed 2.5 min
+[2 27/66] agreement imagenet-r/vgg16_bn: 1s | elapsed 2.5 min
+[2 28/66] agreement imagenet-r/mobilenet_v3_large: 1s | elapsed 2.5 min
+[2 29/66] agreement imagenet-r/densenet121: 1s | elapsed 2.6 min
+[2 30/66] agreement imagenet-r/vit_b_32: 1s | elapsed 2.6 min
+[2 31/66] agreement imagenet-r/inception_v3: 1s | elapsed 2.6 min
+[2 32/66] agreement imagenet-r/efficientnet_b0: 1s | elapsed 2.6 min
+[2 33/66] agreement imagenet-r/resnet50_v2: 1s | elapsed 2.6 min
+[2 34/66] agreement imagenet-r/swin_t: 1s | elapsed 2.6 min
+[2 35/66] agreement imagenet-r/maxvit_t: 1s | elapsed 2.6 min
+[2 36/66] agreement imagenet-r/convnext_base: 1s | elapsed 2.6 min
+[2 37/66] agreement imagenet-r/efficientnet_v2_s: 1s | elapsed 2.7 min
+[2 38/66] agreement imagenet-r/regnet_y_16gf_swag_lin: 1s | elapsed 2.7 min
+[2 39/66] agreement imagenet-r/vit_b_16_swag_e2e: 1s | elapsed 2.7 min
+[2 40/66] agreement imagenet-r/clip_rn50: 1s | elapsed 2.7 min
+[2 41/66] agreement imagenet-r/clip_vit_b32: 1s | elapsed 2.7 min
+[2 42/66] agreement imagenet-r/clip_vit_b16: 1s | elapsed 2.7 min
+[2 43/66] agreement imagenet-a/resnet50: 1s | elapsed 2.7 min
+[2 44/66] agreement imagenet-a/vit_b_16: 1s | elapsed 2.7 min
+[2 45/66] agreement imagenet-a/convnext_tiny: 1s | elapsed 2.7 min
+[2 46/66] agreement imagenet-a/alexnet: 1s | elapsed 2.7 min
+[2 47/66] agreement imagenet-a/shufflenet_v2_x1_0: 1s | elapsed 2.7 min
+[2 48/66] agreement imagenet-a/resnet18: 1s | elapsed 2.7 min
+[2 49/66] agreement imagenet-a/vgg16_bn: 1s | elapsed 2.8 min
+[2 50/66] agreement imagenet-a/mobilenet_v3_large: 1s | elapsed 2.8 min
+[2 51/66] agreement imagenet-a/densenet121: 1s | elapsed 2.8 min
+[2 52/66] agreement imagenet-a/vit_b_32: 1s | elapsed 2.8 min
+[2 53/66] agreement imagenet-a/inception_v3: 1s | elapsed 2.8 min
+[2 54/66] agreement imagenet-a/efficientnet_b0: 1s | elapsed 2.8 min
+[2 55/66] agreement imagenet/clip_vit_b32: 21s | elapsed 2.8 min
+[2 56/66] agreement imagenet-a/resnet50_v2: 1s | elapsed 2.8 min
+[2 57/66] agreement imagenet/clip_vit_b16: 21s | elapsed 2.8 min
+[2 58/66] agreement imagenet-a/swin_t: 1s | elapsed 2.8 min
+[2 59/66] agreement imagenet-a/maxvit_t: 1s | elapsed 2.8 min
+[2 60/66] agreement imagenet-a/efficientnet_v2_s: 1s | elapsed 2.8 min
+[2 61/66] agreement imagenet-a/convnext_base: 1s | elapsed 2.8 min
+[2 62/66] agreement imagenet-a/regnet_y_16gf_swag_lin: 1s | elapsed 2.8 min
+[2 63/66] agreement imagenet-a/vit_b_16_swag_e2e: 1s | elapsed 2.8 min
+[2 64/66] agreement imagenet-a/clip_rn50: 1s | elapsed 2.8 min
+[2 65/66] agreement imagenet-a/clip_vit_b32: 1s | elapsed 2.8 min
+[2 66/66] agreement imagenet-a/clip_vit_b16: 0s | elapsed 2.8 min
+[3 1/4] lines A: 6s | elapsed 2.9 min
+[3 2/4] lines R: 11s | elapsed 3.0 min
+[3 3/4] lines V2: 15s | elapsed 3.1 min
+[3 4/4] lines Sketch: 21s | elapsed 3.2 min
+[4 1/88] B/Sketch/vit_b_16: 991s | elapsed 19.7 min
+[4 2/88] B/Sketch/resnet50: 1018s | elapsed 20.1 min
+[4 3/88] B/Sketch/alexnet: 1182s | elapsed 22.9 min
+[4 4/88] B/Sketch/convnext_tiny: 1202s | elapsed 23.2 min
+[4 5/88] B/Sketch/shufflenet_v2_x1_0: 864s | elapsed 34.1 min
+[4 6/88] B/Sketch/mobilenet_v3_large: 904s | elapsed 38.3 min
+[4 7/88] B/Sketch/resnet18: 1162s | elapsed 39.5 min
+[4 8/88] B/Sketch/vgg16_bn: 1119s | elapsed 41.5 min
+[4 9/88] B/Sketch/densenet121: 1171s | elapsed 53.6 min
+[4 10/88] B/Sketch/inception_v3: 900s | elapsed 54.5 min
+[4 11/88] B/Sketch/vit_b_32: 1032s | elapsed 55.5 min
+[4 12/88] B/Sketch/efficientnet_b0: 1223s | elapsed 61.9 min
+[4 13/88] B/Sketch/swin_t: 1091s | elapsed 72.7 min
+[4 14/88] B/Sketch/maxvit_t: 1127s | elapsed 74.3 min
+[4 15/88] B/Sketch/resnet50_v2: 1567s | elapsed 79.7 min
+[4 16/88] B/Sketch/convnext_base: 1295s | elapsed 83.5 min
+[4 17/88] B/Sketch/regnet_y_16gf_swag_lin: 1018s | elapsed 91.2 min
+[4 18/88] B/Sketch/efficientnet_v2_s: 1307s | elapsed 94.5 min
+[4 19/88] B/Sketch/vit_b_16_swag_e2e: 1094s | elapsed 98.0 min
+[4 20/88] B/V2/resnet50: 295s | elapsed 102.9 min
+[4 21/88] B/V2/vit_b_16: 254s | elapsed 107.1 min
+[4 22/88] B/Sketch/clip_rn50: 1499s | elapsed 108.5 min
+[4 23/88] B/V2/convnext_tiny: 283s | elapsed 111.8 min
+[4 24/88] B/Sketch/clip_vit_b32: 1368s | elapsed 114.0 min
+[4 25/88] B/V2/alexnet: 365s | elapsed 114.5 min
+[4 26/88] B/V2/shufflenet_v2_x1_0: 250s | elapsed 116.0 min
+[4 27/88] B/Sketch/clip_vit_b16: 1424s | elapsed 118.2 min
+[4 28/88] B/V2/resnet18: 304s | elapsed 119.1 min
+[4 29/88] B/V2/vgg16_bn: 291s | elapsed 119.4 min
+[4 30/88] B/V2/mobilenet_v3_large: 248s | elapsed 120.1 min
+[4 31/88] B/V2/densenet121: 295s | elapsed 123.1 min
+[4 32/88] B/V2/vit_b_32: 287s | elapsed 123.9 min
+[4 33/88] B/V2/inception_v3: 270s | elapsed 123.9 min
+[4 34/88] B/V2/efficientnet_b0: 291s | elapsed 125.0 min
+[4 35/88] B/V2/maxvit_t: 263s | elapsed 128.3 min
+[4 36/88] B/V2/swin_t: 283s | elapsed 128.6 min
+[4 37/88] B/V2/convnext_base: 302s | elapsed 130.0 min
+[4 38/88] B/V2/resnet50_v2: 416s | elapsed 130.1 min
+[4 39/88] B/V2/regnet_y_16gf_swag_lin: 253s | elapsed 132.8 min
+[4 40/88] B/V2/efficientnet_v2_s: 312s | elapsed 133.5 min
+[4 41/88] B/V2/vit_b_16_swag_e2e: 244s | elapsed 134.1 min
+[4 42/88] B/R/resnet50: 82s | elapsed 135.4 min
+[4 43/88] B/V2/clip_rn50: 344s | elapsed 135.8 min
+[4 44/88] B/R/vit_b_16: 73s | elapsed 136.7 min
+[4 45/88] B/R/convnext_tiny: 87s | elapsed 137.2 min
+[4 46/88] B/V2/clip_vit_b32: 313s | elapsed 138.1 min
+[4 47/88] B/R/alexnet: 87s | elapsed 138.1 min
+[4 48/88] B/V2/clip_vit_b16: 282s | elapsed 138.2 min
+[4 49/88] B/R/shufflenet_v2_x1_0: 71s | elapsed 138.4 min
+[4 50/88] B/R/resnet18: 69s | elapsed 139.2 min
+[4 51/88] B/R/mobilenet_v3_large: 65s | elapsed 139.3 min
+[4 52/88] B/R/vgg16_bn: 70s | elapsed 139.3 min
+[4 53/88] B/R/densenet121: 67s | elapsed 139.5 min
+[4 54/88] B/R/vit_b_32: 67s | elapsed 140.3 min
+[4 55/88] B/R/inception_v3: 70s | elapsed 140.4 min
+[4 56/88] B/R/efficientnet_b0: 76s | elapsed 140.5 min
+[4 57/88] B/R/maxvit_t: 69s | elapsed 141.6 min
+[4 58/88] B/R/resnet50_v2: 129s | elapsed 141.7 min
+[4 59/88] B/R/swin_t: 83s | elapsed 141.7 min
+[4 60/88] B/R/convnext_base: 88s | elapsed 142.0 min
+[4 61/88] B/R/vit_b_16_swag_e2e: 59s | elapsed 142.7 min
+[4 62/88] B/R/regnet_y_16gf_swag_lin: 65s | elapsed 142.8 min
+[4 63/88] B/R/efficientnet_v2_s: 82s | elapsed 143.0 min
+[4 64/88] B/R/clip_rn50: 78s | elapsed 143.3 min
+[4 65/88] B/A/resnet50: 23s | elapsed 143.3 min
+[4 66/88] B/A/vit_b_16: 23s | elapsed 143.7 min
+[4 67/88] B/A/convnext_tiny: 30s | elapsed 143.8 min
+[4 68/88] B/R/clip_vit_b32: 69s | elapsed 143.8 min
+[4 69/88] B/R/clip_vit_b16: 64s | elapsed 143.9 min
+[4 70/88] B/A/alexnet: 30s | elapsed 144.2 min
+[4 71/88] B/A/shufflenet_v2_x1_0: 23s | elapsed 144.2 min
+[4 72/88] B/A/vgg16_bn: 24s | elapsed 144.3 min
+[4 73/88] B/A/resnet18: 26s | elapsed 144.3 min
+[4 74/88] B/A/mobilenet_v3_large: 23s | elapsed 144.6 min
+[4 75/88] B/A/densenet121: 26s | elapsed 144.7 min
+[4 76/88] B/A/vit_b_32: 27s | elapsed 144.7 min
+[4 77/88] B/A/inception_v3: 26s | elapsed 144.7 min
+[4 78/88] B/A/efficientnet_b0: 23s | elapsed 145.0 min
+[4 79/88] B/A/maxvit_t: 22s | elapsed 145.1 min
+[4 80/88] B/A/swin_t: 25s | elapsed 145.1 min
+[4 81/88] B/A/resnet50_v2: 34s | elapsed 145.2 min
+[4 82/88] B/A/convnext_base: 26s | elapsed 145.4 min
+[4 83/88] B/A/regnet_y_16gf_swag_lin: 21s | elapsed 145.5 min
+[4 84/88] B/A/efficientnet_v2_s: 25s | elapsed 145.5 min
+[4 85/88] B/A/vit_b_16_swag_e2e: 22s | elapsed 145.6 min
+[4 86/88] B/A/clip_vit_b16: 18s | elapsed 145.8 min
+[4 87/88] B/A/clip_rn50: 27s | elapsed 145.9 min
+[4 88/88] B/A/clip_vit_b32: 25s | elapsed 145.9 min
+===== C5c RESULTS =====
+C5c (pre-registration 2, osf.io/584gf): group B, N2 and N3 | 88 settings | 25 trials | alpha 0.1 | runtime 146 min | 4 workers | numpy 2.1.3
+Images: the 22 models' prediction files hold the same images, ids and labels in every set: yes
+
+BUILT-IN LIMITS (N1 identities; every trial; must all be 0)
+  pc_hard_above_accuracy       0 of 2200 trials
+  sfcp_outside_oracle          0 of 2200 trials
+  ecp_below_split              0 of 2200 trials
+  ecp_not_split_at_u_le_1      0 of 2200 trials
+  PC-hard thresholds that were infinite: 0
+  LS-CP EM runs stopped at 1,000 iterations without reaching 1e-8: 73
+
+DAMAGE (E3's exact test, Holm over the 88 settings of group B): 88 damaged; pool models 68 of 68
+
+N2: COVERAGE ON THE LINE (17 ImageNet-1k models; split CP; probit scale; 95% bootstrap intervals)
+  coverage  V2      slope -0.060 [-0.085, -0.015]  intercept +0.924 [+0.888, +0.940]  R^2 0.497 [0.042, 0.797]
+  set size  V2      slope +0.850 [+0.760, +0.908]  intercept +0.834 [+0.691, +1.064]  R^2 0.976 [0.940, 0.996]
+  coverage  Sketch  slope +0.062 [-0.159, +0.167]  intercept -0.317 [-0.393, -0.143]  R^2 0.041 [0.000, 0.352]
+  set size  Sketch  slope +0.304 [-0.076, +0.566]  intercept +3.457 [+2.808, +4.476]  R^2 0.229 [0.001, 0.718]
+  coverage  R       slope -0.030 [-0.139, +0.175]  intercept -0.427 [-0.748, -0.287]  R^2 0.012 [0.000, 0.364]
+  set size  R       slope +0.904 [+0.775, +1.064]  intercept +2.142 [+1.818, +2.389]  R^2 0.837 [0.636, 0.970]
+  coverage  A       slope +0.717 [-0.045, +2.367]  intercept -2.726 [-5.429, -1.658]  R^2 0.112 [0.001, 0.839]  (no prediction)
+  set size  A       slope +0.926 [+0.836, +1.038]  intercept +1.818 [+1.621, +1.951]  R^2 0.920 [0.814, 0.981]  (no prediction)
+N2-H1: R^2 >= 0.8 on V2, Sketch, R (coverage line) | V2 0.497; Sketch 0.041; R 0.012 | NOT supported
+N2-H2: R^2 >= 0.8 on V2, Sketch, R (set size line) | V2 0.976; Sketch 0.229; R 0.837 | NOT supported
+N2-H3: zero-shot CLIP above the N2-H1 line in >= 7 of 9 pairs | 9 of 9 above | SUPPORTED
+
+N3: ALINE-CP AGAINST QTC (LAC; damaged settings of the 17 ImageNet-1k models; Holm over 2)
+N3-H1 (sign-flip): n 68 | statistic -0.1163 | 5 of 68 settings with a smaller error for ALine-CP | p 1 | Holm 1 | NOT supported
+N3-H2 (exact one-sided McNemar): n 68 | statistic -23 | ALine-CP only 0, QTC only 23 (efficiently restored) | p 1 | Holm 1 | NOT supported
+N3-H3: ALine-CP efficiently restored in at least half of the damaged pool settings | 1 of 68 | NOT supported
+N3-H4: ALine-CP over-covers for the 3 CLIP models in >= 7 of 9 pairs | 6 of 9 | NOT supported
+  sensitivity, N3-H1 dataset level (exact sign test over shifts): n 4 | mean -0.1163 | p 1 | A -0.207; R -0.108; Sketch -0.140; V2 -0.010
+
+EVERY METHOD ON THE DAMAGED SETTINGS (descriptive; alpha 0.1)
+  settings       method    score    n  mean C  |err|   med R restored effic.  over
+  all damaged    split CP  lac     88   0.443  0.457    0.01        0      0     0
+  all damaged    QTC       lac     88   0.882  0.057    0.83       51     32    24
+  all damaged    ECP-1     lac     88   0.561  0.341    0.05       12     12     2
+  all damaged    ECP-2     lac     88   0.669  0.249    0.15       27     13    16
+  all damaged    PC-hard   margin  88   0.387  0.513    0.01        0      0     0
+  all damaged    PC-ST     margin  88   0.956  0.063    1.67       82     31    72
+  all damaged    WCP       lac     88   0.665  0.236    0.19        1      0     1
+  all damaged    SFCP      lac     88   0.442  0.458    0.02        0      0     0
+  all damaged    LS-CP     lac     88   0.494  0.406    0.04        0      0     0
+  all damaged    Mondrian  lac     88   0.479  0.421    0.11        0      0     0
+  all damaged    ALine-CP  lac     88   0.766  0.144    0.34       17     10     7
+  all damaged    split CP  aps     88   0.737  0.164    0.56       10     10     1
+  all damaged    ALine-CP  aps     88   0.792  0.114    0.71       27     26     7
+  all damaged    oracle    lac     88   0.900  0.001    1.00       88     88     0
+  damaged, pool  split CP  lac     68   0.397  0.503    0.01        0      0     0
+  damaged, pool  QTC       lac     68   0.864  0.061    0.78       31     24    11
+  damaged, pool  ECP-1     lac     68   0.504  0.397    0.03        9      9     0
+  damaged, pool  ECP-2     lac     68   0.617  0.297    0.08       17      8    10
+  damaged, pool  PC-hard   margin  68   0.344  0.556    0.01        0      0     0
+  damaged, pool  PC-ST     margin  68   0.944  0.054    1.44       62     31    52
+  damaged, pool  WCP       lac     68   0.621  0.279    0.10        0      0     0
+  damaged, pool  SFCP      lac     68   0.397  0.503    0.02        0      0     0
+  damaged, pool  LS-CP     lac     68   0.458  0.442    0.02        0      0     0
+  damaged, pool  Mondrian  lac     68   0.441  0.459    0.06        0      0     0
+  damaged, pool  ALine-CP  lac     68   0.723  0.177    0.26        1      1     0
+  damaged, pool  split CP  aps     68   0.702  0.198    0.51        2      2     0
+  damaged, pool  ALine-CP  aps     68   0.759  0.141    0.62        9      9     0
+  damaged, pool  oracle    lac     68   0.900  0.001    1.00       68     68     0
+
+MEAN COVERAGE BY SHIFT (mean over models; LAC unless marked)
+  shift   models    split CP         QTC       ECP-1       ECP-2     PC-hard       PC-ST         WCP        SFCP       LS-CP    Mondrian    ALine-CP split CP/APS ALine-CP/APS      oracle
+  A       extra        0.308       0.991       0.552       0.707       0.412       0.996       0.722       0.473       0.332       0.332       0.880       0.789       0.867       0.901
+  A       pool         0.066       0.897       0.185       0.341       0.122       0.910       0.412       0.173       0.095       0.134       0.606       0.545       0.642       0.899
+  R       extra        0.587       0.942       0.775       0.862       0.679       0.998       0.866       0.724       0.587       0.599       0.950       0.900       0.932       0.900
+  R       pool         0.320       0.840       0.439       0.553       0.378       0.946       0.638       0.438       0.399       0.365       0.725       0.747       0.784       0.900
+  Sketch  extra        0.664       0.943       0.788       0.873       0.425       0.996       0.800       0.529       0.717       0.656       0.918       0.852       0.917       0.900
+  Sketch  pool         0.393       0.834       0.513       0.647       0.252       0.937       0.581       0.315       0.532       0.435       0.688       0.647       0.733       0.900
+  V2      extra        0.839       0.897       0.898       0.935       0.612       0.993       0.871       0.661       0.816       0.851       0.899       0.880       0.894       0.901
+  V2      pool         0.810       0.884       0.879       0.928       0.622       0.982       0.851       0.661       0.809       0.829       0.874       0.869       0.878       0.901
+
+ALINE-CP'S AGREEMENT LINE AGAINST THE COVERAGE LINE (reported without a prediction; mean over trials of slope / intercept at the median of the 17 pool models' ALine-CP thresholds)
+  Sketch  aps  t 0.882: agreement line +0.957 / -0.257 (R^2 0.905); coverage line +0.690 / -0.563 (R^2 0.878)
+  Sketch  lac  t 0.00104: agreement line +0.699 / -0.200 (R^2 0.823); coverage line +0.686 / -0.965 (R^2 0.842)
+  V2      aps  t 0.837: agreement line +1.028 / -0.090 (R^2 0.989); coverage line +0.932 / -0.097 (R^2 0.991)
+  V2      lac  t 0.0102: agreement line +0.955 / -0.194 (R^2 0.991); coverage line +0.889 / -0.231 (R^2 0.989)
+  A       aps  t 0.915: agreement line +1.256 / -0.699 (R^2 0.678); coverage line +1.924 / -2.721 (R^2 0.677)
+  A       lac  t 0.00393: agreement line +0.607 / -0.187 (R^2 0.499); coverage line +2.144 / -4.878 (R^2 0.859)
+  R       aps  t 0.907: agreement line +1.094 / -0.326 (R^2 0.693); coverage line +1.018 / -0.702 (R^2 0.569)
+  R       lac  t 0.00441: agreement line +0.652 / -0.304 (R^2 0.741); coverage line +0.900 / -1.550 (R^2 0.882)
+===== END C5c RESULTS =====
