@@ -533,10 +533,516 @@ download_links("e4_results.zip")'''),
     return notebook(cells)
 
 
+# ------------------------------------------------------------------------- G1-G4 ImageNet-C
+IMAGENET_C_RUNS = {"noise": ("G1", "Gaussian, shot and impulse noise", 22.6, True, 0),     # run, sets, GB, clean,
+                   "blur": ("G2", "defocus, glass, motion and zoom blur", 7.1, False, 10000),   # protocol check
+                   "weather": ("G3", "snow, frost, fog and brightness", 12.8, False, 10000),
+                   "digital": ("G4", "contrast, elastic transform, pixelate and JPEG compression", 7.8, False, 10000)}
+# protocol check only (no predictions saved) on another family's archive, run after the main step
+IMAGENET_C_EXTRA_PROTOCOL = {"weather": [("noise", 22.6, 10000)]}
+
+
+def build_imagenet_c(family: str):
+    run_id, what, gb, clean, protocol = IMAGENET_C_RUNS[family]
+    rid = run_id.lower()
+    report = f"results/imagenet_c_{family}"
+    n_sets = {"noise": 3}.get(family, 4) * 5
+    clean_md = ("\n\nIt also runs the **clean control**: the same 50,000 validation images through the ImageNet-C pipeline\n"
+                "without corruption (resize 256, centre crop 224, JPEG quality 85), i.e. severity 0." if clean else "")
+    protocol_md = ("" if not protocol else f"""
+
+**Protocol check.** On the first {protocol:,} validation images of every set, ResNet-50 is also run with one
+evaluation choice changed at a time: fp32 instead of fp16, JPEG decoding on the GPU instead of PIL, resizing to
+256 and cropping 224 before the model, and a fast JPEG decoder setting. This measures how much such choices move
+accuracy (ResNet-50 was 2 points above published values in G1). The saved predictions are those of the main run
+only.""")
+    pip = "open_clip_torch simplejpeg" if protocol else "open_clip_torch"
+    protocol_arg = f" --protocol-check {protocol}" if protocol else ""
+    extras = IMAGENET_C_EXTRA_PROTOCOL.get(family, [])
+    extra_md = "".join(f"""
+
+**Protocol check on the {fam} archive.** The same check also runs on the {fam} archive ({egb} GB, read again
+while it downloads, MD5 and size checked, every image checked by name), on the first {en:,} validation images of
+each set. It saves no predictions; the {fam} predictions are those of an earlier run.""" for fam, egb, en in extras)
+    steps = "".join(f"\n{i + 3}. Protocol check on the {fam} archive (no predictions saved)" for i, (fam, _, _) in enumerate(extras))
+    last = 3 + len(extras)
+    hours = "3-4" if extras else "2-3"
+    cells = [
+        md(f"""# {run_id}: ImageNet-C {family} predictions
+
+ImageNet-C (Hendrycks & Dietterich, ICLR 2019) holds the 50,000 ImageNet validation images under common
+corruptions at five severities. This run covers the **{family}** family ({what}): all {n_sets} sets of 50,000
+images, for the four image models of run R2 (ResNet-50, ViT-B/16, ConvNeXt-T, zero-shot CLIP ViT-B/16).{clean_md}
+
+The official archive ({gb} GB, Zenodo record 2235448) is read while it downloads; only the predictions are
+stored. The download links are checked first (size, headers, first bytes), so a bad link stops the run within
+seconds. The archive's MD5 checksum and size must match the published ones, every set must hold each validation
+image exactly once with its validation label, and ResNet-50 is compared with published ImageNet-C accuracies.
+Prediction files are kept only if all of this holds.{protocol_md}{extra_md}
+
+1. Project code and unit tests (fake archive, no downloads)
+2. Run {run_id}: streaming, inference, checks{steps}
+{last}. Results summary and archive (`{rid}_results.zip`)
+
+Requirements: GPU (2x T4), internet access, and the ImageNet Object Localization Challenge data attached as input
+(validation images and labels). About {hours} hours."""),
+        code(COMMON_SETUP + f'''
+
+run("pip install -q {pip}")
+import torch
+GPUS = [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
+print("GPUs:", GPUS or "none")
+if not GPUS:
+    raise RuntimeError("run {run_id} needs a GPU")
+imagenet = [p.parent for p in find_paths("LOC_val_solution.csv", roots=("/kaggle/input",))]
+if not imagenet:
+    raise FileNotFoundError("ImageNet validation labels (LOC_val_solution.csv) not found under /kaggle/input")
+IMAGENET_ROOT = str(imagenet[0])
+print("ImageNet:", IMAGENET_ROOT)'''),
+        *writefiles(["cpshift.py", "data_images.py", "build_image_cache.py", "build_imagenet_c.py",
+                     "test_cpshift.py", "test_imagenet_c.py"]),
+        md("## 1. Unit tests"),
+        code('run("python test_cpshift.py")\nrun("python test_imagenet_c.py")'),
+        md(f"## 2. Run {run_id}: streaming, inference, checks"),
+        code(f'''RUN_ERROR = None
+try:
+    run(f"python build_imagenet_c.py --family {family}{" --clean" if clean else ""}{protocol_arg} --out-dir . "
+        f"--imagenet-root {{shlex.quote(IMAGENET_ROOT)}} --report-dir {report} --batch-size 256")
+except RuntimeError as e:          # the summary and archive below are still written
+    RUN_ERROR = str(e)
+    print("RUN NOT COMPLETE:", RUN_ERROR)'''),
+        *[c for i, (fam, _, en) in enumerate(extras) for c in (
+            md(f"## {i + 3}. Protocol check on the {fam} archive (no predictions saved)"),
+            code(f'''try:
+    run(f"python build_imagenet_c.py --family {fam} --protocol-only --protocol-check {en} --out-dir . "
+        f"--imagenet-root {{shlex.quote(IMAGENET_ROOT)}} --report-dir results/imagenet_c_{fam}_protocol --batch-size 256 "
+        f"--time-budget-h 4")
+except RuntimeError as e:          # the summary and archive below are still written
+    RUN_ERROR = (RUN_ERROR + "; " if RUN_ERROR else "") + str(e)
+    print("PROTOCOL CHECK NOT COMPLETE:", e)'''))],
+        md(f"## {last}. Results summary and archive"),
+        code(f'''import pandas as pd
+Path("{report}").mkdir(parents=True, exist_ok=True)
+summary = Path("{report}/summary.txt")
+text = summary.read_text() if summary.exists() else "no summary written"{"".join(f"""
+extra = Path("results/imagenet_c_{fam}_protocol/summary.txt")
+text += "\\n\\n" + (extra.read_text() if extra.exists() else "no {fam} protocol summary written")""" for fam, _, _ in extras)}
+status = "COMPLETE" if RUN_ERROR is None else "NOT COMPLETE: " + RUN_ERROR
+text = f"{run_id} STATUS: {{status}} | notebook runtime {{(time.time() - T_START) / 60:.0f}} min\\n" + text
+Path("{report}/{rid}_results_summary.txt").write_text(text + "\\n")
+if Path("{report}/accuracy.png").exists():
+    display(Image("{report}/accuracy.png"))
+man = Path("{report}/manifest.csv")
+if man.exists():
+    m = pd.read_csv(man)
+    print(f"prediction files kept: {{len(m)}} ({{m.bytes.sum() / 1e9:.2f}} GB) in raw_logits/")
+zip_results("{rid}_results.zip")
+print(text)
+download_links("{rid}_results.zip")'''),
+    ]
+    return notebook(cells)
+
+
+# ------------------------------------------------------------------------- G5 WILDS
+def build_g5():
+    report = "results/wilds"
+    cells = [
+        md("""# G5: Wildlife-camera and cell-image predictions
+
+Two real-world shifts from the WILDS benchmark (Koh et al., ICML 2021), with the official WILDS models:
+
+- **iWildCam v2.0**: camera-trap photos of 182 animal species; the shift is to new camera locations.
+- **RxRx1 v1.0**: fluorescent microscopy images of cells under 1,139 genetic treatments; the shift is to new
+  experiments (batches).
+
+**Data.** The official archives (12.0 GB and 7.4 GB), hosted on Hugging Face by the WILDS authors and pinned to one
+revision, are read while they download; only predictions are stored. Each archive's SHA-256 and size must match the
+published values, and every image listed in its metadata must be read exactly once.
+
+**Models.** The official WILDS training runs (seed 0) for four training algorithms, ResNet-50 each: ERM, deepCORAL,
+IRM and groupDRO, with the checkpoint WILDS selected. Preprocessing follows the WILDS code.
+
+**Reproduction gate.** Each official run saved its metrics on every split at every epoch (and, for RxRx1, its
+prediction for every image). With the same checkpoints we recompute them and require agreement: accuracy within 0.5
+points, macro F1 and macro recall within 1.0 point, and the same RxRx1 predictions for at least 99% of images.
+
+1. Project code and unit tests (fake archives and checkpoints, no downloads)
+2. Run G5: checkpoints, streaming, inference, checks
+3. Results summary and archive (`g5_results.zip`)
+
+Requirements: GPU (2x T4) and internet access; no input data needs to be attached. About 1-1.5 hours."""),
+        code(COMMON_SETUP + '''
+
+import torch
+GPUS = [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
+print("GPUs:", GPUS or "none")
+if not GPUS:
+    raise RuntimeError("run G5 needs a GPU")'''),
+        *writefiles(["cpshift.py", "data_images.py", "build_image_cache.py", "build_imagenet_c.py", "build_wilds.py",
+                     "test_cpshift.py", "test_wilds.py"]),
+        md("## 1. Unit tests"),
+        code('run("python test_cpshift.py")\nrun("python test_wilds.py")'),
+        md("## 2. Run G5: checkpoints, streaming, inference, checks"),
+        code(f'''RUN_ERROR = None
+try:
+    run("python build_wilds.py --out-dir . --report-dir {report} --batch-size 128")
+except RuntimeError as e:          # the summary and archive below are still written
+    RUN_ERROR = str(e)
+    print("RUN NOT COMPLETE:", RUN_ERROR)'''),
+        md("## 3. Results summary and archive"),
+        code(f'''import pandas as pd
+Path("{report}").mkdir(parents=True, exist_ok=True)
+summary = Path("{report}/summary.txt")
+text = summary.read_text() if summary.exists() else "no summary written"
+status = "COMPLETE" if RUN_ERROR is None else "NOT COMPLETE: " + RUN_ERROR
+text = f"G5 STATUS: {{status}} | notebook runtime {{(time.time() - T_START) / 60:.0f}} min\\n" + text
+Path("{report}/g5_results_summary.txt").write_text(text + "\\n")
+man = Path("{report}/manifest.csv")
+if man.exists():
+    m = pd.read_csv(man)
+    print(f"prediction files kept: {{len(m)}} ({{m.bytes.sum() / 1e9:.2f}} GB) in raw_logits/")
+zip_results("g5_results.zip")
+print(text)
+download_links("g5_results.zip")'''),
+    ]
+    return notebook(cells)
+
+
+G6_INTRO = """**Models.** The official WILDS training runs (seed 0) for four training algorithms, a fine-tuned DistilBERT each:
+ERM, deepCORAL, IRM and groupDRO, with the checkpoint WILDS selected. The tokenizer files are pinned to one revision
+and checked byte for byte; texts are truncated as in WILDS (512 and 300 tokens). Inference in fp32.
+
+**Reproduction gate.** Each official run saved its metrics on every split at every epoch (and, for Amazon, its
+prediction for every review). With the same checkpoints we recompute them and require agreement: average accuracy
+within 0.5 points, 10th-percentile and worst-group accuracy within 1.5 points, the same Amazon prediction for at
+least 99% of reviews, and the same evaluation data (reviews per reviewer, comments per group, published split
+sizes)."""
+
+
+def g6_cells(run_name, report, zip_name, args, gate_text):
+    return [
+        code(COMMON_SETUP + f'''
+
+import torch
+GPUS = [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
+print("GPUs:", GPUS or "none")
+if not GPUS:
+    raise RuntimeError("run {run_name} needs a GPU")
+run("pip install -q open_clip_torch simplejpeg")      # used by the ImageNet-C tests, as in G1-G4
+try:
+    import transformers, tokenizers
+except ImportError:
+    run("pip install -q transformers tokenizers")
+    import transformers, tokenizers
+print("transformers", transformers.__version__, "| tokenizers", tokenizers.__version__)'''),
+        *writefiles(["cpshift.py", "data_images.py", "build_image_cache.py", "build_imagenet_c.py", "build_wilds.py",
+                     "build_wilds_text.py", "test_cpshift.py", "test_imagenet_c.py", "test_wilds.py",
+                     "test_wilds_text.py"]),
+        md("## 1. Unit tests"),
+        code('run("python test_cpshift.py")\nrun("python test_imagenet_c.py")\nrun("python test_wilds.py")\n'
+             'run("python test_wilds_text.py")'),
+        md(f"## 2. Run {run_name}: {gate_text}"),
+        code(f'''RUN_ERROR = None
+try:
+    run("python build_wilds_text.py {args}--out-dir . --report-dir {report}")
+except RuntimeError as e:          # the summary and archive below are still written
+    RUN_ERROR = str(e)
+    print("RUN NOT COMPLETE:", RUN_ERROR)'''),
+        md("## 3. Results summary and archive"),
+        code(f'''import pandas as pd
+Path("{report}").mkdir(parents=True, exist_ok=True)
+summary = Path("{report}/summary.txt")
+text = summary.read_text() if summary.exists() else "no summary written"
+status = "COMPLETE" if RUN_ERROR is None else "NOT COMPLETE: " + RUN_ERROR
+text = f"{run_name} STATUS: {{status}} | notebook runtime {{(time.time() - T_START) / 60:.0f}} min\\n" + text
+Path("{report}/{run_name.lower()}_results_summary.txt").write_text(text + "\\n")
+man = Path("{report}/manifest.csv")
+if man.exists():
+    m = pd.read_csv(man)
+    print(f"prediction files kept: {{len(m)}} ({{m.bytes.sum() / 1e9:.2f}} GB) in raw_logits/")
+zip_results("{zip_name}")
+print(text)
+download_links("{zip_name}")'''),
+    ]
+
+
+def build_g6():
+    cells = [
+        md("""# G6: Product-review and online-comment predictions
+
+Two real-world text shifts from the WILDS benchmark (Koh et al., ICML 2021), with the official WILDS models:
+
+- **Amazon v2.1**: product reviews rated 1-5 stars; the shift is to reviewers not seen in training (the score that
+  matters is accuracy on the 10% of reviewers served worst).
+- **CivilComments v1.0**: online comments, toxic or not; the shift is between subpopulations defined by mentions of
+  identities (the score that matters is accuracy on the worst of 16 identity-by-label groups).
+
+**Data.** The official archives (2.0 GB and 0.09 GB), hosted on Hugging Face by the WILDS authors and pinned to one
+revision, are read while they download. Each archive's SHA-256 and size must match the published values. Only
+predictions and the non-text metadata are stored: no review or comment text is kept.
+
+""" + G6_INTRO),
+        *g6_cells("G6", "results/wilds_text", "g6_results.zip", "",
+                  "tokenizer, checkpoints, streaming, inference, checks"),
+    ]
+    return notebook(cells)
+
+
+def build_g6b():
+    cells = [
+        md("""# G6b: Online-comment predictions (CivilComments)
+
+The CivilComments half of run G6 (the Amazon half completed in G6). **CivilComments v1.0** (WILDS benchmark, Koh et
+al., ICML 2021): online comments, toxic or not; the shift is between subpopulations defined by mentions of
+identities (the score that matters is accuracy on the worst of 16 identity-by-label groups).
+
+**Data.** The official archive (0.09 GB), hosted on Hugging Face by the WILDS authors and pinned to one revision, is
+read while it downloads; its SHA-256 and size must match the published values. The comments are read as the
+official runs read them: with pandas 1.x's missing-value words (pandas 2.0 added the word "None", so a comment
+whose whole text is "None" would otherwise become missing). Every such comment is recorded, the split sizes must
+equal the published ones (269,038 / 45,180 / 133,782) and the 16 group sizes those of the official runs. Only
+predictions and the non-text metadata are stored: no comment text is kept.
+
+**Models.** The official WILDS training runs (seed 0) for four training algorithms, a fine-tuned DistilBERT each:
+ERM, deepCORAL, IRM and groupDRO, with the checkpoint WILDS selected. The tokenizer files are pinned to one revision
+and checked byte for byte; comments are truncated to 300 tokens as in WILDS. Inference in fp32.
+
+**Reproduction gate.** Each official run saved its metrics on every split at every epoch. With the same checkpoints
+we recompute them and require agreement: average accuracy within 0.5 points and worst-group accuracy within 1.5
+points, on the validation and test splits."""),
+        *g6_cells("G6b", "results/wilds_text_civil", "g6b_results.zip", "--datasets civilcomments ",
+                  "tokenizer, checkpoints, streaming, inference, checks"),
+    ]
+    return notebook(cells)
+
+
+# ------------------------------------------------------------------------ G7 more image models
+def build_g7():
+    report = "results/image_models"
+    cells = [
+        md("""# G7: ImageNet-family predictions of 18 more image models
+
+Eighteen more image models on the five image sets of run R2 - ImageNet val, ImageNet-V2, ImageNet-Sketch,
+ImageNet-R and ImageNet-A (about 148,000 images) - so that, with R2's four, 22 vision models from 56% to 85%
+ImageNet accuracy can be compared (N2, N3):
+
+- **16 torchvision models** with their official ImageNet weights: AlexNet, ShuffleNetV2, ResNet-18, VGG-16-BN,
+  MobileNetV3-L, DenseNet-121, ViT-B/32, Inception-v3, EfficientNet-B0, ResNet-50 (modern recipe), Swin-T, MaxViT-T,
+  RegNetY-16GF and ViT-B/16 (both pretrained on Instagram images by SWAG), ConvNeXt-B and EfficientNetV2-S.
+- **2 OpenAI CLIP models**, zero-shot with the 80 OpenAI prompt templates, as R2's CLIP: RN50 and ViT-B/32.
+
+**Same images as R2.** Every set must hold the same images, in the same order and with the same labels, as R2's
+verified prediction files, and R2's ResNet-50 is run again as a control: its predictions must agree with R2's on
+at least 99.5% of the images of every set. ImageNet-V2 and ImageNet-Sketch are pinned to the Hugging Face revision
+R2 read and checked by SHA-256; ImageNet-R and ImageNet-A are hashed and recorded.
+
+**Models.** torchvision checks each weight file against the hash in its name, and the full SHA-256 of every file
+is recorded; the CLIP weights are pinned to one Hugging Face revision and must match their SHA-256. Each model's
+ImageNet val accuracy must be within 0.5 points of its published value (1.0 for CLIP). Every image is decoded
+once for all models; logits are stored in float16, in R2's file layout."""),
+        code(COMMON_SETUP + '''
+
+run("pip install -q open_clip_torch")
+import torch
+GPUS = [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
+print("GPUs:", GPUS or "none")
+if not GPUS:
+    raise RuntimeError("run G7 needs a GPU")
+imagenet = [p.parent for p in find_paths("LOC_val_solution.csv", roots=("/kaggle/input",))]
+if not imagenet:
+    raise FileNotFoundError("ImageNet validation labels (LOC_val_solution.csv) not found under /kaggle/input")
+IMAGENET_ROOT = str(imagenet[0])
+SETS = ("imagenet_val", "imagenet_v2", "imagenet_a", "imagenet_r", "imagenet_sketch")
+r2 = [p.parent for p in find_paths("imagenet_val__resnet50.npz", roots=("/kaggle/input",))
+      if all((p.parent / f"{s}__resnet50.npz").exists() for s in SETS)]
+if not r2:
+    raise FileNotFoundError("R2's prediction files (raw_logits/<set>__resnet50.npz, run R2 output) not found "
+                            "under /kaggle/input")
+R2_DIR = str(r2[0])
+print("ImageNet:", IMAGENET_ROOT)
+print("R2 prediction files:", R2_DIR)'''),
+        *writefiles(["cpshift.py", "data_images.py", "build_image_cache.py", "build_image_models.py",
+                     "test_cpshift.py", "test_image_models.py"]),
+        md("## 1. Unit tests"),
+        code('run("python test_cpshift.py")\nrun("python test_image_models.py")'),
+        md("## 2. Run G7: data, weights, inference, checks"),
+        code(f'''RUN_ERROR = None
+try:
+    run(f"python build_image_models.py --out-dir . --imagenet-root {{shlex.quote(IMAGENET_ROOT)}} "
+        f"--r2-dir {{shlex.quote(R2_DIR)}} --report-dir {report}")
+except RuntimeError as e:          # the summary and archive below are still written
+    RUN_ERROR = str(e)
+    print("RUN NOT COMPLETE:", RUN_ERROR)'''),
+        md("## 3. Results summary and archive"),
+        code(f'''import pandas as pd
+Path("{report}").mkdir(parents=True, exist_ok=True)
+summary = Path("{report}/summary.txt")
+text = summary.read_text() if summary.exists() else "no summary written"
+status = "COMPLETE" if RUN_ERROR is None else "NOT COMPLETE: " + RUN_ERROR
+text = f"G7 STATUS: {{status}} | notebook runtime {{(time.time() - T_START) / 60:.0f}} min\\n" + text
+Path("{report}/g7_results_summary.txt").write_text(text + "\\n")
+if Path("{report}/accuracy.png").exists():
+    display(Image("{report}/accuracy.png"))
+man = Path("{report}/manifest.csv")
+if man.exists():
+    m = pd.read_csv(man)
+    print(f"prediction files kept: {{len(m)}} ({{m.bytes.sum() / 1e9:.2f}} GB) in raw_logits/ and caches/")
+zip_results("g7_results.zip")
+print(text)
+download_links("g7_results.zip")'''),
+    ]
+    return notebook(cells)
+
+
+# ------------------------------------------------------------------------- G8 LLMs on MMLU
+def build_g8():
+    report = "results/llm_mmlu"
+    cells = [
+        md("""# G8: Four open language models answering MMLU
+
+**MMLU** (Hendrycks et al., ICLR 2021): 57 subjects in four categories (STEM, humanities, social sciences, other);
+all 14,042 test and 1,531 validation questions are answered, 5-shot, by four open language models:
+
+- **Qwen3-4B-Base** and **Qwen3-1.7B-Base** (Alibaba, Apache-2.0)
+- **Phi-4-mini-instruct** (Microsoft, MIT), prompted like the base models, without a chat template
+- **Falcon3-3B-Base** (Technology Innovation Institute, Falcon-LLM licence 2.0)
+
+**Prompt and scores.** Exactly the original MMLU evaluation: "The following are multiple choice questions (with
+answers) about {subject}." followed by the subject's five dev examples with their answers, then the question and
+"Answer:". The model's next-token logits of " A", " B", " C" and " D" are stored for every question, with its
+subject, category and split, so shifts between subjects or categories can be studied later.
+
+**Pinned and checked.** MMLU and every model file are read at one fixed Hugging Face revision and must match their
+SHA-256 (or Git hash for small files). Each answer letter must be a single token; every logit must be finite;
+every model must see the same prompts; and each model's test accuracy must be within 3 points of its developers'
+published 5-shot MMLU. The models run in float16, one per GPU at a time (the T4 has no bfloat16)."""),
+        code(COMMON_SETUP + '''
+
+import torch
+GPUS = [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
+print("GPUs:", GPUS or "none")
+if not GPUS:
+    raise RuntimeError("run G8 needs a GPU")
+try:
+    import transformers, tokenizers
+except ImportError:
+    run("pip install -q transformers tokenizers")
+    import transformers, tokenizers
+print("transformers", transformers.__version__, "| tokenizers", tokenizers.__version__)'''),
+        *writefiles(["cpshift.py", "build_llm_mmlu.py", "test_cpshift.py", "test_llm_mmlu.py"]),
+        md("## 1. Unit tests"),
+        code('run("python test_cpshift.py")\nrun("python test_llm_mmlu.py")'),
+        md("## 2. Run G8: data, models, predictions, checks"),
+        code(f'''RUN_ERROR = None
+try:
+    run("python build_llm_mmlu.py --out-dir . --report-dir {report}")
+except RuntimeError as e:          # the summary and archive below are still written
+    RUN_ERROR = str(e)
+    print("RUN NOT COMPLETE:", RUN_ERROR)'''),
+        md("## 3. Results summary and archive"),
+        code(f'''import pandas as pd
+Path("{report}").mkdir(parents=True, exist_ok=True)
+summary = Path("{report}/summary.txt")
+text = summary.read_text() if summary.exists() else "no summary written"
+status = "COMPLETE" if RUN_ERROR is None else "NOT COMPLETE: " + RUN_ERROR
+text = f"G8 STATUS: {{status}} | notebook runtime {{(time.time() - T_START) / 60:.0f}} min\\n" + text
+Path("{report}/g8_results_summary.txt").write_text(text + "\\n")
+if Path("{report}/accuracy.png").exists():
+    display(Image("{report}/accuracy.png"))
+man = Path("{report}/manifest.csv")
+if man.exists():
+    m = pd.read_csv(man)
+    print(f"prediction files kept: {{len(m)}} ({{m.bytes.sum() / 1e6:.1f}} MB) in raw_logits/")
+zip_results("g8_results.zip")
+with zipfile.ZipFile("g8_results.zip", "a", zipfile.ZIP_DEFLATED) as z:      # the predictions are small: kept too
+    for p in sorted(Path("raw_logits").glob("mmlu__*.npz")):
+        z.write(p)
+print(text)
+download_links("g8_results.zip")'''),
+    ]
+    return notebook(cells)
+
+
+# ------------------------------------------------------------------------- R1b tabular seeds
+def build_r1b():
+    report = "results/tabular_seeds"
+    cells = [
+        md("""# R1b: CatBoost and three training seeds for the tabular models
+
+Run R1 trained XGBoost, LightGBM and an MLP once (training seed 0) on ISOLET, HAR and Online Shoppers. R1b adds
+**CatBoost** and trains **every model with training seeds 0, 1 and 2**, on exactly R1's data and splits, so that the
+results do not hinge on one training run or one model family: 27 new prediction caches (9 per dataset) in R1's
+layout.
+
+**Same data and code as R1.** R1's caches and feature files must equal their verified SHA-256; the UCI archives
+must equal R1's, and the holdout, target and validation data must equal R1's element by element. XGBoost,
+LightGBM and the MLP use R1's code and hyperparameters, with the library versions R1 used; trained again with seed
+0, they must agree with R1's predictions (top-1 on at least 99% of the holdout and target rows, accuracy within 0.5
+points). CatBoost's hyperparameters are fixed in advance (depth 6, learning rate 0.05, up to 2000 trees with early
+stopping on the validation split, row and feature subsampling 0.8, plain boosting); trained twice with the same
+seed it must give the same predictions, and different seeds must give different models. The holdout and target
+sets are never used for fitting or stopping."""),
+        code(COMMON_SETUP + '''
+
+run("pip install -q xgboost==3.4.1 lightgbm==4.6.0 scikit-learn==1.6.1 catboost==1.2.10 ncompress")
+RAW_DIR = "/tmp/cpshift_raw"   # raw archives, kept out of the outputs
+R1_FILES = [f"{d}__{m}.npz" for d in ("isolet", "har", "shoppers") for m in ("xgb", "lgbm", "mlp")] + \\
+           [f"features_{d}.npz" for d in ("isolet", "har", "shoppers")]
+r1 = [p.parent for p in find_paths("har__xgb.npz", roots=("/kaggle/input",))
+      if all((p.parent / f).exists() for f in R1_FILES)]
+if not r1:
+    raise FileNotFoundError("R1's caches (r1/caches/<dataset>__<model>.npz, predictions of runs R1 and R2) not "
+                            "found under /kaggle/input")
+R1_DIR = str(r1[0])
+print("R1 caches:", R1_DIR)'''),
+        *writefiles(["cpshift.py", "data_tabular.py", "build_tabular_cache.py", "build_tabular_seeds.py",
+                     "test_cpshift.py", "test_tabular_seeds.py"]),
+        md("## 1. Unit tests"),
+        code('run("python test_cpshift.py")\nrun("python test_tabular_seeds.py")'),
+        md("## 2. Run R1b: data, training, checks"),
+        code(f'''RUN_ERROR = None
+try:
+    run(f"python build_tabular_seeds.py --raw-dir {{RAW_DIR}} --r1-dir {{shlex.quote(R1_DIR)}} --cache-dir caches "
+        f"--report-dir {report}")
+except RuntimeError as e:          # the summary and archive below are still written
+    RUN_ERROR = str(e)
+    print("RUN NOT COMPLETE:", RUN_ERROR)'''),
+        md("## 3. Results summary and archive"),
+        code(f'''import pandas as pd
+Path("{report}").mkdir(parents=True, exist_ok=True)
+summary = Path("{report}/summary.txt")
+text = summary.read_text() if summary.exists() else "no summary written"
+status = "COMPLETE" if RUN_ERROR is None else "NOT COMPLETE: " + RUN_ERROR
+text = f"R1b STATUS: {{status}} | notebook runtime {{(time.time() - T_START) / 60:.0f}} min\\n" + text
+Path("{report}/r1b_results_summary.txt").write_text(text + "\\n")
+if Path("{report}/seeds.png").exists():
+    display(Image("{report}/seeds.png"))
+man = Path("{report}/manifest.csv")
+if man.exists():
+    m = pd.read_csv(man)
+    print(f"prediction caches kept: {{len(m)}} ({{m.bytes.sum() / 1e6:.1f}} MB) in caches/")
+zip_results("r1b_results.zip")
+with zipfile.ZipFile("r1b_results.zip", "a", zipfile.ZIP_DEFLATED) as z:      # the caches are small: kept too
+    for p in sorted(Path("caches").glob("*__*.npz")):
+        z.write(p)
+print(text)
+download_links("r1b_results.zip")'''),
+    ]
+    return notebook(cells)
+
+
 BUILDERS = {"e1_sanity_check.ipynb": build_e1, "e3_shift_damage.ipynb": build_e3,
             "r2_image_models.ipynb": build_r2, "e2_reproduction.ipynb": build_e2,
             "e1_fresh_splits.ipynb": build_e1_fresh, "predictions_r1_r2.ipynb": build_predictions,
-            "e4_label_free.ipynb": build_e4}
+            "e4_label_free.ipynb": build_e4, "g1_imagenet_c_noise.ipynb": lambda: build_imagenet_c("noise"),
+            "g2_imagenet_c_blur.ipynb": lambda: build_imagenet_c("blur"),
+            "g3_imagenet_c_weather.ipynb": lambda: build_imagenet_c("weather"),
+            "g4_imagenet_c_digital.ipynb": lambda: build_imagenet_c("digital"), "g5_wildlife_camera_cell_image.ipynb": build_g5,
+            "g6_product_reviews_online_comments.ipynb": build_g6,
+            "g6b_online_comments.ipynb": build_g6b,
+            "g7_more_image_models.ipynb": build_g7,
+            "g8_llm_mmlu.ipynb": build_g8,
+            "r1b_tabular_seeds.ipynb": build_r1b}
 
 if __name__ == "__main__":
     out_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else SRC
