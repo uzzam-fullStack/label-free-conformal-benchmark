@@ -1,0 +1,47 @@
+===== LLM MMLU RESULTS =====
+G8 | runtime 229 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | transformers 5.20.2 | tokenizers 0.23.3
+MMLU cais/mmlu@c30699e8356d: dev 285, validation 1531, test 14042
+
+ACCURACY (%; MMLU 5-shot) AND CONFIDENCE
+             model      split     n    acc  acc_macro_subject  acc_STEM  acc_humanities  acc_social  acc_other  mean_conf  letter_mass  top_is_letter  tokens_mean
+     qwen3_4b_base       test 14042 73.116             75.567    76.110          62.954      83.035     75.663      0.740        0.999            1.0      697.232
+     qwen3_4b_base validation  1531 71.653             75.534    73.520          57.722      82.493     80.000      0.729        0.999            1.0      699.899
+phi4_mini_instruct       test 14042 68.758             69.436    61.067          64.315      79.948     71.746      0.757        0.999            1.0      681.485
+phi4_mini_instruct validation  1531 67.668             68.215    59.190          62.355      79.228     72.113      0.748        0.999            1.0      684.138
+   falcon3_3b_base       test 14042 56.680             59.612    55.268          47.630      65.843     62.431      0.586        0.995            1.0      720.778
+   falcon3_3b_base validation  1531 54.997             58.419    51.090          44.981      67.359     61.408      0.579        0.996            1.0      723.268
+   qwen3_1p7b_base       test 14042 62.690             65.136    61.829          53.645      72.603     67.212      0.637        0.999            1.0      697.232
+   qwen3_1p7b_base validation  1531 59.961             62.903    54.829          47.490      76.558     67.042      0.631        0.999            1.0      699.899
+
+MODELS
+             model     architecture     params   dtype    letter_tokens  reference  test_accuracy  minutes
+     qwen3_4b_base Qwen3ForCausalLM 4022468096 float16 [ĠA, ĠB, ĠC, ĠD]      72.99          73.12    160.6
+phi4_mini_instruct  Phi3ForCausalLM 3836021760 float16 [ĠA, ĠB, ĠC, ĠD]      67.30          68.76    112.5
+   falcon3_3b_base LlamaForCausalLM 3227655168 float16 [ĠA, ĠB, ĠC, ĠD]      55.50          56.68     77.6
+   qwen3_1p7b_base Qwen3ForCausalLM 1720574976 float16 [ĠA, ĠB, ĠC, ĠD]      62.63          62.69     64.1
+
+CHECKS
+  ok    MMLU files equal the pinned revision (SHA-256 and size): cais/mmlu@c30699e8356d: dev-00000-of-00001.parquet 2b19bde1ed8c, validation-00000-of-00001.parquet 66cdf0b090cc, test-00000-of-00001.parquet 74a41822ce7d
+  ok    MMLU split sizes equal the published ones: {'dev': 285, 'validation': 1531, 'test': 14042}; published {'dev': 285, 'validation': 1531, 'test': 14042}
+  ok    every split has all subjects, each with its 5 dev shots: subjects per split {'dev': 57, 'validation': 57, 'test': 57}; dev shots per subject [5]
+  ok    every subject has its category (MMLU categories.py): STEM 18, other (business, health, misc.) 14, humanities 13, social sciences 12
+  ok    every question has 4 choices and an answer A-D: 15573 predicted questions
+  ok    qwen3_4b_base: model files equal the pinned revision: Qwen/Qwen3-4B-Base@906bfd4b4dc7: 10 files, 8.06 GB
+  ok    qwen3_4b_base: each answer letter is one token, and appending it adds exactly that token: tokens ['ĠA', 'ĠB', 'ĠC', 'ĠD']; 57 of 57 prompts
+  ok    qwen3_4b_base: every next-token logit finite (float16): 0 questions with a non-finite logit
+  ok    qwen3_4b_base: test accuracy within 3 points of the published 5-shot MMLU: 73.12 vs 72.99 (+0.13; Qwen3 Technical Report (2025), Table 7: MMLU, 5-shot)
+  ok    phi4_mini_instruct: model files equal the pinned revision: microsoft/Phi-4-mini-instruct@cfbefacb9925: 11 files, 7.69 GB
+  ok    phi4_mini_instruct: each answer letter is one token, and appending it adds exactly that token: tokens ['ĠA', 'ĠB', 'ĠC', 'ĠD']; 57 of 57 prompts
+  ok    phi4_mini_instruct: every next-token logit finite (float16): 0 questions with a non-finite logit
+  ok    phi4_mini_instruct: test accuracy within 3 points of the published 5-shot MMLU: 68.76 vs 67.30 (+1.46; Phi-4-mini-instruct model card: MMLU, 5-shot)
+  ok    falcon3_3b_base: model files equal the pinned revision: tiiuae/Falcon3-3B-Base@092c29e3114f: 8 files, 6.47 GB
+  ok    falcon3_3b_base: each answer letter is one token, and appending it adds exactly that token: tokens ['ĠA', 'ĠB', 'ĠC', 'ĠD']; 57 of 57 prompts
+  ok    falcon3_3b_base: every next-token logit finite (float16): 0 questions with a non-finite logit
+  ok    falcon3_3b_base: test accuracy within 3 points of the published 5-shot MMLU: 56.68 vs 55.50 (+1.18; Falcon3-3B-Base model card: MMLU, 5-shot (lm-evaluation-harness, raw))
+  ok    qwen3_1p7b_base: model files equal the pinned revision: Qwen/Qwen3-1.7B-Base@ea980cb0a6c2: 7 files, 3.45 GB
+  ok    qwen3_1p7b_base: each answer letter is one token, and appending it adds exactly that token: tokens ['ĠA', 'ĠB', 'ĠC', 'ĠD']; 57 of 57 prompts
+  ok    qwen3_1p7b_base: every next-token logit finite (float16): 0 questions with a non-finite logit
+  ok    qwen3_1p7b_base: test accuracy within 3 points of the published 5-shot MMLU: 62.69 vs 62.63 (+0.06; Qwen3 Technical Report (2025), Table 8: MMLU, 5-shot)
+  ok    every model saw the same prompts (SHA-256 of all prompt texts): qwen3_4b_base fe508cc69fa2, phi4_mini_instruct fe508cc69fa2, falcon3_3b_base fe508cc69fa2, qwen3_1p7b_base fe508cc69fa2
+files written: 4 (37.4 MB), SHA-256 in manifest.csv
+===== END LLM MMLU RESULTS =====

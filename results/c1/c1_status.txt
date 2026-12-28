@@ -1,0 +1,232 @@
+C1 STATUS: COMPLETE | notebook runtime 168 min
+===== C1 RESULTS =====
+C1 (pre-registration 2, osf.io/584gf): E5, E6, E9 | 456 setting runs | 100 trials | alphas [0.1, 0.05, 0.2] | runtime 165 min | 4 workers | numpy 2.1.3
+Conf-OT is not in C1: it enters only after its reproduction gate (section 10); its E5 and E9 numbers come from the run that passes the gate.
+E6 hard classes: lowest coverage of split CP with LAC at alpha 0.1 on the fitting part (primary configuration).
+
+BUILT-IN LIMITS (N1 identities; every trial and alpha; must all be 0)
+  pc_hard_above_accuracy       0 of 136800 trial-alpha pairs
+  sfcp_outside_oracle          0 of 136800 trial-alpha pairs
+  ecp_below_split              0 of 136800 trial-alpha pairs
+  ecp_not_split_at_u_le_1      0 of 136800 trial-alpha pairs
+  PC-hard thresholds that were infinite (too few adaptation points; identity not applicable): 0
+  LS-CP EM runs stopped at 1,000 iterations without reaching 1e-8: 131
+
+E5 THE COST OF RECALIBRATION WITHOUT SHIFT: COVERAGE AT 90% (mean over trials; * = restored, >= 0.88)
+setting                                split     QTC   ECP-1   ECP-2 PC-hard   PC-ST     WCP    SFCP   LS-CP  Mondr.  oracle
+imagenet/clip_vit_b16                 0.899*  0.902*  0.940*  0.967*  0.652   0.965*  0.899*  0.691   0.864   0.918*  0.899*
+imagenet/convnext_tiny                0.900*  0.902*  0.949*  0.975*  0.785   0.979*  0.900*  0.791   0.898*  0.919*  0.899*
+imagenet/resnet50                     0.899*  0.902*  0.925*  0.945*  0.728   0.965*  0.899*  0.746   0.891*  0.918*  0.899*
+imagenet/vit_b_16                     0.900*  0.902*  0.931*  0.955*  0.771   0.977*  0.900*  0.779   0.893*  0.919*  0.900*
+mmlu_humanities/falcon3_3b_base       0.900*  0.908*  0.951*  0.971*  0.452   0.903*  0.899*  0.489   0.890*  0.901*  0.902*
+mmlu_humanities/phi4_mini_instruct    0.902*  0.909*  0.919*  0.932*  0.611   0.903*  0.902*  0.619   0.897*  0.901*  0.901*
+mmlu_humanities/qwen3_1p7b_base       0.901*  0.907*  0.943*  0.969*  0.509   0.903*  0.901*  0.549   0.901*  0.902*  0.900*
+mmlu_humanities/qwen3_4b_base         0.903*  0.910*  0.928*  0.948*  0.597   0.901*  0.902*  0.614   0.894*  0.903*  0.902*
+mmlu_other/falcon3_3b_base            0.900*  0.908*  0.938*  0.963*  0.592   0.903*  0.900*  0.621   0.896*  0.902*  0.903*
+mmlu_other/phi4_mini_instruct         0.902*  0.910*  0.914*  0.924*  0.687   0.904*  0.902*  0.692   0.900*  0.904*  0.903*
+mmlu_other/qwen3_1p7b_base            0.901*  0.908*  0.933*  0.954*  0.640   0.902*  0.901*  0.665   0.900*  0.901*  0.896*
+mmlu_other/qwen3_4b_base              0.903*  0.910*  0.921*  0.937*  0.727   0.907*  0.903*  0.737   0.903*  0.904*  0.902*
+mmlu_social_sciences/falcon3_3b_base  0.898*  0.905*  0.928*  0.952*  0.619   0.899*  0.897*  0.644   0.893*  0.897*  0.899*
+mmlu_social_sciences/phi4_mini_instr  0.900*  0.907*  0.903*  0.905*  0.756   0.907*  0.900*  0.758   0.898*  0.900*  0.902*
+mmlu_social_sciences/qwen3_1p7b_base  0.901*  0.909*  0.920*  0.938*  0.686   0.903*  0.900*  0.706   0.902*  0.900*  0.901*
+mmlu_social_sciences/qwen3_4b_base    0.899*  0.908*  0.907*  0.915*  0.782   0.904*  0.900*  0.789   0.899*  0.900*  0.901*
+mmlu_stem/falcon3_3b_base             0.899*  0.910*  0.942*  0.965*  0.522   0.898*  0.899*  0.565   0.888*  0.903*  0.897*
+mmlu_stem/phi4_mini_instruct          0.901*  0.910*  0.926*  0.947*  0.580   0.902*  0.901*  0.607   0.899*  0.902*  0.900*
+mmlu_stem/qwen3_1p7b_base             0.902*  0.911*  0.942*  0.966*  0.586   0.903*  0.902*  0.630   0.903*  0.904*  0.902*
+mmlu_stem/qwen3_4b_base               0.899*  0.907*  0.925*  0.945*  0.724   0.897*  0.898*  0.736   0.899*  0.900*  0.898*
+har/catboost                          0.899*  0.911*  0.899*  0.899*  0.865   0.918*  0.890*  0.864   0.898*  0.902*  0.903*
+har/lgbm                              0.901*  0.909*  0.901*  0.901*  0.863   0.913*  0.891*  0.861   0.900*  0.905*  0.903*
+har/mlp                               0.904*  0.913*  0.904*  0.904*  0.877   0.925*  0.887*  0.877   0.901*  0.905*  0.908*
+har/xgb                               0.901*  0.910*  0.901*  0.901*  0.868   0.912*  0.890*  0.866   0.901*  0.904*  0.903*
+isolet/catboost                       0.899*  0.911*  0.900*  0.900*  0.887*  0.904*  0.908*  0.887*  0.898*  0.911*  0.901*
+isolet/lgbm                           0.900*  0.910*  0.900*  0.900*  0.881*  0.926*  0.912*  0.880   0.899*  0.912*  0.899*
+isolet/mlp                            0.901*  0.910*  0.901*  0.901*  0.882*  0.913*  0.902*  0.882*  0.897*  0.913*  0.902*
+isolet/xgb                            0.900*  0.909*  0.900*  0.900*  0.880*  0.919*  0.912*  0.881*  0.899*  0.912*  0.901*
+shoppers/catboost                     0.898*  0.911*  0.898*  0.898*  0.866   0.904*  0.895*  0.866   0.898*  0.900*  0.902*
+shoppers/lgbm                         0.898*  0.908*  0.898*  0.898*  0.863   0.904*  0.892*  0.863   0.895*  0.901*  0.901*
+shoppers/mlp                          0.896*  0.909*  0.896*  0.896*  0.855   0.902*  0.904*  0.855   0.879   0.900*  0.901*
+shoppers/xgb                          0.900*  0.913*  0.900*  0.900*  0.864   0.903*  0.893*  0.864   0.898*  0.899*  0.903*
+amazon_id/deepcoral                   0.900*  0.901*  0.900*  0.900*  0.693   0.914*  0.900*  0.694   0.885*  0.900*  0.900*
+amazon_id/erm                         0.900*  0.901*  0.900*  0.900*  0.702   0.921*  0.900*  0.703   0.898*  0.900*  0.900*
+amazon_id/groupdro                    0.900*  0.901*  0.900*  0.900*  0.685   0.913*  0.900*  0.688   0.903*  0.900*  0.900*
+amazon_id/irm                         0.900*  0.902*  0.900*  0.900*  0.689   0.918*  0.900*  0.690   0.895*  0.901*  0.900*
+civilcomments_val/deepcoral           0.900*  0.902*  0.900*  0.900*  0.839   0.904*  0.900*  0.839   0.909*  0.900*  0.900*
+civilcomments_val/erm                 0.901*  0.902*  0.901*  0.901*  0.860   0.903*  0.900*  0.860   0.899*  0.901*  0.900*
+civilcomments_val/groupdro            0.901*  0.903*  0.901*  0.901*  0.857   0.903*  0.901*  0.857   0.907*  0.901*  0.900*
+civilcomments_val/irm                 0.900*  0.903*  0.900*  0.900*  0.834   0.902*  0.900*  0.834   0.906*  0.900*  0.900*
+iwildcam_id/deepcoral                 0.900*  0.905*  0.930*  0.955*  0.753   0.897*  0.900*  0.759   0.889*  0.906*  0.900*
+iwildcam_id/erm                       0.901*  0.905*  0.902*  0.902*  0.762   0.898*  0.901*  0.764   0.863   0.906*  0.902*
+iwildcam_id/groupdro                  0.901*  0.905*  0.927*  0.947*  0.685   0.900*  0.901*  0.697   0.931*  0.905*  0.900*
+iwildcam_id/irm                       0.900*  0.905*  0.929*  0.949*  0.712   0.892*  0.900*  0.748   0.908*  0.906*  0.899*
+rxrx1_id/deepcoral                    0.900*  0.902*  0.935*  0.959*  0.331   0.910*  0.901*  0.374   0.897*  0.929*  0.900*
+rxrx1_id/erm                          0.900*  0.902*  0.924*  0.942*  0.348   0.910*  0.900*  0.377   0.895*  0.929*  0.900*
+rxrx1_id/groupdro                     0.900*  0.903*  0.921*  0.939*  0.274   0.909*  0.900*  0.300   0.896*  0.928*  0.900*
+rxrx1_id/irm                          0.900*  0.903*  0.963*  0.986*  0.091   0.906*  0.900*  0.176   0.805   0.929*  0.900*
+
+E6 COVERAGE UNDER LABEL SHIFT AT 90% (r = 1/keep-rate of the easy classes)
+setting                                split     QTC   ECP-1   ECP-2 PC-hard   PC-ST     WCP    SFCP   LS-CP  Mondr.  oracle
+amazon_id/deepcoral/r=10              0.822   0.906*  0.822   0.822   0.567   0.935*  0.831   0.568   0.893*  0.901*  0.901*
+amazon_id/erm/r=10                    0.815   0.900*  0.815   0.815   0.592   0.966*  0.837   0.595   0.895*  0.901*  0.901*
+amazon_id/groupdro/r=10               0.783   0.868   0.783   0.783   0.563   0.966*  0.824   0.567   0.890*  0.901*  0.902*
+amazon_id/irm/r=10                    0.820   0.907*  0.820   0.820   0.560   0.954*  0.833   0.561   0.892*  0.901*  0.901*
+amazon_id/deepcoral/r=2               0.883*  0.898*  0.883*  0.883*  0.665   0.930*  0.885*  0.666   0.887*  0.900*  0.900*
+amazon_id/erm/r=2                     0.882*  0.895*  0.882*  0.882*  0.679   0.944*  0.887*  0.680   0.897*  0.900*  0.900*
+amazon_id/groupdro/r=2                0.875   0.888*  0.875   0.875   0.659   0.947*  0.884*  0.663   0.898*  0.900*  0.900*
+amazon_id/irm/r=2                     0.883*  0.899*  0.883*  0.883*  0.662   0.943*  0.886*  0.663   0.893*  0.901*  0.900*
+amazon_id/deepcoral/r=5               0.851   0.898*  0.851   0.851   0.613   0.937*  0.857   0.614   0.891*  0.901*  0.901*
+amazon_id/erm/r=5                     0.846   0.893*  0.846   0.846   0.633   0.961*  0.861   0.635   0.897*  0.901*  0.902*
+amazon_id/groupdro/r=5                0.826   0.871   0.826   0.826   0.607   0.960*  0.851   0.612   0.892*  0.901*  0.901*
+amazon_id/irm/r=5                     0.850   0.897*  0.850   0.850   0.608   0.952*  0.858   0.608   0.892*  0.901*  0.901*
+har/catboost/r=10                     0.855   0.901*  0.855   0.855   0.837   0.955*  0.865   0.837   0.897*  0.902*  0.902*
+har/lgbm/r=10                         0.851   0.962*  0.851   0.851   0.832   0.919*  0.865   0.832   0.897*  0.901*  0.901*
+har/mlp/r=10                          0.847   0.912*  0.847   0.847   0.843   0.964*  0.885*  0.843   0.900*  0.906*  0.905*
+har/xgb/r=10                          0.851   0.885*  0.851   0.851   0.838   0.930*  0.871   0.837   0.898*  0.900*  0.900*
+har/catboost/r=2                      0.882*  0.905*  0.882*  0.882*  0.854   0.927*  0.876   0.853   0.901*  0.904*  0.905*
+har/lgbm/r=2                          0.882*  0.919*  0.882*  0.882*  0.856   0.918*  0.885*  0.854   0.900*  0.903*  0.904*
+har/mlp/r=2                           0.880   0.909*  0.880   0.880   0.863   0.948*  0.870   0.862   0.899*  0.904*  0.904*
+har/xgb/r=2                           0.881*  0.901*  0.881*  0.881*  0.859   0.926*  0.876   0.859   0.898*  0.903*  0.904*
+har/catboost/r=5                      0.866   0.902*  0.866   0.866   0.840   0.942*  0.881*  0.839   0.902*  0.906*  0.908*
+har/lgbm/r=5                          0.865   0.945*  0.865   0.865   0.843   0.923*  0.882*  0.842   0.901*  0.905*  0.911*
+har/mlp/r=5                           0.858   0.910*  0.858   0.858   0.847   0.966*  0.866   0.847   0.901*  0.907*  0.907*
+har/xgb/r=5                           0.864   0.892*  0.864   0.864   0.845   0.932*  0.874   0.845   0.901*  0.906*  0.908*
+imagenet/clip_vit_b16/r=10            0.858   0.901*  0.918*  0.956*  0.578   0.991*  0.873   0.630   0.858   0.918*  0.900*
+imagenet/convnext_tiny/r=10           0.870   0.896*  0.933*  0.968*  0.738   0.990*  0.888*  0.752   0.899*  0.918*  0.901*
+imagenet/resnet50/r=10                0.870   0.900*  0.906*  0.933*  0.676   0.988*  0.885*  0.703   0.890*  0.917*  0.900*
+imagenet/vit_b_16/r=10                0.871   0.901*  0.915*  0.947*  0.725   0.989*  0.887*  0.738   0.894*  0.919*  0.899*
+imagenet/clip_vit_b16/r=2             0.882*  0.899*  0.931*  0.962*  0.622   0.988*  0.888*  0.666   0.861   0.918*  0.899*
+imagenet/convnext_tiny/r=2            0.887*  0.897*  0.942*  0.972*  0.765   0.987*  0.894*  0.775   0.899*  0.918*  0.899*
+imagenet/resnet50/r=2                 0.888*  0.901*  0.918*  0.940*  0.708   0.983*  0.894*  0.730   0.891*  0.918*  0.900*
+imagenet/vit_b_16/r=2                 0.888*  0.900*  0.924*  0.952*  0.753   0.987*  0.894*  0.761   0.894*  0.919*  0.899*
+imagenet/clip_vit_b16/r=5             0.866   0.900*  0.922*  0.958*  0.591   0.990*  0.878   0.641   0.858   0.919*  0.900*
+imagenet/convnext_tiny/r=5            0.875   0.895*  0.935*  0.969*  0.747   0.988*  0.889*  0.759   0.899*  0.918*  0.899*
+imagenet/resnet50/r=5                 0.875   0.901*  0.910*  0.936*  0.686   0.987*  0.888*  0.713   0.890*  0.918*  0.900*
+imagenet/vit_b_16/r=5                 0.878   0.901*  0.918*  0.949*  0.734   0.989*  0.890*  0.745   0.895*  0.920*  0.901*
+isolet/catboost/r=10                  0.871   0.920*  0.873   0.874   0.881*  0.916*  0.904*  0.881*  0.903*  0.913*  0.907*
+isolet/lgbm/r=10                      0.881*  0.926*  0.881*  0.881*  0.873   0.954*  0.901*  0.875   0.901*  0.912*  0.901*
+isolet/mlp/r=10                       0.859   0.925*  0.859   0.859   0.865   0.941*  0.877   0.865   0.896*  0.906*  0.900*
+isolet/xgb/r=10                       0.887*  0.920*  0.892*  0.895*  0.880   0.944*  0.902*  0.880*  0.901*  0.917*  0.908*
+isolet/catboost/r=2                   0.886*  0.910*  0.886*  0.886*  0.883*  0.902*  0.900*  0.879   0.897*  0.912*  0.897*
+isolet/lgbm/r=2                       0.892*  0.917*  0.892*  0.892*  0.877   0.935*  0.903*  0.876   0.900*  0.912*  0.900*
+isolet/mlp/r=2                        0.888*  0.921*  0.888*  0.888*  0.880   0.931*  0.896*  0.882*  0.902*  0.914*  0.906*
+isolet/xgb/r=2                        0.893*  0.912*  0.894*  0.895*  0.877   0.923*  0.904*  0.879   0.898*  0.910*  0.898*
+isolet/catboost/r=5                   0.880   0.921*  0.881*  0.881*  0.885*  0.913*  0.901*  0.887*  0.904*  0.916*  0.908*
+isolet/lgbm/r=5                       0.884*  0.923*  0.884*  0.884*  0.874   0.954*  0.902*  0.875   0.899*  0.913*  0.899*
+isolet/mlp/r=5                        0.869   0.921*  0.869   0.869   0.873   0.942*  0.884*  0.873   0.897*  0.910*  0.903*
+isolet/xgb/r=5                        0.888*  0.914*  0.890*  0.891*  0.876   0.932*  0.911*  0.877   0.899*  0.914*  0.905*
+shoppers/catboost/natural             0.820   0.924*  0.820   0.820   0.795   0.839   0.803   0.795   0.827   0.861   0.900*
+shoppers/lgbm/natural                 0.823   0.852   0.823   0.823   0.792   0.835   0.815   0.792   0.824   0.859   0.901*
+shoppers/mlp/natural                  0.822   0.840   0.822   0.822   0.785   0.843   0.816   0.785   0.826   0.853   0.901*
+shoppers/xgb/natural                  0.821   0.850   0.821   0.821   0.791   0.835   0.812   0.791   0.824   0.861   0.901*
+shoppers/catboost/r=10                0.695   0.896*  0.695   0.695   0.704   0.861   0.764   0.704   0.902*  0.899*  0.896*
+shoppers/lgbm/r=10                    0.695   0.889*  0.695   0.695   0.704   0.849   0.769   0.704   0.893*  0.901*  0.899*
+shoppers/mlp/r=10                     0.654   0.857   0.654   0.654   0.646   0.802   0.751   0.646   0.881*  0.901*  0.905*
+shoppers/xgb/r=10                     0.687   0.890*  0.687   0.687   0.701   0.852   0.768   0.701   0.893*  0.899*  0.894*
+shoppers/catboost/r=2                 0.858   0.901*  0.858   0.858   0.837   0.903*  0.861   0.837   0.900*  0.901*  0.904*
+shoppers/lgbm/r=2                     0.857   0.901*  0.857   0.857   0.832   0.897*  0.864   0.832   0.895*  0.901*  0.902*
+shoppers/mlp/r=2                      0.849   0.898*  0.849   0.849   0.819   0.888*  0.852   0.819   0.879   0.905*  0.905*
+shoppers/xgb/r=2                      0.856   0.901*  0.856   0.856   0.831   0.895*  0.861   0.831   0.895*  0.900*  0.903*
+shoppers/catboost/r=5                 0.770   0.887*  0.770   0.770   0.769   0.878   0.801   0.769   0.898*  0.898*  0.905*
+shoppers/lgbm/r=5                     0.769   0.887*  0.769   0.769   0.758   0.873   0.807   0.758   0.894*  0.901*  0.911*
+shoppers/mlp/r=5                      0.740   0.861   0.740   0.740   0.721   0.840   0.787   0.721   0.877   0.900*  0.905*
+shoppers/xgb/r=5                      0.766   0.891*  0.766   0.766   0.762   0.873   0.802   0.762   0.895*  0.902*  0.911*
+
+E9 MEAN COVERAGE AT 90% BY TEMPERATURE (mean over the 32 settings)
+method      T=0.5   T=0.71  T=1     T=1.41  T=2    
+split CP      0.855   0.879   0.900   0.907   0.845
+QTC           0.776   0.824   0.907   0.998   1.000
+ECP-1         0.862   0.891   0.918   0.937   0.941
+ECP-2         0.868   0.901   0.931   0.950   0.960
+PC-ST         0.770   0.815   0.916   0.974   0.990
+WCP           0.823   0.865   0.900   0.918   0.891
+SFCP          0.716   0.720   0.725   0.733   0.740
+oracle        0.901   0.901   0.901   0.901   0.901
+
+CONFIRMATORY PREDICTIONS (pre-registration 2, section 7)
+E5-H1                QTC      (lac   ) n= 48 no cost without shift: settings with coverage >= 0.88 and size <= 1.25 x split: 48 [min coverage 0.901; max size ratio 1.09] | SUPPORTED
+E5-H1                PC-ST    (margin) n= 48 no cost without shift: settings with coverage >= 0.88 and size <= 1.25 x split: 39 [min coverage 0.892; max size ratio 11.48] | NOT supported
+E5-H1                WCP      (lac   ) n= 48 no cost without shift: settings with coverage >= 0.88 and size <= 1.25 x split: 48 [min coverage 0.887; max size ratio 1.23] | SUPPORTED
+E5-H2                ECP-1    (lac   ) n= 11 settings with f(u) >= 2 whose size > 1.25 x split: 10 [10 of 11 (91%)] | SUPPORTED
+E5-H2                ECP-2    (lac   ) n= 11 settings with f(u) >= 2 whose size > 1.25 x split: 11 [11 of 11 (100%)] | SUPPORTED
+E5-H3                SFCP     (lac   ) n= 32 settings with accuracy < 0.85 where SFCP coverage < 0.88: 32 [32 of 32] | SUPPORTED
+E6-H1                Mondrian (lac   ) n= 60 synthetic label-shift settings restored: 60 [60 of 60 (needed all)] | SUPPORTED
+E6-H2                LS-CP    (lac   ) n= 60 synthetic label-shift settings restored: 55 [55 of 60 (needed >= 75%)] | SUPPORTED
+E6-H3                LS-CP    (lac   ) n=  4 Online Shoppers models restored: 0 [0 of 4] | NOT supported
+E9-H1                QTC      (lac   ) n= 32 mean over settings of Spearman rho(T, coverage): +0.986 [rho > 0 in 32 of 32] | p 1e-05 | Holm 4e-05 | SUPPORTED
+E9-H1                ECP-1    (lac   ) n= 32 mean over settings of Spearman rho(T, coverage): +0.537 [rho > 0 in 24 of 32] | p 0.00066 | Holm 0.00066 | SUPPORTED
+E9-H1                ECP-2    (lac   ) n= 32 mean over settings of Spearman rho(T, coverage): +0.666 [rho > 0 in 26 of 32] | p 3e-05 | Holm 6e-05 | SUPPORTED
+E9-H1                PC-ST    (margin) n= 32 mean over settings of Spearman rho(T, coverage): +0.999 [rho > 0 in 32 of 32] | p 1e-05 | Holm 4e-05 | SUPPORTED
+E9 positive control  oracle   (lac   ) n=160 setting-temperature pairs where the oracle is restored: 160 [160 of 160] | SUPPORTED
+
+SECONDARY AND SENSITIVITY (not confirmatory)
+E5-H1 rule                       QTC      aps    alpha 0.1  n= 48: 48
+E5-H1 rule                       WCP      aps    alpha 0.1  n= 48: 46
+E6 restored (synthetic)          Mondrian aps    alpha 0.1  n= 60: 60
+E6 restored (synthetic)          LS-CP    aps    alpha 0.1  n= 60: 57
+E9-H1 mean rho                   QTC      aps    alpha 0.1  n= 32: +0.991 | p 1e-05
+E5-H1 rule                       QTC      raps   alpha 0.1  n= 48: 48
+E5-H1 rule                       WCP      raps   alpha 0.1  n= 48: 48
+E6 restored (synthetic)          Mondrian raps   alpha 0.1  n= 60: 60
+E6 restored (synthetic)          LS-CP    raps   alpha 0.1  n= 60: 57
+E9-H1 mean rho                   QTC      raps   alpha 0.1  n= 32: +0.991 | p 1e-05
+E5-H1 rule                       QTC      lac    alpha 0.05 n= 48: 48
+E5-H1 rule                       WCP      lac    alpha 0.05 n= 48: 44
+E6 restored (synthetic)          Mondrian lac    alpha 0.05 n= 60: 60
+E6 restored (synthetic)          LS-CP    lac    alpha 0.05 n= 60: 57
+E9-H1 mean rho                   QTC      lac    alpha 0.05 n= 32: +0.982 | p 1e-05
+E5-H1 rule                       QTC      aps    alpha 0.05 n= 48: 48
+E5-H1 rule                       WCP      aps    alpha 0.05 n= 48: 44
+E6 restored (synthetic)          Mondrian aps    alpha 0.05 n= 60: 60
+E6 restored (synthetic)          LS-CP    aps    alpha 0.05 n= 60: 60
+E9-H1 mean rho                   QTC      aps    alpha 0.05 n= 32: +0.983 | p 1e-05
+E5-H1 rule                       QTC      raps   alpha 0.05 n= 48: 48
+E5-H1 rule                       WCP      raps   alpha 0.05 n= 48: 44
+E6 restored (synthetic)          Mondrian raps   alpha 0.05 n= 60: 60
+E6 restored (synthetic)          LS-CP    raps   alpha 0.05 n= 60: 57
+E9-H1 mean rho                   QTC      raps   alpha 0.05 n= 32: +0.983 | p 1e-05
+E9-H1 mean rho                   ECP-1    lac    alpha 0.05 n= 32: +0.994 | p 1e-05
+E9-H1 mean rho                   ECP-2    lac    alpha 0.05 n= 32: +0.997 | p 1e-05
+E9-H1 mean rho                   PC-ST    margin alpha 0.05 n= 32: +0.998 | p 1e-05
+E5-H1 rule                       QTC      lac    alpha 0.2  n= 48: 48
+E5-H1 rule                       WCP      lac    alpha 0.2  n= 48: 46
+E6 restored (synthetic)          Mondrian lac    alpha 0.2  n= 60: 60
+E6 restored (synthetic)          LS-CP    lac    alpha 0.2  n= 60: 53
+E9-H1 mean rho                   QTC      lac    alpha 0.2  n= 32: +0.958 | p 1e-05
+E5-H1 rule                       QTC      aps    alpha 0.2  n= 48: 48
+E5-H1 rule                       WCP      aps    alpha 0.2  n= 48: 47
+E6 restored (synthetic)          Mondrian aps    alpha 0.2  n= 60: 60
+E6 restored (synthetic)          LS-CP    aps    alpha 0.2  n= 60: 55
+E9-H1 mean rho                   QTC      aps    alpha 0.2  n= 32: +0.994 | p 1e-05
+E5-H1 rule                       QTC      raps   alpha 0.2  n= 48: 48
+E5-H1 rule                       WCP      raps   alpha 0.2  n= 48: 47
+E6 restored (synthetic)          Mondrian raps   alpha 0.2  n= 60: 60
+E6 restored (synthetic)          LS-CP    raps   alpha 0.2  n= 60: 55
+E9-H1 mean rho                   QTC      raps   alpha 0.2  n= 32: +0.995 | p 1e-05
+E9-H1 mean rho                   ECP-1    lac    alpha 0.2  n= 32: +0.356 | p 0.015
+E9-H1 mean rho                   ECP-2    lac    alpha 0.2  n= 32: +0.519 | p 0.00052
+E9-H1 mean rho                   PC-ST    margin alpha 0.2  n= 32: +0.992 | p 1e-05
+E5-H1 rule, tabular, seed 0      QTC      lac    alpha 0.1  n= 12: 12
+E5-H1 rule, tabular, seed 0      PC-ST    margin alpha 0.1  n= 12: 11
+E5-H1 rule, tabular, seed 0      WCP      lac    alpha 0.1  n= 12: 12
+E6 restored, tabular synthetic, seed 0 Mondrian lac    alpha 0.1  n= 36: 36
+E6 restored, tabular synthetic, seed 0 LS-CP    lac    alpha 0.1  n= 36: 34
+E6 restored, tabular natural, seed 0 LS-CP    lac    alpha 0.1  n=  4: 0
+E9-H1 mean rho, tabular, seed 0  QTC      lac    alpha 0.1  n=  8: +0.968 | p 0.0039
+E9-H1 mean rho, tabular, seed 0  ECP-1    lac    alpha 0.1  n=  8: -0.800 | p 1
+E9-H1 mean rho, tabular, seed 0  ECP-2    lac    alpha 0.1  n=  8: -0.337 | p 0.89
+E9-H1 mean rho, tabular, seed 0  PC-ST    margin alpha 0.1  n=  8: +1.000 | p 0.0039
+E5-H1 rule, tabular, seeds 1-2   QTC      lac    alpha 0.1  n= 24: 24
+E5-H1 rule, tabular, seeds 1-2   PC-ST    margin alpha 0.1  n= 24: 23
+E5-H1 rule, tabular, seeds 1-2   WCP      lac    alpha 0.1  n= 24: 23
+E6 restored, tabular synthetic, seeds 1-2 Mondrian lac    alpha 0.1  n= 72: 72
+E6 restored, tabular synthetic, seeds 1-2 LS-CP    lac    alpha 0.1  n= 72: 72
+E6 restored, tabular natural, seeds 1-2 LS-CP    lac    alpha 0.1  n=  8: 0
+E9-H1 mean rho, tabular, seeds 1-2 QTC      lac    alpha 0.1  n= 16: +0.968 | p 1.5e-05
+E9-H1 mean rho, tabular, seeds 1-2 ECP-1    lac    alpha 0.1  n= 16: -0.844 | p 1
+E9-H1 mean rho, tabular, seeds 1-2 ECP-2    lac    alpha 0.1  n= 16: -0.337 | p 0.97
+E9-H1 mean rho, tabular, seeds 1-2 PC-ST    margin alpha 0.1  n= 16: +0.994 | p 1.5e-05
+E9-H1 dataset level (sign test)  QTC      lac    alpha 0.1  n=  8: +0.986 | p 0.0039
+E9-H1 dataset level (sign test)  ECP-1    lac    alpha 0.1  n=  8: +0.537 | p 0.14
+E9-H1 dataset level (sign test)  ECP-2    lac    alpha 0.1  n=  8: +0.666 | p 0.035
+E9-H1 dataset level (sign test)  PC-ST    margin alpha 0.1  n=  8: +0.999 | p 0.0039
+===== END C1 RESULTS =====
+

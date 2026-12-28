@@ -1,0 +1,6 @@
+dataset,n,n_r2,ids_equal,labels_equal,classes_equal,ok,detail
+imagenet_val,50000,50000,True,True,True,True,"50000 images (R2 50000); ids equal, labels equal, classes equal"
+imagenet_v2,10000,10000,True,True,True,True,"10000 images (R2 10000); ids equal, labels equal, classes equal"
+imagenet_a,7500,7500,True,True,True,True,"7500 images (R2 7500); ids equal, labels equal, classes equal"
+imagenet_r,30000,30000,True,True,True,True,"30000 images (R2 30000); ids equal, labels equal, classes equal"
+imagenet_sketch,50889,50889,True,True,True,True,"50889 images (R2 50889); ids equal, labels equal, classes equal"

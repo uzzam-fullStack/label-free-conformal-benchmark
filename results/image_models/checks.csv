@@ -1,0 +1,54 @@
+check,result,detail
+pinned torchvision weights and published top-1 equal the installed torchvision metadata,ok,17 entries
+R2 reference files equal R2's verified prediction files (SHA-256 and size),ok,imagenet_val ef80af00ca59f908... matches; imagenet_v2 3e01939c22771eca... matches; imagenet_a 7ef88c7b9c7f95fc... matches; imagenet_r f44c7a8f50086f0f... matches; imagenet_sketch 0a9b466b9f87d349... matches
+imagenet_val: source (attached ImageNet data; labels file SHA-256 recorded),ok,09811d286325caee803bdeb74d536ece564aa6faf1ebe1e839c70981f3ce9788; 3228136 bytes
+imagenet_v2: source (pinned SHA-256 and size match),ok,f0c37fdf925916b19ea1323cd9a2208cdb6959ba2c32eef2a7fc393835c9ca7c; 1264079360 bytes
+imagenet_a: source (no published checksum; SHA-256 recorded),ok,3bb3632277e6ba6392ea64c02ddbf4dd2266c9caffd6bc09c9656d28f012589e; 687552512 bytes
+imagenet_r: source (no published checksum; SHA-256 recorded),ok,18c6bf493b39a0d975d48e587437f562caab9c52ae6327dcfa9dd8eb54aa1b52; 2191079936 bytes
+imagenet_sketch: source (pinned SHA-256 and size match),ok,4d3ce6b82a7c48aabf14aeac105eb533e75707f152cc858f55bfc022031a72ed; 7593573012 bytes
+"imagenet_val: same images, order and labels as R2",ok,"50000 images (R2 50000); ids equal, labels equal, classes equal"
+"imagenet_v2: same images, order and labels as R2",ok,"10000 images (R2 10000); ids equal, labels equal, classes equal"
+"imagenet_a: same images, order and labels as R2",ok,"7500 images (R2 7500); ids equal, labels equal, classes equal"
+"imagenet_r: same images, order and labels as R2",ok,"30000 images (R2 30000); ids equal, labels equal, classes equal"
+"imagenet_sketch: same images, order and labels as R2",ok,"50889 images (R2 50889); ids equal, labels equal, classes equal"
+alexnet: weight file matches the hash in its name (torchvision),ok,alexnet-owt-7be5be79.pth: 7be5be791159472b1fbf3c69796f7cb30dca7ad8466c2df70058c37116cdee02
+shufflenet_v2_x1_0: weight file matches the hash in its name (torchvision),ok,shufflenetv2_x1-5666bf0f80.pth: 5666bf0f80d1e7f8fb61f6a65742b9c27c37f3208c1f087cdcd7c1ec1aa8b848
+resnet18: weight file matches the hash in its name (torchvision),ok,resnet18-f37072fd.pth: f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec
+vgg16_bn: weight file matches the hash in its name (torchvision),ok,vgg16_bn-6c64b313.pth: 6c64b3138f2f4fcb3bcc4cafde11619c4f440eb1631787e93a682fd88305888a
+mobilenet_v3_large: weight file matches the hash in its name (torchvision),ok,mobilenet_v3_large-8738ca79.pth: 8738ca797c879b547d18bbd15da5736ff2557b2036a9af72225393ca61759a04
+densenet121: weight file matches the hash in its name (torchvision),ok,densenet121-a639ec97.pth: a639ec97d7c33b07ae66f0b5fb7d0192f95a3b11b7576c66c0126c2a727c4395
+vit_b_32: weight file matches the hash in its name (torchvision),ok,vit_b_32-d86f8d99.pth: d86f8d99b3c385515d1111e2a55e6f52347e8766bb4f29375eccf89fa6bbadb4
+inception_v3: weight file matches the hash in its name (torchvision),ok,inception_v3_google-0cc3c7bd.pth: 0cc3c7bd75056d25e46cba549dc184522069b81e9787eff6df84f397bd52a5ef
+efficientnet_b0: weight file matches the hash in its name (torchvision),ok,efficientnet_b0_rwightman-7f5810bc.pth: 7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934
+resnet50_v2: weight file matches the hash in its name (torchvision),ok,resnet50-11ad3fa6.pth: 11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca
+swin_t: weight file matches the hash in its name (torchvision),ok,swin_t-704ceda3.pth: 704ceda373461b0a224fcdddd75cd2a5e9f8064512ed47adbddef7f343fd147b
+maxvit_t: weight file matches the hash in its name (torchvision),ok,maxvit_t-bc5ab103.pth: bc5ab103d47a7c6c02dc35bf65796b3a6cccf3d51bce330326dbdc634a3ac0e1
+regnet_y_16gf_swag_lin: weight file matches the hash in its name (torchvision),ok,regnet_y_16gf_lc_swag-f3ec0043.pth: f3ec004310f8d4e6123d93ffdb87b10c9ab67518a12a2f0d09c0f3125469e0e4
+convnext_base: weight file matches the hash in its name (torchvision),ok,convnext_base-6075fbad.pth: 6075fbad31c688f9ed013922a59daf0fc2f4dc12e6e43bc01fa840c7bd1ca2cd
+efficientnet_v2_s: weight file matches the hash in its name (torchvision),ok,efficientnet_v2_s-dd5fe13b.pth: dd5fe13b1d60ec15317ccc8ca158186e134d3366c3dde9cb9a4e301f2dc66c74
+vit_b_16_swag_e2e: weight file matches the hash in its name (torchvision),ok,vit_b_16_swag-9ac1b537.pth: 9ac1b5378d9927bd6c8374ce0cd557ef80e1b3f8fbc1859df332c4dc9d0fd825
+alexnet: ImageNet val top-1 within 0.5 points of the published value,ok,56.540 vs 56.522 (+0.018)
+shufflenet_v2_x1_0: ImageNet val top-1 within 0.5 points of the published value,ok,69.360 vs 69.362 (-0.002)
+resnet18: ImageNet val top-1 within 0.5 points of the published value,ok,69.760 vs 69.758 (+0.002)
+vgg16_bn: ImageNet val top-1 within 0.5 points of the published value,ok,73.372 vs 73.360 (+0.012)
+mobilenet_v3_large: ImageNet val top-1 within 0.5 points of the published value,ok,74.066 vs 74.042 (+0.024)
+densenet121: ImageNet val top-1 within 0.5 points of the published value,ok,74.434 vs 74.434 (+0.000)
+vit_b_32: ImageNet val top-1 within 0.5 points of the published value,ok,75.904 vs 75.912 (-0.008)
+inception_v3: ImageNet val top-1 within 0.5 points of the published value,ok,77.302 vs 77.294 (+0.008)
+efficientnet_b0: ImageNet val top-1 within 0.5 points of the published value,ok,77.682 vs 77.692 (-0.010)
+resnet50_v2: ImageNet val top-1 within 0.5 points of the published value,ok,80.834 vs 80.858 (-0.024)
+swin_t: ImageNet val top-1 within 0.5 points of the published value,ok,81.460 vs 81.474 (-0.014)
+maxvit_t: ImageNet val top-1 within 0.5 points of the published value,ok,83.698 vs 83.700 (-0.002)
+regnet_y_16gf_swag_lin: ImageNet val top-1 within 0.5 points of the published value,ok,83.976 vs 83.976 (+0.000)
+convnext_base: ImageNet val top-1 within 0.5 points of the published value,ok,84.060 vs 84.062 (-0.002)
+efficientnet_v2_s: ImageNet val top-1 within 0.5 points of the published value,ok,84.230 vs 84.228 (+0.002)
+vit_b_16_swag_e2e: ImageNet val top-1 within 0.5 points of the published value,ok,85.310 vs 85.304 (+0.006)
+clip_rn50: ImageNet val top-1 within 1.0 points of the published value,ok,59.822 vs 59.820 (+0.002)
+clip_vit_b32: ImageNet val top-1 within 1.0 points of the published value,ok,63.346 vs 63.320 (+0.026)
+no image failed to decode,ok,"imagenet_a 0, imagenet_r 0, imagenet_sketch 0, imagenet_v2 0, imagenet_val 0"
+imagenet_val: control (R2's ResNet-50 run again) agrees with R2,ok,"agreement 99.9280%, top-1 76.152 vs R2 76.144, max |logit diff| 0.0625"
+imagenet_v2: control (R2's ResNet-50 run again) agrees with R2,ok,"agreement 99.8400%, top-1 63.190 vs R2 63.200, max |logit diff| 0.0312"
+imagenet_a: control (R2's ResNet-50 run again) agrees with R2,ok,"agreement 99.8933%, top-1 0.027 vs R2 0.027, max |logit diff| 0.0312"
+imagenet_r: control (R2's ResNet-50 run again) agrees with R2,ok,"agreement 99.8967%, top-1 36.160 vs R2 36.160, max |logit diff| 0.0312"
+imagenet_sketch: control (R2's ResNet-50 run again) agrees with R2,ok,"agreement 99.8369%, top-1 24.078 vs R2 24.086, max |logit diff| 0.0312"
+every set x model prediction file written,ok,90 of 90

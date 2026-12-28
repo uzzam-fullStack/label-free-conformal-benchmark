@@ -1,0 +1,4 @@
+dataset,agreement_holdout,acc_diff_holdout,max_abs_prob_diff_holdout,agreement_target,acc_diff_target,max_abs_prob_diff_target,identical
+isolet,1.0,0.0,0.0,1.0,0.0,0.0,True
+har,1.0,0.0,0.0,1.0,0.0,0.0,True
+shoppers,1.0,0.0,0.0,1.0,0.0,0.0,True

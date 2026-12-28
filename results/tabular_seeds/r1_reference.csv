@@ -1,0 +1,10 @@
+file,ok,detail
+har__lgbm.npz,True,90cc305341da7506... matches
+har__mlp.npz,True,201faa7b4cd94c7c... matches
+har__xgb.npz,True,0a1c1a6759195b90... matches
+isolet__lgbm.npz,True,a7d41cbf86c8acb2... matches
+isolet__mlp.npz,True,577b7e1e14d7e9c8... matches
+isolet__xgb.npz,True,e5e38ee5a7691039... matches
+shoppers__lgbm.npz,True,00756a39d6e9fe63... matches
+shoppers__mlp.npz,True,33a94a031c22e822... matches
+shoppers__xgb.npz,True,7cf772270da1c5c6... matches

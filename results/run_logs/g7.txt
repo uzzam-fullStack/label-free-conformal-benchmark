@@ -1,0 +1,1277 @@
+$ pip install -q open_clip_torch
+$ python test_cpshift.py
+PASS test_check_probs_and_cache_roundtrip (0.0s)
+    50k x 1000: score matrix 4.8s, 0.08s per split
+PASS test_large_pool_speed (6.5s)
+PASS test_quantile_matches_bruteforce (0.0s)
+PASS test_scores_match_bruteforce (0.0s)
+PASS test_set_membership_and_aps_monotone (0.0s)
+PASS test_synthetic_bayes_classifier (0.4s)
+PASS test_theory_matches_simulation (3.7s)
+PASS test_ties_make_lac_conservative_and_randomization_fixes_it (0.2s)
+all 8 tests passed
+$ python test_image_models.py
+PASS test_clip_weights_must_match_their_pinned_hash (27.2s)
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /tmp/tmp_vg35l6f/input/competitions/imagenet-object-localization-challenge
+  loaded tiny_c on cuda:0 (0s)
+scratch: /tmp/tmp_vg35l6f/scratch_r2
+[imagenet_val] preparing data
+[imagenet_val] 600 images, 1000 classes; data ready in 0s
+    64/600 images  12 img/s
+    128/600 images  23 img/s
+    192/600 images  34 img/s
+    256/600 images  46 img/s
+    320/600 images  57 img/s
+    384/600 images  68 img/s
+    448/600 images  79 img/s
+    512/600 images  89 img/s
+    576/600 images  100 img/s
+    600/600 images  104 img/s
+[imagenet_val/tiny_c] top-1 0.17%
+[imagenet_val] finished in 0.1 min (total 0.1 min)
+[imagenet_v2] preparing data
+  streaming http://127.0.0.1:44063/v2.tar.gz
+[imagenet_v2] 300 images, 254 classes; data ready in 0s
+    64/300 images  2000 img/s
+    128/300 images  1987 img/s
+    192/300 images  1993 img/s
+    256/300 images  1995 img/s
+    300/300 images  1933 img/s
+[imagenet_v2/tiny_c] top-1 0.33%
+[imagenet_v2] finished in 0.0 min (total 0.1 min)
+[imagenet_a] preparing data
+  streaming http://127.0.0.1:44063/a.tar
+[imagenet_a] 250 images, 200 classes; data ready in 0s
+    64/250 images  1900 img/s
+    128/250 images  1926 img/s
+    192/250 images  1939 img/s
+    250/250 images  1892 img/s
+[imagenet_a/tiny_c] top-1 1.20%
+[imagenet_a] finished in 0.0 min (total 0.1 min)
+[imagenet_r] preparing data
+  streaming http://127.0.0.1:44063/r.tar
+[imagenet_r] 250 images, 200 classes; data ready in 0s
+    64/250 images  2027 img/s
+    128/250 images  2022 img/s
+    192/250 images  2019 img/s
+    250/250 images  2000 img/s
+[imagenet_r/tiny_c] top-1 0.40%
+[imagenet_r] finished in 0.0 min (total 0.1 min)
+[imagenet_sketch] preparing data
+  downloading http://127.0.0.1:44063/sketch.zip
+[imagenet_sketch] 400 images, 333 classes; data ready in 0s
+    64/400 images  1680 img/s
+    128/400 images  1751 img/s
+    192/400 images  1768 img/s
+    256/400 images  1770 img/s
+    320/400 images  1770 img/s
+    384/400 images  1761 img/s
+    400/400 images  1705 img/s
+[imagenet_sketch/tiny_c] top-1 0.25%
+[imagenet_sketch] finished in 0.0 min (total 0.1 min)
+caches: imagenet__tiny_c.npz, imagenet-r__tiny_c.npz, imagenet-a__tiny_c.npz
+done in 0.1 min
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"], "huggingface_hub": "1.33.0", "scipy": "1.16.3"}
+ImageNet root: /tmp/tmp_vg35l6f/input/competitions/imagenet-object-localization-challenge
+  loaded tiny_a on cuda:0 (0s)
+  loaded tiny_b on cuda:1 (0s)
+  loaded tiny_c on cuda:0 (0s)
+  2 preprocessing pipelines for 3 models
+scratch: /tmp/tmp_vg35l6f/scratch_g7
+[imagenet_val] preparing data
+[imagenet_val] 600 images, 1000 classes, same as R2; data ready in 0s
+    64/600 images  259 img/s
+    128/600 images  506 img/s
+    192/600 images  744 img/s
+    256/600 images  975 img/s
+    320/600 images  1197 img/s
+    384/600 images  1174 img/s
+    448/600 images  1352 img/s
+    512/600 images  1379 img/s
+    576/600 images  1536 img/s
+    600/600 images  1522 img/s
+[imagenet_val/tiny_a] top-1 0.17%
+[imagenet_val/tiny_b] top-1 0.17%
+[imagenet_val/control] agreement with R2 100.0000%, top-1 0.17 vs 0.17
+[imagenet_val] finished in 0.0 min (total 0.0 min)
+[imagenet_v2] preparing data
+  streaming http://127.0.0.1:44063/v2.tar.gz
+[imagenet_v2] 300 images, 254 classes, same as R2; data ready in 0s
+    64/300 images  504 img/s
+    128/300 images  965 img/s
+    192/300 images  1033 img/s
+    256/300 images  1338 img/s
+    300/300 images  1343 img/s
+[imagenet_v2/tiny_a] top-1 0.33%
+[imagenet_v2/tiny_b] top-1 0.33%
+[imagenet_v2/control] agreement with R2 100.0000%, top-1 0.33 vs 0.33
+[imagenet_v2] finished in 0.0 min (total 0.0 min)
+[imagenet_a] preparing data
+  streaming http://127.0.0.1:44063/a.tar
+[imagenet_a] 250 images, 200 classes, same as R2; data ready in 0s
+    64/250 images  511 img/s
+    128/250 images  935 img/s
+    192/250 images  1110 img/s
+    250/250 images  1308 img/s
+[imagenet_a/tiny_a] top-1 1.20%
+[imagenet_a/tiny_b] top-1 1.20%
+[imagenet_a/control] agreement with R2 100.0000%, top-1 1.20 vs 1.20
+[imagenet_a] finished in 0.0 min (total 0.0 min)
+[imagenet_r] preparing data
+  streaming http://127.0.0.1:44063/r.tar
+[imagenet_r] 250 images, 200 classes, same as R2; data ready in 0s
+    64/250 images  565 img/s
+    128/250 images  1029 img/s
+    192/250 images  1119 img/s
+    250/250 images  1408 img/s
+[imagenet_r/tiny_a] top-1 0.40%
+[imagenet_r/tiny_b] top-1 0.40%
+[imagenet_r/control] agreement with R2 100.0000%, top-1 0.40 vs 0.40
+[imagenet_r] finished in 0.0 min (total 0.0 min)
+[imagenet_sketch] preparing data
+  downloading http://127.0.0.1:44063/sketch.zip
+[imagenet_sketch] 400 images, 333 classes, same as R2; data ready in 0s
+    64/400 images  499 img/s
+    128/400 images  940 img/s
+    192/400 images  1032 img/s
+    256/400 images  1328 img/s
+    320/400 images  1308 img/s
+    384/400 images  1541 img/s
+    400/400 images  1528 img/s
+[imagenet_sketch/tiny_a] top-1 0.25%
+[imagenet_sketch/tiny_b] top-1 0.25%
+[imagenet_sketch/control] agreement with R2 100.0000%, top-1 0.25 vs 0.25
+[imagenet_sketch] finished in 0.0 min (total 0.0 min)
+caches: 6 files
+===== IMAGE MODELS RESULTS =====
+G7 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+imagenet_val: 600 images, 1000 classes; LOC_val_solution.csv 0.00 GB, SHA-256 d660dbccbfeff9d4... (recorded)
+imagenet_v2: 300 images, 254 classes; v2.tar.gz 0.00 GB, SHA-256 82374d89bc49d141... (pinned, matches)
+imagenet_a: 250 images, 200 classes; a.tar 0.00 GB, SHA-256 01bfa7a1941bc101... (recorded)
+imagenet_r: 250 images, 200 classes; r.tar 0.00 GB, SHA-256 7364466f962738df... (recorded)
+imagenet_sketch: 400 images, 333 classes; sketch.zip 0.00 GB, SHA-256 ff4ac6550eae9b51... (pinned, matches)
+
+TOP-1 ACCURACY (%; ImageNet-R and -A within their 200 classes)
+dataset  imagenet_val  imagenet_v2  imagenet_a  imagenet_r  imagenet_sketch
+model                                                                      
+tiny_a           0.17         0.33         1.2         0.4             0.25
+tiny_b           0.17         0.33         1.2         0.4             0.25
+
+MEAN TOP-1 CONFIDENCE
+dataset  imagenet_val  imagenet_v2  imagenet_a  imagenet_r  imagenet_sketch
+model                                                                      
+tiny_a          0.002        0.007       0.009       0.009            0.005
+tiny_b          0.002        0.007       0.009       0.009            0.005
+
+MODELS
+ model  family  params  gflops  reference_top1  file
+tiny_a     NaN     NaN     NaN             NaN   NaN
+tiny_b     NaN     NaN     NaN             NaN   NaN
+
+CONTROL: R2's ResNet-50 run again
+        dataset   n  agreement    top1  top1_r2  top1_diff  max_abs_logit_diff  mean_abs_logit_diff
+   imagenet_val 600        1.0 0.16667  0.16667        0.0                 0.0                  0.0
+    imagenet_v2 300        1.0 0.33333  0.33333        0.0                 0.0                  0.0
+     imagenet_a 250        1.0 1.20000  1.20000        0.0                 0.0                  0.0
+     imagenet_r 250        1.0 0.40000  0.40000        0.0                 0.0                  0.0
+imagenet_sketch 400        1.0 0.25000  0.25000        0.0                 0.0                  0.0
+
+CHECKS
+  ok    pinned torchvision weights and published top-1 equal the installed torchvision metadata: 17 entries
+  ok    R2 reference files equal R2's verified prediction files (SHA-256 and size): imagenet_val fce5e3e3b2d73500... matches; imagenet_v2 b92c49ff84c75316... matches; imagenet_a f283fc15b74c4505... matches; imagenet_r 5ca10c118604d744... matches; imagenet_sketch 18af087a23554b56... matches
+  ok    imagenet_val: source (attached ImageNet data; labels file SHA-256 recorded): d660dbccbfeff9d4b5af4fe4caec0b40af86ad1f13d928424408ec2e0cd79f21; 26425 bytes
+  ok    imagenet_v2: source (pinned SHA-256 and size match): 82374d89bc49d14161e92a1bb9a6dac5f5e7a326c7814534a386b37765079275; 509406 bytes
+  ok    imagenet_a: source (no published checksum; SHA-256 recorded): 01bfa7a1941bc101ecae452c4a7ff222514e5b385ac1c64df218ab5f641e6865; 778240 bytes
+  ok    imagenet_r: source (no published checksum; SHA-256 recorded): 7364466f962738df989ea7698a595bf0a67275900eae96ca52c88973ec6cae42; 778240 bytes
+  ok    imagenet_sketch: source (pinned SHA-256 and size match): ff4ac6550eae9b51a274d67fce3a1c503c0bf963d86abdafd844bab4e95dde20; 966186 bytes
+  ok    imagenet_val: same images, order and labels as R2: 600 images (R2 600); ids equal, labels equal, classes equal
+  ok    imagenet_v2: same images, order and labels as R2: 300 images (R2 300); ids equal, labels equal, classes equal
+  ok    imagenet_a: same images, order and labels as R2: 250 images (R2 250); ids equal, labels equal, classes equal
+  ok    imagenet_r: same images, order and labels as R2: 250 images (R2 250); ids equal, labels equal, classes equal
+  ok    imagenet_sketch: same images, order and labels as R2: 400 images (R2 400); ids equal, labels equal, classes equal
+  ok    no image failed to decode: imagenet_a 0, imagenet_r 0, imagenet_sketch 0, imagenet_v2 0, imagenet_val 0
+  ok    imagenet_val: control (R2's ResNet-50 run again) agrees with R2: agreement 100.0000%, top-1 0.167 vs R2 0.167, max |logit diff| 0.0000
+  ok    imagenet_v2: control (R2's ResNet-50 run again) agrees with R2: agreement 100.0000%, top-1 0.333 vs R2 0.333, max |logit diff| 0.0000
+  ok    imagenet_a: control (R2's ResNet-50 run again) agrees with R2: agreement 100.0000%, top-1 1.200 vs R2 1.200, max |logit diff| 0.0000
+  ok    imagenet_r: control (R2's ResNet-50 run again) agrees with R2: agreement 100.0000%, top-1 0.400 vs R2 0.400, max |logit diff| 0.0000
+  ok    imagenet_sketch: control (R2's ResNet-50 run again) agrees with R2: agreement 100.0000%, top-1 0.250 vs R2 0.250, max |logit diff| 0.0000
+  ok    every set x model prediction file written: 10 of 10
+files written: 16 (0.01 GB), SHA-256 in manifest.csv
+===== END IMAGE MODELS RESULTS =====
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"], "huggingface_hub": "1.33.0", "scipy": "1.16.3"}
+ImageNet root: /tmp/tmp_vg35l6f/input/competitions/imagenet-object-localization-challenge
+  loaded tiny_a on cuda:0 (0s)
+  loaded tiny_b on cuda:1 (0s)
+  loaded tiny_c on cuda:0 (0s)
+  2 preprocessing pipelines for 3 models
+scratch: /tmp/tmp_vg35l6f/scratch_g7
+[imagenet_val] done already - skipping (re-run: delete its files)
+[imagenet_v2] done already - skipping (re-run: delete its files)
+[imagenet_a] done already - skipping (re-run: delete its files)
+[imagenet_r] done already - skipping (re-run: delete its files)
+[imagenet_sketch] done already - skipping (re-run: delete its files)
+caches: 6 files
+===== IMAGE MODELS RESULTS =====
+G7 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+imagenet_val: 600 images, 1000 classes; LOC_val_solution.csv 0.00 GB, SHA-256 d660dbccbfeff9d4... (recorded)
+imagenet_v2: 300 images, 254 classes; v2.tar.gz 0.00 GB, SHA-256 82374d89bc49d141... (pinned, matches)
+imagenet_a: 250 images, 200 classes; a.tar 0.00 GB, SHA-256 01bfa7a1941bc101... (recorded)
+imagenet_r: 250 images, 200 classes; r.tar 0.00 GB, SHA-256 7364466f962738df... (recorded)
+imagenet_sketch: 400 images, 333 classes; sketch.zip 0.00 GB, SHA-256 ff4ac6550eae9b51... (pinned, matches)
+
+TOP-1 ACCURACY (%; ImageNet-R and -A within their 200 classes)
+dataset  imagenet_val  imagenet_v2  imagenet_a  imagenet_r  imagenet_sketch
+model                                                                      
+tiny_a           0.17         0.33         1.2         0.4             0.25
+tiny_b           0.17         0.33         1.2         0.4             0.25
+
+MEAN TOP-1 CONFIDENCE
+dataset  imagenet_val  imagenet_v2  imagenet_a  imagenet_r  imagenet_sketch
+model                                                                      
+tiny_a          0.002        0.007       0.009       0.009            0.005
+tiny_b          0.002        0.007       0.009       0.009            0.005
+
+MODELS
+ model  family  params  gflops  reference_top1  file
+tiny_a     NaN     NaN     NaN             NaN   NaN
+tiny_b     NaN     NaN     NaN             NaN   NaN
+
+CONTROL: R2's ResNet-50 run again
+        dataset   n  agreement    top1  top1_r2  top1_diff  max_abs_logit_diff  mean_abs_logit_diff
+   imagenet_val 600        1.0 0.16667  0.16667        0.0                 0.0                  0.0
+    imagenet_v2 300        1.0 0.33333  0.33333        0.0                 0.0                  0.0
+     imagenet_a 250        1.0 1.20000  1.20000        0.0                 0.0                  0.0
+     imagenet_r 250        1.0 0.40000  0.40000        0.0                 0.0                  0.0
+imagenet_sketch 400        1.0 0.25000  0.25000        0.0                 0.0                  0.0
+
+CHECKS
+  ok    pinned torchvision weights and published top-1 equal the installed torchvision metadata: 17 entries
+  ok    R2 reference files equal R2's verified prediction files (SHA-256 and size): imagenet_val fce5e3e3b2d73500... matches; imagenet_v2 b92c49ff84c75316... matches; imagenet_a f283fc15b74c4505... matches; imagenet_r 5ca10c118604d744... matches; imagenet_sketch 18af087a23554b56... matches
+  ok    imagenet_val: source (attached ImageNet data; labels file SHA-256 recorded): d660dbccbfeff9d4b5af4fe4caec0b40af86ad1f13d928424408ec2e0cd79f21; 26425 bytes
+  ok    imagenet_v2: source (pinned SHA-256 and size match): 82374d89bc49d14161e92a1bb9a6dac5f5e7a326c7814534a386b37765079275; 509406 bytes
+  ok    imagenet_a: source (no published checksum; SHA-256 recorded): 01bfa7a1941bc101ecae452c4a7ff222514e5b385ac1c64df218ab5f641e6865; 778240 bytes
+  ok    imagenet_r: source (no published checksum; SHA-256 recorded): 7364466f962738df989ea7698a595bf0a67275900eae96ca52c88973ec6cae42; 778240 bytes
+  ok    imagenet_sketch: source (pinned SHA-256 and size match): ff4ac6550eae9b51a274d67fce3a1c503c0bf963d86abdafd844bab4e95dde20; 966186 bytes
+  ok    imagenet_val: same images, order and labels as R2: 600 images (R2 600); ids equal, labels equal, classes equal
+  ok    imagenet_v2: same images, order and labels as R2: 300 images (R2 300); ids equal, labels equal, classes equal
+  ok    imagenet_a: same images, order and labels as R2: 250 images (R2 250); ids equal, labels equal, classes equal
+  ok    imagenet_r: same images, order and labels as R2: 250 images (R2 250); ids equal, labels equal, classes equal
+  ok    imagenet_sketch: same images, order and labels as R2: 400 images (R2 400); ids equal, labels equal, classes equal
+  ok    no image failed to decode: imagenet_a 0, imagenet_r 0, imagenet_sketch 0, imagenet_v2 0, imagenet_val 0
+  ok    imagenet_val: control (R2's ResNet-50 run again) agrees with R2: agreement 100.0000%, top-1 0.167 vs R2 0.167, max |logit diff| 0.0000
+  ok    imagenet_v2: control (R2's ResNet-50 run again) agrees with R2: agreement 100.0000%, top-1 0.333 vs R2 0.333, max |logit diff| 0.0000
+  ok    imagenet_a: control (R2's ResNet-50 run again) agrees with R2: agreement 100.0000%, top-1 1.200 vs R2 1.200, max |logit diff| 0.0000
+  ok    imagenet_r: control (R2's ResNet-50 run again) agrees with R2: agreement 100.0000%, top-1 0.400 vs R2 0.400, max |logit diff| 0.0000
+  ok    imagenet_sketch: control (R2's ResNet-50 run again) agrees with R2: agreement 100.0000%, top-1 0.250 vs R2 0.250, max |logit diff| 0.0000
+  ok    every set x model prediction file written: 10 of 10
+files written: 16 (0.01 GB), SHA-256 in manifest.csv
+===== END IMAGE MODELS RESULTS =====
+PASS test_end_to_end_same_images_as_r2 (12.2s)
+/usr/local/lib/python3.13/dist-packages/torchvision/models/inception.py:43: FutureWarning: The default weight initialization of inception_v3 will be changed in future releases of torchvision. If you wish to keep the old behavior (which leads to long initialization times due to scipy/scipy#11299), please set init_weights=True.
+  warnings.warn(
+No pretrained weights loaded for model 'RN50'. Model initialized randomly.
+No pretrained weights loaded for model 'ViT-B-32'. Model initialized randomly.
+PASS test_every_model_builds_with_its_preprocessing (16.9s)
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"]}
+ImageNet root: /tmp/tmpy21gmlts/input/competitions/imagenet-object-localization-challenge
+  loaded tiny_c on cuda:0 (0s)
+scratch: /tmp/tmpy21gmlts/scratch_r2
+[imagenet_val] preparing data
+[imagenet_val] 600 images, 1000 classes; data ready in 0s
+    64/600 images  1730 img/s
+    128/600 images  1749 img/s
+    192/600 images  1789 img/s
+    256/600 images  1815 img/s
+    320/600 images  1840 img/s
+    384/600 images  1849 img/s
+    448/600 images  1862 img/s
+    512/600 images  1856 img/s
+    576/600 images  1872 img/s
+    600/600 images  1866 img/s
+[imagenet_val/tiny_c] top-1 0.00%
+[imagenet_val] finished in 0.0 min (total 0.0 min)
+[imagenet_v2] preparing data
+  streaming http://127.0.0.1:36637/v2.tar.gz
+[imagenet_v2] 300 images, 263 classes; data ready in 0s
+    64/300 images  1956 img/s
+    128/300 images  1948 img/s
+    192/300 images  1942 img/s
+    256/300 images  1829 img/s
+    300/300 images  1839 img/s
+[imagenet_v2/tiny_c] top-1 0.33%
+[imagenet_v2] finished in 0.0 min (total 0.0 min)
+[imagenet_a] preparing data
+  streaming http://127.0.0.1:36637/a.tar
+[imagenet_a] 250 images, 200 classes; data ready in 0s
+    64/250 images  1733 img/s
+    128/250 images  1754 img/s
+    192/250 images  1751 img/s
+    250/250 images  1743 img/s
+[imagenet_a/tiny_c] top-1 0.40%
+[imagenet_a] finished in 0.0 min (total 0.0 min)
+[imagenet_r] preparing data
+  streaming http://127.0.0.1:36637/r.tar
+[imagenet_r] 250 images, 200 classes; data ready in 0s
+    64/250 images  1774 img/s
+    128/250 images  1883 img/s
+    192/250 images  1906 img/s
+    250/250 images  1911 img/s
+[imagenet_r/tiny_c] top-1 0.40%
+[imagenet_r] finished in 0.0 min (total 0.0 min)
+[imagenet_sketch] preparing data
+  downloading http://127.0.0.1:36637/sketch.zip
+[imagenet_sketch] 400 images, 330 classes; data ready in 0s
+    64/400 images  1767 img/s
+    128/400 images  1846 img/s
+    192/400 images  1881 img/s
+    256/400 images  1897 img/s
+    320/400 images  1900 img/s
+    384/400 images  1910 img/s
+    400/400 images  1891 img/s
+[imagenet_sketch/tiny_c] top-1 0.25%
+[imagenet_sketch] finished in 0.0 min (total 0.0 min)
+caches: imagenet__tiny_c.npz, imagenet-r__tiny_c.npz, imagenet-a__tiny_c.npz
+done in 0.0 min
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"], "huggingface_hub": "1.33.0", "scipy": "1.16.3"}
+===== IMAGE MODELS RESULTS =====
+G7 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+
+CHECKS
+  ok    pinned torchvision weights and published top-1 equal the installed torchvision metadata: 17 entries
+  CHECK R2 reference files equal R2's verified prediction files (SHA-256 and size): imagenet_val 5cdfae51854ccc76... matches; imagenet_v2 98567208c82019ba... DIFFERS; imagenet_a 8f9cb928779f5ff8... matches; imagenet_r 1a8e1f22c76883dd... matches; imagenet_sketch 041ec1edf28ca275... matches
+  CHECK every set x model prediction file written: 0 of 10; missing [('imagenet_a', 'tiny_a'), ('imagenet_a', 'tiny_b'), ('imagenet_r', 'tiny_a'), ('imagenet_r', 'tiny_b'), ('imagenet_sketch', 'tiny_a'), ('imagenet_sketch', 'tiny_b')]
+  CHECK run problem: R2 reference files missing or different: nothing was run
+files written: 0 (0.00 GB), SHA-256 in manifest.csv
+===== END IMAGE MODELS RESULTS =====
+RUN NOT COMPLETE: R2 reference files equal R2's verified prediction files (SHA-256 and size); every set x model prediction file written; run problem
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"], "huggingface_hub": "1.33.0", "scipy": "1.16.3"}
+ImageNet root: /tmp/tmpy21gmlts/input/competitions/imagenet-object-localization-challenge
+  loaded tiny_a on cuda:0 (0s)
+  loaded tiny_b on cuda:1 (0s)
+  loaded tiny_c on cuda:0 (0s)
+  2 preprocessing pipelines for 3 models
+scratch: /tmp/tmpy21gmlts/scratch_c2
+[imagenet_val] preparing data
+[imagenet_val] 600 images, 1000 classes, same as R2; data ready in 0s
+    64/600 images  1219 img/s
+    128/600 images  1241 img/s
+    192/600 images  1248 img/s
+    256/600 images  1243 img/s
+    320/600 images  1228 img/s
+    384/600 images  1233 img/s
+    448/600 images  1236 img/s
+    512/600 images  1249 img/s
+    576/600 images  1258 img/s
+    600/600 images  1254 img/s
+[imagenet_val/tiny_a] top-1 0.00% (published 99.00)
+[imagenet_val/tiny_b] top-1 0.00%
+[imagenet_val/control] agreement with R2 100.0000%, top-1 0.00 vs 0.00
+[imagenet_val] finished in 0.0 min (total 0.0 min)
+[imagenet_v2] preparing data
+  streaming http://127.0.0.1:36637/v2.tar.gz
+[imagenet_a] preparing data
+  streaming http://127.0.0.1:36637/a.tar
+[imagenet_a] 250 images, 200 classes, same as R2; data ready in 0s
+    64/250 images  1216 img/s
+    128/250 images  1221 img/s
+    192/250 images  1201 img/s
+    250/250 images  1207 img/s
+[imagenet_a/tiny_a] top-1 0.40%
+[imagenet_a/tiny_b] top-1 0.40%
+[imagenet_a/control] agreement with R2 100.0000%, top-1 0.40 vs 0.40
+[imagenet_a] finished in 0.0 min (total 0.0 min)
+[imagenet_r] preparing data
+  streaming http://127.0.0.1:36637/r.tar
+[imagenet_r] 250 images, 200 classes, same as R2; data ready in 0s
+    64/250 images  1264 img/s
+    128/250 images  1302 img/s
+    192/250 images  1318 img/s
+    250/250 images  1328 img/s
+[imagenet_r/tiny_a] top-1 0.40%
+[imagenet_r/tiny_b] top-1 0.40%
+[imagenet_r/control] agreement with R2 100.0000%, top-1 0.40 vs 0.40
+[imagenet_r] finished in 0.0 min (total 0.0 min)
+[imagenet_sketch] preparing data
+  downloading http://127.0.0.1:36637/sketch.zip
+[imagenet_sketch] 400 images, 330 classes, same as R2; data ready in 0s
+    64/400 images  1191 img/s
+    128/400 images  1225 img/s
+    192/400 images  1267 img/s
+    256/400 images  1297 img/s
+    320/400 images  1317 img/s
+    384/400 images  1323 img/s
+    400/400 images  1311 img/s
+[imagenet_sketch/tiny_a] top-1 0.25%
+[imagenet_sketch/tiny_b] top-1 0.25%
+[imagenet_sketch/control] agreement with R2 100.0000%, top-1 0.25 vs 0.25
+[imagenet_sketch] finished in 0.0 min (total 0.0 min)
+caches: 6 files
+===== IMAGE MODELS RESULTS =====
+G7 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+imagenet_val: 600 images, 1000 classes; LOC_val_solution.csv 0.00 GB, SHA-256 983d33caa37ed79d... (recorded)
+imagenet_v2: 300 images, 263 classes; v2.tar.gz 0.00 GB, SHA-256 1b36f1dec73ded5e... (pinned, DIFFERS)
+imagenet_a: 250 images, 200 classes; a.tar 0.00 GB, SHA-256 493534c483522d9d... (recorded)
+imagenet_r: 250 images, 200 classes; r.tar 0.00 GB, SHA-256 35da3af034f5e54f... (recorded)
+imagenet_sketch: 400 images, 330 classes; sketch.zip 0.00 GB, SHA-256 201a458bd536f623... (pinned, matches)
+
+TOP-1 ACCURACY (%; ImageNet-R and -A within their 200 classes)
+dataset  imagenet_val  imagenet_a  imagenet_r  imagenet_sketch
+model                                                         
+tiny_a            0.0         0.4         0.4             0.25
+tiny_b            0.0         0.4         0.4             0.25
+
+MEAN TOP-1 CONFIDENCE
+dataset  imagenet_val  imagenet_a  imagenet_r  imagenet_sketch
+model                                                         
+tiny_a          0.002       0.009       0.008            0.006
+tiny_b          0.002       0.009       0.008            0.006
+
+MODELS
+ model  family  params  gflops  reference_top1  file
+tiny_a     NaN     NaN     NaN            99.0   NaN
+tiny_b     NaN     NaN     NaN             NaN   NaN
+
+CONTROL: R2's ResNet-50 run again
+        dataset   n  agreement  top1  top1_r2  top1_diff  max_abs_logit_diff  mean_abs_logit_diff
+   imagenet_val 600        1.0  0.00     0.00        0.0                 0.0                  0.0
+     imagenet_a 250        1.0  0.40     0.40        0.0                 0.0                  0.0
+     imagenet_r 250        1.0  0.40     0.40        0.0                 0.0                  0.0
+imagenet_sketch 400        1.0  0.25     0.25        0.0                 0.0                  0.0
+
+CHECKS
+  ok    pinned torchvision weights and published top-1 equal the installed torchvision metadata: 17 entries
+  ok    R2 reference files equal R2's verified prediction files (SHA-256 and size): imagenet_val 5cdfae51854ccc76... matches; imagenet_v2 98567208c82019ba... matches; imagenet_a 8f9cb928779f5ff8... matches; imagenet_r 1a8e1f22c76883dd... matches; imagenet_sketch 041ec1edf28ca275... matches
+  ok    imagenet_val: source (attached ImageNet data; labels file SHA-256 recorded): 983d33caa37ed79d619e5bd4fce42b4849f6a9457c49bb4594fe1faebb8523af; 26425 bytes
+  CHECK imagenet_v2: source (pinned SHA-256 and size match): 1b36f1dec73ded5ef4f04749630227ed4bed240555e9f61515724136e0863ca9; 508821 bytes; pinned ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff (508821 bytes)
+  ok    imagenet_a: source (no published checksum; SHA-256 recorded): 493534c483522d9dc8acaabeaae85ff7724b3fb5e7399bc52d739540c848fb45; 778240 bytes
+  ok    imagenet_r: source (no published checksum; SHA-256 recorded): 35da3af034f5e54f399c0bb9e3cfb52b953e527a82759de502b0cfd76d7f86b2; 778240 bytes
+  ok    imagenet_sketch: source (pinned SHA-256 and size match): 201a458bd536f6235f4e4156eff1ba100f51d0a86bda01c05574ee05622b106c; 965569 bytes
+  ok    imagenet_val: same images, order and labels as R2: 600 images (R2 600); ids equal, labels equal, classes equal
+  ok    imagenet_v2: same images, order and labels as R2: 300 images (R2 300); ids equal, labels equal, classes equal
+  ok    imagenet_a: same images, order and labels as R2: 250 images (R2 250); ids equal, labels equal, classes equal
+  ok    imagenet_r: same images, order and labels as R2: 250 images (R2 250); ids equal, labels equal, classes equal
+  ok    imagenet_sketch: same images, order and labels as R2: 400 images (R2 400); ids equal, labels equal, classes equal
+  CHECK tiny_a: ImageNet val top-1 within 0.5 points of the published value: 0.000 vs 99.000 (-99.000)
+  ok    no image failed to decode: imagenet_a 0, imagenet_r 0, imagenet_sketch 0, imagenet_val 0
+  ok    imagenet_val: control (R2's ResNet-50 run again) agrees with R2: agreement 100.0000%, top-1 0.000 vs R2 0.000, max |logit diff| 0.0000
+  ok    imagenet_a: control (R2's ResNet-50 run again) agrees with R2: agreement 100.0000%, top-1 0.400 vs R2 0.400, max |logit diff| 0.0000
+  ok    imagenet_r: control (R2's ResNet-50 run again) agrees with R2: agreement 100.0000%, top-1 0.400 vs R2 0.400, max |logit diff| 0.0000
+  ok    imagenet_sketch: control (R2's ResNet-50 run again) agrees with R2: agreement 100.0000%, top-1 0.250 vs R2 0.250, max |logit diff| 0.0000
+  CHECK every set x model prediction file written: 8 of 10; missing [('imagenet_v2', 'tiny_a'), ('imagenet_v2', 'tiny_b')]
+  CHECK run problem: imagenet_v2: data differ from R2 or from the pinned archive: not run
+files written: 14 (0.01 GB), SHA-256 in manifest.csv
+===== END IMAGE MODELS RESULTS =====
+RUN NOT COMPLETE: imagenet_v2: source (pinned SHA-256 and size match); tiny_a: ImageNet val top-1 within 0.5 points of the published value; every set x model prediction file written; run problem
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"], "huggingface_hub": "1.33.0", "scipy": "1.16.3"}
+ImageNet root: /tmp/tmpy21gmlts/input/competitions/imagenet-object-localization-challenge
+  loaded tiny_a on cuda:0 (0s)
+  loaded tiny_b on cuda:1 (0s)
+  loaded tiny_c on cuda:0 (0s)
+  2 preprocessing pipelines for 3 models
+scratch: /tmp/tmpy21gmlts/scratch_c3
+[imagenet_val] preparing data
+[imagenet_val] 600 images, 1000 classes, same as R2; data ready in 0s
+    64/600 images  1236 img/s
+    128/600 images  1244 img/s
+    192/600 images  1260 img/s
+    256/600 images  1275 img/s
+    320/600 images  1258 img/s
+    384/600 images  1278 img/s
+    448/600 images  1296 img/s
+    512/600 images  1302 img/s
+    576/600 images  1310 img/s
+    600/600 images  1308 img/s
+[imagenet_val/tiny_a] top-1 0.00%
+[imagenet_val/tiny_b] top-1 0.00%
+[imagenet_val/control] agreement with R2 100.0000%, top-1 0.00 vs 0.00
+[imagenet_val] finished in 0.0 min (total 0.0 min)
+[imagenet_v2] preparing data
+  streaming http://127.0.0.1:36637/v2.tar.gz
+[imagenet_v2] 300 images, 263 classes, same as R2; data ready in 0s
+    64/300 images  953 img/s
+    128/300 images  1079 img/s
+    192/300 images  1141 img/s
+    256/300 images  1173 img/s
+    300/300 images  1187 img/s
+[imagenet_v2/tiny_a] top-1 0.33%
+[imagenet_v2/tiny_b] top-1 0.33%
+[imagenet_v2/control] agreement with R2 100.0000%, top-1 0.33 vs 0.33
+[imagenet_v2] finished in 0.0 min (total 0.0 min)
+[imagenet_a] preparing data
+  streaming http://127.0.0.1:36637/a.tar
+[imagenet_r] preparing data
+  streaming http://127.0.0.1:36637/r.tar
+[imagenet_r] 250 images, 200 classes, same as R2; data ready in 0s
+    64/250 images  1282 img/s
+    128/250 images  1329 img/s
+    192/250 images  1336 img/s
+    250/250 images  1344 img/s
+[imagenet_r/tiny_a] top-1 0.40%
+[imagenet_r/tiny_b] top-1 0.40%
+[imagenet_r/control] agreement with R2 0.0000%, top-1 0.40 vs 0.40
+[imagenet_r] finished in 0.0 min (total 0.0 min)
+[imagenet_sketch] preparing data
+  downloading http://127.0.0.1:36637/sketch.zip
+[imagenet_sketch] 400 images, 330 classes, same as R2; data ready in 0s
+    64/400 images  1249 img/s
+    128/400 images  1298 img/s
+    192/400 images  1303 img/s
+    256/400 images  1319 img/s
+    320/400 images  1329 img/s
+    384/400 images  1322 img/s
+    400/400 images  1315 img/s
+[imagenet_sketch/tiny_a] top-1 0.25%
+[imagenet_sketch/tiny_b] top-1 0.25%
+[imagenet_sketch/control] agreement with R2 100.0000%, top-1 0.25 vs 0.25
+[imagenet_sketch] finished in 0.0 min (total 0.0 min)
+caches: 4 files
+===== IMAGE MODELS RESULTS =====
+G7 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+imagenet_val: 600 images, 1000 classes; LOC_val_solution.csv 0.00 GB, SHA-256 983d33caa37ed79d... (recorded)
+imagenet_v2: 300 images, 263 classes; v2.tar.gz 0.00 GB, SHA-256 1b36f1dec73ded5e... (pinned, matches)
+imagenet_a: 250 images, 200 classes; a.tar 0.00 GB, SHA-256 493534c483522d9d... (recorded)
+imagenet_r: 250 images, 200 classes; r.tar 0.00 GB, SHA-256 35da3af034f5e54f... (recorded)
+imagenet_sketch: 400 images, 330 classes; sketch.zip 0.00 GB, SHA-256 201a458bd536f623... (pinned, matches)
+
+TOP-1 ACCURACY (%; ImageNet-R and -A within their 200 classes)
+dataset  imagenet_val  imagenet_v2  imagenet_r  imagenet_sketch
+model                                                          
+tiny_a            0.0         0.33         0.4             0.25
+tiny_b            0.0         0.33         0.4             0.25
+
+MEAN TOP-1 CONFIDENCE
+dataset  imagenet_val  imagenet_v2  imagenet_r  imagenet_sketch
+model                                                          
+tiny_a          0.002        0.006       0.008            0.006
+tiny_b          0.002        0.006       0.008            0.006
+
+MODELS
+ model  family  params  gflops  reference_top1  file
+tiny_a     NaN     NaN     NaN             NaN   NaN
+tiny_b     NaN     NaN     NaN             NaN   NaN
+
+CONTROL: R2's ResNet-50 run again
+        dataset   n  agreement    top1  top1_r2  top1_diff  max_abs_logit_diff  mean_abs_logit_diff
+   imagenet_val 600        1.0 0.00000  0.00000        0.0             0.00000              0.00000
+    imagenet_v2 300        1.0 0.33333  0.33333        0.0             0.00000              0.00000
+     imagenet_r 250        0.0 0.40000  0.40000        0.0             4.80444              0.82282
+imagenet_sketch 400        1.0 0.25000  0.25000        0.0             0.00000              0.00000
+
+CHECKS
+  ok    pinned torchvision weights and published top-1 equal the installed torchvision metadata: 17 entries
+  ok    R2 reference files equal R2's verified prediction files (SHA-256 and size): imagenet_val 5cdfae51854ccc76... matches; imagenet_v2 98567208c82019ba... matches; imagenet_a 1ed470f196028984... matches; imagenet_r 736c66e43fe404de... matches; imagenet_sketch 041ec1edf28ca275... matches
+  ok    imagenet_val: source (attached ImageNet data; labels file SHA-256 recorded): 983d33caa37ed79d619e5bd4fce42b4849f6a9457c49bb4594fe1faebb8523af; 26425 bytes
+  ok    imagenet_v2: source (pinned SHA-256 and size match): 1b36f1dec73ded5ef4f04749630227ed4bed240555e9f61515724136e0863ca9; 508821 bytes
+  ok    imagenet_a: source (no published checksum; SHA-256 recorded): 493534c483522d9dc8acaabeaae85ff7724b3fb5e7399bc52d739540c848fb45; 778240 bytes
+  ok    imagenet_r: source (no published checksum; SHA-256 recorded): 35da3af034f5e54f399c0bb9e3cfb52b953e527a82759de502b0cfd76d7f86b2; 778240 bytes
+  ok    imagenet_sketch: source (pinned SHA-256 and size match): 201a458bd536f6235f4e4156eff1ba100f51d0a86bda01c05574ee05622b106c; 965569 bytes
+  ok    imagenet_val: same images, order and labels as R2: 600 images (R2 600); ids equal, labels equal, classes equal
+  ok    imagenet_v2: same images, order and labels as R2: 300 images (R2 300); ids equal, labels equal, classes equal
+  CHECK imagenet_a: same images, order and labels as R2: 250 images (R2 250); ids equal, labels DIFFER, classes equal
+  ok    imagenet_r: same images, order and labels as R2: 250 images (R2 250); ids equal, labels equal, classes equal
+  ok    imagenet_sketch: same images, order and labels as R2: 400 images (R2 400); ids equal, labels equal, classes equal
+  ok    no image failed to decode: imagenet_r 0, imagenet_sketch 0, imagenet_v2 0, imagenet_val 0
+  ok    imagenet_val: control (R2's ResNet-50 run again) agrees with R2: agreement 100.0000%, top-1 0.000 vs R2 0.000, max |logit diff| 0.0000
+  ok    imagenet_v2: control (R2's ResNet-50 run again) agrees with R2: agreement 100.0000%, top-1 0.333 vs R2 0.333, max |logit diff| 0.0000
+  CHECK imagenet_r: control (R2's ResNet-50 run again) agrees with R2: agreement 0.0000%, top-1 0.400 vs R2 0.400, max |logit diff| 4.8044
+  ok    imagenet_sketch: control (R2's ResNet-50 run again) agrees with R2: agreement 100.0000%, top-1 0.250 vs R2 0.250, max |logit diff| 0.0000
+  CHECK every set x model prediction file written: 8 of 10; missing [('imagenet_a', 'tiny_a'), ('imagenet_a', 'tiny_b')]
+  CHECK run problem: imagenet_a: data differ from R2 or from the pinned archive: not run
+files written: 12 (0.01 GB), SHA-256 in manifest.csv
+===== END IMAGE MODELS RESULTS =====
+RUN NOT COMPLETE: imagenet_a: same images, order and labels as R2; imagenet_r: control (R2's ResNet-50 run again) agrees with R2; every set x model prediction file written; run problem
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"], "huggingface_hub": "1.33.0", "scipy": "1.16.3"}
+ImageNet root: /tmp/tmpy21gmlts/input/competitions/imagenet-object-localization-challenge
+  loaded tiny_a on cuda:0 (0s)
+  loaded tiny_c on cuda:1 (0s)
+  2 preprocessing pipelines for 2 models
+scratch: /tmp/tmpy21gmlts/scratch_c4
+[imagenet_val] preparing data
+[imagenet_val] 600 images, 1000 classes, same as R2; data ready in 0s
+    64/600 images  239 img/s
+    128/600 images  408 img/s
+    192/600 images  534 img/s
+    256/600 images  632 img/s
+    320/600 images  709 img/s
+    384/600 images  771 img/s
+    448/600 images  823 img/s
+    512/600 images  866 img/s
+    576/600 images  892 img/s
+    600/600 images  902 img/s
+[imagenet_val/tiny_a] top-1 0.00%
+[imagenet_val/control] agreement with R2 100.0000%, top-1 0.00 vs 0.00
+[imagenet_val] finished in 0.0 min (total 0.0 min)
+[imagenet_v2] preparing data
+  streaming http://127.0.0.1:36637/v2.tar.gz
+[imagenet_v2] 300 images, 263 classes, same as R2; data ready in 0s
+    64/300 images  1238 img/s
+    128/300 images  1234 img/s
+    192/300 images  1237 img/s
+    256/300 images  1228 img/s
+    300/300 images  1223 img/s
+[imagenet_v2/tiny_a] top-1 0.33%
+[imagenet_v2/control] agreement with R2 100.0000%, top-1 0.33 vs 0.33
+[imagenet_v2] finished in 0.0 min (total 0.0 min)
+[imagenet_a] preparing data
+  streaming http://127.0.0.1:36637/a.tar
+[imagenet_a] 250 images, 200 classes, same as R2; data ready in 0s
+    64/250 images  1271 img/s
+    128/250 images  1265 img/s
+    192/250 images  1244 img/s
+    250/250 images  1238 img/s
+[imagenet_a/tiny_a] top-1 0.40%
+[imagenet_a/control] agreement with R2 100.0000%, top-1 0.40 vs 0.40
+[imagenet_a] finished in 0.0 min (total 0.0 min)
+[imagenet_r] preparing data
+  streaming http://127.0.0.1:36637/r.tar
+[imagenet_r] 250 images, 200 classes, same as R2; data ready in 0s
+    64/250 images  1287 img/s
+    128/250 images  1281 img/s
+    192/250 images  1304 img/s
+    250/250 images  1318 img/s
+[imagenet_r/tiny_a] top-1 0.40%
+[imagenet_r/control] agreement with R2 100.0000%, top-1 0.40 vs 0.40
+[imagenet_r] finished in 0.0 min (total 0.0 min)
+[imagenet_sketch] preparing data
+  downloading http://127.0.0.1:36637/sketch.zip
+[imagenet_sketch] 400 images, 330 classes, same as R2; data ready in 0s
+    64/400 images  1202 img/s
+    128/400 images  1271 img/s
+    192/400 images  1305 img/s
+    256/400 images  1322 img/s
+    320/400 images  1339 img/s
+    384/400 images  1346 img/s
+    400/400 images  1340 img/s
+[imagenet_sketch/tiny_a] top-1 0.25%
+[imagenet_sketch/control] agreement with R2 100.0000%, top-1 0.25 vs 0.25
+[imagenet_sketch] finished in 0.0 min (total 0.0 min)
+caches: 3 files
+===== IMAGE MODELS RESULTS =====
+G7 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+imagenet_val: 600 images, 1000 classes; LOC_val_solution.csv 0.00 GB, SHA-256 983d33caa37ed79d... (recorded)
+imagenet_v2: 300 images, 263 classes; v2.tar.gz 0.00 GB, SHA-256 1b36f1dec73ded5e... (pinned, matches)
+imagenet_a: 250 images, 200 classes; a.tar 0.00 GB, SHA-256 493534c483522d9d... (recorded)
+imagenet_r: 250 images, 200 classes; r.tar 0.00 GB, SHA-256 35da3af034f5e54f... (recorded)
+imagenet_sketch: 400 images, 330 classes; sketch.zip 0.00 GB, SHA-256 201a458bd536f623... (pinned, matches)
+
+TOP-1 ACCURACY (%; ImageNet-R and -A within their 200 classes)
+dataset  imagenet_val  imagenet_v2  imagenet_a  imagenet_r  imagenet_sketch
+model                                                                      
+tiny_a            0.0         0.33         0.4         0.4             0.25
+
+MEAN TOP-1 CONFIDENCE
+dataset  imagenet_val  imagenet_v2  imagenet_a  imagenet_r  imagenet_sketch
+model                                                                      
+tiny_a          0.002        0.006       0.009       0.008            0.006
+
+MODELS
+ model  family  params  gflops  reference_top1  file
+tiny_a     NaN     NaN     NaN             NaN   NaN
+
+CONTROL: R2's ResNet-50 run again
+        dataset   n  agreement    top1  top1_r2  top1_diff  max_abs_logit_diff  mean_abs_logit_diff
+   imagenet_val 600        1.0 0.00000  0.00000        0.0             0.33575              0.00017
+    imagenet_v2 300        1.0 0.33333  0.33333        0.0             0.00000              0.00000
+     imagenet_a 250        1.0 0.40000  0.40000        0.0             0.00000              0.00000
+     imagenet_r 250        1.0 0.40000  0.40000        0.0             0.00000              0.00000
+imagenet_sketch 400        1.0 0.25000  0.25000        0.0             0.00000              0.00000
+
+CHECKS
+  ok    pinned torchvision weights and published top-1 equal the installed torchvision metadata: 17 entries
+  ok    R2 reference files equal R2's verified prediction files (SHA-256 and size): imagenet_val 5cdfae51854ccc76... matches; imagenet_v2 98567208c82019ba... matches; imagenet_a 8f9cb928779f5ff8... matches; imagenet_r 1a8e1f22c76883dd... matches; imagenet_sketch 041ec1edf28ca275... matches
+  ok    imagenet_val: source (attached ImageNet data; labels file SHA-256 recorded): 983d33caa37ed79d619e5bd4fce42b4849f6a9457c49bb4594fe1faebb8523af; 26425 bytes
+  ok    imagenet_v2: source (pinned SHA-256 and size match): 1b36f1dec73ded5ef4f04749630227ed4bed240555e9f61515724136e0863ca9; 508821 bytes
+  ok    imagenet_a: source (no published checksum; SHA-256 recorded): 493534c483522d9dc8acaabeaae85ff7724b3fb5e7399bc52d739540c848fb45; 778240 bytes
+  ok    imagenet_r: source (no published checksum; SHA-256 recorded): 35da3af034f5e54f399c0bb9e3cfb52b953e527a82759de502b0cfd76d7f86b2; 778240 bytes
+  ok    imagenet_sketch: source (pinned SHA-256 and size match): 201a458bd536f6235f4e4156eff1ba100f51d0a86bda01c05574ee05622b106c; 965569 bytes
+  ok    imagenet_val: same images, order and labels as R2: 600 images (R2 600); ids equal, labels equal, classes equal
+  ok    imagenet_v2: same images, order and labels as R2: 300 images (R2 300); ids equal, labels equal, classes equal
+  ok    imagenet_a: same images, order and labels as R2: 250 images (R2 250); ids equal, labels equal, classes equal
+  ok    imagenet_r: same images, order and labels as R2: 250 images (R2 250); ids equal, labels equal, classes equal
+  ok    imagenet_sketch: same images, order and labels as R2: 400 images (R2 400); ids equal, labels equal, classes equal
+  CHECK no image failed to decode: imagenet_a 0, imagenet_r 0, imagenet_sketch 0, imagenet_v2 0, imagenet_val 1
+  ok    imagenet_val: control (R2's ResNet-50 run again) agrees with R2: agreement 100.0000%, top-1 0.000 vs R2 0.000, max |logit diff| 0.3358
+  ok    imagenet_v2: control (R2's ResNet-50 run again) agrees with R2: agreement 100.0000%, top-1 0.333 vs R2 0.333, max |logit diff| 0.0000
+  ok    imagenet_a: control (R2's ResNet-50 run again) agrees with R2: agreement 100.0000%, top-1 0.400 vs R2 0.400, max |logit diff| 0.0000
+  ok    imagenet_r: control (R2's ResNet-50 run again) agrees with R2: agreement 100.0000%, top-1 0.400 vs R2 0.400, max |logit diff| 0.0000
+  ok    imagenet_sketch: control (R2's ResNet-50 run again) agrees with R2: agreement 100.0000%, top-1 0.250 vs R2 0.250, max |logit diff| 0.0000
+  ok    every set x model prediction file written: 5 of 5
+files written: 8 (0.01 GB), SHA-256 in manifest.csv
+===== END IMAGE MODELS RESULTS =====
+RUN NOT COMPLETE: no image failed to decode
+PASS test_failures_are_reported (9.4s)
+PASS test_hashed_tar_stream_matches_plain_stream (0.5s)
+PASS test_registry_matches_torchvision (0.0s)
+all 6 tests passed
+$ python build_image_models.py --out-dir . --imagenet-root /kaggle/input/competitions/imagenet-object-localization-challenge --r2-dir /kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r2/raw_logits --report-dir results/image_models
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "torch": "2.11.0+cu130", "torchvision": "0.26.0+cu130", "open_clip": "4.2.2", "PIL": "13.0.0", "gpus": ["Tesla T4", "Tesla T4"], "huggingface_hub": "1.33.0", "scipy": "1.16.3"}
+ImageNet root: /kaggle/input/competitions/imagenet-object-localization-challenge
+Downloading: "https://download.pytorch.org/models/vit_b_16_swag-9ac1b537.pth" to /root/.cache/torch/hub/checkpoints/vit_b_16_swag-9ac1b537.pth
+
+  0%|          | 0.00/331M [00:00<?, ?B/s]
+  1%|▏         | 4.88M/331M [00:00<00:06, 51.0MB/s]
+  5%|▍         | 15.6M/331M [00:00<00:03, 87.0MB/s]
+  7%|▋         | 24.0M/331M [00:00<00:04, 73.3MB/s]
+ 10%|▉         | 32.9M/331M [00:00<00:04, 69.7MB/s]
+ 15%|█▍        | 48.8M/331M [00:00<00:02, 99.0MB/s]
+ 18%|█▊        | 58.9M/331M [00:00<00:03, 84.0MB/s]
+ 20%|██        | 67.6M/331M [00:00<00:03, 79.2MB/s]
+ 25%|██▍       | 82.0M/331M [00:01<00:03, 83.7MB/s]
+ 30%|██▉       | 98.4M/331M [00:01<00:02, 85.8MB/s]
+ 34%|███▍      | 112M/331M [00:01<00:02, 99.2MB/s] 
+ 37%|███▋      | 122M/331M [00:01<00:02, 90.8MB/s]
+ 40%|███▉      | 132M/331M [00:01<00:02, 81.4MB/s]
+ 45%|████▍     | 148M/331M [00:01<00:02, 80.0MB/s]
+ 49%|████▉     | 162M/331M [00:01<00:01, 95.0MB/s]
+ 52%|█████▏    | 172M/331M [00:02<00:01, 85.1MB/s]
+ 55%|█████▍    | 181M/331M [00:02<00:01, 80.7MB/s]
+ 59%|█████▉    | 197M/331M [00:02<00:01, 86.8MB/s]
+ 64%|██████▎   | 210M/331M [00:02<00:01, 99.6MB/s]
+ 67%|██████▋   | 221M/331M [00:02<00:01, 88.3MB/s]
+ 69%|██████▉   | 230M/331M [00:02<00:01, 87.5MB/s]
+ 74%|███████▍  | 245M/331M [00:02<00:00, 105MB/s] 
+ 77%|███████▋  | 256M/331M [00:03<00:00, 84.3MB/s]
+ 80%|███████▉  | 265M/331M [00:03<00:00, 77.6MB/s]
+ 84%|████████▍ | 279M/331M [00:03<00:00, 80.3MB/s]
+ 89%|████████▉ | 295M/331M [00:03<00:00, 99.1MB/s]
+ 92%|█████████▏| 305M/331M [00:03<00:00, 89.3MB/s]
+ 95%|█████████▍| 314M/331M [00:03<00:00, 77.1MB/s]
+ 99%|█████████▉| 328M/331M [00:04<00:00, 82.3MB/s]
+100%|██████████| 331M/331M [00:04<00:00, 86.1MB/s]
+  loaded vit_b_16_swag_e2e on cuda:0 (7s)
+Downloading: "https://download.pytorch.org/models/regnet_y_16gf_lc_swag-f3ec0043.pth" to /root/.cache/torch/hub/checkpoints/regnet_y_16gf_lc_swag-f3ec0043.pth
+
+  0%|          | 0.00/319M [00:00<?, ?B/s]
+  3%|▎         | 9.62M/319M [00:00<00:03, 101MB/s]
+ 10%|▉         | 31.1M/319M [00:00<00:01, 174MB/s]
+ 17%|█▋        | 53.1M/319M [00:00<00:01, 200MB/s]
+ 24%|██▎       | 75.1M/319M [00:00<00:01, 212MB/s]
+ 30%|███       | 96.1M/319M [00:00<00:01, 215MB/s]
+ 37%|███▋      | 118M/319M [00:00<00:00, 220MB/s] 
+ 44%|████▎     | 140M/319M [00:00<00:00, 222MB/s]
+ 51%|█████     | 161M/319M [00:00<00:00, 223MB/s]
+ 57%|█████▋    | 183M/319M [00:00<00:00, 225MB/s]
+ 64%|██████▍   | 205M/319M [00:01<00:00, 224MB/s]
+ 71%|███████   | 226M/319M [00:01<00:00, 224MB/s]
+ 78%|███████▊  | 248M/319M [00:01<00:00, 224MB/s]
+ 84%|████████▍ | 270M/319M [00:01<00:00, 225MB/s]
+ 91%|█████████ | 291M/319M [00:01<00:00, 226MB/s]
+ 98%|█████████▊| 313M/319M [00:01<00:00, 226MB/s]
+100%|██████████| 319M/319M [00:01<00:00, 218MB/s]
+  loaded regnet_y_16gf_swag_lin on cuda:1 (4s)
+Downloading: "https://download.pytorch.org/models/vgg16_bn-6c64b313.pth" to /root/.cache/torch/hub/checkpoints/vgg16_bn-6c64b313.pth
+
+  0%|          | 0.00/528M [00:00<?, ?B/s]
+  1%|▏         | 7.75M/528M [00:00<00:06, 80.9MB/s]
+  5%|▍         | 24.4M/528M [00:00<00:03, 135MB/s] 
+  8%|▊         | 41.1M/528M [00:00<00:03, 153MB/s]
+ 11%|█         | 58.1M/528M [00:00<00:03, 163MB/s]
+ 14%|█▍        | 75.1M/528M [00:00<00:02, 168MB/s]
+ 17%|█▋        | 91.9M/528M [00:00<00:02, 170MB/s]
+ 21%|██        | 108M/528M [00:00<00:02, 171MB/s] 
+ 24%|██▎       | 125M/528M [00:00<00:02, 173MB/s]
+ 27%|██▋       | 142M/528M [00:00<00:02, 174MB/s]
+ 30%|███       | 159M/528M [00:01<00:02, 174MB/s]
+ 33%|███▎      | 176M/528M [00:01<00:02, 174MB/s]
+ 36%|███▋      | 192M/528M [00:01<00:02, 173MB/s]
+ 40%|███▉      | 209M/528M [00:01<00:01, 174MB/s]
+ 43%|████▎     | 226M/528M [00:01<00:01, 173MB/s]
+ 46%|████▌     | 242M/528M [00:01<00:01, 172MB/s]
+ 49%|████▉     | 259M/528M [00:01<00:01, 166MB/s]
+ 52%|█████▏    | 276M/528M [00:01<00:01, 170MB/s]
+ 55%|█████▌    | 293M/528M [00:01<00:01, 172MB/s]
+ 59%|█████▊    | 310M/528M [00:01<00:01, 173MB/s]
+ 62%|██████▏   | 326M/528M [00:02<00:01, 173MB/s]
+ 65%|██████▍   | 343M/528M [00:02<00:01, 173MB/s]
+ 68%|██████▊   | 360M/528M [00:02<00:01, 173MB/s]
+ 71%|███████▏  | 376M/528M [00:02<00:00, 174MB/s]
+ 74%|███████▍  | 393M/528M [00:02<00:00, 173MB/s]
+ 78%|███████▊  | 410M/528M [00:02<00:00, 173MB/s]
+ 81%|████████  | 427M/528M [00:02<00:00, 174MB/s]
+ 84%|████████▍ | 443M/528M [00:02<00:00, 175MB/s]
+ 87%|████████▋ | 460M/528M [00:02<00:00, 174MB/s]
+ 90%|█████████ | 477M/528M [00:02<00:00, 174MB/s]
+ 93%|█████████▎| 493M/528M [00:03<00:00, 174MB/s]
+ 97%|█████████▋| 510M/528M [00:03<00:00, 174MB/s]
+100%|██████████| 528M/528M [00:03<00:00, 171MB/s]
+  loaded vgg16_bn on cuda:1 (7s)
+Downloading: "https://download.pytorch.org/models/convnext_base-6075fbad.pth" to /root/.cache/torch/hub/checkpoints/convnext_base-6075fbad.pth
+
+  0%|          | 0.00/338M [00:00<?, ?B/s]
+  2%|▏         | 7.62M/338M [00:00<00:04, 79.8MB/s]
+  8%|▊         | 26.9M/338M [00:00<00:02, 151MB/s] 
+ 14%|█▎        | 45.9M/338M [00:00<00:01, 173MB/s]
+ 19%|█▉        | 64.6M/338M [00:00<00:01, 182MB/s]
+ 25%|██▍       | 83.8M/338M [00:00<00:01, 189MB/s]
+ 30%|███       | 103M/338M [00:00<00:01, 193MB/s] 
+ 36%|███▌      | 122M/338M [00:00<00:01, 195MB/s]
+ 42%|████▏     | 141M/338M [00:00<00:01, 197MB/s]
+ 47%|████▋     | 160M/338M [00:00<00:00, 199MB/s]
+ 53%|█████▎    | 180M/338M [00:01<00:00, 192MB/s]
+ 59%|█████▊    | 198M/338M [00:01<00:00, 193MB/s]
+ 64%|██████▍   | 217M/338M [00:01<00:00, 195MB/s]
+ 70%|███████   | 237M/338M [00:01<00:00, 197MB/s]
+ 76%|███████▌  | 256M/338M [00:01<00:00, 198MB/s]
+ 81%|████████▏ | 276M/338M [00:01<00:00, 200MB/s]
+ 87%|████████▋ | 295M/338M [00:01<00:00, 201MB/s]
+ 93%|█████████▎| 314M/338M [00:01<00:00, 201MB/s]
+ 99%|█████████▉| 335M/338M [00:01<00:00, 207MB/s]
+100%|██████████| 338M/338M [00:01<00:00, 194MB/s]
+  loaded convnext_base on cuda:1 (4s)
+Downloading: "https://download.pytorch.org/models/efficientnet_v2_s-dd5fe13b.pth" to /root/.cache/torch/hub/checkpoints/efficientnet_v2_s-dd5fe13b.pth
+
+  0%|          | 0.00/82.7M [00:00<?, ?B/s]
+  7%|▋         | 5.75M/82.7M [00:00<00:01, 60.0MB/s]
+ 27%|██▋       | 22.4M/82.7M [00:00<00:00, 127MB/s] 
+ 47%|████▋     | 38.9M/82.7M [00:00<00:00, 147MB/s]
+ 67%|██████▋   | 55.1M/82.7M [00:00<00:00, 156MB/s]
+ 89%|████████▉ | 74.0M/82.7M [00:00<00:00, 171MB/s]
+100%|██████████| 82.7M/82.7M [00:00<00:00, 161MB/s]
+  loaded efficientnet_v2_s on cuda:1 (1s)
+Downloading: "https://download.pytorch.org/models/inception_v3_google-0cc3c7bd.pth" to /root/.cache/torch/hub/checkpoints/inception_v3_google-0cc3c7bd.pth
+
+  0%|          | 0.00/104M [00:00<?, ?B/s]
+  6%|▌         | 6.38M/104M [00:00<00:01, 66.8MB/s]
+ 25%|██▌       | 26.2M/104M [00:00<00:00, 150MB/s] 
+ 43%|████▎     | 45.1M/104M [00:00<00:00, 171MB/s]
+ 60%|██████    | 62.6M/104M [00:00<00:00, 176MB/s]
+ 77%|███████▋  | 80.2M/104M [00:00<00:00, 179MB/s]
+ 94%|█████████▍| 98.0M/104M [00:00<00:00, 181MB/s]
+100%|██████████| 104M/104M [00:00<00:00, 173MB/s] 
+  loaded inception_v3 on cuda:1 (1s)
+Downloading: "https://download.pytorch.org/models/maxvit_t-bc5ab103.pth" to /root/.cache/torch/hub/checkpoints/maxvit_t-bc5ab103.pth
+
+  0%|          | 0.00/119M [00:00<?, ?B/s]
+  6%|▌         | 6.75M/119M [00:00<00:01, 70.2MB/s]
+ 20%|█▉        | 23.8M/119M [00:00<00:00, 134MB/s] 
+ 34%|███▍      | 40.8M/119M [00:00<00:00, 154MB/s]
+ 48%|████▊     | 57.4M/119M [00:00<00:00, 162MB/s]
+ 63%|██████▎   | 74.2M/119M [00:00<00:00, 167MB/s]
+ 78%|███████▊  | 93.1M/119M [00:00<00:00, 177MB/s]
+ 96%|█████████▌| 114M/119M [00:00<00:00, 190MB/s] 
+100%|██████████| 119M/119M [00:00<00:00, 172MB/s]
+  loaded maxvit_t on cuda:0 (2s)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  loaded clip_rn50 on cuda:1 (54s)
+Downloading: "https://download.pytorch.org/models/swin_t-704ceda3.pth" to /root/.cache/torch/hub/checkpoints/swin_t-704ceda3.pth
+
+  0%|          | 0.00/108M [00:00<?, ?B/s]
+  9%|▉         | 9.88M/108M [00:00<00:00, 103MB/s]
+ 29%|██▉       | 31.4M/108M [00:00<00:00, 175MB/s]
+ 49%|████▉     | 53.1M/108M [00:00<00:00, 199MB/s]
+ 70%|██████▉   | 75.2M/108M [00:00<00:00, 211MB/s]
+ 89%|████████▉ | 96.2M/108M [00:00<00:00, 214MB/s]
+100%|██████████| 108M/108M [00:00<00:00, 204MB/s] 
+  loaded swin_t on cuda:0 (2s)
+Downloading: "https://download.pytorch.org/models/vit_b_32-d86f8d99.pth" to /root/.cache/torch/hub/checkpoints/vit_b_32-d86f8d99.pth
+
+  0%|          | 0.00/337M [00:00<?, ?B/s]
+  1%|          | 2.12M/337M [00:00<00:15, 22.3MB/s]
+  5%|▍         | 16.5M/337M [00:00<00:04, 69.9MB/s]
+ 10%|▉         | 32.9M/337M [00:00<00:03, 85.3MB/s]
+ 15%|█▍        | 49.2M/337M [00:00<00:03, 86.3MB/s]
+ 19%|█▉        | 64.2M/337M [00:00<00:02, 104MB/s] 
+ 22%|██▏       | 74.8M/337M [00:00<00:02, 101MB/s]
+ 25%|██▌       | 84.8M/337M [00:00<00:02, 95.6MB/s]
+ 28%|██▊       | 94.1M/337M [00:01<00:02, 87.5MB/s]
+ 30%|███       | 103M/337M [00:01<00:02, 85.2MB/s] 
+ 34%|███▍      | 115M/337M [00:01<00:02, 91.5MB/s]
+ 39%|███▉      | 131M/337M [00:01<00:02, 96.9MB/s]
+ 44%|████▍     | 148M/337M [00:01<00:01, 102MB/s] 
+ 49%|████▊     | 164M/337M [00:01<00:01, 107MB/s]
+ 54%|█████▎    | 180M/337M [00:01<00:01, 104MB/s]
+ 58%|█████▊    | 197M/337M [00:02<00:01, 107MB/s]
+ 63%|██████▎   | 213M/337M [00:02<00:01, 103MB/s]
+ 68%|██████▊   | 230M/337M [00:02<00:01, 101MB/s]
+ 73%|███████▎  | 246M/337M [00:02<00:00, 103MB/s]
+ 78%|███████▊  | 262M/337M [00:02<00:00, 101MB/s]
+ 83%|████████▎ | 279M/337M [00:03<00:00, 98.7MB/s]
+ 88%|████████▊ | 295M/337M [00:03<00:00, 98.7MB/s]
+ 93%|█████████▎| 311M/337M [00:03<00:00, 99.6MB/s]
+ 97%|█████████▋| 328M/337M [00:03<00:00, 96.8MB/s]
+100%|██████████| 337M/337M [00:03<00:00, 98.3MB/s]
+  loaded vit_b_32 on cuda:0 (6s)
+  loaded clip_vit_b32 on cuda:1 (59s)
+Downloading: "https://download.pytorch.org/models/resnet50-11ad3fa6.pth" to /root/.cache/torch/hub/checkpoints/resnet50-11ad3fa6.pth
+
+  0%|          | 0.00/97.8M [00:00<?, ?B/s]
+  8%|▊         | 7.88M/97.8M [00:00<00:01, 82.5MB/s]
+ 28%|██▊       | 27.6M/97.8M [00:00<00:00, 155MB/s] 
+ 48%|████▊     | 47.2M/97.8M [00:00<00:00, 178MB/s]
+ 68%|██████▊   | 66.6M/97.8M [00:00<00:00, 188MB/s]
+ 88%|████████▊ | 86.4M/97.8M [00:00<00:00, 194MB/s]
+100%|██████████| 97.8M/97.8M [00:00<00:00, 185MB/s]
+  loaded resnet50_v2 on cuda:0 (1s)
+Downloading: "https://download.pytorch.org/models/resnet50-0676ba61.pth" to /root/.cache/torch/hub/checkpoints/resnet50-0676ba61.pth
+
+  0%|          | 0.00/97.8M [00:00<?, ?B/s]
+  9%|▊         | 8.50M/97.8M [00:00<00:01, 89.1MB/s]
+ 28%|██▊       | 27.8M/97.8M [00:00<00:00, 155MB/s] 
+ 48%|████▊     | 47.1M/97.8M [00:00<00:00, 177MB/s]
+ 68%|██████▊   | 66.4M/97.8M [00:00<00:00, 187MB/s]
+ 88%|████████▊ | 85.6M/97.8M [00:00<00:00, 192MB/s]
+100%|██████████| 97.8M/97.8M [00:00<00:00, 183MB/s]
+  loaded resnet50 on cuda:1 (1s)
+Downloading: "https://download.pytorch.org/models/densenet121-a639ec97.pth" to /root/.cache/torch/hub/checkpoints/densenet121-a639ec97.pth
+
+  0%|          | 0.00/30.8M [00:00<?, ?B/s]
+ 26%|██▌       | 8.00M/30.8M [00:00<00:00, 83.4MB/s]
+ 83%|████████▎ | 25.5M/30.8M [00:00<00:00, 142MB/s] 
+100%|██████████| 30.8M/30.8M [00:00<00:00, 142MB/s]
+  loaded densenet121 on cuda:0 (1s)
+Downloading: "https://download.pytorch.org/models/resnet18-f37072fd.pth" to /root/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth
+
+  0%|          | 0.00/44.7M [00:00<?, ?B/s]
+ 22%|██▏       | 9.88M/44.7M [00:00<00:00, 103MB/s]
+ 69%|██████▉   | 30.9M/44.7M [00:00<00:00, 172MB/s]
+100%|██████████| 44.7M/44.7M [00:00<00:00, 178MB/s]
+  loaded resnet18 on cuda:1 (1s)
+Downloading: "https://download.pytorch.org/models/alexnet-owt-7be5be79.pth" to /root/.cache/torch/hub/checkpoints/alexnet-owt-7be5be79.pth
+
+  0%|          | 0.00/233M [00:00<?, ?B/s]
+  4%|▍         | 10.0M/233M [00:00<00:02, 105MB/s]
+ 14%|█▎        | 31.8M/233M [00:00<00:01, 177MB/s]
+ 23%|██▎       | 53.5M/233M [00:00<00:00, 200MB/s]
+ 32%|███▏      | 75.0M/233M [00:00<00:00, 210MB/s]
+ 41%|████▏     | 96.6M/233M [00:00<00:00, 216MB/s]
+ 51%|█████     | 118M/233M [00:00<00:00, 220MB/s] 
+ 60%|██████    | 140M/233M [00:00<00:00, 221MB/s]
+ 69%|██████▉   | 162M/233M [00:00<00:00, 223MB/s]
+ 79%|███████▊  | 183M/233M [00:00<00:00, 222MB/s]
+ 88%|████████▊ | 205M/233M [00:01<00:00, 224MB/s]
+ 97%|█████████▋| 227M/233M [00:01<00:00, 226MB/s]
+100%|██████████| 233M/233M [00:01<00:00, 216MB/s]
+  loaded alexnet on cuda:1 (3s)
+Downloading: "https://download.pytorch.org/models/efficientnet_b0_rwightman-7f5810bc.pth" to /root/.cache/torch/hub/checkpoints/efficientnet_b0_rwightman-7f5810bc.pth
+
+  0%|          | 0.00/20.5M [00:00<?, ?B/s]
+ 34%|███▎      | 6.88M/20.5M [00:00<00:00, 72.1MB/s]
+100%|██████████| 20.5M/20.5M [00:00<00:00, 123MB/s] 
+  loaded efficientnet_b0 on cuda:0 (0s)
+Downloading: "https://download.pytorch.org/models/mobilenet_v3_large-8738ca79.pth" to /root/.cache/torch/hub/checkpoints/mobilenet_v3_large-8738ca79.pth
+
+  0%|          | 0.00/21.1M [00:00<?, ?B/s]
+ 40%|███▉      | 8.38M/21.1M [00:00<00:00, 87.3MB/s]
+100%|██████████| 21.1M/21.1M [00:00<00:00, 136MB/s] 
+  loaded mobilenet_v3_large on cuda:1 (1s)
+Downloading: "https://download.pytorch.org/models/shufflenetv2_x1-5666bf0f80.pth" to /root/.cache/torch/hub/checkpoints/shufflenetv2_x1-5666bf0f80.pth
+
+  0%|          | 0.00/8.79M [00:00<?, ?B/s]
+100%|██████████| 8.79M/8.79M [00:00<00:00, 95.2MB/s]
+  loaded shufflenet_v2_x1_0 on cuda:0 (0s)
+  9 preprocessing pipelines for 19 models
+scratch: /tmp/cpshift_scratch
+[imagenet_val] preparing data
+[imagenet_val] 50000 images, 1000 classes, same as R2; data ready in 1s
+    5056/50000 images  26 img/s
+    10048/50000 images  29 img/s
+    15040/50000 images  30 img/s
+    20032/50000 images  30 img/s
+    25024/50000 images  31 img/s
+    30016/50000 images  31 img/s
+    35008/50000 images  31 img/s
+    40000/50000 images  31 img/s
+    45056/50000 images  31 img/s
+    50000/50000 images  31 img/s
+[imagenet_val/alexnet] top-1 56.54% (published 56.52)
+[imagenet_val/shufflenet_v2_x1_0] top-1 69.36% (published 69.36)
+[imagenet_val/resnet18] top-1 69.76% (published 69.76)
+[imagenet_val/vgg16_bn] top-1 73.37% (published 73.36)
+[imagenet_val/mobilenet_v3_large] top-1 74.07% (published 74.04)
+[imagenet_val/densenet121] top-1 74.43% (published 74.43)
+[imagenet_val/vit_b_32] top-1 75.90% (published 75.91)
+[imagenet_val/inception_v3] top-1 77.30% (published 77.29)
+[imagenet_val/efficientnet_b0] top-1 77.68% (published 77.69)
+[imagenet_val/resnet50_v2] top-1 80.83% (published 80.86)
+[imagenet_val/swin_t] top-1 81.46% (published 81.47)
+[imagenet_val/maxvit_t] top-1 83.70% (published 83.70)
+[imagenet_val/regnet_y_16gf_swag_lin] top-1 83.98% (published 83.98)
+[imagenet_val/convnext_base] top-1 84.06% (published 84.06)
+[imagenet_val/efficientnet_v2_s] top-1 84.23% (published 84.23)
+[imagenet_val/vit_b_16_swag_e2e] top-1 85.31% (published 85.30)
+[imagenet_val/clip_rn50] top-1 59.82% (published 59.82)
+[imagenet_val/clip_vit_b32] top-1 63.35% (published 63.32)
+[imagenet_val/control] agreement with R2 99.9280%, top-1 76.15 vs 76.14
+[imagenet_val] finished in 26.7 min (total 30.2 min)
+[imagenet_v2] preparing data
+  streaming https://huggingface.co/datasets/vaishaal/ImageNetV2/resolve/d626240be2538720e83103a0e1178d24aca8b12c/imagenetv2-matched-frequency.tar.gz
+    extracted 10000 images
+[imagenet_v2] 10000 images, 1000 classes, same as R2; data ready in 15s
+    1024/10000 images  27 img/s
+    2048/10000 images  31 img/s
+    3008/10000 images  32 img/s
+    4032/10000 images  33 img/s
+    5056/10000 images  33 img/s
+    6016/10000 images  34 img/s
+    7040/10000 images  34 img/s
+    8000/10000 images  34 img/s
+    9024/10000 images  34 img/s
+    10000/10000 images  34 img/s
+[imagenet_v2/alexnet] top-1 43.44%
+[imagenet_v2/shufflenet_v2_x1_0] top-1 55.97%
+[imagenet_v2/resnet18] top-1 57.29%
+[imagenet_v2/vgg16_bn] top-1 60.69%
+[imagenet_v2/mobilenet_v3_large] top-1 60.47%
+[imagenet_v2/densenet121] top-1 61.98%
+[imagenet_v2/vit_b_32] top-1 62.96%
+[imagenet_v2/inception_v3] top-1 65.60%
+[imagenet_v2/efficientnet_b0] top-1 66.07%
+[imagenet_v2/resnet50_v2] top-1 69.92%
+[imagenet_v2/swin_t] top-1 69.40%
+[imagenet_v2/maxvit_t] top-1 73.19%
+[imagenet_v2/regnet_y_16gf_swag_lin] top-1 74.22%
+[imagenet_v2/convnext_base] top-1 73.58%
+[imagenet_v2/efficientnet_v2_s] top-1 73.89%
+[imagenet_v2/vit_b_16_swag_e2e] top-1 75.56%
+[imagenet_v2/clip_rn50] top-1 52.92%
+[imagenet_v2/clip_vit_b32] top-1 55.98%
+[imagenet_v2/control] agreement with R2 99.8400%, top-1 63.19 vs 63.20
+[imagenet_v2] finished in 5.1 min (total 35.4 min)
+[imagenet_a] preparing data
+  streaming https://people.eecs.berkeley.edu/~hendrycks/imagenet-a.tar
+[imagenet_a] 7500 images, 200 classes, same as R2; data ready in 15s
+    768/7500 images  28 img/s
+    1536/7500 images  31 img/s
+    2304/7500 images  33 img/s
+    3008/7500 images  34 img/s
+    3776/7500 images  35 img/s
+    4544/7500 images  35 img/s
+    5312/7500 images  35 img/s
+    6016/7500 images  35 img/s
+    6784/7500 images  36 img/s
+    7500/7500 images  35 img/s
+[imagenet_a/alexnet] top-1 1.81%
+[imagenet_a/shufflenet_v2_x1_0] top-1 2.37%
+[imagenet_a/resnet18] top-1 1.12%
+[imagenet_a/vgg16_bn] top-1 2.59%
+[imagenet_a/mobilenet_v3_large] top-1 4.48%
+[imagenet_a/densenet121] top-1 2.12%
+[imagenet_a/vit_b_32] top-1 9.35%
+[imagenet_a/inception_v3] top-1 9.01%
+[imagenet_a/efficientnet_b0] top-1 7.27%
+[imagenet_a/resnet50_v2] top-1 14.25%
+[imagenet_a/swin_t] top-1 20.84%
+[imagenet_a/maxvit_t] top-1 32.49%
+[imagenet_a/regnet_y_16gf_swag_lin] top-1 59.31%
+[imagenet_a/convnext_base] top-1 33.80%
+[imagenet_a/efficientnet_v2_s] top-1 37.95%
+[imagenet_a/vit_b_16_swag_e2e] top-1 52.29%
+[imagenet_a/clip_rn50] top-1 23.20%
+[imagenet_a/clip_vit_b32] top-1 31.55%
+[imagenet_a/control] agreement with R2 99.8933%, top-1 0.03 vs 0.03
+[imagenet_a] finished in 3.9 min (total 39.3 min)
+[imagenet_r] preparing data
+  streaming https://people.eecs.berkeley.edu/~hendrycks/imagenet-r.tar
+    extracted 10000 images
+    extracted 20000 images
+    extracted 30000 images
+[imagenet_r] 30000 images, 200 classes, same as R2; data ready in 86s
+    3008/30000 images  31 img/s
+    6016/30000 images  33 img/s
+    9024/30000 images  33 img/s
+    12032/30000 images  34 img/s
+    15040/30000 images  34 img/s
+    18048/30000 images  34 img/s
+    21056/30000 images  34 img/s
+    24000/30000 images  33 img/s
+    27008/30000 images  33 img/s
+    30000/30000 images  33 img/s
+[imagenet_r/alexnet] top-1 21.83%
+[imagenet_r/shufflenet_v2_x1_0] top-1 30.24%
+[imagenet_r/resnet18] top-1 33.03%
+[imagenet_r/vgg16_bn] top-1 30.39%
+[imagenet_r/mobilenet_v3_large] top-1 34.71%
+[imagenet_r/densenet121] top-1 37.21%
+[imagenet_r/vit_b_32] top-1 41.82%
+[imagenet_r/inception_v3] top-1 39.55%
+[imagenet_r/efficientnet_b0] top-1 36.64%
+[imagenet_r/resnet50_v2] top-1 42.80%
+[imagenet_r/swin_t] top-1 41.46%
+[imagenet_r/maxvit_t] top-1 49.54%
+[imagenet_r/regnet_y_16gf_swag_lin] top-1 78.36%
+[imagenet_r/convnext_base] top-1 49.87%
+[imagenet_r/efficientnet_v2_s] top-1 45.98%
+[imagenet_r/vit_b_16_swag_e2e] top-1 66.98%
+[imagenet_r/clip_rn50] top-1 60.71%
+[imagenet_r/clip_vit_b32] top-1 69.35%
+[imagenet_r/control] agreement with R2 99.8967%, top-1 36.16 vs 36.16
+[imagenet_r] finished in 16.7 min (total 56.0 min)
+[imagenet_sketch] preparing data
+  downloading https://huggingface.co/datasets/songweig/imagenet_sketch/resolve/0d8b8b5380efe50baae075842505918ad43c88fe/data/ImageNet-Sketch.zip
+    1.0 / 7.6 GB
+    2.0 / 7.6 GB
+    3.0 / 7.6 GB
+    4.0 / 7.6 GB
+    5.0 / 7.6 GB
+    6.0 / 7.6 GB
+    7.0 / 7.6 GB
+[imagenet_sketch] 50889 images, 1000 classes, same as R2; data ready in 108s
+    5120/50889 images  19 img/s
+    10240/50889 images  20 img/s
+    15296/50889 images  20 img/s
+    20416/50889 images  20 img/s
+    25472/50889 images  20 img/s
+    30592/50889 images  20 img/s
+    35648/50889 images  20 img/s
+    40768/50889 images  20 img/s
+    45824/50889 images  20 img/s
+    50889/50889 images  20 img/s
+[imagenet_sketch/alexnet] top-1 10.72%
+[imagenet_sketch/shufflenet_v2_x1_0] top-1 17.90%
+[imagenet_sketch/resnet18] top-1 20.23%
+[imagenet_sketch/vgg16_bn] top-1 19.96%
+[imagenet_sketch/mobilenet_v3_large] top-1 23.69%
+[imagenet_sketch/densenet121] top-1 24.26%
+[imagenet_sketch/vit_b_32] top-1 27.84%
+[imagenet_sketch/inception_v3] top-1 28.07%
+[imagenet_sketch/efficientnet_b0] top-1 25.00%
+[imagenet_sketch/resnet50_v2] top-1 29.88%
+[imagenet_sketch/swin_t] top-1 27.62%
+[imagenet_sketch/maxvit_t] top-1 35.73%
+[imagenet_sketch/regnet_y_16gf_swag_lin] top-1 53.25%
+[imagenet_sketch/convnext_base] top-1 36.36%
+[imagenet_sketch/efficientnet_v2_s] top-1 33.08%
+[imagenet_sketch/vit_b_16_swag_e2e] top-1 42.73%
+[imagenet_sketch/clip_rn50] top-1 35.49%
+[imagenet_sketch/clip_vit_b32] top-1 42.30%
+[imagenet_sketch/control] agreement with R2 99.8369%, top-1 24.08 vs 24.09
+[imagenet_sketch] finished in 43.5 min (total 99.8 min)
+caches: 54 files
+===== IMAGE MODELS RESULTS =====
+G7 | runtime 101 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | torchvision 0.26.0+cu130 | open_clip 4.2.2
+imagenet_val: 50000 images, 1000 classes; LOC_val_solution.csv 0.00 GB, SHA-256 09811d286325caee... (recorded)
+imagenet_v2: 10000 images, 1000 classes; imagenetv2-matched-frequency.tar.gz 1.26 GB, SHA-256 f0c37fdf925916b1... (pinned, matches)
+imagenet_a: 7500 images, 200 classes; imagenet-a.tar 0.69 GB, SHA-256 3bb3632277e6ba63... (recorded)
+imagenet_r: 30000 images, 200 classes; imagenet-r.tar 2.19 GB, SHA-256 18c6bf493b39a0d9... (recorded)
+imagenet_sketch: 50889 images, 1000 classes; ImageNet-Sketch.zip 7.59 GB, SHA-256 4d3ce6b82a7c48aa... (pinned, matches)
+
+TOP-1 ACCURACY (%; ImageNet-R and -A within their 200 classes)
+dataset                 imagenet_val  imagenet_v2  imagenet_a  imagenet_r  imagenet_sketch
+model                                                                                     
+alexnet                        56.54        43.44        1.81       21.83            10.72
+shufflenet_v2_x1_0             69.36        55.97        2.37       30.24            17.90
+resnet18                       69.76        57.29        1.12       33.03            20.23
+vgg16_bn                       73.37        60.69        2.59       30.39            19.96
+mobilenet_v3_large             74.07        60.47        4.48       34.71            23.69
+densenet121                    74.43        61.98        2.12       37.21            24.26
+vit_b_32                       75.90        62.96        9.35       41.82            27.84
+inception_v3                   77.30        65.60        9.01       39.55            28.07
+efficientnet_b0                77.68        66.07        7.27       36.64            25.00
+resnet50_v2                    80.83        69.92       14.25       42.80            29.88
+swin_t                         81.46        69.40       20.84       41.46            27.62
+maxvit_t                       83.70        73.19       32.49       49.54            35.73
+regnet_y_16gf_swag_lin         83.98        74.22       59.31       78.36            53.25
+convnext_base                  84.06        73.58       33.80       49.87            36.36
+efficientnet_v2_s              84.23        73.89       37.95       45.98            33.08
+vit_b_16_swag_e2e              85.31        75.56       52.29       66.98            42.73
+clip_rn50                      59.82        52.92       23.20       60.71            35.49
+clip_vit_b32                   63.35        55.98       31.55       69.35            42.30
+
+MEAN TOP-1 CONFIDENCE
+dataset                 imagenet_val  imagenet_v2  imagenet_a  imagenet_r  imagenet_sketch
+model                                                                                     
+alexnet                        0.583        0.502       0.411       0.474            0.335
+shufflenet_v2_x1_0             0.766        0.686       0.505       0.504            0.431
+resnet18                       0.720        0.639       0.485       0.516            0.385
+vgg16_bn                       0.767        0.691       0.508       0.540            0.395
+mobilenet_v3_large             0.807        0.730       0.552       0.600            0.491
+densenet121                    0.767        0.692       0.512       0.544            0.444
+vit_b_32                       0.696        0.626       0.397       0.443            0.420
+inception_v3                   0.763        0.690       0.419       0.454            0.431
+efficientnet_b0                0.709        0.631       0.417       0.425            0.362
+resnet50_v2                    0.397        0.352       0.266       0.310            0.226
+swin_t                         0.747        0.676       0.448       0.468            0.457
+maxvit_t                       0.775        0.728       0.521       0.550            0.550
+regnet_y_16gf_swag_lin         0.836        0.771       0.669       0.728            0.581
+convnext_base                  0.653        0.598       0.429       0.477            0.422
+efficientnet_v2_s              0.673        0.623       0.455       0.452            0.400
+vit_b_16_swag_e2e              0.881        0.824       0.641       0.681            0.576
+clip_rn50                      0.587        0.547       0.436       0.583            0.381
+clip_vit_b32                   0.628        0.580       0.480       0.657            0.453
+
+MODELS
+                 model                                 family    params  gflops  reference_top1                                   file
+               alexnet                                AlexNet  61100840   0.714          56.522               alexnet-owt-7be5be79.pth
+    shufflenet_v2_x1_0                           ShuffleNetV2   2278604   0.145          69.362         shufflenetv2_x1-5666bf0f80.pth
+              resnet18                                 ResNet  11689512   1.814          69.758                  resnet18-f37072fd.pth
+              vgg16_bn                                    VGG 138365992  15.470          73.360                  vgg16_bn-6c64b313.pth
+    mobilenet_v3_large                            MobileNetV3   5483032   0.217          74.042        mobilenet_v3_large-8738ca79.pth
+           densenet121                               DenseNet   7978856   2.834          74.434               densenet121-a639ec97.pth
+              vit_b_32                                    ViT  88224232   4.409          75.912                  vit_b_32-d86f8d99.pth
+          inception_v3                              Inception  27161264   5.713          77.294       inception_v3_google-0cc3c7bd.pth
+       efficientnet_b0                           EfficientNet   5288548   0.386          77.692 efficientnet_b0_rwightman-7f5810bc.pth
+           resnet50_v2                 ResNet (modern recipe)  25557032   4.089          80.858                  resnet50-11ad3fa6.pth
+                swin_t                                   Swin  28288354   4.491          81.474                    swin_t-704ceda3.pth
+              maxvit_t                                 MaxViT  30919624   5.558          83.700                  maxvit_t-bc5ab103.pth
+regnet_y_16gf_swag_lin RegNet (SWAG pretraining, linear head)  83590140  15.912          83.976     regnet_y_16gf_lc_swag-f3ec0043.pth
+         convnext_base                               ConvNeXt  88591464  15.355          84.062             convnext_base-6075fbad.pth
+     efficientnet_v2_s                         EfficientNetV2  21458488   8.366          84.228         efficientnet_v2_s-dd5fe13b.pth
+     vit_b_16_swag_e2e     ViT (SWAG pretraining, fine-tuned)  86859496  55.484          85.304             vit_b_16_swag-9ac1b537.pth
+             clip_rn50                       CLIP (zero-shot)  38316896   5.400          59.820            open_clip_model.safetensors
+          clip_vit_b32                       CLIP (zero-shot)  87849216   4.400          63.320            open_clip_model.safetensors
+
+CONTROL: R2's ResNet-50 run again
+        dataset     n  agreement     top1  top1_r2  top1_diff  max_abs_logit_diff  mean_abs_logit_diff
+   imagenet_val 50000    0.99928 76.15200 76.14400    0.00800             0.06250              0.00105
+    imagenet_v2 10000    0.99840 63.19000 63.20000   -0.01000             0.03125              0.00106
+     imagenet_a  7500    0.99893  0.02667  0.02667    0.00000             0.03125              0.00115
+     imagenet_r 30000    0.99897 36.16000 36.16000    0.00000             0.03125              0.00108
+imagenet_sketch 50889    0.99837 24.07790 24.08576   -0.00786             0.03125              0.00106
+
+CHECKS
+  ok    pinned torchvision weights and published top-1 equal the installed torchvision metadata: 17 entries
+  ok    R2 reference files equal R2's verified prediction files (SHA-256 and size): imagenet_val ef80af00ca59f908... matches; imagenet_v2 3e01939c22771eca... matches; imagenet_a 7ef88c7b9c7f95fc... matches; imagenet_r f44c7a8f50086f0f... matches; imagenet_sketch 0a9b466b9f87d349... matches
+  ok    imagenet_val: source (attached ImageNet data; labels file SHA-256 recorded): 09811d286325caee803bdeb74d536ece564aa6faf1ebe1e839c70981f3ce9788; 3228136 bytes
+  ok    imagenet_v2: source (pinned SHA-256 and size match): f0c37fdf925916b19ea1323cd9a2208cdb6959ba2c32eef2a7fc393835c9ca7c; 1264079360 bytes
+  ok    imagenet_a: source (no published checksum; SHA-256 recorded): 3bb3632277e6ba6392ea64c02ddbf4dd2266c9caffd6bc09c9656d28f012589e; 687552512 bytes
+  ok    imagenet_r: source (no published checksum; SHA-256 recorded): 18c6bf493b39a0d975d48e587437f562caab9c52ae6327dcfa9dd8eb54aa1b52; 2191079936 bytes
+  ok    imagenet_sketch: source (pinned SHA-256 and size match): 4d3ce6b82a7c48aabf14aeac105eb533e75707f152cc858f55bfc022031a72ed; 7593573012 bytes
+  ok    imagenet_val: same images, order and labels as R2: 50000 images (R2 50000); ids equal, labels equal, classes equal
+  ok    imagenet_v2: same images, order and labels as R2: 10000 images (R2 10000); ids equal, labels equal, classes equal
+  ok    imagenet_a: same images, order and labels as R2: 7500 images (R2 7500); ids equal, labels equal, classes equal
+  ok    imagenet_r: same images, order and labels as R2: 30000 images (R2 30000); ids equal, labels equal, classes equal
+  ok    imagenet_sketch: same images, order and labels as R2: 50889 images (R2 50889); ids equal, labels equal, classes equal
+  ok    alexnet: weight file matches the hash in its name (torchvision): alexnet-owt-7be5be79.pth: 7be5be791159472b1fbf3c69796f7cb30dca7ad8466c2df70058c37116cdee02
+  ok    shufflenet_v2_x1_0: weight file matches the hash in its name (torchvision): shufflenetv2_x1-5666bf0f80.pth: 5666bf0f80d1e7f8fb61f6a65742b9c27c37f3208c1f087cdcd7c1ec1aa8b848
+  ok    resnet18: weight file matches the hash in its name (torchvision): resnet18-f37072fd.pth: f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec
+  ok    vgg16_bn: weight file matches the hash in its name (torchvision): vgg16_bn-6c64b313.pth: 6c64b3138f2f4fcb3bcc4cafde11619c4f440eb1631787e93a682fd88305888a
+  ok    mobilenet_v3_large: weight file matches the hash in its name (torchvision): mobilenet_v3_large-8738ca79.pth: 8738ca797c879b547d18bbd15da5736ff2557b2036a9af72225393ca61759a04
+  ok    densenet121: weight file matches the hash in its name (torchvision): densenet121-a639ec97.pth: a639ec97d7c33b07ae66f0b5fb7d0192f95a3b11b7576c66c0126c2a727c4395
+  ok    vit_b_32: weight file matches the hash in its name (torchvision): vit_b_32-d86f8d99.pth: d86f8d99b3c385515d1111e2a55e6f52347e8766bb4f29375eccf89fa6bbadb4
+  ok    inception_v3: weight file matches the hash in its name (torchvision): inception_v3_google-0cc3c7bd.pth: 0cc3c7bd75056d25e46cba549dc184522069b81e9787eff6df84f397bd52a5ef
+  ok    efficientnet_b0: weight file matches the hash in its name (torchvision): efficientnet_b0_rwightman-7f5810bc.pth: 7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934
+  ok    resnet50_v2: weight file matches the hash in its name (torchvision): resnet50-11ad3fa6.pth: 11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca
+  ok    swin_t: weight file matches the hash in its name (torchvision): swin_t-704ceda3.pth: 704ceda373461b0a224fcdddd75cd2a5e9f8064512ed47adbddef7f343fd147b
+  ok    maxvit_t: weight file matches the hash in its name (torchvision): maxvit_t-bc5ab103.pth: bc5ab103d47a7c6c02dc35bf65796b3a6cccf3d51bce330326dbdc634a3ac0e1
+  ok    regnet_y_16gf_swag_lin: weight file matches the hash in its name (torchvision): regnet_y_16gf_lc_swag-f3ec0043.pth: f3ec004310f8d4e6123d93ffdb87b10c9ab67518a12a2f0d09c0f3125469e0e4
+  ok    convnext_base: weight file matches the hash in its name (torchvision): convnext_base-6075fbad.pth: 6075fbad31c688f9ed013922a59daf0fc2f4dc12e6e43bc01fa840c7bd1ca2cd
+  ok    efficientnet_v2_s: weight file matches the hash in its name (torchvision): efficientnet_v2_s-dd5fe13b.pth: dd5fe13b1d60ec15317ccc8ca158186e134d3366c3dde9cb9a4e301f2dc66c74
+  ok    vit_b_16_swag_e2e: weight file matches the hash in its name (torchvision): vit_b_16_swag-9ac1b537.pth: 9ac1b5378d9927bd6c8374ce0cd557ef80e1b3f8fbc1859df332c4dc9d0fd825
+  ok    alexnet: ImageNet val top-1 within 0.5 points of the published value: 56.540 vs 56.522 (+0.018)
+  ok    shufflenet_v2_x1_0: ImageNet val top-1 within 0.5 points of the published value: 69.360 vs 69.362 (-0.002)
+  ok    resnet18: ImageNet val top-1 within 0.5 points of the published value: 69.760 vs 69.758 (+0.002)
+  ok    vgg16_bn: ImageNet val top-1 within 0.5 points of the published value: 73.372 vs 73.360 (+0.012)
+  ok    mobilenet_v3_large: ImageNet val top-1 within 0.5 points of the published value: 74.066 vs 74.042 (+0.024)
+  ok    densenet121: ImageNet val top-1 within 0.5 points of the published value: 74.434 vs 74.434 (+0.000)
+  ok    vit_b_32: ImageNet val top-1 within 0.5 points of the published value: 75.904 vs 75.912 (-0.008)
+  ok    inception_v3: ImageNet val top-1 within 0.5 points of the published value: 77.302 vs 77.294 (+0.008)
+  ok    efficientnet_b0: ImageNet val top-1 within 0.5 points of the published value: 77.682 vs 77.692 (-0.010)
+  ok    resnet50_v2: ImageNet val top-1 within 0.5 points of the published value: 80.834 vs 80.858 (-0.024)
+  ok    swin_t: ImageNet val top-1 within 0.5 points of the published value: 81.460 vs 81.474 (-0.014)
+  ok    maxvit_t: ImageNet val top-1 within 0.5 points of the published value: 83.698 vs 83.700 (-0.002)
+  ok    regnet_y_16gf_swag_lin: ImageNet val top-1 within 0.5 points of the published value: 83.976 vs 83.976 (+0.000)
+  ok    convnext_base: ImageNet val top-1 within 0.5 points of the published value: 84.060 vs 84.062 (-0.002)
+  ok    efficientnet_v2_s: ImageNet val top-1 within 0.5 points of the published value: 84.230 vs 84.228 (+0.002)
+  ok    vit_b_16_swag_e2e: ImageNet val top-1 within 0.5 points of the published value: 85.310 vs 85.304 (+0.006)
+  ok    clip_rn50: ImageNet val top-1 within 1.0 points of the published value: 59.822 vs 59.820 (+0.002)
+  ok    clip_vit_b32: ImageNet val top-1 within 1.0 points of the published value: 63.346 vs 63.320 (+0.026)
+  ok    no image failed to decode: imagenet_a 0, imagenet_r 0, imagenet_sketch 0, imagenet_v2 0, imagenet_val 0
+  ok    imagenet_val: control (R2's ResNet-50 run again) agrees with R2: agreement 99.9280%, top-1 76.152 vs R2 76.144, max |logit diff| 0.0625
+  ok    imagenet_v2: control (R2's ResNet-50 run again) agrees with R2: agreement 99.8400%, top-1 63.190 vs R2 63.200, max |logit diff| 0.0312
+  ok    imagenet_a: control (R2's ResNet-50 run again) agrees with R2: agreement 99.8933%, top-1 0.027 vs R2 0.027, max |logit diff| 0.0312
+  ok    imagenet_r: control (R2's ResNet-50 run again) agrees with R2: agreement 99.8967%, top-1 36.160 vs R2 36.160, max |logit diff| 0.0312
+  ok    imagenet_sketch: control (R2's ResNet-50 run again) agrees with R2: agreement 99.8369%, top-1 24.078 vs R2 24.086, max |logit diff| 0.0312
+  ok    every set x model prediction file written: 90 of 90
+files written: 144 (10.44 GB), SHA-256 in manifest.csv
+===== END IMAGE MODELS RESULTS =====

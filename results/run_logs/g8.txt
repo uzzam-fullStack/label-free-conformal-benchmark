@@ -1,0 +1,413 @@
+$ python test_cpshift.py
+PASS test_check_probs_and_cache_roundtrip (0.0s)
+    50k x 1000: score matrix 4.3s, 0.07s per split
+PASS test_large_pool_speed (5.8s)
+PASS test_quantile_matches_bruteforce (0.0s)
+PASS test_scores_match_bruteforce (0.0s)
+PASS test_set_membership_and_aps_monotone (0.0s)
+PASS test_synthetic_bayes_classifier (0.3s)
+PASS test_theory_matches_simulation (3.3s)
+PASS test_ties_make_lac_conservative_and_randomization_fixes_it (0.2s)
+all 8 tests passed
+$ python test_llm_mmlu.py
+PASS test_categories_equal_the_original_file (0.0s)
+
+
+
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 439.89it/s]
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 593.25it/s]
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 505.03it/s]
+versions: {"python": "3.13.16", "numpy": "2.1.3", "pandas": "2.3.3", "torch": "2.11.0+cu130", "transformers": "5.20.2", "tokenizers": "0.23.3", "pyarrow": "23.0.1", "gpus": ["Tesla T4", "Tesla T4"]}
+scratch: /tmp/tmpr3s93urr/g8_scratch (2698 GB free)
+MMLU: 27 questions to predict (dev 15, validation 9, test 18)
+plan: {"cpu": ["tiny_a", "tiny_b"]}
+[cpu] 
+[cpu] Loading weights:   0%|          | 0/21 [00:00<?, ?it/s]
+[cpu] Loading weights: 100%|██████████| 21/21 [00:00<00:00, 2568.09it/s]
+[cpu]   [tiny_a] LlamaForCausalLM 0.00B on cpu (float32); letters ['ĠA', 'ĠB', 'ĠC', 'ĠD']; prompts: mean 262 tokens, max 269, shots reduced 0
+[cpu]     [tiny_a] 3/27 questions  18.9 q/s
+[cpu]     [tiny_a] 6/27 questions  35.4 q/s
+[cpu]     [tiny_a] 9/27 questions  49.6 q/s
+[cpu]     [tiny_a] 11/27 questions  58.3 q/s
+[cpu]     [tiny_a] 14/27 questions  70.2 q/s
+[cpu]     [tiny_a] 17/27 questions  80.6 q/s
+[cpu]     [tiny_a] 19/27 questions  86.9 q/s
+[cpu]     [tiny_a] 22/27 questions  96.0 q/s
+[cpu]     [tiny_a] 25/27 questions  104.5 q/s
+[cpu]     [tiny_a] 27/27 questions  109.6 q/s
+[cpu]   [tiny_a] test accuracy 11.11% (published None); 0 min
+[cpu] 
+[cpu] Loading weights:   0%|          | 0/21 [00:00<?, ?it/s]
+[cpu] Loading weights: 100%|██████████| 21/21 [00:00<00:00, 3221.43it/s]
+[cpu]   [tiny_b] LlamaForCausalLM 0.00B on cpu (float32); letters ['ĠA', 'ĠB', 'ĠC', 'ĠD']; prompts: mean 262 tokens, max 269, shots reduced 0
+[cpu]     [tiny_b] 3/27 questions  290.1 q/s
+[cpu]     [tiny_b] 6/27 questions  283.5 q/s
+[cpu]     [tiny_b] 9/27 questions  270.4 q/s
+[cpu]     [tiny_b] 11/27 questions  260.3 q/s
+[cpu]     [tiny_b] 14/27 questions  256.8 q/s
+[cpu]     [tiny_b] 17/27 questions  260.3 q/s
+[cpu]     [tiny_b] 19/27 questions  260.9 q/s
+[cpu]     [tiny_b] 22/27 questions  262.0 q/s
+[cpu]     [tiny_b] 25/27 questions  265.0 q/s
+[cpu]     [tiny_b] 27/27 questions  266.6 q/s
+[cpu]   [tiny_b] test accuracy 11.11% (published None); 0 min
+===== LLM MMLU RESULTS =====
+G8 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | transformers 5.20.2 | tokenizers 0.23.3
+MMLU cais/mmlu@000000000000: dev 15, validation 9, test 18
+
+ACCURACY (%; MMLU 5-shot) AND CONFIDENCE
+ model      split  n    acc  acc_macro_subject  acc_STEM  acc_humanities  acc_social  acc_other  mean_conf  letter_mass  top_is_letter  tokens_mean
+tiny_a       test 18 11.111             11.111     0.000          16.667         NaN     16.667      0.267        0.012            0.0      262.000
+tiny_a validation  9 22.222             22.222    33.333           0.000         NaN     33.333      0.267        0.012            0.0      262.222
+tiny_b       test 18 11.111             11.111     0.000          16.667         NaN     16.667      0.276        0.012            0.0      262.000
+tiny_b validation  9 22.222             22.222    33.333           0.000         NaN     33.333      0.276        0.012            0.0      262.222
+
+MODELS
+ model     architecture  params   dtype    letter_tokens reference  test_accuracy  minutes
+tiny_a LlamaForCausalLM   41184 float32 [ĠA, ĠB, ĠC, ĠD]      None          11.11      0.0
+tiny_b LlamaForCausalLM   41184 float32 [ĠA, ĠB, ĠC, ĠD]      None          11.11      0.0
+
+CHECKS
+  ok    MMLU files equal the pinned revision (SHA-256 and size): cais/mmlu@000000000000: dev-00000-of-00001.parquet a2f44b15a152, validation-00000-of-00001.parquet 6b5142703247, test-00000-of-00001.parquet 907cffd640f5
+  ok    MMLU split sizes equal the published ones: {'dev': 15, 'validation': 9, 'test': 18}; published {'dev': 15, 'validation': 9, 'test': 18}
+  ok    every split has all subjects, each with its 5 dev shots: subjects per split {'dev': 3, 'validation': 3, 'test': 3}; dev shots per subject [5]
+  ok    every subject has its category (MMLU categories.py): STEM 1, other (business, health, misc.) 1, humanities 1
+  ok    every question has 4 choices and an answer A-D: 27 predicted questions
+  ok    tiny_a: model files equal the pinned revision: test/tiny_a@74afd9447c53: 5 files, 0.00 GB
+  ok    tiny_a: each answer letter is one token, and appending it adds exactly that token: tokens ['ĠA', 'ĠB', 'ĠC', 'ĠD']; 3 of 3 prompts
+  ok    tiny_a: every next-token logit finite (float32): 0 questions with a non-finite logit
+  ok    tiny_b: model files equal the pinned revision: test/tiny_b@7779a4e8595d: 5 files, 0.00 GB
+  ok    tiny_b: each answer letter is one token, and appending it adds exactly that token: tokens ['ĠA', 'ĠB', 'ĠC', 'ĠD']; 3 of 3 prompts
+  ok    tiny_b: every next-token logit finite (float32): 0 questions with a non-finite logit
+  ok    every model saw the same prompts (SHA-256 of all prompt texts): tiny_a 0c8b1dde0281, tiny_b 0c8b1dde0281
+files written: 2 (0.0 MB), SHA-256 in manifest.csv
+===== END LLM MMLU RESULTS =====
+
+Loading weights:   0%|          | 0/21 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 21/21 [00:00<00:00, 2712.67it/s]
+versions: {"python": "3.13.16", "numpy": "2.1.3", "pandas": "2.3.3", "torch": "2.11.0+cu130", "transformers": "5.20.2", "tokenizers": "0.23.3", "pyarrow": "23.0.1", "gpus": ["Tesla T4", "Tesla T4"]}
+scratch: /tmp/tmpr3s93urr/g8_scratch (2698 GB free)
+MMLU: 27 questions to predict (dev 15, validation 9, test 18)
+plan: {"cpu": ["tiny_a", "tiny_b"]}
+[cpu]   [tiny_a] done already - skipping
+[cpu]   [tiny_b] done already - skipping
+===== LLM MMLU RESULTS =====
+G8 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | transformers 5.20.2 | tokenizers 0.23.3
+MMLU cais/mmlu@000000000000: dev 15, validation 9, test 18
+
+ACCURACY (%; MMLU 5-shot) AND CONFIDENCE
+ model      split  n    acc  acc_macro_subject  acc_STEM  acc_humanities  acc_social  acc_other  mean_conf  letter_mass  top_is_letter  tokens_mean
+tiny_a       test 18 11.111             11.111     0.000          16.667         NaN     16.667      0.267        0.012            0.0      262.000
+tiny_a validation  9 22.222             22.222    33.333           0.000         NaN     33.333      0.267        0.012            0.0      262.222
+tiny_b       test 18 11.111             11.111     0.000          16.667         NaN     16.667      0.276        0.012            0.0      262.000
+tiny_b validation  9 22.222             22.222    33.333           0.000         NaN     33.333      0.276        0.012            0.0      262.222
+
+MODELS
+ model     architecture  params   dtype    letter_tokens reference  test_accuracy  minutes
+tiny_a LlamaForCausalLM   41184 float32 [ĠA, ĠB, ĠC, ĠD]      None          11.11      0.0
+tiny_b LlamaForCausalLM   41184 float32 [ĠA, ĠB, ĠC, ĠD]      None          11.11      0.0
+
+CHECKS
+  ok    MMLU files equal the pinned revision (SHA-256 and size): cais/mmlu@000000000000: dev-00000-of-00001.parquet a2f44b15a152, validation-00000-of-00001.parquet 6b5142703247, test-00000-of-00001.parquet 907cffd640f5
+  ok    MMLU split sizes equal the published ones: {'dev': 15, 'validation': 9, 'test': 18}; published {'dev': 15, 'validation': 9, 'test': 18}
+  ok    every split has all subjects, each with its 5 dev shots: subjects per split {'dev': 3, 'validation': 3, 'test': 3}; dev shots per subject [5]
+  ok    every subject has its category (MMLU categories.py): STEM 1, other (business, health, misc.) 1, humanities 1
+  ok    every question has 4 choices and an answer A-D: 27 predicted questions
+  ok    tiny_a: model files equal the pinned revision: test/tiny_a@74afd9447c53: 5 files, 0.00 GB
+  ok    tiny_a: each answer letter is one token, and appending it adds exactly that token: tokens ['ĠA', 'ĠB', 'ĠC', 'ĠD']; 3 of 3 prompts
+  ok    tiny_a: every next-token logit finite (float32): 0 questions with a non-finite logit
+  ok    tiny_b: model files equal the pinned revision: test/tiny_b@7779a4e8595d: 5 files, 0.00 GB
+  ok    tiny_b: each answer letter is one token, and appending it adds exactly that token: tokens ['ĠA', 'ĠB', 'ĠC', 'ĠD']; 3 of 3 prompts
+  ok    tiny_b: every next-token logit finite (float32): 0 questions with a non-finite logit
+  ok    every model saw the same prompts (SHA-256 of all prompt texts): tiny_a 0c8b1dde0281, tiny_b 0c8b1dde0281
+files written: 2 (0.0 MB), SHA-256 in manifest.csv
+===== END LLM MMLU RESULTS =====
+PASS test_end_to_end_tiny_models (25.8s)
+
+
+
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 667.67it/s]
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 517.24it/s]
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 741.04it/s]
+versions: {"python": "3.13.16", "numpy": "2.1.3", "pandas": "2.3.3", "torch": "2.11.0+cu130", "transformers": "5.20.2", "tokenizers": "0.23.3", "pyarrow": "23.0.1", "gpus": ["Tesla T4", "Tesla T4"]}
+scratch: /tmp/tmpa9k1tpfw/c1_scratch (2698 GB free)
+===== LLM MMLU RESULTS =====
+G8 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | transformers 5.20.2 | tokenizers 0.23.3
+MMLU cais/mmlu@000000000000: dev 15, validation 9, test 18
+
+CHECKS
+  ok    MMLU files equal the pinned revision (SHA-256 and size): cais/mmlu@000000000000: 
+  CHECK tiny_a: predictions written: missing
+  CHECK tiny_b: predictions written: missing
+  CHECK run problem: MMLU not read: ValueError('cais/mmlu@000000000000 all/test-00000-of-00001.parquet: sha256 907cffd640f502ff8f362970dbfeb1a28a083081df51ced0087e0d2c7b873bab (3767 bytes), pinned ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff (3767 bytes)')
+files written: 0 (0.0 MB), SHA-256 in manifest.csv
+===== END LLM MMLU RESULTS =====
+RUN NOT COMPLETE: tiny_a: predictions written; tiny_b: predictions written; run problem
+versions: {"python": "3.13.16", "numpy": "2.1.3", "pandas": "2.3.3", "torch": "2.11.0+cu130", "transformers": "5.20.2", "tokenizers": "0.23.3", "pyarrow": "23.0.1", "gpus": ["Tesla T4", "Tesla T4"]}
+scratch: /tmp/tmpa9k1tpfw/c2_scratch (2698 GB free)
+===== LLM MMLU RESULTS =====
+G8 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | transformers 5.20.2 | tokenizers 0.23.3
+MMLU cais/mmlu@000000000000: dev 15, validation 9, test 19
+
+CHECKS
+  ok    MMLU files equal the pinned revision (SHA-256 and size): cais/mmlu@000000000000: dev-00000-of-00001.parquet a2f44b15a152, validation-00000-of-00001.parquet 6b5142703247, test-00000-of-00001.parquet 907cffd640f5
+  CHECK MMLU split sizes equal the published ones: {'dev': 15, 'validation': 9, 'test': 18}; published {'dev': 15, 'validation': 9, 'test': 19}
+  ok    every split has all subjects, each with its 5 dev shots: subjects per split {'dev': 3, 'validation': 3, 'test': 3}; dev shots per subject [5]
+  ok    every subject has its category (MMLU categories.py): STEM 1, other (business, health, misc.) 1, humanities 1
+  ok    every question has 4 choices and an answer A-D: 27 predicted questions
+  CHECK tiny_a: predictions written: missing
+  CHECK tiny_b: predictions written: missing
+  CHECK run problem: MMLU differs from the published counts: no model was run
+files written: 0 (0.0 MB), SHA-256 in manifest.csv
+===== END LLM MMLU RESULTS =====
+RUN NOT COMPLETE: MMLU split sizes equal the published ones; tiny_a: predictions written; tiny_b: predictions written; run problem
+versions: {"python": "3.13.16", "numpy": "2.1.3", "pandas": "2.3.3", "torch": "2.11.0+cu130", "transformers": "5.20.2", "tokenizers": "0.23.3", "pyarrow": "23.0.1", "gpus": ["Tesla T4", "Tesla T4"]}
+scratch: /tmp/tmpa9k1tpfw/c3_scratch (2698 GB free)
+MMLU: 27 questions to predict (dev 15, validation 9, test 18)
+plan: {"cpu": ["tiny_a", "tiny_b", "tiny_nan"]}
+[cpu] 
+[cpu] Loading weights:   0%|          | 0/21 [00:00<?, ?it/s]
+[cpu] Loading weights: 100%|██████████| 21/21 [00:00<00:00, 3139.78it/s]
+[cpu]   [tiny_a] LlamaForCausalLM 0.00B on cpu (float32); letters ['ĠA', 'ĠB', 'ĠC', 'ĠD']; prompts: mean 262 tokens, max 269, shots reduced 0
+[cpu]     [tiny_a] 3/27 questions  42.5 q/s
+[cpu]     [tiny_a] 6/27 questions  74.2 q/s
+[cpu]     [tiny_a] 9/27 questions  98.7 q/s
+[cpu]     [tiny_a] 11/27 questions  111.3 q/s
+[cpu]     [tiny_a] 14/27 questions  129.1 q/s
+[cpu]     [tiny_a] 17/27 questions  144.1 q/s
+[cpu]     [tiny_a] 19/27 questions  152.2 q/s
+[cpu]     [tiny_a] 22/27 questions  162.9 q/s
+[cpu]     [tiny_a] 25/27 questions  171.2 q/s
+[cpu]     [tiny_a] 27/27 questions  176.9 q/s
+[cpu]   [tiny_a] test accuracy 11.11% (published 99.0); 0 min
+[cpu]   [tiny_b] FAILED: ValueError('test/tiny_b@7779a4e8595d model.safetensors: sha256 77ca197df3c71fe88b5640d8564f0f26ac20fce7466e25ba9d6a2e545ed24884 (166872 bytes), pinned 0000000000000000000000000000000000000000000000000000000000000000 (166872 bytes)')
+[cpu] 
+[cpu] Loading weights:   0%|          | 0/21 [00:00<?, ?it/s]
+[cpu] Loading weights: 100%|██████████| 21/21 [00:00<00:00, 3092.93it/s]
+[cpu]   [tiny_nan] LlamaForCausalLM 0.00B on cpu (float32); letters ['ĠA', 'ĠB', 'ĠC', 'ĠD']; prompts: mean 262 tokens, max 269, shots reduced 0
+[cpu]     [tiny_nan] 3/27 questions  306.9 q/s
+[cpu]     [tiny_nan] 6/27 questions  308.9 q/s
+[cpu]     [tiny_nan] 9/27 questions  301.3 q/s
+[cpu]     [tiny_nan] 11/27 questions  293.8 q/s
+[cpu]     [tiny_nan] 14/27 questions  293.2 q/s
+[cpu]     [tiny_nan] 17/27 questions  295.9 q/s
+[cpu]     [tiny_nan] 19/27 questions  294.0 q/s
+[cpu]     [tiny_nan] 22/27 questions  294.8 q/s
+[cpu]     [tiny_nan] 25/27 questions  292.5 q/s
+[cpu]     [tiny_nan] 27/27 questions  291.6 q/s
+[cpu]   [tiny_nan] test accuracy 11.11% (published None); 0 min
+===== LLM MMLU RESULTS =====
+G8 | runtime 0 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | transformers 5.20.2 | tokenizers 0.23.3
+MMLU cais/mmlu@000000000000: dev 15, validation 9, test 18
+
+ACCURACY (%; MMLU 5-shot) AND CONFIDENCE
+   model      split  n    acc  acc_macro_subject  acc_STEM  acc_humanities  acc_social  acc_other  mean_conf  letter_mass  top_is_letter  tokens_mean
+  tiny_a       test 18 11.111             11.111     0.000          16.667         NaN     16.667      0.267        0.012            0.0      262.000
+  tiny_a validation  9 22.222             22.222    33.333           0.000         NaN     33.333      0.267        0.012            0.0      262.222
+tiny_nan       test 18 11.111             11.111     0.000          16.667         NaN     16.667      0.289        0.000            0.0      262.000
+tiny_nan validation  9 22.222             22.222    33.333           0.000         NaN     33.333      0.289        0.000            0.0      262.222
+
+MODELS
+   model     architecture  params   dtype    letter_tokens  reference  test_accuracy  minutes
+  tiny_a LlamaForCausalLM   41184 float32 [ĠA, ĠB, ĠC, ĠD]       99.0          11.11      0.0
+tiny_nan LlamaForCausalLM   41184 float32 [ĠA, ĠB, ĠC, ĠD]        NaN          11.11      0.0
+
+CHECKS
+  ok    MMLU files equal the pinned revision (SHA-256 and size): cais/mmlu@000000000000: dev-00000-of-00001.parquet a2f44b15a152, validation-00000-of-00001.parquet 6b5142703247, test-00000-of-00001.parquet 907cffd640f5
+  ok    MMLU split sizes equal the published ones: {'dev': 15, 'validation': 9, 'test': 18}; published {'dev': 15, 'validation': 9, 'test': 18}
+  ok    every split has all subjects, each with its 5 dev shots: subjects per split {'dev': 3, 'validation': 3, 'test': 3}; dev shots per subject [5]
+  ok    every subject has its category (MMLU categories.py): STEM 1, other (business, health, misc.) 1, humanities 1
+  ok    every question has 4 choices and an answer A-D: 27 predicted questions
+  ok    tiny_a: model files equal the pinned revision: test/tiny_a@74afd9447c53: 5 files, 0.00 GB
+  ok    tiny_a: each answer letter is one token, and appending it adds exactly that token: tokens ['ĠA', 'ĠB', 'ĠC', 'ĠD']; 3 of 3 prompts
+  ok    tiny_a: every next-token logit finite (float32): 0 questions with a non-finite logit
+  CHECK tiny_a: test accuracy within 3 points of the published 5-shot MMLU: 11.11 vs 99.00 (-87.89; none (test))
+  CHECK tiny_b: predictions written: ValueError('test/tiny_b@7779a4e8595d model.safetensors: sha256 77ca197df3c71fe88b5640d8564f0f26ac20fce7466e25ba9d6a2e545ed24884 (166872 bytes), pinned 0000000000000000000000000000000000000000000000000000000000000000 (166872 bytes)')
+  ok    tiny_nan: model files equal the pinned revision: test/tiny_nan@4892e300f319: 5 files, 0.00 GB
+  ok    tiny_nan: each answer letter is one token, and appending it adds exactly that token: tokens ['ĠA', 'ĠB', 'ĠC', 'ĠD']; 3 of 3 prompts
+  CHECK tiny_nan: every next-token logit finite (float32): 27 questions with a non-finite logit
+  ok    every model saw the same prompts (SHA-256 of all prompt texts): tiny_a 0c8b1dde0281, tiny_nan 0c8b1dde0281
+files written: 2 (0.0 MB), SHA-256 in manifest.csv
+===== END LLM MMLU RESULTS =====
+RUN NOT COMPLETE: tiny_a: test accuracy within 3 points of the published 5-shot MMLU; tiny_b: predictions written; tiny_nan: every next-token logit finite (float32)
+PASS test_failures_are_reported (9.5s)
+
+
+
+
+
+
+PASS test_letter_tokens_and_appending (0.0s)
+PASS test_prompt_equals_the_original_code (0.0s)
+PASS test_registry_pins_are_well_formed (0.0s)
+all 6 tests passed
+$ python build_llm_mmlu.py --out-dir . --report-dir results/llm_mmlu
+versions: {"python": "3.13.16", "numpy": "2.1.3", "pandas": "2.3.3", "torch": "2.11.0+cu130", "transformers": "5.20.2", "tokenizers": "0.23.3", "pyarrow": "23.0.1", "gpus": ["Tesla T4", "Tesla T4"]}
+scratch: /tmp/cpshift_llm (2698 GB free)
+MMLU: 15573 questions to predict (dev 285, validation 1531, test 14042)
+plan: {"cuda:0": ["qwen3_4b_base", "qwen3_1p7b_base"], "cuda:1": ["phi4_mini_instruct", "falcon3_3b_base"]}
+[cuda:0] 
+[cuda:0] Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]
+[cuda:0] Loading weights:   0%|          | 1/398 [00:08<57:28,  8.69s/it]
+[cuda:0] Loading weights:  41%|████▏     | 165/398 [00:08<00:08, 26.24it/s]
+[cuda:0] Loading weights:  54%|█████▍    | 214/398 [00:09<00:06, 30.48it/s]
+[cuda:0] Loading weights:  61%|██████    | 243/398 [00:10<00:04, 36.22it/s]
+[cuda:0] Loading weights:  67%|██████▋   | 267/398 [00:10<00:03, 40.56it/s]
+[cuda:0] Loading weights:  72%|███████▏  | 285/398 [00:10<00:02, 45.33it/s]
+[cuda:0] Loading weights:  76%|███████▌  | 301/398 [00:10<00:02, 47.83it/s]
+[cuda:0] Loading weights:  81%|████████  | 322/398 [00:10<00:01, 56.36it/s]
+[cuda:0] Loading weights:  84%|████████▍ | 335/398 [00:11<00:01, 61.44it/s]
+[cuda:0] Loading weights:  87%|████████▋ | 347/398 [00:11<00:00, 66.51it/s]
+[cuda:0] Loading weights:  90%|█████████ | 359/398 [00:11<00:00, 71.96it/s]
+[cuda:0] Loading weights:  93%|█████████▎| 370/398 [00:11<00:00, 73.95it/s]
+[cuda:0] Loading weights:  97%|█████████▋| 388/398 [00:11<00:00, 78.87it/s]
+[cuda:0] Loading weights: 100%|██████████| 398/398 [00:11<00:00, 34.08it/s]
+[cuda:1] [transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+[cuda:1] 
+[cuda:1] Loading weights:   0%|          | 0/194 [00:00<?, ?it/s]
+[cuda:1] Loading weights:   1%|          | 1/194 [00:12<40:22, 12.55s/it]
+[cuda:1] Loading weights:  55%|█████▍    | 106/194 [00:13<00:08, 10.40it/s]
+[cuda:1] Loading weights:  59%|█████▉    | 114/194 [00:14<00:07, 10.66it/s]
+[cuda:1] Loading weights:  61%|██████    | 118/194 [00:15<00:07, 10.05it/s]
+[cuda:1] Loading weights:  64%|██████▍   | 124/194 [00:16<00:07,  9.59it/s]
+[cuda:1] Loading weights:  67%|██████▋   | 130/194 [00:16<00:06,  9.52it/s]
+[cuda:1] Loading weights:  70%|███████   | 136/194 [00:17<00:05,  9.86it/s]
+[cuda:1] Loading weights:  79%|███████▉  | 153/194 [00:17<00:02, 15.97it/s]
+[cuda:1] Loading weights:  82%|████████▏ | 159/194 [00:17<00:01, 17.93it/s]
+[cuda:1] Loading weights:  86%|████████▌ | 166/194 [00:17<00:01, 20.40it/s]
+[cuda:1] Loading weights:  89%|████████▊ | 172/194 [00:17<00:00, 23.31it/s]
+[cuda:1] Loading weights:  94%|█████████▍| 183/194 [00:17<00:00, 31.18it/s]
+[cuda:1] Loading weights:  98%|█████████▊| 190/194 [00:18<00:00, 34.18it/s]
+[cuda:1] Loading weights: 100%|██████████| 194/194 [00:18<00:00, 10.73it/s]
+[cuda:0]   [qwen3_4b_base] Qwen3ForCausalLM 4.02B on cuda:0 (float16); letters ['ĠA', 'ĠB', 'ĠC', 'ĠD']; prompts: mean 697 tokens, max 3097, shots reduced 0
+[cuda:1]   [phi4_mini_instruct] Phi3ForCausalLM 3.84B on cuda:0 (float16); letters ['ĠA', 'ĠB', 'ĠC', 'ĠD']; prompts: mean 682 tokens, max 3074, shots reduced 0
+[cuda:1]     [phi4_mini_instruct] 1558/15573 questions  4.0 q/s
+[cuda:0]     [qwen3_4b_base] 1558/15573 questions  3.0 q/s
+[cuda:1]     [phi4_mini_instruct] 3115/15573 questions  4.0 q/s
+[cuda:0]     [qwen3_4b_base] 3115/15573 questions  3.0 q/s
+[cuda:1]     [phi4_mini_instruct] 4672/15573 questions  3.0 q/s
+[cuda:0]     [qwen3_4b_base] 4672/15573 questions  2.1 q/s
+[cuda:1]     [phi4_mini_instruct] 6230/15573 questions  2.5 q/s
+[cuda:1]     [phi4_mini_instruct] 7787/15573 questions  2.8 q/s
+[cuda:1]     [phi4_mini_instruct] 9344/15573 questions  2.9 q/s
+[cuda:0]     [qwen3_4b_base] 6230/15573 questions  1.8 q/s
+[cuda:1]     [phi4_mini_instruct] 10902/15573 questions  2.8 q/s
+[cuda:0]     [qwen3_4b_base] 7787/15573 questions  2.0 q/s
+[cuda:0]     [qwen3_4b_base] 9344/15573 questions  2.1 q/s
+[cuda:0]     [qwen3_4b_base] 10902/15573 questions  2.0 q/s
+[cuda:1]     [phi4_mini_instruct] 12459/15573 questions  2.2 q/s
+[cuda:1]     [phi4_mini_instruct] 14016/15573 questions  2.3 q/s
+[cuda:1]     [phi4_mini_instruct] 15573/15573 questions  2.3 q/s
+[cuda:1]   [phi4_mini_instruct] test accuracy 68.76% (published 67.3); 112 min
+[cuda:1] 
+[cuda:1] Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+[cuda:1] Loading weights:   0%|          | 1/201 [00:01<05:36,  1.68s/it]
+[cuda:1] Loading weights:  24%|██▍       | 49/201 [00:01<00:04, 35.72it/s]
+[cuda:1] Loading weights:  32%|███▏      | 65/201 [00:01<00:02, 47.12it/s]
+[cuda:1] Loading weights:  40%|████      | 81/201 [00:02<00:02, 48.37it/s]
+[cuda:1] Loading weights:  46%|████▋     | 93/201 [00:02<00:01, 56.86it/s]
+[cuda:1] Loading weights:  52%|█████▏    | 105/201 [00:02<00:01, 52.09it/s]
+[cuda:1] Loading weights:  60%|██████    | 121/201 [00:02<00:01, 58.19it/s]
+[cuda:1] Loading weights:  65%|██████▌   | 131/201 [00:03<00:01, 61.15it/s]
+[cuda:1] Loading weights:  70%|██████▉   | 140/201 [00:03<00:00, 63.52it/s]
+[cuda:1] Loading weights:  74%|███████▎  | 148/201 [00:03<00:00, 66.12it/s]
+[cuda:1] Loading weights:  78%|███████▊  | 157/201 [00:03<00:00, 67.45it/s]
+[cuda:1] Loading weights:  83%|████████▎ | 166/201 [00:03<00:00, 65.81it/s]
+[cuda:1] Loading weights:  87%|████████▋ | 175/201 [00:03<00:00, 64.08it/s]
+[cuda:1] Loading weights:  92%|█████████▏| 184/201 [00:03<00:00, 63.01it/s]
+[cuda:1] Loading weights:  96%|█████████▌| 193/201 [00:03<00:00, 61.38it/s]
+[cuda:1] Loading weights: 100%|██████████| 201/201 [00:03<00:00, 50.58it/s]
+[cuda:1]   [falcon3_3b_base] LlamaForCausalLM 3.23B on cuda:0 (float16); letters ['ĠA', 'ĠB', 'ĠC', 'ĠD']; prompts: mean 721 tokens, max 3090, shots reduced 0
+[cuda:1]     [falcon3_3b_base] 1558/15573 questions  5.5 q/s
+[cuda:1]     [falcon3_3b_base] 3115/15573 questions  5.4 q/s
+[cuda:1]     [falcon3_3b_base] 4672/15573 questions  4.3 q/s
+[cuda:0]     [qwen3_4b_base] 12459/15573 questions  1.6 q/s
+[cuda:1]     [falcon3_3b_base] 6230/15573 questions  3.6 q/s
+[cuda:0]     [qwen3_4b_base] 14016/15573 questions  1.6 q/s
+[cuda:1]     [falcon3_3b_base] 7787/15573 questions  4.0 q/s
+[cuda:1]     [falcon3_3b_base] 9344/15573 questions  4.1 q/s
+[cuda:0]     [qwen3_4b_base] 15573/15573 questions  1.6 q/s
+[cuda:0]   [qwen3_4b_base] test accuracy 73.12% (published 72.99); 161 min
+[cuda:1]     [falcon3_3b_base] 10902/15573 questions  4.0 q/s
+[cuda:0] 
+[cuda:0] Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]
+[cuda:0] Loading weights:   0%|          | 1/310 [00:00<04:57,  1.04it/s]
+[cuda:0] Loading weights:  51%|█████     | 157/310 [00:01<00:00, 196.89it/s]
+[cuda:0] Loading weights:  75%|███████▌  | 233/310 [00:01<00:00, 218.22it/s]
+[cuda:0] Loading weights:  92%|█████████▏| 286/310 [00:01<00:00, 217.61it/s]
+[cuda:0] Loading weights: 100%|██████████| 310/310 [00:01<00:00, 180.71it/s]
+[cuda:0]   [qwen3_1p7b_base] Qwen3ForCausalLM 1.72B on cuda:0 (float16); letters ['ĠA', 'ĠB', 'ĠC', 'ĠD']; prompts: mean 697 tokens, max 3097, shots reduced 0
+[cuda:0]     [qwen3_1p7b_base] 1558/15573 questions  7.5 q/s
+[cuda:0]     [qwen3_1p7b_base] 3115/15573 questions  7.4 q/s
+[cuda:0]     [qwen3_1p7b_base] 4672/15573 questions  5.4 q/s
+[cuda:1]     [falcon3_3b_base] 12459/15573 questions  3.2 q/s
+[cuda:1]     [falcon3_3b_base] 14016/15573 questions  3.3 q/s
+[cuda:0]     [qwen3_1p7b_base] 6230/15573 questions  4.4 q/s
+[cuda:0]     [qwen3_1p7b_base] 7787/15573 questions  5.0 q/s
+[cuda:0]     [qwen3_1p7b_base] 9344/15573 questions  5.2 q/s
+[cuda:1]     [falcon3_3b_base] 15573/15573 questions  3.3 q/s
+[cuda:1]   [falcon3_3b_base] test accuracy 56.68% (published 55.5); 78 min
+[cuda:0]     [qwen3_1p7b_base] 10902/15573 questions  5.0 q/s
+[cuda:0]     [qwen3_1p7b_base] 12459/15573 questions  3.9 q/s
+[cuda:0]     [qwen3_1p7b_base] 14016/15573 questions  4.0 q/s
+[cuda:0]     [qwen3_1p7b_base] 15573/15573 questions  4.0 q/s
+[cuda:0]   [qwen3_1p7b_base] test accuracy 62.69% (published 62.63); 64 min
+===== LLM MMLU RESULTS =====
+G8 | runtime 229 min | GPUs ['Tesla T4', 'Tesla T4'] | torch 2.11.0+cu130 | transformers 5.20.2 | tokenizers 0.23.3
+MMLU cais/mmlu@c30699e8356d: dev 285, validation 1531, test 14042
+
+ACCURACY (%; MMLU 5-shot) AND CONFIDENCE
+             model      split     n    acc  acc_macro_subject  acc_STEM  acc_humanities  acc_social  acc_other  mean_conf  letter_mass  top_is_letter  tokens_mean
+     qwen3_4b_base       test 14042 73.116             75.567    76.110          62.954      83.035     75.663      0.740        0.999            1.0      697.232
+     qwen3_4b_base validation  1531 71.653             75.534    73.520          57.722      82.493     80.000      0.729        0.999            1.0      699.899
+phi4_mini_instruct       test 14042 68.758             69.436    61.067          64.315      79.948     71.746      0.757        0.999            1.0      681.485
+phi4_mini_instruct validation  1531 67.668             68.215    59.190          62.355      79.228     72.113      0.748        0.999            1.0      684.138
+   falcon3_3b_base       test 14042 56.680             59.612    55.268          47.630      65.843     62.431      0.586        0.995            1.0      720.778
+   falcon3_3b_base validation  1531 54.997             58.419    51.090          44.981      67.359     61.408      0.579        0.996            1.0      723.268
+   qwen3_1p7b_base       test 14042 62.690             65.136    61.829          53.645      72.603     67.212      0.637        0.999            1.0      697.232
+   qwen3_1p7b_base validation  1531 59.961             62.903    54.829          47.490      76.558     67.042      0.631        0.999            1.0      699.899
+
+MODELS
+             model     architecture     params   dtype    letter_tokens  reference  test_accuracy  minutes
+     qwen3_4b_base Qwen3ForCausalLM 4022468096 float16 [ĠA, ĠB, ĠC, ĠD]      72.99          73.12    160.6
+phi4_mini_instruct  Phi3ForCausalLM 3836021760 float16 [ĠA, ĠB, ĠC, ĠD]      67.30          68.76    112.5
+   falcon3_3b_base LlamaForCausalLM 3227655168 float16 [ĠA, ĠB, ĠC, ĠD]      55.50          56.68     77.6
+   qwen3_1p7b_base Qwen3ForCausalLM 1720574976 float16 [ĠA, ĠB, ĠC, ĠD]      62.63          62.69     64.1
+
+CHECKS
+  ok    MMLU files equal the pinned revision (SHA-256 and size): cais/mmlu@c30699e8356d: dev-00000-of-00001.parquet 2b19bde1ed8c, validation-00000-of-00001.parquet 66cdf0b090cc, test-00000-of-00001.parquet 74a41822ce7d
+  ok    MMLU split sizes equal the published ones: {'dev': 285, 'validation': 1531, 'test': 14042}; published {'dev': 285, 'validation': 1531, 'test': 14042}
+  ok    every split has all subjects, each with its 5 dev shots: subjects per split {'dev': 57, 'validation': 57, 'test': 57}; dev shots per subject [5]
+  ok    every subject has its category (MMLU categories.py): STEM 18, other (business, health, misc.) 14, humanities 13, social sciences 12
+  ok    every question has 4 choices and an answer A-D: 15573 predicted questions
+  ok    qwen3_4b_base: model files equal the pinned revision: Qwen/Qwen3-4B-Base@906bfd4b4dc7: 10 files, 8.06 GB
+  ok    qwen3_4b_base: each answer letter is one token, and appending it adds exactly that token: tokens ['ĠA', 'ĠB', 'ĠC', 'ĠD']; 57 of 57 prompts
+  ok    qwen3_4b_base: every next-token logit finite (float16): 0 questions with a non-finite logit
+  ok    qwen3_4b_base: test accuracy within 3 points of the published 5-shot MMLU: 73.12 vs 72.99 (+0.13; Qwen3 Technical Report (2025), Table 7: MMLU, 5-shot)
+  ok    phi4_mini_instruct: model files equal the pinned revision: microsoft/Phi-4-mini-instruct@cfbefacb9925: 11 files, 7.69 GB
+  ok    phi4_mini_instruct: each answer letter is one token, and appending it adds exactly that token: tokens ['ĠA', 'ĠB', 'ĠC', 'ĠD']; 57 of 57 prompts
+  ok    phi4_mini_instruct: every next-token logit finite (float16): 0 questions with a non-finite logit
+  ok    phi4_mini_instruct: test accuracy within 3 points of the published 5-shot MMLU: 68.76 vs 67.30 (+1.46; Phi-4-mini-instruct model card: MMLU, 5-shot)
+  ok    falcon3_3b_base: model files equal the pinned revision: tiiuae/Falcon3-3B-Base@092c29e3114f: 8 files, 6.47 GB
+  ok    falcon3_3b_base: each answer letter is one token, and appending it adds exactly that token: tokens ['ĠA', 'ĠB', 'ĠC', 'ĠD']; 57 of 57 prompts
+  ok    falcon3_3b_base: every next-token logit finite (float16): 0 questions with a non-finite logit
+  ok    falcon3_3b_base: test accuracy within 3 points of the published 5-shot MMLU: 56.68 vs 55.50 (+1.18; Falcon3-3B-Base model card: MMLU, 5-shot (lm-evaluation-harness, raw))
+  ok    qwen3_1p7b_base: model files equal the pinned revision: Qwen/Qwen3-1.7B-Base@ea980cb0a6c2: 7 files, 3.45 GB
+  ok    qwen3_1p7b_base: each answer letter is one token, and appending it adds exactly that token: tokens ['ĠA', 'ĠB', 'ĠC', 'ĠD']; 57 of 57 prompts
+  ok    qwen3_1p7b_base: every next-token logit finite (float16): 0 questions with a non-finite logit
+  ok    qwen3_1p7b_base: test accuracy within 3 points of the published 5-shot MMLU: 62.69 vs 62.63 (+0.06; Qwen3 Technical Report (2025), Table 8: MMLU, 5-shot)
+  ok    every model saw the same prompts (SHA-256 of all prompt texts): qwen3_4b_base fe508cc69fa2, phi4_mini_instruct fe508cc69fa2, falcon3_3b_base fe508cc69fa2, qwen3_1p7b_base fe508cc69fa2
+files written: 4 (37.4 MB), SHA-256 in manifest.csv
+===== END LLM MMLU RESULTS =====

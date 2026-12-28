@@ -1,0 +1,437 @@
+$ pip install -q xgboost==3.4.1 lightgbm==4.6.0 scikit-learn==1.6.1 catboost==1.2.10 ncompress
+$ python test_cpshift.py
+PASS test_check_probs_and_cache_roundtrip (0.0s)
+    50k x 1000: score matrix 4.9s, 0.08s per split
+PASS test_large_pool_speed (6.6s)
+PASS test_quantile_matches_bruteforce (0.0s)
+PASS test_scores_match_bruteforce (0.0s)
+PASS test_set_membership_and_aps_monotone (0.0s)
+PASS test_synthetic_bayes_classifier (0.4s)
+PASS test_theory_matches_simulation (3.9s)
+PASS test_ties_make_lac_conservative_and_randomization_fixes_it (0.3s)
+all 8 tests passed
+$ python test_tabular_seeds.py
+PASS test_constants (0.0s)
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "scipy": "1.16.3", "pandas": "2.3.3", "sklearn": "1.6.1", "xgboost": "3.4.1", "lightgbm": "4.6.0"}
+[isolet] loading data ...
+[isolet] train 618  val 110  holdout 312  target 312  features 617  classes 26
+[isolet/xgb] holdout acc 0.676  target acc 0.689  (20.9s)
+[isolet/lgbm] holdout acc 0.747  target acc 0.756  (17.7s)
+[isolet/mlp] holdout acc 1.000  target acc 0.994  (0.6s)
+[har] loading data ...
+[har] train 1270  val 233  holdout 600  target 1080  features 561  classes 6
+[har/xgb] holdout acc 0.998  target acc 0.998  (7.8s)
+[har/lgbm] holdout acc 0.998  target acc 0.999  (7.4s)
+[har/mlp] holdout acc 1.000  target acc 1.000  (0.8s)
+[shoppers] loading data ...
+[shoppers] train 1157  val 205  holdout 585  target 453  features 64  classes 2
+[shoppers/xgb] holdout acc 0.860  target acc 0.766  (0.1s)
+[shoppers/lgbm] holdout acc 0.846  target acc 0.764  (0.1s)
+[shoppers/mlp] holdout acc 0.844  target acc 0.757  (0.5s)
+done in 1.1 min
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "scipy": "1.16.3", "pandas": "2.3.3", "sklearn": "1.6.1", "xgboost": "3.4.1", "lightgbm": "4.6.0", "catboost": "1.2.10", "cpus": 4}
+[isolet] loading data (split seed 0) ...
+[isolet] train 618  val 110  holdout 312  target 312  features 617  classes 26
+[isolet/xgb seed 0] control vs R1: agreement 1.0000 / 1.0000, identical True (19.7s)
+[isolet/xgb_s1] holdout acc 0.647  target acc 0.696  (19.9s)
+[isolet/xgb_s2] holdout acc 0.686  target acc 0.724  (19.2s)
+[isolet/lgbm seed 0] control vs R1: agreement 1.0000 / 1.0000, identical True (17.7s)
+[isolet/lgbm_s1] holdout acc 0.699  target acc 0.772  (17.6s)
+[isolet/lgbm_s2] holdout acc 0.721  target acc 0.728  (17.4s)
+[isolet/mlp seed 0] control vs R1: agreement 1.0000 / 1.0000, identical True (0.6s)
+[isolet/mlp_s1] holdout acc 1.000  target acc 0.994  (0.5s)
+[isolet/mlp_s2] holdout acc 1.000  target acc 0.997  (0.5s)
+[isolet/catboost] holdout acc 0.503  target acc 0.551  (7.3s)
+[isolet/catboost_s1] holdout acc 0.519  target acc 0.577  (6.8s)
+[isolet/catboost_s2] holdout acc 0.587  target acc 0.535  (7.0s)
+[har] loading data (split seed 0) ...
+[har] train 1270  val 233  holdout 600  target 1080  features 561  classes 6
+[har/xgb seed 0] control vs R1: agreement 1.0000 / 1.0000, identical True (7.9s)
+[har/xgb_s1] holdout acc 1.000  target acc 0.998  (7.8s)
+[har/xgb_s2] holdout acc 0.998  target acc 0.995  (7.9s)
+[har/lgbm seed 0] control vs R1: agreement 1.0000 / 1.0000, identical True (7.3s)
+[har/lgbm_s1] holdout acc 1.000  target acc 0.998  (7.3s)
+[har/lgbm_s2] holdout acc 1.000  target acc 0.997  (7.2s)
+[har/mlp seed 0] control vs R1: agreement 1.0000 / 1.0000, identical True (0.8s)
+[har/mlp_s1] holdout acc 1.000  target acc 1.000  (0.9s)
+[har/mlp_s2] holdout acc 1.000  target acc 1.000  (1.0s)
+[har/catboost] holdout acc 1.000  target acc 1.000  (3.2s)
+[har/catboost_s1] holdout acc 0.998  target acc 1.000  (3.3s)
+[har/catboost_s2] holdout acc 0.998  target acc 0.997  (3.0s)
+[shoppers] loading data (split seed 0) ...
+[shoppers] train 1157  val 205  holdout 585  target 453  features 64  classes 2
+[shoppers/xgb seed 0] control vs R1: agreement 1.0000 / 1.0000, identical True (0.1s)
+[shoppers/xgb_s1] holdout acc 0.846  target acc 0.766  (0.1s)
+[shoppers/xgb_s2] holdout acc 0.851  target acc 0.766  (0.1s)
+[shoppers/lgbm seed 0] control vs R1: agreement 1.0000 / 1.0000, identical True (0.1s)
+[shoppers/lgbm_s1] holdout acc 0.856  target acc 0.768  (0.1s)
+[shoppers/lgbm_s2] holdout acc 0.850  target acc 0.775  (0.1s)
+[shoppers/mlp seed 0] control vs R1: agreement 1.0000 / 1.0000, identical True (0.5s)
+[shoppers/mlp_s1] holdout acc 0.843  target acc 0.762  (0.5s)
+[shoppers/mlp_s2] holdout acc 0.846  target acc 0.757  (0.4s)
+[shoppers/catboost] holdout acc 0.860  target acc 0.773  (0.1s)
+[shoppers/catboost_s1] holdout acc 0.855  target acc 0.777  (0.1s)
+[shoppers/catboost_s2] holdout acc 0.862  target acc 0.773  (0.1s)
+===== TABULAR SEEDS RESULTS =====
+R1b | runtime 3 min | CPUs 4 | numpy 2.1.3 | sklearn 1.6.1 | xgboost 3.4.1 | lightgbm 4.6.0 | catboost 1.2.10
+
+ACCURACY (seed 0 of xgb, lgbm and mlp is R1's own cache)
+                    holdout_acc                 target_acc                
+seed                          0       1       2          0       1       2
+dataset  base_model                                                       
+har      catboost        100.00   99.83   99.83     100.00  100.00   99.72
+         lgbm             99.83  100.00  100.00      99.91   99.81   99.72
+         mlp             100.00  100.00  100.00     100.00  100.00  100.00
+         xgb              99.83  100.00   99.83      99.81   99.81   99.54
+isolet   catboost         50.32   51.92   58.65      55.13   57.69   53.53
+         lgbm             74.68   69.87   72.12      75.64   77.24   72.76
+         mlp             100.00  100.00  100.00      99.36   99.36   99.68
+         xgb              67.63   64.74   68.59      68.91   69.55   72.44
+shoppers catboost         85.98   85.47   86.15      77.26   77.70   77.26
+         lgbm             84.62   85.64   84.96      76.38   76.82   77.48
+         mlp              84.44   84.27   84.62      75.72   76.16   75.72
+         xgb              85.98   84.62   85.13      76.60   76.60   76.60
+
+CONTROL: R1's models trained again with seed 0
+ dataset model  agreement_holdout  agreement_target  acc_diff_holdout  acc_diff_target  max_abs_prob_diff_holdout  max_abs_prob_diff_target  identical
+  isolet   xgb                1.0               1.0               0.0              0.0                        0.0                       0.0       True
+  isolet  lgbm                1.0               1.0               0.0              0.0                        0.0                       0.0       True
+  isolet   mlp                1.0               1.0               0.0              0.0                        0.0                       0.0       True
+     har   xgb                1.0               1.0               0.0              0.0                        0.0                       0.0       True
+     har  lgbm                1.0               1.0               0.0              0.0                        0.0                       0.0       True
+     har   mlp                1.0               1.0               0.0              0.0                        0.0                       0.0       True
+shoppers   xgb                1.0               1.0               0.0              0.0                        0.0                       0.0       True
+shoppers  lgbm                1.0               1.0               0.0              0.0                        0.0                       0.0       True
+shoppers   mlp                1.0               1.0               0.0              0.0                        0.0                       0.0       True
+
+CHECKS
+  ok    R1's caches and feature files equal their verified SHA-256: 9 of 9 files
+  ok    library versions equal R1's (numpy, scikit-learn, XGBoost, LightGBM): {'numpy': '2.1.3', 'sklearn': '1.6.1', 'xgboost': '3.4.1', 'lightgbm': '4.6.0'}; R1 {'numpy': '2.1.3', 'sklearn': '1.6.1', 'xgboost': '3.4.1', 'lightgbm': '4.6.0'}; CatBoost 1.2.10
+  ok    isolet: same archive, splits and data as R1: X_holdout equal, y_holdout equal, X_target equal, y_target equal, idx_holdout equal, idx_target equal, y_val equal, archive_sha256 equal, split_sizes equal
+  ok    har: same archive, splits and data as R1: X_holdout equal, y_holdout equal, X_target equal, y_target equal, idx_holdout equal, idx_target equal, y_val equal, archive_sha256 equal, split_sizes equal
+  ok    shoppers: same archive, splits and data as R1: X_holdout equal, y_holdout equal, X_target equal, y_target equal, idx_holdout equal, idx_target equal, y_val equal, archive_sha256 equal, split_sizes equal
+  ok    isolet/xgb: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    isolet/lgbm: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    isolet/mlp: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    har/xgb: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    har/lgbm: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    har/mlp: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    shoppers/xgb: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    shoppers/lgbm: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    shoppers/mlp: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    isolet/catboost: the same seed twice gives the same predictions: max |prob diff| 0.00e+00, identical
+  ok    har/catboost: the same seed twice gives the same predictions: max |prob diff| 0.00e+00, identical
+  ok    shoppers/catboost: the same seed twice gives the same predictions: max |prob diff| 0.00e+00, identical
+  ok    isolet/xgb: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 1.54e-01
+  ok    isolet/lgbm: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 3.94e-01
+  ok    isolet/mlp: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 5.77e-01
+  ok    isolet/catboost: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 1.97e-02
+  ok    har/xgb: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 1.84e-01
+  ok    har/lgbm: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 2.14e-01
+  ok    har/mlp: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 5.79e-03
+  ok    har/catboost: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 2.58e-01
+  ok    shoppers/xgb: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 1.17e-01
+  ok    shoppers/lgbm: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 1.44e-01
+  ok    shoppers/mlp: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 2.50e-01
+  ok    shoppers/catboost: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 1.23e-01
+  ok    every new cache written (probabilities valid): 27 of 27
+files written: 27 (2.9 MB), SHA-256 in manifest.csv
+===== END TABULAR SEEDS RESULTS =====
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "scipy": "1.16.3", "pandas": "2.3.3", "sklearn": "1.6.1", "xgboost": "3.4.1", "lightgbm": "4.6.0", "catboost": "1.2.10", "cpus": 4}
+[isolet] done already - skipping
+[har] done already - skipping
+[shoppers] done already - skipping
+===== TABULAR SEEDS RESULTS =====
+R1b | runtime 0 min | CPUs 4 | numpy 2.1.3 | sklearn 1.6.1 | xgboost 3.4.1 | lightgbm 4.6.0 | catboost 1.2.10
+
+ACCURACY (seed 0 of xgb, lgbm and mlp is R1's own cache)
+                    holdout_acc                 target_acc                
+seed                          0       1       2          0       1       2
+dataset  base_model                                                       
+har      catboost        100.00   99.83   99.83     100.00  100.00   99.72
+         lgbm             99.83  100.00  100.00      99.91   99.81   99.72
+         mlp             100.00  100.00  100.00     100.00  100.00  100.00
+         xgb              99.83  100.00   99.83      99.81   99.81   99.54
+isolet   catboost         50.32   51.92   58.65      55.13   57.69   53.53
+         lgbm             74.68   69.87   72.12      75.64   77.24   72.76
+         mlp             100.00  100.00  100.00      99.36   99.36   99.68
+         xgb              67.63   64.74   68.59      68.91   69.55   72.44
+shoppers catboost         85.98   85.47   86.15      77.26   77.70   77.26
+         lgbm             84.62   85.64   84.96      76.38   76.82   77.48
+         mlp              84.44   84.27   84.62      75.72   76.16   75.72
+         xgb              85.98   84.62   85.13      76.60   76.60   76.60
+
+CONTROL: R1's models trained again with seed 0
+ dataset model  agreement_holdout  agreement_target  acc_diff_holdout  acc_diff_target  max_abs_prob_diff_holdout  max_abs_prob_diff_target  identical
+  isolet   xgb                1.0               1.0               0.0              0.0                        0.0                       0.0       True
+  isolet  lgbm                1.0               1.0               0.0              0.0                        0.0                       0.0       True
+  isolet   mlp                1.0               1.0               0.0              0.0                        0.0                       0.0       True
+     har   xgb                1.0               1.0               0.0              0.0                        0.0                       0.0       True
+     har  lgbm                1.0               1.0               0.0              0.0                        0.0                       0.0       True
+     har   mlp                1.0               1.0               0.0              0.0                        0.0                       0.0       True
+shoppers   xgb                1.0               1.0               0.0              0.0                        0.0                       0.0       True
+shoppers  lgbm                1.0               1.0               0.0              0.0                        0.0                       0.0       True
+shoppers   mlp                1.0               1.0               0.0              0.0                        0.0                       0.0       True
+
+CHECKS
+  ok    R1's caches and feature files equal their verified SHA-256: 9 of 9 files
+  ok    library versions equal R1's (numpy, scikit-learn, XGBoost, LightGBM): {'numpy': '2.1.3', 'sklearn': '1.6.1', 'xgboost': '3.4.1', 'lightgbm': '4.6.0'}; R1 {'numpy': '2.1.3', 'sklearn': '1.6.1', 'xgboost': '3.4.1', 'lightgbm': '4.6.0'}; CatBoost 1.2.10
+  ok    isolet: same archive, splits and data as R1: X_holdout equal, y_holdout equal, X_target equal, y_target equal, idx_holdout equal, idx_target equal, y_val equal, archive_sha256 equal, split_sizes equal
+  ok    har: same archive, splits and data as R1: X_holdout equal, y_holdout equal, X_target equal, y_target equal, idx_holdout equal, idx_target equal, y_val equal, archive_sha256 equal, split_sizes equal
+  ok    shoppers: same archive, splits and data as R1: X_holdout equal, y_holdout equal, X_target equal, y_target equal, idx_holdout equal, idx_target equal, y_val equal, archive_sha256 equal, split_sizes equal
+  ok    isolet/xgb: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    isolet/lgbm: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    isolet/mlp: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    har/xgb: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    har/lgbm: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    har/mlp: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    shoppers/xgb: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    shoppers/lgbm: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    shoppers/mlp: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    isolet/catboost: the same seed twice gives the same predictions: max |prob diff| 0.00e+00, identical
+  ok    har/catboost: the same seed twice gives the same predictions: max |prob diff| 0.00e+00, identical
+  ok    shoppers/catboost: the same seed twice gives the same predictions: max |prob diff| 0.00e+00, identical
+  ok    isolet/xgb: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 1.54e-01
+  ok    isolet/lgbm: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 3.94e-01
+  ok    isolet/mlp: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 5.77e-01
+  ok    isolet/catboost: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 1.97e-02
+  ok    har/xgb: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 1.84e-01
+  ok    har/lgbm: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 2.14e-01
+  ok    har/mlp: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 5.79e-03
+  ok    har/catboost: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 2.58e-01
+  ok    shoppers/xgb: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 1.17e-01
+  ok    shoppers/lgbm: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 1.44e-01
+  ok    shoppers/mlp: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 2.50e-01
+  ok    shoppers/catboost: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 1.23e-01
+  ok    every new cache written (probabilities valid): 27 of 27
+files written: 27 (2.9 MB), SHA-256 in manifest.csv
+===== END TABULAR SEEDS RESULTS =====
+PASS test_end_to_end_same_data_as_r1 (276.8s)
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "scipy": "1.16.3", "pandas": "2.3.3", "sklearn": "1.6.1", "xgboost": "3.4.1", "lightgbm": "4.6.0"}
+[isolet] loading data ...
+[isolet] train 618  val 110  holdout 312  target 312  features 617  classes 26
+[isolet/xgb] holdout acc 0.676  target acc 0.689  (20.7s)
+[isolet/lgbm] holdout acc 0.747  target acc 0.756  (17.0s)
+[isolet/mlp] holdout acc 1.000  target acc 0.994  (0.6s)
+[har] loading data ...
+[har] train 1270  val 233  holdout 600  target 1080  features 561  classes 6
+[har/xgb] holdout acc 0.998  target acc 0.998  (8.0s)
+[har/lgbm] holdout acc 0.998  target acc 0.999  (7.4s)
+[har/mlp] holdout acc 1.000  target acc 1.000  (0.8s)
+[shoppers] loading data ...
+[shoppers] train 1157  val 205  holdout 585  target 453  features 64  classes 2
+[shoppers/xgb] holdout acc 0.860  target acc 0.766  (0.1s)
+[shoppers/lgbm] holdout acc 0.846  target acc 0.764  (0.1s)
+[shoppers/mlp] holdout acc 0.844  target acc 0.757  (0.5s)
+done in 0.9 min
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "scipy": "1.16.3", "pandas": "2.3.3", "sklearn": "1.6.1", "xgboost": "3.4.1", "lightgbm": "4.6.0", "catboost": "1.2.10", "cpus": 4}
+===== TABULAR SEEDS RESULTS =====
+R1b | runtime 0 min | CPUs 4 | numpy 2.1.3 | sklearn 1.6.1 | xgboost 3.4.1 | lightgbm 4.6.0 | catboost 1.2.10
+
+CHECKS
+  CHECK R1's caches and feature files equal their verified SHA-256: 8 of 9 files; har__xgb.npz ed095078b2899c61... DIFFERS
+  ok    library versions equal R1's (numpy, scikit-learn, XGBoost, LightGBM): {'numpy': '2.1.3', 'sklearn': '1.6.1', 'xgboost': '3.4.1', 'lightgbm': '4.6.0'}; R1 {'numpy': '2.1.3', 'sklearn': '1.6.1', 'xgboost': '3.4.1', 'lightgbm': '4.6.0'}; CatBoost 1.2.10
+  CHECK every new cache written (probabilities valid): 0 of 27; missing [('har', 'catboost'), ('har', 'catboost_s1'), ('har', 'catboost_s2'), ('har', 'lgbm_s1'), ('har', 'lgbm_s2'), ('har', 'mlp_s1')]
+  CHECK run problem: R1 reference files missing or different: nothing was trained
+files written: 0 (0.0 MB), SHA-256 in manifest.csv
+===== END TABULAR SEEDS RESULTS =====
+RUN NOT COMPLETE: R1's caches and feature files equal their verified SHA-256; every new cache written (probabilities valid); run problem
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "scipy": "1.16.3", "pandas": "2.3.3", "sklearn": "1.6.1", "xgboost": "3.4.1", "lightgbm": "4.6.0", "catboost": "1.2.10", "cpus": 4}
+[isolet] loading data (split seed 0) ...
+[isolet] train 618  val 110  holdout 312  target 312  features 617  classes 26
+[isolet/xgb seed 0] control vs R1: agreement 1.0000 / 1.0000, identical True (19.7s)
+[isolet/xgb_s1] holdout acc 0.647  target acc 0.696  (20.0s)
+[isolet/xgb_s2] holdout acc 0.686  target acc 0.724  (19.8s)
+[isolet/lgbm seed 0] control vs R1: agreement 1.0000 / 1.0000, identical True (17.3s)
+[isolet/lgbm_s1] holdout acc 0.699  target acc 0.772  (17.2s)
+[isolet/lgbm_s2] holdout acc 0.721  target acc 0.728  (17.0s)
+[isolet/mlp seed 0] control vs R1: agreement 1.0000 / 1.0000, identical True (0.5s)
+[isolet/mlp_s1] holdout acc 1.000  target acc 0.994  (0.5s)
+[isolet/mlp_s2] holdout acc 1.000  target acc 0.997  (0.6s)
+[isolet/catboost] holdout acc 0.503  target acc 0.551  (7.1s)
+[isolet/catboost_s1] holdout acc 0.519  target acc 0.577  (7.0s)
+[isolet/catboost_s2] holdout acc 0.587  target acc 0.535  (7.0s)
+[har] loading data (split seed 0) ...
+[har] train 1270  val 233  holdout 600  target 1080  features 561  classes 6
+[shoppers] loading data (split seed 0) ...
+[shoppers] train 1157  val 205  holdout 585  target 453  features 64  classes 2
+[shoppers/xgb seed 0] control vs R1: agreement 1.0000 / 1.0000, identical True (0.1s)
+[shoppers/xgb_s1] holdout acc 0.846  target acc 0.766  (0.1s)
+[shoppers/xgb_s2] holdout acc 0.851  target acc 0.766  (0.1s)
+[shoppers/lgbm seed 0] control vs R1: agreement 1.0000 / 0.0000, identical False (0.1s)
+[shoppers/lgbm_s1] holdout acc 0.856  target acc 0.768  (0.1s)
+[shoppers/lgbm_s2] holdout acc 0.850  target acc 0.775  (0.1s)
+[shoppers/mlp seed 0] control vs R1: agreement 1.0000 / 1.0000, identical True (0.5s)
+[shoppers/mlp_s1] holdout acc 0.843  target acc 0.762  (0.6s)
+[shoppers/mlp_s2] holdout acc 0.846  target acc 0.757  (0.4s)
+[shoppers/catboost] holdout acc 0.860  target acc 0.773  (0.1s)
+[shoppers/catboost_s1] holdout acc 0.855  target acc 0.777  (0.1s)
+[shoppers/catboost_s2] holdout acc 0.862  target acc 0.773  (0.1s)
+===== TABULAR SEEDS RESULTS =====
+R1b | runtime 2 min | CPUs 4 | numpy 2.1.3 | sklearn 1.6.1 | xgboost 3.4.1 | lightgbm 4.6.0 | catboost 1.2.10
+
+ACCURACY (seed 0 of xgb, lgbm and mlp is R1's own cache)
+                    holdout_acc                 target_acc              
+seed                          0       1       2          0      1      2
+dataset  base_model                                                     
+isolet   catboost         50.32   51.92   58.65      55.13  57.69  53.53
+         lgbm             74.68   69.87   72.12      75.64  77.24  72.76
+         mlp             100.00  100.00  100.00      99.36  99.36  99.68
+         xgb              67.63   64.74   68.59      68.91  69.55  72.44
+shoppers catboost         85.98   85.47   86.15      77.26  77.70  77.26
+         lgbm             84.62   85.64   84.96      23.62  76.82  77.48
+         mlp              84.44   84.27   84.62      75.72  76.16  75.72
+         xgb              85.98   84.62   85.13      76.60  76.60  76.60
+
+CONTROL: R1's models trained again with seed 0
+ dataset model  agreement_holdout  agreement_target  acc_diff_holdout  acc_diff_target  max_abs_prob_diff_holdout  max_abs_prob_diff_target  identical
+  isolet   xgb                1.0               1.0               0.0         0.000000                        0.0                  0.000000       True
+  isolet  lgbm                1.0               1.0               0.0         0.000000                        0.0                  0.000000       True
+  isolet   mlp                1.0               1.0               0.0         0.000000                        0.0                  0.000000       True
+shoppers   xgb                1.0               1.0               0.0         0.000000                        0.0                  0.000000       True
+shoppers  lgbm                1.0               0.0               0.0         0.527594                        0.0                  0.913654      False
+shoppers   mlp                1.0               1.0               0.0         0.000000                        0.0                  0.000000       True
+
+CHECKS
+  ok    R1's caches and feature files equal their verified SHA-256: 9 of 9 files
+  CHECK library versions equal R1's (numpy, scikit-learn, XGBoost, LightGBM): {'numpy': '2.1.3', 'sklearn': '1.6.1', 'xgboost': '3.4.1', 'lightgbm': '4.6.0'}; R1 {'numpy': '2.1.3', 'sklearn': '1.6.1', 'xgboost': '0.0', 'lightgbm': '4.6.0'}; CatBoost 1.2.10
+  ok    isolet: same archive, splits and data as R1: X_holdout equal, y_holdout equal, X_target equal, y_target equal, idx_holdout equal, idx_target equal, y_val equal, archive_sha256 equal, split_sizes equal
+  CHECK har: same archive, splits and data as R1: X_holdout equal, y_holdout DIFFERS, X_target equal, y_target equal, idx_holdout equal, idx_target equal, y_val equal, archive_sha256 equal, split_sizes equal
+  ok    shoppers: same archive, splits and data as R1: X_holdout equal, y_holdout equal, X_target equal, y_target equal, idx_holdout equal, idx_target equal, y_val equal, archive_sha256 equal, split_sizes equal
+  ok    isolet/xgb: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    isolet/lgbm: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    isolet/mlp: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    shoppers/xgb: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  CHECK shoppers/lgbm: seed 0 trained again agrees with R1: agreement 1.0000 / 0.0000 (holdout / target), accuracy +0.00 / +52.76 points, max |prob diff| 9.14e-01, not identical
+  ok    shoppers/mlp: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    isolet/catboost: the same seed twice gives the same predictions: max |prob diff| 0.00e+00, identical
+  ok    shoppers/catboost: the same seed twice gives the same predictions: max |prob diff| 0.00e+00, identical
+  ok    isolet/xgb: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 1.54e-01
+  ok    isolet/lgbm: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 3.94e-01
+  ok    isolet/mlp: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 5.77e-01
+  ok    isolet/catboost: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 1.97e-02
+  ok    shoppers/xgb: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 1.17e-01
+  ok    shoppers/lgbm: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 1.44e-01
+  ok    shoppers/mlp: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 2.50e-01
+  ok    shoppers/catboost: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 1.23e-01
+  CHECK every new cache written (probabilities valid): 18 of 27; missing [('har', 'catboost'), ('har', 'catboost_s1'), ('har', 'catboost_s2'), ('har', 'lgbm_s1'), ('har', 'lgbm_s2'), ('har', 'mlp_s1')]
+  CHECK run problem: har: data differ from R1: not trained
+files written: 18 (1.8 MB), SHA-256 in manifest.csv
+===== END TABULAR SEEDS RESULTS =====
+RUN NOT COMPLETE: library versions equal R1's (numpy, scikit-learn, XGBoost, LightGBM); har: same archive, splits and data as R1; shoppers/lgbm: seed 0 trained again agrees with R1; every new cache written (probabilities valid); run problem
+PASS test_failures_are_reported (204.3s)
+all 3 tests passed
+$ python build_tabular_seeds.py --raw-dir /tmp/cpshift_raw --r1-dir /kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r1/caches --cache-dir caches --report-dir results/tabular_seeds
+versions: {"python": "3.13.16", "platform": "Linux-6.18.55+-x86_64-with-glibc2.39", "numpy": "2.1.3", "scipy": "1.16.3", "pandas": "2.3.3", "sklearn": "1.6.1", "xgboost": "3.4.1", "lightgbm": "4.6.0", "catboost": "1.2.10", "cpus": 4}
+[isolet] loading data (split seed 0) ...
+  downloaded isolet: 10.1 MB
+[isolet] train 3711  val 655  holdout 1872  target 1559  features 617  classes 26
+[isolet/xgb seed 0] control vs R1: agreement 1.0000 / 1.0000, identical True (200.7s)
+[isolet/xgb_s1] holdout acc 0.943  target acc 0.947  (185.8s)
+[isolet/xgb_s2] holdout acc 0.940  target acc 0.943  (202.0s)
+[isolet/lgbm seed 0] control vs R1: agreement 1.0000 / 1.0000, identical True (139.3s)
+[isolet/lgbm_s1] holdout acc 0.945  target acc 0.949  (140.5s)
+[isolet/lgbm_s2] holdout acc 0.942  target acc 0.945  (135.5s)
+[isolet/mlp seed 0] control vs R1: agreement 1.0000 / 1.0000, identical False (2.6s)
+[isolet/mlp_s1] holdout acc 0.940  target acc 0.947  (2.8s)
+[isolet/mlp_s2] holdout acc 0.945  target acc 0.940  (2.7s)
+[isolet/catboost] holdout acc 0.951  target acc 0.950  (2265.3s)
+[isolet/catboost_s1] holdout acc 0.954  target acc 0.955  (2288.9s)
+[isolet/catboost_s2] holdout acc 0.950  target acc 0.952  (2279.6s)
+[har] loading data (split seed 0) ...
+  downloaded har: 61.0 MB
+[har] train 4179  val 719  holdout 2220  target 2947  features 561  classes 6
+[har/xgb seed 0] control vs R1: agreement 1.0000 / 1.0000, identical True (41.1s)
+[har/xgb_s1] holdout acc 0.944  target acc 0.910  (34.9s)
+[har/xgb_s2] holdout acc 0.945  target acc 0.910  (42.4s)
+[har/lgbm seed 0] control vs R1: agreement 1.0000 / 1.0000, identical True (25.1s)
+[har/lgbm_s1] holdout acc 0.941  target acc 0.900  (26.9s)
+[har/lgbm_s2] holdout acc 0.940  target acc 0.903  (25.7s)
+[har/mlp seed 0] control vs R1: agreement 0.9730 / 0.9640, identical False (3.4s)
+[har/mlp_s1] holdout acc 0.935  target acc 0.912  (4.8s)
+[har/mlp_s2] holdout acc 0.933  target acc 0.920  (5.0s)
+[har/catboost] holdout acc 0.941  target acc 0.894  (269.9s)
+[har/catboost_s1] holdout acc 0.939  target acc 0.902  (329.7s)
+[har/catboost_s2] holdout acc 0.942  target acc 0.900  (276.5s)
+[shoppers] loading data (split seed 0) ...
+  downloaded shoppers: 1.1 MB
+[shoppers] train 4524  val 799  holdout 2282  target 4725  features 64  classes 2
+[shoppers/xgb seed 0] control vs R1: agreement 1.0000 / 1.0000, identical True (0.3s)
+[shoppers/xgb_s1] holdout acc 0.923  target acc 0.844  (0.3s)
+[shoppers/xgb_s2] holdout acc 0.923  target acc 0.842  (0.3s)
+[shoppers/lgbm seed 0] control vs R1: agreement 1.0000 / 1.0000, identical True (0.3s)
+[shoppers/lgbm_s1] holdout acc 0.921  target acc 0.843  (0.3s)
+[shoppers/lgbm_s2] holdout acc 0.920  target acc 0.843  (0.2s)
+[shoppers/mlp seed 0] control vs R1: agreement 1.0000 / 1.0000, identical False (1.9s)
+[shoppers/mlp_s1] holdout acc 0.914  target acc 0.840  (2.0s)
+[shoppers/mlp_s2] holdout acc 0.915  target acc 0.839  (1.8s)
+[shoppers/catboost] holdout acc 0.923  target acc 0.842  (0.7s)
+[shoppers/catboost_s1] holdout acc 0.925  target acc 0.844  (0.6s)
+[shoppers/catboost_s2] holdout acc 0.922  target acc 0.846  (0.5s)
+===== TABULAR SEEDS RESULTS =====
+R1b | runtime 192 min | CPUs 4 | numpy 2.1.3 | sklearn 1.6.1 | xgboost 3.4.1 | lightgbm 4.6.0 | catboost 1.2.10
+
+ACCURACY (seed 0 of xgb, lgbm and mlp is R1's own cache)
+                    holdout_acc               target_acc              
+seed                          0      1      2          0      1      2
+dataset  base_model                                                   
+har      catboost         94.14  93.87  94.19      89.45  90.23  90.02
+         lgbm             94.10  94.14  94.01      90.09  89.99  90.26
+         mlp              93.33  93.51  93.33      91.62  91.21  92.03
+         xgb              94.46  94.37  94.50      91.11  91.01  91.01
+isolet   catboost         95.14  95.35  94.98      95.00  95.51  95.19
+         lgbm             94.02  94.50  94.18      94.23  94.87  94.55
+         mlp              94.28  94.02  94.50      94.87  94.68  94.03
+         xgb              94.66  94.34  94.02      94.23  94.74  94.29
+shoppers catboost         92.29  92.51  92.20      84.23  84.42  84.59
+         lgbm             92.20  92.11  91.98      84.38  84.28  84.32
+         mlp              91.63  91.37  91.50      83.79  83.98  83.85
+         xgb              92.02  92.33  92.29      84.30  84.40  84.19
+
+CONTROL: R1's models trained again with seed 0
+ dataset model  agreement_holdout  agreement_target  acc_diff_holdout  acc_diff_target  max_abs_prob_diff_holdout  max_abs_prob_diff_target  identical
+  isolet   xgb           1.000000          1.000000          0.000000         0.000000               0.000000e+00              0.000000e+00       True
+  isolet  lgbm           1.000000          1.000000          0.000000         0.000000               0.000000e+00              0.000000e+00       True
+  isolet   mlp           1.000000          1.000000          0.000000         0.000000               1.460314e-06              1.341105e-06      False
+     har   xgb           1.000000          1.000000          0.000000         0.000000               0.000000e+00              0.000000e+00       True
+     har  lgbm           1.000000          1.000000          0.000000         0.000000               0.000000e+00              0.000000e+00       True
+     har   mlp           0.972973          0.964031         -0.006306         0.007805               9.776736e-01              9.122403e-01      False
+shoppers   xgb           1.000000          1.000000          0.000000         0.000000               0.000000e+00              0.000000e+00       True
+shoppers  lgbm           1.000000          1.000000          0.000000         0.000000               0.000000e+00              0.000000e+00       True
+shoppers   mlp           1.000000          1.000000          0.000000         0.000000               1.862645e-07              4.768372e-07      False
+
+CHECKS
+  ok    R1's caches and feature files equal their verified SHA-256: 9 of 9 files
+  ok    library versions equal R1's (numpy, scikit-learn, XGBoost, LightGBM): {'numpy': '2.1.3', 'sklearn': '1.6.1', 'xgboost': '3.4.1', 'lightgbm': '4.6.0'}; R1 {'numpy': '2.1.3', 'sklearn': '1.6.1', 'xgboost': '3.4.1', 'lightgbm': '4.6.0'}; CatBoost 1.2.10
+  ok    isolet: same archive, splits and data as R1: X_holdout equal, y_holdout equal, X_target equal, y_target equal, idx_holdout equal, idx_target equal, y_val equal, archive_sha256 equal, split_sizes equal
+  ok    har: same archive, splits and data as R1: X_holdout equal, y_holdout equal, X_target equal, y_target equal, idx_holdout equal, idx_target equal, y_val equal, archive_sha256 equal, split_sizes equal
+  ok    shoppers: same archive, splits and data as R1: X_holdout equal, y_holdout equal, X_target equal, y_target equal, idx_holdout equal, idx_target equal, y_val equal, archive_sha256 equal, split_sizes equal
+  ok    isolet/xgb: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    isolet/lgbm: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    isolet/mlp: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 1.46e-06, not identical
+  ok    har/xgb: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    har/lgbm: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  CHECK har/mlp: seed 0 trained again agrees with R1: agreement 0.9730 / 0.9640 (holdout / target), accuracy -0.63 / +0.78 points, max |prob diff| 9.78e-01, not identical
+  ok    shoppers/xgb: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    shoppers/lgbm: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical
+  ok    shoppers/mlp: seed 0 trained again agrees with R1: agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 4.77e-07, not identical
+  ok    isolet/catboost: the same seed twice gives the same predictions: max |prob diff| 0.00e+00, identical
+  ok    har/catboost: the same seed twice gives the same predictions: max |prob diff| 0.00e+00, identical
+  ok    shoppers/catboost: the same seed twice gives the same predictions: max |prob diff| 0.00e+00, identical
+  ok    isolet/xgb: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 2.76e-01
+  ok    isolet/lgbm: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 4.96e-01
+  ok    isolet/mlp: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 7.70e-01
+  ok    isolet/catboost: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 3.16e-01
+  ok    har/xgb: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 2.66e-01
+  ok    har/lgbm: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 3.03e-01
+  ok    har/mlp: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 8.82e-01
+  ok    har/catboost: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 3.40e-01
+  ok    shoppers/xgb: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 2.54e-01
+  ok    shoppers/lgbm: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 3.19e-01
+  ok    shoppers/mlp: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 9.57e-01
+  ok    shoppers/catboost: seeds 0, 1 and 2 give different models: min max |prob diff| between seeds 2.18e-01
+  ok    every new cache written (probabilities valid): 27 of 27
+files written: 27 (12.8 MB), SHA-256 in manifest.csv
+===== END TABULAR SEEDS RESULTS =====
+RUN NOT COMPLETE: har/mlp: seed 0 trained again agrees with R1
+FAILED with exit code 1

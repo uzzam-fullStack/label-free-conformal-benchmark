@@ -1,0 +1,31 @@
+check,result,detail
+R1's caches and feature files equal their verified SHA-256,ok,9 of 9 files
+"library versions equal R1's (numpy, scikit-learn, XGBoost, LightGBM)",ok,"{'numpy': '2.1.3', 'sklearn': '1.6.1', 'xgboost': '3.4.1', 'lightgbm': '4.6.0'}; R1 {'numpy': '2.1.3', 'sklearn': '1.6.1', 'xgboost': '3.4.1', 'lightgbm': '4.6.0'}; CatBoost 1.2.10"
+"isolet: same archive, splits and data as R1",ok,"X_holdout equal, y_holdout equal, X_target equal, y_target equal, idx_holdout equal, idx_target equal, y_val equal, archive_sha256 equal, split_sizes equal"
+"har: same archive, splits and data as R1",ok,"X_holdout equal, y_holdout equal, X_target equal, y_target equal, idx_holdout equal, idx_target equal, y_val equal, archive_sha256 equal, split_sizes equal"
+"shoppers: same archive, splits and data as R1",ok,"X_holdout equal, y_holdout equal, X_target equal, y_target equal, idx_holdout equal, idx_target equal, y_val equal, archive_sha256 equal, split_sizes equal"
+isolet/xgb: seed 0 trained again agrees with R1,ok,"agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical"
+isolet/lgbm: seed 0 trained again agrees with R1,ok,"agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical"
+isolet/mlp: seed 0 trained again agrees with R1,ok,"agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 1.46e-06, not identical"
+har/xgb: seed 0 trained again agrees with R1,ok,"agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical"
+har/lgbm: seed 0 trained again agrees with R1,ok,"agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical"
+har/mlp: seed 0 trained again agrees with R1,CHECK,"agreement 0.9730 / 0.9640 (holdout / target), accuracy -0.63 / +0.78 points, max |prob diff| 9.78e-01, not identical"
+shoppers/xgb: seed 0 trained again agrees with R1,ok,"agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical"
+shoppers/lgbm: seed 0 trained again agrees with R1,ok,"agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 0.00e+00, identical"
+shoppers/mlp: seed 0 trained again agrees with R1,ok,"agreement 1.0000 / 1.0000 (holdout / target), accuracy +0.00 / +0.00 points, max |prob diff| 4.77e-07, not identical"
+isolet/catboost: the same seed twice gives the same predictions,ok,"max |prob diff| 0.00e+00, identical"
+har/catboost: the same seed twice gives the same predictions,ok,"max |prob diff| 0.00e+00, identical"
+shoppers/catboost: the same seed twice gives the same predictions,ok,"max |prob diff| 0.00e+00, identical"
+"isolet/xgb: seeds 0, 1 and 2 give different models",ok,min max |prob diff| between seeds 2.76e-01
+"isolet/lgbm: seeds 0, 1 and 2 give different models",ok,min max |prob diff| between seeds 4.96e-01
+"isolet/mlp: seeds 0, 1 and 2 give different models",ok,min max |prob diff| between seeds 7.70e-01
+"isolet/catboost: seeds 0, 1 and 2 give different models",ok,min max |prob diff| between seeds 3.16e-01
+"har/xgb: seeds 0, 1 and 2 give different models",ok,min max |prob diff| between seeds 2.66e-01
+"har/lgbm: seeds 0, 1 and 2 give different models",ok,min max |prob diff| between seeds 3.03e-01
+"har/mlp: seeds 0, 1 and 2 give different models",ok,min max |prob diff| between seeds 8.82e-01
+"har/catboost: seeds 0, 1 and 2 give different models",ok,min max |prob diff| between seeds 3.40e-01
+"shoppers/xgb: seeds 0, 1 and 2 give different models",ok,min max |prob diff| between seeds 2.54e-01
+"shoppers/lgbm: seeds 0, 1 and 2 give different models",ok,min max |prob diff| between seeds 3.19e-01
+"shoppers/mlp: seeds 0, 1 and 2 give different models",ok,min max |prob diff| between seeds 9.57e-01
+"shoppers/catboost: seeds 0, 1 and 2 give different models",ok,min max |prob diff| between seeds 2.18e-01
+every new cache written (probabilities valid),ok,27 of 27

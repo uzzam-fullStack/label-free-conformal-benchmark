@@ -1,0 +1,6 @@
+dataset,n,classes,url,file,sha256,bytes,pinned,ok,pinned_sha256,pinned_bytes
+imagenet_val,50000,1000,attached ImageNet data (/kaggle/input/competitions/imagenet-object-localization-challenge),LOC_val_solution.csv,09811d286325caee803bdeb74d536ece564aa6faf1ebe1e839c70981f3ce9788,3228136,False,True,,
+imagenet_v2,10000,1000,https://huggingface.co/datasets/vaishaal/ImageNetV2/resolve/d626240be2538720e83103a0e1178d24aca8b12c/imagenetv2-matched-frequency.tar.gz,imagenetv2-matched-frequency.tar.gz,f0c37fdf925916b19ea1323cd9a2208cdb6959ba2c32eef2a7fc393835c9ca7c,1264079360,True,True,f0c37fdf925916b19ea1323cd9a2208cdb6959ba2c32eef2a7fc393835c9ca7c,1264079360.0
+imagenet_a,7500,200,https://people.eecs.berkeley.edu/~hendrycks/imagenet-a.tar,imagenet-a.tar,3bb3632277e6ba6392ea64c02ddbf4dd2266c9caffd6bc09c9656d28f012589e,687552512,False,True,,
+imagenet_r,30000,200,https://people.eecs.berkeley.edu/~hendrycks/imagenet-r.tar,imagenet-r.tar,18c6bf493b39a0d975d48e587437f562caab9c52ae6327dcfa9dd8eb54aa1b52,2191079936,False,True,,
+imagenet_sketch,50889,1000,https://huggingface.co/datasets/songweig/imagenet_sketch/resolve/0d8b8b5380efe50baae075842505918ad43c88fe/data/ImageNet-Sketch.zip,ImageNet-Sketch.zip,4d3ce6b82a7c48aabf14aeac105eb533e75707f152cc858f55bfc022031a72ed,7593573012,True,True,4d3ce6b82a7c48aabf14aeac105eb533e75707f152cc858f55bfc022031a72ed,7593573012.0

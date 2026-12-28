@@ -1,0 +1,10 @@
+dataset,model,agreement_holdout,acc_diff_holdout,max_abs_prob_diff_holdout,agreement_target,acc_diff_target,max_abs_prob_diff_target,identical,fit_seconds
+isolet,xgb,1.0,0.0,0.0,1.0,0.0,0.0,True,200.7
+isolet,lgbm,1.0,0.0,0.0,1.0,0.0,0.0,True,139.3
+isolet,mlp,1.0,0.0,1.4603137969970703e-06,1.0,0.0,1.341104507446289e-06,False,2.6
+har,xgb,1.0,0.0,0.0,1.0,0.0,0.0,True,41.1
+har,lgbm,1.0,0.0,0.0,1.0,0.0,0.0,True,25.1
+har,mlp,0.972972972972973,-0.006306306306306353,0.977673638262786,0.9640312181879878,0.0078045469969459935,0.9122402593493462,False,3.4
+shoppers,xgb,1.0,0.0,0.0,1.0,0.0,0.0,True,0.3
+shoppers,lgbm,1.0,0.0,0.0,1.0,0.0,0.0,True,0.3
+shoppers,mlp,1.0,0.0,1.862645149230957e-07,1.0,0.0,4.76837158203125e-07,False,1.9

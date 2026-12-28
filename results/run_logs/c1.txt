@@ -1,0 +1,1478 @@
+$ python test_cpshift.py
+PASS test_check_probs_and_cache_roundtrip (0.0s)
+    50k x 1000: score matrix 4.3s, 0.07s per split
+PASS test_large_pool_speed (5.9s)
+PASS test_quantile_matches_bruteforce (0.0s)
+PASS test_scores_match_bruteforce (0.0s)
+PASS test_set_membership_and_aps_monotone (0.0s)
+PASS test_synthetic_bayes_classifier (0.4s)
+PASS test_theory_matches_simulation (3.4s)
+PASS test_ties_make_lac_conservative_and_randomization_fixes_it (0.2s)
+all 8 tests passed
+$ python test_methods.py
+PASS test_domain_classifier_recovers_ratio (0.6s)
+PASS test_ecp_matches_paper_rule_and_contains_split_sets (0.1s)
+PASS test_margin_scores_and_hard_pseudo_calibration (0.0s)
+PASS test_qtc_no_shift_and_shift (0.4s)
+PASS test_qtc_quantile_matches_definition (0.1s)
+PASS test_source_tuned_reaches_target_level_without_shift (0.3s)
+PASS test_weighted_cp_true_weights_restore_coverage (0.6s)
+PASS test_weighted_unit_weights_equal_split_cp (0.0s)
+$ python test_e4.py
+  har/target/m1: 20 trials | split LAC 0.764 | oracle LAC 0.903 | 1s
+  imagenet-a/target/m1: 20 trials | split LAC 0.340 | oracle LAC 0.904 | 1s
+  isolet/target/m1: 20 trials | split LAC 0.905 | oracle LAC 0.902 | 1s
+===== E4 RESULTS =====
+E4 label-free recalibration | 3 settings (2 damaged, 1 severe) | 20 trials | alphas [0.1, 0.2] | runtime 0 min | numpy 2.1.3
+
+COVERAGE AT 90% (mean over trials; * = restored, i.e. >= 0.88)
+setting                  split  QTC    ECP-1  ECP-2  PC-hd  PC-ST  WCP    oracle
+isolet/m1                0.905* 0.920* 0.915* 0.925* 0.692  0.923* 0.906* 0.902*
+har/m1                   0.764  0.908* 0.802  0.834  0.541  0.879  0.764  0.903*
+a/m1                     0.340  0.939* 0.740  0.941* 0.285  0.937* 0.570  0.904*
+
+SET SIZE AT 90%: mean size and ratio to the labelled-target oracle (same score)
+setting                  split          QTC            WCP            PC-ST(margin)  oracle
+isolet/m1                    1.5 (1.01)     1.6 (1.07)     1.5 (1.02)     1.7 (1.12)     1.5
+har/m1                       1.6 (0.70)     2.3 (1.03)     1.6 (0.70)     2.1 (0.93)     2.2
+a/m1                         1.2 (0.11)    15.0 (1.32)     3.2 (0.28)    13.2 (1.16)    11.3
+
+CONFIRMATORY HYPOTHESES (H1 and H3: Holm over 6 tests; H2 and H4: stated counts)
+H1 QTC      (lac   ) n= 2 mean delta coverage: +0.3711 | p 0.25 | Holm 1 | not supported
+H1 ECP-1    (lac   ) n= 2 mean delta coverage: +0.2184 | p 0.25 | Holm 1 | not supported
+H1 ECP-2    (lac   ) n= 2 mean delta coverage: +0.3351 | p 0.25 | Holm 1 | not supported
+H1 PC-ST    (margin) n= 2 mean delta coverage: +0.3012 | p 0.25 | Holm 1 | not supported
+H1 WCP      (lac   ) n= 2 mean delta coverage: +0.1146 | p 0.5 | Holm 1 | not supported
+H3 QTC      (lac   ) n= 3 Spearman rho (QTC coverage error vs delta_cal): -0.5000 | p 0.83 | Holm 1 | not supported
+H2 QTC      (lac   ) restored in 1 of 1 severe settings (95% CI 0.03-1.00) | consistent with H2
+H2 ECP-1    (lac   ) restored in 0 of 1 severe settings (95% CI 0.00-0.97) | consistent with H2
+H2 ECP-2    (lac   ) restored in 1 of 1 severe settings (95% CI 0.03-1.00) | consistent with H2
+H2 PC-hard  (margin) restored in 0 of 1 severe settings (95% CI 0.00-0.97) | consistent with H2
+H2 PC-ST    (margin) restored in 1 of 1 severe settings (95% CI 0.03-1.00) | consistent with H2
+H2 WCP      (lac   ) restored in 0 of 1 severe settings (95% CI 0.00-0.97) | consistent with H2
+H4 QTC      (lac   ) undamaged: min coverage 0.920, max size ratio vs split 1.06 | consistent with H4
+H4 ECP-1    (lac   ) undamaged: min coverage 0.915, max size ratio vs split 1.04 | consistent with H4
+H4 ECP-2    (lac   ) undamaged: min coverage 0.925, max size ratio vs split 1.08 | consistent with H4
+H4 PC-hard  (margin) undamaged: min coverage 0.692, max size ratio vs split 0.58 | NOT consistent with H4
+H4 PC-ST    (margin) undamaged: min coverage 0.923, max size ratio vs split 1.08 | consistent with H4
+H4 WCP      (lac   ) undamaged: min coverage 0.906, max size ratio vs split 1.00 | consistent with H4
+H2 overall (every method restores at most 5 of the 12 severe settings): SUPPORTED
+H4 overall (no method harms the undamaged settings): NOT supported
+
+SENSITIVITY AND SECONDARY (not confirmatory)
+H1 without ResNet-50 image settings    QTC      lac    alpha 0.1  n= 2: mean delta coverage +0.3711 | p 0.25
+H1 dataset level (sign test)           QTC      lac    alpha 0.1  n= 2: mean delta coverage +0.3711 | p 0.25
+H1 without ResNet-50 image settings    ECP-1    lac    alpha 0.1  n= 2: mean delta coverage +0.2184 | p 0.25
+H1 dataset level (sign test)           ECP-1    lac    alpha 0.1  n= 2: mean delta coverage +0.2184 | p 0.25
+H1 without ResNet-50 image settings    ECP-2    lac    alpha 0.1  n= 2: mean delta coverage +0.3351 | p 0.25
+H1 dataset level (sign test)           ECP-2    lac    alpha 0.1  n= 2: mean delta coverage +0.3351 | p 0.25
+H1 without ResNet-50 image settings    PC-ST    margin alpha 0.1  n= 2: mean delta coverage +0.3012 | p 0.25
+H1 dataset level (sign test)           PC-ST    margin alpha 0.1  n= 2: mean delta coverage +0.3012 | p 0.25
+H1 without ResNet-50 image settings    WCP      lac    alpha 0.1  n= 2: mean delta coverage +0.1146 | p 0.5
+H1 dataset level (sign test)           WCP      lac    alpha 0.1  n= 2: mean delta coverage +0.1146 | p 0.75
+H2 without ResNet-50 image settings    QTC      lac    alpha 0.1  n= 1: restored in 1
+H2 without ResNet-50 image settings    ECP-1    lac    alpha 0.1  n= 1: restored in 0
+H2 without ResNet-50 image settings    ECP-2    lac    alpha 0.1  n= 1: restored in 1
+H2 without ResNet-50 image settings    PC-hard  margin alpha 0.1  n= 1: restored in 0
+H2 without ResNet-50 image settings    PC-ST    margin alpha 0.1  n= 1: restored in 1
+H2 without ResNet-50 image settings    WCP      lac    alpha 0.1  n= 1: restored in 0
+H1 at secondary alpha                  QTC      lac    alpha 0.2  n= 2: mean delta coverage +0.3666 | p 0.25
+H1 at secondary alpha                  ECP-1    lac    alpha 0.2  n= 2: mean delta coverage +0.1973 | p 0.25
+H1 at secondary alpha                  ECP-2    lac    alpha 0.2  n= 2: mean delta coverage +0.3541 | p 0.25
+H1 at secondary alpha                  PC-ST    margin alpha 0.2  n= 2: mean delta coverage +0.4066 | p 0.25
+H1 at secondary alpha                  WCP      lac    alpha 0.2  n= 2: mean delta coverage +0.1089 | p 0.5
+H2 at secondary alpha                  QTC      lac    alpha 0.2  n= 1: restored in 1
+H2 at secondary alpha                  ECP-1    lac    alpha 0.2  n= 1: restored in 0
+H2 at secondary alpha                  ECP-2    lac    alpha 0.2  n= 1: restored in 1
+H2 at secondary alpha                  PC-hard  margin alpha 0.2  n= 1: restored in 0
+H2 at secondary alpha                  PC-ST    margin alpha 0.2  n= 1: restored in 1
+H2 at secondary alpha                  WCP      lac    alpha 0.2  n= 1: restored in 0
+H1 with secondary score                QTC      aps    alpha 0.1  n= 2: mean delta coverage +0.2191 | p 0.25
+H2 with secondary score                QTC      aps    alpha 0.1  n= 1: restored in 1
+H1 with secondary score                WCP      aps    alpha 0.1  n= 2: mean delta coverage -0.0210 | p 0.75
+H2 with secondary score                WCP      aps    alpha 0.1  n= 1: restored in 0
+H1 with secondary score                QTC      raps   alpha 0.1  n= 2: mean delta coverage +0.2233 | p 0.25
+H2 with secondary score                QTC      raps   alpha 0.1  n= 1: restored in 1
+H1 with secondary score                WCP      raps   alpha 0.1  n= 2: mean delta coverage -0.0137 | p 1
+H2 with secondary score                WCP      raps   alpha 0.1  n= 1: restored in 0
+===== END E4 RESULTS =====
+PASS test_e4_end_to_end_properties (4.0s)
+PASS test_sign_flip_exact_matches_brute_force (0.0s)
+PASS test_spearman_perm_and_clopper_pearson (0.0s)
+PASS test_target_halves_partition (0.0s)
+$ python test_methods_c.py
+ok   test_em_recovers_priors
+ok   test_label_shift_coverage_simulation
+ok   test_lscp_brute_force
+ok   test_mondrian_brute_force
+ok   test_sfcp_inside_oracle
+ok   test_temper
+all 6 methods_c tests passed in 0.4s
+$ python -W ignore test_c1.py
+71 prediction files found and verified against the registered manifests (SHA-256)
+C1: 456 setting runs (E5, E6, E9), 5 trials each, 2 workers
+[1/456] E9/imagenet/resnet50/T=0.71: 0s | elapsed 0.0 min
+[2/456] E9/imagenet/resnet50/T=0.5: 0s | elapsed 0.0 min
+[3/456] E9/imagenet/resnet50/T=1: 0s | elapsed 0.0 min
+[4/456] E9/imagenet/resnet50/T=1.41: 0s | elapsed 0.0 min
+[5/456] E9/imagenet/vit_b_16/T=0.5: 0s | elapsed 0.0 min
+[6/456] E9/imagenet/resnet50/T=2: 0s | elapsed 0.0 min
+[7/456] E9/imagenet/vit_b_16/T=0.71: 0s | elapsed 0.0 min
+[8/456] E9/imagenet/vit_b_16/T=1: 0s | elapsed 0.0 min
+[9/456] E9/imagenet/vit_b_16/T=1.41: 0s | elapsed 0.0 min
+[10/456] E9/imagenet/vit_b_16/T=2: 0s | elapsed 0.0 min
+[11/456] E9/imagenet/convnext_tiny/T=0.5: 0s | elapsed 0.0 min
+[12/456] E9/imagenet/convnext_tiny/T=0.71: 0s | elapsed 0.0 min
+[13/456] E9/imagenet/convnext_tiny/T=1: 0s | elapsed 0.0 min
+[14/456] E9/imagenet/convnext_tiny/T=1.41: 0s | elapsed 0.0 min
+[15/456] E9/imagenet/convnext_tiny/T=2: 0s | elapsed 0.1 min
+[16/456] E9/imagenet/clip_vit_b16/T=0.5: 0s | elapsed 0.1 min
+[17/456] E9/imagenet/clip_vit_b16/T=0.71: 0s | elapsed 0.1 min
+[18/456] E9/imagenet/clip_vit_b16/T=1: 0s | elapsed 0.1 min
+[19/456] E9/imagenet/clip_vit_b16/T=1.41: 0s | elapsed 0.1 min
+[20/456] E9/imagenet/clip_vit_b16/T=2: 0s | elapsed 0.1 min
+[21/456] E5/imagenet/resnet50/noshift: 1s | elapsed 0.1 min
+[22/456] E6/imagenet/resnet50/r=2: 1s | elapsed 0.1 min
+[23/456] E6/imagenet/resnet50/r=5: 1s | elapsed 0.1 min
+[24/456] E6/imagenet/resnet50/r=10: 1s | elapsed 0.1 min
+[25/456] E5/imagenet/vit_b_16/noshift: 0s | elapsed 0.1 min
+[26/456] E6/imagenet/vit_b_16/r=2: 1s | elapsed 0.1 min
+[27/456] E6/imagenet/vit_b_16/r=5: 0s | elapsed 0.1 min
+[28/456] E6/imagenet/vit_b_16/r=10: 1s | elapsed 0.1 min
+[29/456] E5/imagenet/convnext_tiny/noshift: 1s | elapsed 0.1 min
+[30/456] E6/imagenet/convnext_tiny/r=2: 1s | elapsed 0.1 min
+[31/456] E6/imagenet/convnext_tiny/r=5: 1s | elapsed 0.1 min
+[32/456] E6/imagenet/convnext_tiny/r=10: 1s | elapsed 0.1 min
+[33/456] E5/imagenet/clip_vit_b16/noshift: 1s | elapsed 0.1 min
+[34/456] E6/imagenet/clip_vit_b16/r=2: 1s | elapsed 0.1 min
+[35/456] E6/imagenet/clip_vit_b16/r=5: 1s | elapsed 0.2 min
+[36/456] E6/imagenet/clip_vit_b16/r=10: 1s | elapsed 0.2 min
+[37/456] E5/rxrx1_id/erm/noshift: 1s | elapsed 0.2 min
+[38/456] E5/rxrx1_id/deepcoral/noshift: 1s | elapsed 0.2 min
+[39/456] E5/rxrx1_id/irm/noshift: 0s | elapsed 0.2 min
+[40/456] E9/isolet/xgb/T=0.5: 0s | elapsed 0.2 min
+[41/456] E5/rxrx1_id/groupdro/noshift: 0s | elapsed 0.2 min
+[42/456] E9/isolet/xgb/T=0.71: 0s | elapsed 0.2 min
+[43/456] E9/isolet/xgb/T=1: 0s | elapsed 0.2 min
+[44/456] E9/isolet/xgb/T=1.41: 0s | elapsed 0.2 min
+[45/456] E9/isolet/xgb/T=2: 0s | elapsed 0.2 min
+[46/456] E9/isolet/lgbm/T=0.5: 0s | elapsed 0.2 min
+[47/456] E9/isolet/lgbm/T=0.71: 0s | elapsed 0.2 min
+[48/456] E9/isolet/lgbm/T=1: 0s | elapsed 0.2 min
+[49/456] E9/isolet/lgbm/T=1.41: 0s | elapsed 0.2 min
+[50/456] E9/isolet/lgbm/T=2: 0s | elapsed 0.2 min
+[51/456] E9/isolet/mlp/T=0.5: 0s | elapsed 0.2 min
+[52/456] E9/isolet/mlp/T=0.71: 0s | elapsed 0.2 min
+[53/456] E9/isolet/mlp/T=1: 0s | elapsed 0.2 min
+[54/456] E9/isolet/mlp/T=1.41: 0s | elapsed 0.2 min
+[55/456] E9/isolet/mlp/T=2: 0s | elapsed 0.2 min
+[56/456] E9/isolet/catboost/T=0.5: 0s | elapsed 0.2 min
+[57/456] E9/isolet/catboost/T=0.71: 0s | elapsed 0.2 min
+[58/456] E9/isolet/catboost/T=1: 0s | elapsed 0.2 min
+[59/456] E9/isolet/catboost/T=1.41: 0s | elapsed 0.2 min
+[60/456] E9/isolet/catboost/T=2: 0s | elapsed 0.2 min
+[61/456] E9/har/xgb/T=0.5: 0s | elapsed 0.2 min
+[62/456] E9/har/xgb/T=0.71: 0s | elapsed 0.2 min
+[63/456] E9/har/xgb/T=1: 0s | elapsed 0.3 min
+[64/456] E9/har/xgb/T=1.41: 0s | elapsed 0.3 min
+[65/456] E9/har/xgb/T=2: 0s | elapsed 0.3 min
+[66/456] E9/har/lgbm/T=0.5: 0s | elapsed 0.3 min
+[67/456] E9/har/lgbm/T=0.71: 0s | elapsed 0.3 min
+[68/456] E9/har/lgbm/T=1: 0s | elapsed 0.3 min
+[69/456] E9/har/lgbm/T=1.41: 0s | elapsed 0.3 min
+[70/456] E9/har/lgbm/T=2: 0s | elapsed 0.3 min
+[71/456] E9/har/mlp/T=0.5: 0s | elapsed 0.3 min
+[72/456] E9/har/mlp/T=0.71: 0s | elapsed 0.3 min
+[73/456] E9/har/mlp/T=1: 0s | elapsed 0.3 min
+[74/456] E9/har/mlp/T=1.41: 0s | elapsed 0.3 min
+[75/456] E9/har/mlp/T=2: 0s | elapsed 0.3 min
+[76/456] E9/har/catboost/T=0.5: 0s | elapsed 0.3 min
+[77/456] E9/har/catboost/T=0.71: 0s | elapsed 0.3 min
+[78/456] E9/har/catboost/T=1: 0s | elapsed 0.3 min
+[79/456] E9/har/catboost/T=1.41: 0s | elapsed 0.3 min
+[80/456] E9/har/catboost/T=2: 0s | elapsed 0.3 min
+[81/456] E5/isolet/xgb/noshift: 0s | elapsed 0.3 min
+[82/456] E6/isolet/xgb/r=2: 0s | elapsed 0.3 min
+[83/456] E6/isolet/xgb/r=5: 0s | elapsed 0.3 min
+[84/456] E6/isolet/xgb/r=10: 0s | elapsed 0.3 min
+[85/456] E5/isolet/lgbm/noshift: 0s | elapsed 0.3 min
+[86/456] E6/isolet/lgbm/r=5: 0s | elapsed 0.3 min
+[87/456] E6/isolet/lgbm/r=2: 0s | elapsed 0.3 min
+[88/456] E6/isolet/lgbm/r=10: 0s | elapsed 0.3 min
+[89/456] E5/isolet/mlp/noshift: 0s | elapsed 0.3 min
+[90/456] E6/isolet/mlp/r=2: 0s | elapsed 0.4 min
+[91/456] E6/isolet/mlp/r=5: 0s | elapsed 0.4 min
+[92/456] E5/isolet/catboost/noshift: 0s | elapsed 0.4 min
+[93/456] E6/isolet/mlp/r=10: 1s | elapsed 0.4 min
+[94/456] E6/isolet/catboost/r=2: 0s | elapsed 0.4 min
+[95/456] E6/isolet/catboost/r=5: 0s | elapsed 0.4 min
+[96/456] E5/har/xgb/noshift: 0s | elapsed 0.4 min
+[97/456] E6/isolet/catboost/r=10: 0s | elapsed 0.4 min
+[98/456] E6/har/xgb/r=2: 0s | elapsed 0.4 min
+[99/456] E6/har/xgb/r=5: 0s | elapsed 0.4 min
+[100/456] E6/har/xgb/r=10: 0s | elapsed 0.4 min
+[101/456] E5/har/lgbm/noshift: 0s | elapsed 0.4 min
+[102/456] E6/har/lgbm/r=2: 0s | elapsed 0.4 min
+[103/456] E6/har/lgbm/r=5: 0s | elapsed 0.4 min
+[104/456] E6/har/lgbm/r=10: 0s | elapsed 0.4 min
+[105/456] E5/har/mlp/noshift: 0s | elapsed 0.4 min
+[106/456] E6/har/mlp/r=2: 0s | elapsed 0.4 min
+[107/456] E6/har/mlp/r=5: 0s | elapsed 0.4 min
+[108/456] E6/har/mlp/r=10: 0s | elapsed 0.4 min
+[109/456] E5/har/catboost/noshift: 0s | elapsed 0.4 min
+[110/456] E6/har/catboost/r=2: 0s | elapsed 0.4 min
+[111/456] E6/har/catboost/r=5: 0s | elapsed 0.4 min
+[112/456] E6/har/catboost/r=10: 0s | elapsed 0.4 min
+[113/456] E5-seeds/isolet/xgb_s1/noshift: 0s | elapsed 0.4 min
+[114/456] E6-seeds/isolet/xgb_s1/r=2: 0s | elapsed 0.4 min
+[115/456] E6-seeds/isolet/xgb_s1/r=5: 1s | elapsed 0.5 min
+[116/456] E6-seeds/isolet/xgb_s1/r=10: 1s | elapsed 0.5 min
+[117/456] E9-seeds/isolet/xgb_s1/T=0.5: 0s | elapsed 0.5 min
+[118/456] E9-seeds/isolet/xgb_s1/T=0.71: 0s | elapsed 0.5 min
+[119/456] E9-seeds/isolet/xgb_s1/T=1: 0s | elapsed 0.5 min
+[120/456] E9-seeds/isolet/xgb_s1/T=2: 0s | elapsed 0.5 min
+[121/456] E9-seeds/isolet/xgb_s1/T=1.41: 0s | elapsed 0.5 min
+[122/456] E6-seeds/isolet/lgbm_s1/r=2: 0s | elapsed 0.5 min
+[123/456] E5-seeds/isolet/lgbm_s1/noshift: 0s | elapsed 0.5 min
+[124/456] E6-seeds/isolet/lgbm_s1/r=5: 0s | elapsed 0.5 min
+[125/456] E6-seeds/isolet/lgbm_s1/r=10: 0s | elapsed 0.5 min
+[126/456] E9-seeds/isolet/lgbm_s1/T=0.5: 0s | elapsed 0.5 min
+[127/456] E9-seeds/isolet/lgbm_s1/T=0.71: 0s | elapsed 0.5 min
+[128/456] E9-seeds/isolet/lgbm_s1/T=1: 0s | elapsed 0.5 min
+[129/456] E9-seeds/isolet/lgbm_s1/T=1.41: 0s | elapsed 0.5 min
+[130/456] E9-seeds/isolet/lgbm_s1/T=2: 0s | elapsed 0.5 min
+[131/456] E5-seeds/isolet/mlp_s1/noshift: 0s | elapsed 0.5 min
+[132/456] E6-seeds/isolet/mlp_s1/r=5: 0s | elapsed 0.5 min
+[133/456] E6-seeds/isolet/mlp_s1/r=2: 1s | elapsed 0.5 min
+[134/456] E9-seeds/isolet/mlp_s1/T=0.5: 0s | elapsed 0.5 min
+[135/456] E6-seeds/isolet/mlp_s1/r=10: 0s | elapsed 0.5 min
+[136/456] E9-seeds/isolet/mlp_s1/T=0.71: 0s | elapsed 0.5 min
+[137/456] E9-seeds/isolet/mlp_s1/T=1: 0s | elapsed 0.5 min
+[138/456] E9-seeds/isolet/mlp_s1/T=1.41: 0s | elapsed 0.5 min
+[139/456] E9-seeds/isolet/mlp_s1/T=2: 0s | elapsed 0.5 min
+[140/456] E5-seeds/isolet/catboost_s1/noshift: 0s | elapsed 0.5 min
+[141/456] E6-seeds/isolet/catboost_s1/r=2: 0s | elapsed 0.5 min
+[142/456] E6-seeds/isolet/catboost_s1/r=5: 0s | elapsed 0.6 min
+[143/456] E6-seeds/isolet/catboost_s1/r=10: 0s | elapsed 0.6 min
+[144/456] E9-seeds/isolet/catboost_s1/T=0.5: 0s | elapsed 0.6 min
+[145/456] E9-seeds/isolet/catboost_s1/T=0.71: 0s | elapsed 0.6 min
+[146/456] E9-seeds/isolet/catboost_s1/T=1: 0s | elapsed 0.6 min
+[147/456] E9-seeds/isolet/catboost_s1/T=1.41: 0s | elapsed 0.6 min
+[148/456] E9-seeds/isolet/catboost_s1/T=2: 0s | elapsed 0.6 min
+[149/456] E5-seeds/har/xgb_s1/noshift: 0s | elapsed 0.6 min
+[150/456] E6-seeds/har/xgb_s1/r=2: 0s | elapsed 0.6 min
+[151/456] E6-seeds/har/xgb_s1/r=5: 0s | elapsed 0.6 min
+[152/456] E6-seeds/har/xgb_s1/r=10: 0s | elapsed 0.6 min
+[153/456] E9-seeds/har/xgb_s1/T=0.5: 0s | elapsed 0.6 min
+[154/456] E9-seeds/har/xgb_s1/T=0.71: 0s | elapsed 0.6 min
+[155/456] E9-seeds/har/xgb_s1/T=1: 0s | elapsed 0.6 min
+[156/456] E9-seeds/har/xgb_s1/T=1.41: 0s | elapsed 0.6 min
+[157/456] E9-seeds/har/xgb_s1/T=2: 0s | elapsed 0.6 min
+[158/456] E5-seeds/har/lgbm_s1/noshift: 0s | elapsed 0.6 min
+[159/456] E6-seeds/har/lgbm_s1/r=2: 0s | elapsed 0.6 min
+[160/456] E6-seeds/har/lgbm_s1/r=5: 0s | elapsed 0.6 min
+[161/456] E6-seeds/har/lgbm_s1/r=10: 0s | elapsed 0.6 min
+[162/456] E9-seeds/har/lgbm_s1/T=0.71: 0s | elapsed 0.6 min
+[163/456] E9-seeds/har/lgbm_s1/T=0.5: 0s | elapsed 0.6 min
+[164/456] E9-seeds/har/lgbm_s1/T=1.41: 0s | elapsed 0.6 min
+[165/456] E9-seeds/har/lgbm_s1/T=1: 0s | elapsed 0.6 min
+[166/456] E9-seeds/har/lgbm_s1/T=2: 0s | elapsed 0.6 min
+[167/456] E5-seeds/har/mlp_s1/noshift: 0s | elapsed 0.6 min
+[168/456] E6-seeds/har/mlp_s1/r=5: 0s | elapsed 0.6 min
+[169/456] E6-seeds/har/mlp_s1/r=2: 0s | elapsed 0.6 min
+[170/456] E6-seeds/har/mlp_s1/r=10: 0s | elapsed 0.7 min
+[171/456] E9-seeds/har/mlp_s1/T=0.5: 0s | elapsed 0.7 min
+[172/456] E9-seeds/har/mlp_s1/T=0.71: 0s | elapsed 0.7 min
+[173/456] E9-seeds/har/mlp_s1/T=1: 0s | elapsed 0.7 min
+[174/456] E9-seeds/har/mlp_s1/T=1.41: 0s | elapsed 0.7 min
+[175/456] E9-seeds/har/mlp_s1/T=2: 0s | elapsed 0.7 min
+[176/456] E5-seeds/har/catboost_s1/noshift: 0s | elapsed 0.7 min
+[177/456] E6-seeds/har/catboost_s1/r=2: 0s | elapsed 0.7 min
+[178/456] E6-seeds/har/catboost_s1/r=10: 0s | elapsed 0.7 min
+[179/456] E6-seeds/har/catboost_s1/r=5: 0s | elapsed 0.7 min
+[180/456] E9-seeds/har/catboost_s1/T=0.5: 0s | elapsed 0.7 min
+[181/456] E9-seeds/har/catboost_s1/T=0.71: 0s | elapsed 0.7 min
+[182/456] E9-seeds/har/catboost_s1/T=1: 0s | elapsed 0.7 min
+[183/456] E9-seeds/har/catboost_s1/T=1.41: 0s | elapsed 0.7 min
+[184/456] E9-seeds/har/catboost_s1/T=2: 0s | elapsed 0.7 min
+[185/456] E5-seeds/isolet/xgb_s2/noshift: 0s | elapsed 0.7 min
+[186/456] E6-seeds/isolet/xgb_s2/r=2: 0s | elapsed 0.7 min
+[187/456] E6-seeds/isolet/xgb_s2/r=5: 1s | elapsed 0.7 min
+[188/456] E6-seeds/isolet/xgb_s2/r=10: 0s | elapsed 0.7 min
+[189/456] E9-seeds/isolet/xgb_s2/T=0.5: 0s | elapsed 0.7 min
+[190/456] E9-seeds/isolet/xgb_s2/T=0.71: 0s | elapsed 0.7 min
+[191/456] E9-seeds/isolet/xgb_s2/T=1: 0s | elapsed 0.7 min
+[192/456] E9-seeds/isolet/xgb_s2/T=1.41: 0s | elapsed 0.7 min
+[193/456] E9-seeds/isolet/xgb_s2/T=2: 0s | elapsed 0.7 min
+[194/456] E5-seeds/isolet/lgbm_s2/noshift: 0s | elapsed 0.7 min
+[195/456] E6-seeds/isolet/lgbm_s2/r=2: 0s | elapsed 0.7 min
+[196/456] E6-seeds/isolet/lgbm_s2/r=5: 0s | elapsed 0.7 min
+[197/456] E6-seeds/isolet/lgbm_s2/r=10: 0s | elapsed 0.7 min
+[198/456] E9-seeds/isolet/lgbm_s2/T=0.5: 0s | elapsed 0.8 min
+[199/456] E9-seeds/isolet/lgbm_s2/T=0.71: 0s | elapsed 0.8 min
+[200/456] E9-seeds/isolet/lgbm_s2/T=1: 0s | elapsed 0.8 min
+[201/456] E9-seeds/isolet/lgbm_s2/T=1.41: 0s | elapsed 0.8 min
+[202/456] E9-seeds/isolet/lgbm_s2/T=2: 0s | elapsed 0.8 min
+[203/456] E5-seeds/isolet/mlp_s2/noshift: 0s | elapsed 0.8 min
+[204/456] E6-seeds/isolet/mlp_s2/r=2: 0s | elapsed 0.8 min
+[205/456] E6-seeds/isolet/mlp_s2/r=5: 0s | elapsed 0.8 min
+[206/456] E6-seeds/isolet/mlp_s2/r=10: 0s | elapsed 0.8 min
+[207/456] E9-seeds/isolet/mlp_s2/T=0.5: 0s | elapsed 0.8 min
+[208/456] E9-seeds/isolet/mlp_s2/T=0.71: 0s | elapsed 0.8 min
+[209/456] E9-seeds/isolet/mlp_s2/T=1: 0s | elapsed 0.8 min
+[210/456] E9-seeds/isolet/mlp_s2/T=1.41: 0s | elapsed 0.8 min
+[211/456] E9-seeds/isolet/mlp_s2/T=2: 0s | elapsed 0.8 min
+[212/456] E5-seeds/isolet/catboost_s2/noshift: 0s | elapsed 0.8 min
+[213/456] E6-seeds/isolet/catboost_s2/r=2: 0s | elapsed 0.8 min
+[214/456] E6-seeds/isolet/catboost_s2/r=10: 0s | elapsed 0.8 min
+[215/456] E6-seeds/isolet/catboost_s2/r=5: 1s | elapsed 0.8 min
+[216/456] E9-seeds/isolet/catboost_s2/T=0.5: 0s | elapsed 0.8 min
+[217/456] E9-seeds/isolet/catboost_s2/T=0.71: 0s | elapsed 0.8 min
+[218/456] E9-seeds/isolet/catboost_s2/T=1: 0s | elapsed 0.8 min
+[219/456] E9-seeds/isolet/catboost_s2/T=1.41: 0s | elapsed 0.8 min
+[220/456] E9-seeds/isolet/catboost_s2/T=2: 0s | elapsed 0.8 min
+[221/456] E5-seeds/har/xgb_s2/noshift: 0s | elapsed 0.8 min
+[222/456] E6-seeds/har/xgb_s2/r=2: 0s | elapsed 0.8 min
+[223/456] E6-seeds/har/xgb_s2/r=5: 0s | elapsed 0.8 min
+[224/456] E6-seeds/har/xgb_s2/r=10: 0s | elapsed 0.9 min
+[225/456] E9-seeds/har/xgb_s2/T=0.5: 0s | elapsed 0.9 min
+[226/456] E9-seeds/har/xgb_s2/T=0.71: 0s | elapsed 0.9 min
+[227/456] E9-seeds/har/xgb_s2/T=1: 0s | elapsed 0.9 min
+[228/456] E9-seeds/har/xgb_s2/T=1.41: 0s | elapsed 0.9 min
+[229/456] E9-seeds/har/xgb_s2/T=2: 0s | elapsed 0.9 min
+[230/456] E5-seeds/har/lgbm_s2/noshift: 0s | elapsed 0.9 min
+[231/456] E6-seeds/har/lgbm_s2/r=2: 0s | elapsed 0.9 min
+[232/456] E6-seeds/har/lgbm_s2/r=5: 0s | elapsed 0.9 min
+[233/456] E6-seeds/har/lgbm_s2/r=10: 0s | elapsed 0.9 min
+[234/456] E9-seeds/har/lgbm_s2/T=0.5: 0s | elapsed 0.9 min
+[235/456] E9-seeds/har/lgbm_s2/T=0.71: 0s | elapsed 0.9 min
+[236/456] E9-seeds/har/lgbm_s2/T=1: 0s | elapsed 0.9 min
+[237/456] E9-seeds/har/lgbm_s2/T=1.41: 0s | elapsed 0.9 min
+[238/456] E9-seeds/har/lgbm_s2/T=2: 0s | elapsed 0.9 min
+[239/456] E5-seeds/har/mlp_s2/noshift: 0s | elapsed 0.9 min
+[240/456] E6-seeds/har/mlp_s2/r=2: 0s | elapsed 0.9 min
+[241/456] E6-seeds/har/mlp_s2/r=5: 0s | elapsed 0.9 min
+[242/456] E6-seeds/har/mlp_s2/r=10: 0s | elapsed 0.9 min
+[243/456] E9-seeds/har/mlp_s2/T=0.5: 0s | elapsed 0.9 min
+[244/456] E9-seeds/har/mlp_s2/T=0.71: 0s | elapsed 0.9 min
+[245/456] E9-seeds/har/mlp_s2/T=1: 0s | elapsed 0.9 min
+[246/456] E9-seeds/har/mlp_s2/T=1.41: 0s | elapsed 0.9 min
+[247/456] E9-seeds/har/mlp_s2/T=2: 0s | elapsed 0.9 min
+[248/456] E5-seeds/har/catboost_s2/noshift: 0s | elapsed 0.9 min
+[249/456] E6-seeds/har/catboost_s2/r=2: 0s | elapsed 0.9 min
+[250/456] E6-seeds/har/catboost_s2/r=5: 0s | elapsed 0.9 min
+[251/456] E6-seeds/har/catboost_s2/r=10: 0s | elapsed 1.0 min
+[252/456] E9-seeds/har/catboost_s2/T=0.5: 0s | elapsed 1.0 min
+[253/456] E9-seeds/har/catboost_s2/T=0.71: 0s | elapsed 1.0 min
+[254/456] E9-seeds/har/catboost_s2/T=1: 0s | elapsed 1.0 min
+[255/456] E9-seeds/har/catboost_s2/T=1.41: 0s | elapsed 1.0 min
+[256/456] E9-seeds/har/catboost_s2/T=2: 0s | elapsed 1.0 min
+[257/456] E9/amazon_id/erm/T=0.71: 0s | elapsed 1.0 min
+[258/456] E9/amazon_id/erm/T=0.5: 0s | elapsed 1.0 min
+[259/456] E9/amazon_id/erm/T=1.41: 0s | elapsed 1.0 min
+[260/456] E9/amazon_id/erm/T=1: 0s | elapsed 1.0 min
+[261/456] E9/amazon_id/erm/T=2: 0s | elapsed 1.0 min
+[262/456] E9/amazon_id/deepcoral/T=0.5: 0s | elapsed 1.0 min
+[263/456] E9/amazon_id/deepcoral/T=0.71: 0s | elapsed 1.0 min
+[264/456] E9/amazon_id/deepcoral/T=1: 0s | elapsed 1.0 min
+[265/456] E9/amazon_id/deepcoral/T=2: 0s | elapsed 1.0 min
+[266/456] E9/amazon_id/deepcoral/T=1.41: 0s | elapsed 1.0 min
+[267/456] E9/amazon_id/irm/T=0.5: 0s | elapsed 1.0 min
+[268/456] E9/amazon_id/irm/T=0.71: 0s | elapsed 1.0 min
+[269/456] E9/amazon_id/irm/T=1: 0s | elapsed 1.0 min
+[270/456] E9/amazon_id/irm/T=1.41: 0s | elapsed 1.0 min
+[271/456] E9/amazon_id/irm/T=2: 0s | elapsed 1.0 min
+[272/456] E9/amazon_id/groupdro/T=0.5: 0s | elapsed 1.0 min
+[273/456] E9/amazon_id/groupdro/T=0.71: 0s | elapsed 1.0 min
+[274/456] E9/amazon_id/groupdro/T=1: 0s | elapsed 1.0 min
+[275/456] E9/amazon_id/groupdro/T=1.41: 0s | elapsed 1.0 min
+[276/456] E9/amazon_id/groupdro/T=2: 0s | elapsed 1.0 min
+[277/456] E5/iwildcam_id/erm/noshift: 0s | elapsed 1.0 min
+[278/456] E5/iwildcam_id/deepcoral/noshift: 0s | elapsed 1.0 min
+[279/456] E5/iwildcam_id/irm/noshift: 0s | elapsed 1.1 min
+[280/456] E5/iwildcam_id/groupdro/noshift: 0s | elapsed 1.1 min
+[281/456] E5/amazon_id/erm/noshift: 0s | elapsed 1.1 min
+[282/456] E6/amazon_id/erm/r=2: 0s | elapsed 1.1 min
+[283/456] E6/amazon_id/erm/r=5: 0s | elapsed 1.1 min
+[284/456] E6/amazon_id/erm/r=10: 0s | elapsed 1.1 min
+[285/456] E6/amazon_id/deepcoral/r=2: 0s | elapsed 1.1 min
+[286/456] E5/amazon_id/deepcoral/noshift: 0s | elapsed 1.1 min
+[287/456] E6/amazon_id/deepcoral/r=5: 0s | elapsed 1.1 min
+[288/456] E6/amazon_id/deepcoral/r=10: 0s | elapsed 1.1 min
+[289/456] E5/amazon_id/irm/noshift: 0s | elapsed 1.1 min
+[290/456] E6/amazon_id/irm/r=2: 0s | elapsed 1.1 min
+[291/456] E6/amazon_id/irm/r=5: 0s | elapsed 1.1 min
+[292/456] E6/amazon_id/irm/r=10: 0s | elapsed 1.1 min
+[293/456] E5/amazon_id/groupdro/noshift: 0s | elapsed 1.1 min
+[294/456] E6/amazon_id/groupdro/r=2: 0s | elapsed 1.1 min
+[295/456] E6/amazon_id/groupdro/r=5: 0s | elapsed 1.1 min
+[296/456] E6/amazon_id/groupdro/r=10: 0s | elapsed 1.1 min
+[297/456] E5/civilcomments_val/erm/noshift: 0s | elapsed 1.1 min
+[298/456] E5/civilcomments_val/deepcoral/noshift: 0s | elapsed 1.1 min
+[299/456] E5/civilcomments_val/irm/noshift: 0s | elapsed 1.1 min
+[300/456] E5/civilcomments_val/groupdro/noshift: 0s | elapsed 1.1 min
+[301/456] E9/mmlu_stem/qwen3_4b_base/T=0.71: 0s | elapsed 1.1 min
+[302/456] E9/mmlu_stem/qwen3_4b_base/T=0.5: 0s | elapsed 1.1 min
+[303/456] E9/mmlu_stem/qwen3_4b_base/T=1: 0s | elapsed 1.1 min
+[304/456] E9/mmlu_stem/qwen3_4b_base/T=1.41: 0s | elapsed 1.1 min
+[305/456] E9/mmlu_stem/qwen3_4b_base/T=2: 0s | elapsed 1.2 min
+[306/456] E9/mmlu_stem/qwen3_1p7b_base/T=0.5: 0s | elapsed 1.2 min
+[307/456] E9/mmlu_stem/qwen3_1p7b_base/T=0.71: 0s | elapsed 1.2 min
+[308/456] E9/mmlu_stem/qwen3_1p7b_base/T=1: 0s | elapsed 1.2 min
+[309/456] E9/mmlu_stem/qwen3_1p7b_base/T=1.41: 0s | elapsed 1.2 min
+[310/456] E9/mmlu_stem/qwen3_1p7b_base/T=2: 0s | elapsed 1.2 min
+[311/456] E9/mmlu_stem/phi4_mini_instruct/T=0.5: 0s | elapsed 1.2 min
+[312/456] E9/mmlu_stem/phi4_mini_instruct/T=0.71: 0s | elapsed 1.2 min
+[313/456] E9/mmlu_stem/phi4_mini_instruct/T=1: 0s | elapsed 1.2 min
+[314/456] E9/mmlu_stem/phi4_mini_instruct/T=1.41: 0s | elapsed 1.2 min
+[315/456] E9/mmlu_stem/phi4_mini_instruct/T=2: 0s | elapsed 1.2 min
+[316/456] E9/mmlu_stem/falcon3_3b_base/T=0.5: 0s | elapsed 1.2 min
+[317/456] E9/mmlu_stem/falcon3_3b_base/T=1: 0s | elapsed 1.2 min
+[318/456] E9/mmlu_stem/falcon3_3b_base/T=0.71: 0s | elapsed 1.2 min
+[319/456] E9/mmlu_stem/falcon3_3b_base/T=1.41: 0s | elapsed 1.2 min
+[320/456] E9/mmlu_stem/falcon3_3b_base/T=2: 0s | elapsed 1.2 min
+[321/456] E9/mmlu_humanities/qwen3_4b_base/T=0.5: 0s | elapsed 1.2 min
+[322/456] E9/mmlu_humanities/qwen3_4b_base/T=0.71: 0s | elapsed 1.2 min
+[323/456] E9/mmlu_humanities/qwen3_4b_base/T=1: 0s | elapsed 1.2 min
+[324/456] E9/mmlu_humanities/qwen3_4b_base/T=1.41: 0s | elapsed 1.2 min
+[325/456] E9/mmlu_humanities/qwen3_4b_base/T=2: 0s | elapsed 1.2 min
+[326/456] E9/mmlu_humanities/qwen3_1p7b_base/T=0.5: 0s | elapsed 1.2 min
+[327/456] E9/mmlu_humanities/qwen3_1p7b_base/T=0.71: 0s | elapsed 1.2 min
+[328/456] E9/mmlu_humanities/qwen3_1p7b_base/T=1: 0s | elapsed 1.2 min
+[329/456] E9/mmlu_humanities/qwen3_1p7b_base/T=1.41: 0s | elapsed 1.2 min
+[330/456] E9/mmlu_humanities/qwen3_1p7b_base/T=2: 0s | elapsed 1.2 min
+[331/456] E9/mmlu_humanities/phi4_mini_instruct/T=0.5: 0s | elapsed 1.2 min
+[332/456] E9/mmlu_humanities/phi4_mini_instruct/T=0.71: 0s | elapsed 1.2 min
+[333/456] E9/mmlu_humanities/phi4_mini_instruct/T=1: 0s | elapsed 1.2 min
+[334/456] E9/mmlu_humanities/phi4_mini_instruct/T=1.41: 0s | elapsed 1.3 min
+[335/456] E9/mmlu_humanities/phi4_mini_instruct/T=2: 0s | elapsed 1.3 min
+[336/456] E9/mmlu_humanities/falcon3_3b_base/T=0.5: 0s | elapsed 1.3 min
+[337/456] E9/mmlu_humanities/falcon3_3b_base/T=0.71: 0s | elapsed 1.3 min
+[338/456] E9/mmlu_humanities/falcon3_3b_base/T=1: 0s | elapsed 1.3 min
+[339/456] E9/mmlu_humanities/falcon3_3b_base/T=2: 0s | elapsed 1.3 min
+[340/456] E9/mmlu_humanities/falcon3_3b_base/T=1.41: 0s | elapsed 1.3 min
+[341/456] E9/mmlu_social_sciences/qwen3_4b_base/T=0.5: 0s | elapsed 1.3 min
+[342/456] E9/mmlu_social_sciences/qwen3_4b_base/T=0.71: 0s | elapsed 1.3 min
+[343/456] E9/mmlu_social_sciences/qwen3_4b_base/T=1: 0s | elapsed 1.3 min
+[344/456] E9/mmlu_social_sciences/qwen3_4b_base/T=1.41: 0s | elapsed 1.3 min
+[345/456] E9/mmlu_social_sciences/qwen3_4b_base/T=2: 0s | elapsed 1.3 min
+[346/456] E9/mmlu_social_sciences/qwen3_1p7b_base/T=0.5: 0s | elapsed 1.3 min
+[347/456] E9/mmlu_social_sciences/qwen3_1p7b_base/T=0.71: 0s | elapsed 1.3 min
+[348/456] E9/mmlu_social_sciences/qwen3_1p7b_base/T=1: 0s | elapsed 1.3 min
+[349/456] E9/mmlu_social_sciences/qwen3_1p7b_base/T=2: 0s | elapsed 1.3 min
+[350/456] E9/mmlu_social_sciences/qwen3_1p7b_base/T=1.41: 0s | elapsed 1.3 min
+[351/456] E9/mmlu_social_sciences/phi4_mini_instruct/T=0.71: 0s | elapsed 1.3 min
+[352/456] E9/mmlu_social_sciences/phi4_mini_instruct/T=0.5: 0s | elapsed 1.3 min
+[353/456] E9/mmlu_social_sciences/phi4_mini_instruct/T=1.41: 0s | elapsed 1.3 min
+[354/456] E9/mmlu_social_sciences/phi4_mini_instruct/T=1: 0s | elapsed 1.3 min
+[355/456] E9/mmlu_social_sciences/phi4_mini_instruct/T=2: 0s | elapsed 1.3 min
+[356/456] E9/mmlu_social_sciences/falcon3_3b_base/T=0.5: 0s | elapsed 1.3 min
+[357/456] E9/mmlu_social_sciences/falcon3_3b_base/T=0.71: 0s | elapsed 1.3 min
+[358/456] E9/mmlu_social_sciences/falcon3_3b_base/T=1: 0s | elapsed 1.3 min
+[359/456] E9/mmlu_social_sciences/falcon3_3b_base/T=1.41: 0s | elapsed 1.3 min
+[360/456] E9/mmlu_social_sciences/falcon3_3b_base/T=2: 0s | elapsed 1.3 min
+[361/456] E9/mmlu_other/qwen3_4b_base/T=0.5: 0s | elapsed 1.3 min
+[362/456] E9/mmlu_other/qwen3_4b_base/T=0.71: 0s | elapsed 1.3 min
+[363/456] E9/mmlu_other/qwen3_4b_base/T=1: 0s | elapsed 1.3 min
+[364/456] E9/mmlu_other/qwen3_4b_base/T=1.41: 0s | elapsed 1.3 min
+[365/456] E9/mmlu_other/qwen3_4b_base/T=2: 0s | elapsed 1.4 min
+[366/456] E9/mmlu_other/qwen3_1p7b_base/T=0.5: 0s | elapsed 1.4 min
+[367/456] E9/mmlu_other/qwen3_1p7b_base/T=0.71: 0s | elapsed 1.4 min
+[368/456] E9/mmlu_other/qwen3_1p7b_base/T=1: 0s | elapsed 1.4 min
+[369/456] E9/mmlu_other/qwen3_1p7b_base/T=1.41: 0s | elapsed 1.4 min
+[370/456] E9/mmlu_other/qwen3_1p7b_base/T=2: 0s | elapsed 1.4 min
+[371/456] E9/mmlu_other/phi4_mini_instruct/T=0.5: 0s | elapsed 1.4 min
+[372/456] E9/mmlu_other/phi4_mini_instruct/T=0.71: 0s | elapsed 1.4 min
+[373/456] E9/mmlu_other/phi4_mini_instruct/T=1: 0s | elapsed 1.4 min
+[374/456] E9/mmlu_other/phi4_mini_instruct/T=1.41: 0s | elapsed 1.4 min
+[375/456] E9/mmlu_other/phi4_mini_instruct/T=2: 0s | elapsed 1.4 min
+[376/456] E9/mmlu_other/falcon3_3b_base/T=0.5: 0s | elapsed 1.4 min
+[377/456] E9/mmlu_other/falcon3_3b_base/T=0.71: 0s | elapsed 1.4 min
+[378/456] E9/mmlu_other/falcon3_3b_base/T=1: 0s | elapsed 1.4 min
+[379/456] E9/mmlu_other/falcon3_3b_base/T=1.41: 0s | elapsed 1.4 min
+[380/456] E9/mmlu_other/falcon3_3b_base/T=2: 0s | elapsed 1.4 min
+[381/456] E5/shoppers/xgb/noshift: 0s | elapsed 1.4 min
+[382/456] E6/shoppers/xgb/r=2: 0s | elapsed 1.4 min
+[383/456] E6/shoppers/xgb/r=10: 0s | elapsed 1.4 min
+[384/456] E6/shoppers/xgb/r=5: 0s | elapsed 1.4 min
+[385/456] E5/shoppers/lgbm/noshift: 0s | elapsed 1.4 min
+[386/456] E6/shoppers/lgbm/r=2: 0s | elapsed 1.4 min
+[387/456] E6/shoppers/lgbm/r=5: 0s | elapsed 1.4 min
+[388/456] E6/shoppers/lgbm/r=10: 0s | elapsed 1.4 min
+[389/456] E5/shoppers/mlp/noshift: 0s | elapsed 1.4 min
+[390/456] E6/shoppers/mlp/r=2: 0s | elapsed 1.4 min
+[391/456] E6/shoppers/mlp/r=5: 0s | elapsed 1.4 min
+[392/456] E6/shoppers/mlp/r=10: 0s | elapsed 1.4 min
+[393/456] E5/shoppers/catboost/noshift: 0s | elapsed 1.4 min
+[394/456] E6/shoppers/catboost/r=2: 0s | elapsed 1.5 min
+[395/456] E6/shoppers/catboost/r=5: 0s | elapsed 1.5 min
+[396/456] E6/shoppers/catboost/r=10: 0s | elapsed 1.5 min
+[397/456] E5/mmlu_stem/qwen3_4b_base/noshift: 0s | elapsed 1.5 min
+[398/456] E5/mmlu_stem/qwen3_1p7b_base/noshift: 1s | elapsed 1.5 min
+[399/456] E5/mmlu_stem/phi4_mini_instruct/noshift: 0s | elapsed 1.5 min
+[400/456] E5/mmlu_stem/falcon3_3b_base/noshift: 0s | elapsed 1.5 min
+[401/456] E5/mmlu_humanities/qwen3_4b_base/noshift: 0s | elapsed 1.5 min
+[402/456] E5/mmlu_humanities/qwen3_1p7b_base/noshift: 0s | elapsed 1.5 min
+[403/456] E5/mmlu_humanities/phi4_mini_instruct/noshift: 0s | elapsed 1.5 min
+[404/456] E5/mmlu_humanities/falcon3_3b_base/noshift: 0s | elapsed 1.5 min
+[405/456] E5/mmlu_social_sciences/qwen3_4b_base/noshift: 0s | elapsed 1.5 min
+[406/456] E5/mmlu_social_sciences/qwen3_1p7b_base/noshift: 0s | elapsed 1.5 min
+[407/456] E5/mmlu_social_sciences/phi4_mini_instruct/noshift: 0s | elapsed 1.5 min
+[408/456] E5/mmlu_social_sciences/falcon3_3b_base/noshift: 0s | elapsed 1.5 min
+[409/456] E5/mmlu_other/qwen3_4b_base/noshift: 0s | elapsed 1.5 min
+[410/456] E5/mmlu_other/qwen3_1p7b_base/noshift: 0s | elapsed 1.5 min
+[411/456] E5/mmlu_other/phi4_mini_instruct/noshift: 0s | elapsed 1.5 min
+[412/456] E5/mmlu_other/falcon3_3b_base/noshift: 0s | elapsed 1.5 min
+[413/456] E6/shoppers/xgb/natural: 0s | elapsed 1.5 min
+[414/456] E6/shoppers/lgbm/natural: 0s | elapsed 1.5 min
+[415/456] E6/shoppers/mlp/natural: 0s | elapsed 1.5 min
+[416/456] E6/shoppers/catboost/natural: 0s | elapsed 1.5 min
+[417/456] E5-seeds/shoppers/xgb_s1/noshift: 0s | elapsed 1.5 min
+[418/456] E6-seeds/shoppers/xgb_s1/r=2: 0s | elapsed 1.5 min
+[419/456] E6-seeds/shoppers/xgb_s1/r=5: 0s | elapsed 1.6 min
+[420/456] E6-seeds/shoppers/xgb_s1/r=10: 0s | elapsed 1.6 min
+[421/456] E5-seeds/shoppers/lgbm_s1/noshift: 0s | elapsed 1.6 min
+[422/456] E6-seeds/shoppers/lgbm_s1/r=2: 0s | elapsed 1.6 min
+[423/456] E6-seeds/shoppers/lgbm_s1/r=5: 0s | elapsed 1.6 min
+[424/456] E6-seeds/shoppers/lgbm_s1/r=10: 0s | elapsed 1.6 min
+[425/456] E5-seeds/shoppers/mlp_s1/noshift: 0s | elapsed 1.6 min
+[426/456] E6-seeds/shoppers/mlp_s1/r=2: 0s | elapsed 1.6 min
+[427/456] E6-seeds/shoppers/mlp_s1/r=5: 0s | elapsed 1.6 min
+[428/456] E6-seeds/shoppers/mlp_s1/r=10: 0s | elapsed 1.6 min
+[429/456] E5-seeds/shoppers/catboost_s1/noshift: 0s | elapsed 1.6 min
+[430/456] E6-seeds/shoppers/catboost_s1/r=2: 0s | elapsed 1.6 min
+[431/456] E6-seeds/shoppers/catboost_s1/r=5: 0s | elapsed 1.6 min
+[432/456] E6-seeds/shoppers/catboost_s1/r=10: 0s | elapsed 1.6 min
+[433/456] E5-seeds/shoppers/xgb_s2/noshift: 0s | elapsed 1.6 min
+[434/456] E6-seeds/shoppers/xgb_s2/r=2: 0s | elapsed 1.6 min
+[435/456] E6-seeds/shoppers/xgb_s2/r=5: 0s | elapsed 1.6 min
+[436/456] E6-seeds/shoppers/xgb_s2/r=10: 0s | elapsed 1.6 min
+[437/456] E5-seeds/shoppers/lgbm_s2/noshift: 0s | elapsed 1.6 min
+[438/456] E6-seeds/shoppers/lgbm_s2/r=2: 0s | elapsed 1.6 min
+[439/456] E6-seeds/shoppers/lgbm_s2/r=5: 0s | elapsed 1.6 min
+[440/456] E6-seeds/shoppers/lgbm_s2/r=10: 0s | elapsed 1.6 min
+[441/456] E5-seeds/shoppers/mlp_s2/noshift: 0s | elapsed 1.6 min
+[442/456] E6-seeds/shoppers/mlp_s2/r=2: 0s | elapsed 1.6 min
+[443/456] E6-seeds/shoppers/mlp_s2/r=10: 0s | elapsed 1.6 min
+[444/456] E6-seeds/shoppers/mlp_s2/r=5: 0s | elapsed 1.6 min
+[445/456] E5-seeds/shoppers/catboost_s2/noshift: 0s | elapsed 1.6 min
+[446/456] E6-seeds/shoppers/catboost_s2/r=2: 0s | elapsed 1.6 min
+[447/456] E6-seeds/shoppers/catboost_s2/r=5: 0s | elapsed 1.7 min
+[448/456] E6-seeds/shoppers/catboost_s2/r=10: 0s | elapsed 1.7 min
+[449/456] E6-seeds/shoppers/xgb_s1/natural: 0s | elapsed 1.7 min
+[450/456] E6-seeds/shoppers/xgb_s2/natural: 0s | elapsed 1.7 min
+[451/456] E6-seeds/shoppers/lgbm_s1/natural: 0s | elapsed 1.7 min
+[452/456] E6-seeds/shoppers/lgbm_s2/natural: 0s | elapsed 1.7 min
+[453/456] E6-seeds/shoppers/mlp_s1/natural: 0s | elapsed 1.7 min
+[454/456] E6-seeds/shoppers/mlp_s2/natural: 0s | elapsed 1.7 min
+[455/456] E6-seeds/shoppers/catboost_s1/natural: 0s | elapsed 1.7 min
+[456/456] E6-seeds/shoppers/catboost_s2/natural: 0s | elapsed 1.7 min
+===== C1 RESULTS =====
+C1 (pre-registration 2, osf.io/584gf): E5, E6, E9 | 456 setting runs | 5 trials | alphas [0.1, 0.2] | runtime 2 min | 2 workers | numpy 2.1.3
+Conf-OT is not in C1: it enters only after its reproduction gate (section 10); its E5 and E9 numbers come from the run that passes the gate.
+E6 hard classes: lowest coverage of split CP with LAC at alpha 0.1 on the fitting part (primary configuration).
+
+BUILT-IN LIMITS (N1 identities; every trial and alpha; must all be 0)
+  pc_hard_above_accuracy       0 of 4560 trial-alpha pairs
+  sfcp_outside_oracle          0 of 4560 trial-alpha pairs
+  ecp_below_split              0 of 4560 trial-alpha pairs
+  ecp_not_split_at_u_le_1      0 of 4560 trial-alpha pairs
+  PC-hard thresholds that were infinite (too few adaptation points; identity not applicable): 0
+  LS-CP EM runs stopped at 1,000 iterations without reaching 1e-8: 86
+
+E5 THE COST OF RECALIBRATION WITHOUT SHIFT: COVERAGE AT 90% (mean over trials; * = restored, >= 0.88)
+setting                                split     QTC   ECP-1   ECP-2 PC-hard   PC-ST     WCP    SFCP   LS-CP  Mondr.  oracle
+imagenet/clip_vit_b16                 0.920*  0.936*  0.993*  1.000*  0.725   0.925*  0.922*  0.791   0.896*  0.942*  0.936*
+imagenet/convnext_tiny                0.885*  0.869   0.991*  1.000*  0.598   0.800   0.876   0.707   0.898*  0.927*  0.895*
+imagenet/resnet50                     0.885*  0.884*  0.989*  1.000*  0.429   0.845   0.882*  0.495   0.924*  0.924*  0.885*
+imagenet/vit_b_16                     0.905*  0.909*  0.993*  1.000*  0.536   0.940*  0.900*  0.645   0.931*  0.929*  0.904*
+mmlu_humanities/falcon3_3b_base       0.919*  0.938*  0.938*  0.969*  0.775   0.869   0.912*  0.800   0.906*  0.912*  0.919*
+mmlu_humanities/phi4_mini_instruct    0.881*  0.906*  0.919*  0.931*  0.706   0.750   0.881*  0.700   0.881*  0.887*  0.881*
+mmlu_humanities/qwen3_1p7b_base       0.919*  0.950*  0.950*  0.963*  0.656   0.925*  0.900*  0.700   0.900*  0.931*  0.950*
+mmlu_humanities/qwen3_4b_base         0.944*  0.956*  0.963*  0.969*  0.625   0.938*  0.950*  0.700   0.944*  0.950*  0.938*
+mmlu_other/falcon3_3b_base            0.925*  0.919*  0.944*  0.956*  0.806   0.925*  0.919*  0.838   0.931*  0.912*  0.925*
+mmlu_other/phi4_mini_instruct         0.875   0.944*  0.919*  0.963*  0.762   0.894*  0.894*  0.787   0.875   0.900*  0.900*
+mmlu_other/qwen3_1p7b_base            0.938*  0.969*  0.956*  0.981*  0.719   0.869   0.938*  0.762   0.944*  0.950*  0.912*
+mmlu_other/qwen3_4b_base              0.906*  0.912*  0.944*  0.956*  0.531   0.762   0.912*  0.588   0.912*  0.919*  0.894*
+mmlu_social_sciences/falcon3_3b_base  0.896*  0.904*  0.920*  0.936*  0.808   0.936*  0.904*  0.848   0.896*  0.928*  0.872 
+mmlu_social_sciences/phi4_mini_instr  0.896*  0.912*  0.920*  0.928*  0.688   0.912*  0.904*  0.808   0.904*  0.904*  0.936*
+mmlu_social_sciences/qwen3_1p7b_base  0.944*  0.984*  0.960*  1.000*  0.712   0.912*  0.928*  0.728   0.944*  0.960*  0.960*
+mmlu_social_sciences/qwen3_4b_base    0.880*  0.896*  0.904*  0.944*  0.536   0.880*  0.880*  0.688   0.888*  0.904*  0.896*
+mmlu_stem/falcon3_3b_base             0.928*  0.872   0.936*  0.944*  0.752   0.856   0.936*  0.736   0.920*  0.896*  0.936*
+mmlu_stem/phi4_mini_instruct          0.880*  0.952*  0.936*  0.960*  0.720   0.920*  0.872   0.720   0.888*  0.896*  0.936*
+mmlu_stem/qwen3_1p7b_base             0.936*  0.944*  0.960*  0.976*  0.728   0.912*  0.928*  0.776   0.928*  0.944*  0.944*
+mmlu_stem/qwen3_4b_base               0.920*  0.952*  0.960*  0.984*  0.592   0.936*  0.920*  0.616   0.920*  0.944*  0.904*
+har/catboost                          0.832   0.874   0.963*  0.984*  0.800   0.811   0.832   0.842   0.821   0.847   0.868 
+har/lgbm                              0.889*  0.900*  0.974*  0.984*  0.811   0.853   0.900*  0.816   0.895*  0.921*  0.926*
+har/mlp                               0.900*  0.895*  0.942*  0.984*  0.879   0.879   0.889*  0.858   0.895*  0.916*  0.900*
+har/xgb                               0.900*  0.942*  0.932*  0.974*  0.863   0.963*  0.911*  0.895*  0.900*  0.932*  0.937*
+isolet/catboost                       0.897*  0.885*  0.982*  1.000*  0.758   0.818   0.903*  0.818   0.812   1.000*  0.861 
+isolet/lgbm                           0.927*  0.891*  0.988*  1.000*  0.745   0.855   0.927*  0.788   0.830   0.994*  0.964*
+isolet/mlp                            0.945*  0.964*  1.000*  1.000*  0.800   0.952*  0.939*  0.867   0.909*  1.000*  0.958*
+isolet/xgb                            0.939*  0.945*  0.994*  1.000*  0.715   0.915*  0.945*  0.770   0.915*  1.000*  0.945*
+shoppers/catboost                     0.905*  0.930*  0.905*  0.905*  0.905*  0.905*  0.915*  0.905*  0.910*  0.920*  0.905*
+shoppers/lgbm                         0.905*  0.955*  0.905*  0.905*  0.935*  0.935*  0.905*  0.935*  0.910*  0.915*  0.935*
+shoppers/mlp                          0.900*  0.900*  0.900*  0.900*  0.890*  0.890*  0.900*  0.890*  0.900*  0.910*  0.895*
+shoppers/xgb                          0.865   0.915*  0.865   0.865   0.865   0.865   0.865   0.865   0.865   0.870   0.895*
+amazon_id/deepcoral                   0.907*  0.952*  0.968*  0.989*  0.744   0.896*  0.904*  0.771   0.904*  0.917*  0.928*
+amazon_id/erm                         0.904*  0.917*  0.949*  0.976*  0.669   0.781   0.901*  0.701   0.896*  0.904*  0.925*
+amazon_id/groupdro                    0.915*  0.928*  0.939*  0.971*  0.811   0.909*  0.923*  0.835   0.909*  0.920*  0.939*
+amazon_id/irm                         0.901*  0.912*  0.957*  0.968*  0.797   0.923*  0.901*  0.837   0.904*  0.904*  0.907*
+civilcomments_val/deepcoral           0.914*  0.905*  0.914*  0.914*  0.813   0.924*  0.914*  0.813   0.914*  0.917*  0.914*
+civilcomments_val/erm                 0.933*  0.952*  0.933*  0.933*  0.854   0.908*  0.940*  0.854   0.933*  0.930*  0.937*
+civilcomments_val/groupdro            0.927*  0.940*  0.927*  0.927*  0.879   0.886*  0.863   0.879   0.930*  0.933*  0.889*
+civilcomments_val/irm                 0.886*  0.911*  0.886*  0.886*  0.844   0.898*  0.879   0.844   0.883*  0.886*  0.863 
+iwildcam_id/deepcoral                 0.895*  0.960*  0.975*  0.995*  0.650   0.845   0.900*  0.700   0.900*  0.915*  0.865 
+iwildcam_id/erm                       0.895*  0.920*  0.990*  1.000*  0.485   0.795   0.865   0.595   0.920*  0.920*  0.875 
+iwildcam_id/groupdro                  0.895*  0.920*  0.980*  0.995*  0.740   0.840   0.885*  0.745   0.885*  0.935*  0.915*
+iwildcam_id/irm                       0.870   0.915*  0.985*  1.000*  0.660   0.755   0.865   0.680   0.860   0.900*  0.880*
+rxrx1_id/deepcoral                    0.908*  0.920*  0.992*  1.000*  0.440   0.940*  0.904*  0.572   0.852   0.984*  0.916*
+rxrx1_id/erm                          0.932*  0.960*  1.000*  1.000*  0.412   0.928*  0.932*  0.512   0.888*  0.988*  0.908*
+rxrx1_id/groupdro                     0.876   0.936*  0.996*  1.000*  0.620   0.828   0.864   0.660   0.792   0.980*  0.896*
+rxrx1_id/irm                          0.932*  0.972*  0.996*  1.000*  0.484   0.776   0.928*  0.612   0.748   0.980*  0.892*
+
+E6 COVERAGE UNDER LABEL SHIFT AT 90% (r = 1/keep-rate of the easy classes)
+setting                                split     QTC   ECP-1   ECP-2 PC-hard   PC-ST     WCP    SFCP   LS-CP  Mondr.  oracle
+amazon_id/deepcoral/r=10              0.913*  0.942*  0.967*  0.984*  0.748   0.904*  0.909*  0.767   0.914*  0.910*  0.899*
+amazon_id/erm/r=10                    0.882*  0.889*  0.936*  0.970*  0.676   0.888*  0.886*  0.723   0.894*  0.889*  0.897*
+amazon_id/groupdro/r=10               0.890*  0.882*  0.929*  0.972*  0.785   0.910*  0.894*  0.804   0.878   0.895*  0.875 
+amazon_id/irm/r=10                    0.906*  0.934*  0.957*  0.965*  0.824   0.934*  0.918*  0.815   0.902*  0.903*  0.933*
+amazon_id/deepcoral/r=2               0.914*  0.937*  0.964*  0.980*  0.734   0.871   0.901*  0.751   0.917*  0.907*  0.914*
+amazon_id/erm/r=2                     0.871   0.905*  0.935*  0.970*  0.676   0.846   0.878   0.683   0.868   0.888*  0.899*
+amazon_id/groupdro/r=2                0.909*  0.926*  0.950*  0.967*  0.838   0.922*  0.923*  0.839   0.903*  0.927*  0.914*
+amazon_id/irm/r=2                     0.922*  0.936*  0.960*  0.970*  0.836   0.943*  0.933*  0.817   0.908*  0.922*  0.937*
+amazon_id/deepcoral/r=5               0.913*  0.957*  0.960*  0.988*  0.750   0.924*  0.921*  0.775   0.913*  0.917*  0.902*
+amazon_id/erm/r=5                     0.895*  0.951*  0.947*  0.967*  0.689   0.898*  0.895*  0.762   0.911*  0.890*  0.930*
+amazon_id/groupdro/r=5                0.918*  0.922*  0.945*  0.973*  0.837   0.917*  0.914*  0.832   0.910*  0.918*  0.922*
+amazon_id/irm/r=5                     0.908*  0.923*  0.950*  0.969*  0.810   0.954*  0.901*  0.799   0.904*  0.908*  0.867 
+har/catboost/r=10                     0.867   0.950*  0.962*  0.982*  0.878   0.878   0.876   0.897*  0.860   0.838   0.913*
+har/lgbm/r=10                         0.859   0.894*  0.955*  0.982*  0.809   0.817   0.884*  0.762   0.906*  0.928*  0.779 
+har/mlp/r=10                          0.918*  0.913*  0.963*  0.992*  0.855   0.855   0.893*  0.863   0.897*  0.916*  0.947*
+har/xgb/r=10                          0.839   0.932*  0.929*  0.978*  0.815   0.957*  0.851   0.851   0.861   0.900*  0.872 
+har/catboost/r=2                      0.875   0.944*  0.978*  1.000*  0.924*  0.924*  0.875   0.911*  0.876   0.895*  0.964*
+har/lgbm/r=2                          0.891*  0.854   0.980*  0.986*  0.821   0.868   0.917*  0.820   0.904*  0.925*  0.905*
+har/mlp/r=2                           0.903*  0.912*  0.965*  1.000*  0.891*  0.942*  0.909*  0.906*  0.909*  0.944*  0.935*
+har/xgb/r=2                           0.889*  0.941*  0.926*  0.956*  0.855   0.912*  0.896*  0.883*  0.889*  0.912*  0.911*
+har/catboost/r=5                      0.893*  0.966*  0.959*  0.992*  0.894*  0.894*  0.893*  0.902*  0.887*  0.875   0.910*
+har/lgbm/r=5                          0.908*  0.933*  0.983*  0.991*  0.891*  0.924*  0.908*  0.864   0.933*  0.966*  0.949*
+har/mlp/r=5                           0.966*  0.983*  1.000*  1.000*  0.915*  0.923*  0.941*  0.948*  0.931*  0.983*  0.991*
+har/xgb/r=5                           0.868   0.967*  0.921*  0.983*  0.816   0.961*  0.868   0.869   0.877   0.923*  0.945*
+imagenet/clip_vit_b16/r=10            0.919*  0.923*  0.993*  1.000*  0.743   0.912*  0.897*  0.794   0.890*  0.948*  0.908*
+imagenet/convnext_tiny/r=10           0.902*  0.908*  0.991*  1.000*  0.639   0.872   0.904*  0.720   0.926*  0.930*  0.934*
+imagenet/resnet50/r=10                0.880   0.872   0.993*  1.000*  0.417   0.933*  0.870   0.486   0.928*  0.915*  0.877 
+imagenet/vit_b_16/r=10                0.919*  0.914*  0.996*  0.996*  0.538   0.948*  0.912*  0.649   0.925*  0.943*  0.880*
+imagenet/clip_vit_b16/r=2             0.926*  0.941*  0.992*  1.000*  0.745   0.961*  0.921*  0.805   0.908*  0.945*  0.933*
+imagenet/convnext_tiny/r=2            0.900*  0.885*  0.985*  1.000*  0.667   0.865   0.892*  0.736   0.899*  0.938*  0.917*
+imagenet/resnet50/r=2                 0.890*  0.899*  0.995*  1.000*  0.488   0.899*  0.885*  0.557   0.918*  0.926*  0.911*
+imagenet/vit_b_16/r=2                 0.912*  0.910*  0.995*  1.000*  0.549   0.953*  0.900*  0.637   0.938*  0.941*  0.922*
+imagenet/clip_vit_b16/r=5             0.902*  0.933*  0.990*  1.000*  0.716   0.874   0.896*  0.776   0.899*  0.937*  0.886*
+imagenet/convnext_tiny/r=5            0.903*  0.909*  0.997*  1.000*  0.663   0.922*  0.897*  0.745   0.925*  0.943*  0.906*
+imagenet/resnet50/r=5                 0.911*  0.948*  0.993*  1.000*  0.466   0.876   0.914*  0.544   0.929*  0.941*  0.951*
+imagenet/vit_b_16/r=5                 0.926*  0.915*  0.990*  1.000*  0.592   0.984*  0.911*  0.673   0.942*  0.932*  0.908*
+isolet/catboost/r=10                  0.953*  0.957*  1.000*  1.000*  0.839   0.896*  0.944*  0.887*  0.838   1.000*  0.958*
+isolet/lgbm/r=10                      0.934*  0.967*  0.979*  1.000*  0.810   0.979*  0.922*  0.826   0.806   0.988*  0.947*
+isolet/mlp/r=10                       0.897*  0.949*  1.000*  1.000*  0.811   0.967*  0.919*  0.856   0.844   0.990*  0.919*
+isolet/xgb/r=10                       0.887*  0.934*  0.987*  1.000*  0.631   0.896*  0.887*  0.723   0.922*  1.000*  0.956*
+isolet/catboost/r=2                   0.908*  0.891*  0.975*  1.000*  0.790   0.931*  0.908*  0.815   0.777   1.000*  0.891*
+isolet/lgbm/r=2                       0.900*  0.950*  0.983*  1.000*  0.793   0.916*  0.884*  0.825   0.842   1.000*  0.942*
+isolet/mlp/r=2                        0.937*  0.938*  1.000*  1.000*  0.783   0.968*  0.946*  0.879   0.914*  1.000*  0.958*
+isolet/xgb/r=2                        0.934*  0.933*  0.992*  1.000*  0.665   0.922*  0.926*  0.753   0.942*  1.000*  0.958*
+isolet/catboost/r=5                   0.908*  0.929*  0.979*  1.000*  0.808   0.870   0.897*  0.821   0.868   1.000*  0.899*
+isolet/lgbm/r=5                       0.896*  0.907*  0.983*  1.000*  0.700   0.901*  0.888*  0.753   0.846   1.000*  0.866 
+isolet/mlp/r=5                        0.931*  0.952*  1.000*  1.000*  0.800   0.949*  0.931*  0.869   0.949*  0.991*  0.920*
+isolet/xgb/r=5                        0.907*  0.937*  1.000*  1.000*  0.639   0.861   0.897*  0.720   0.887*  1.000*  0.938*
+shoppers/catboost/natural             0.770   0.922*  0.770   0.770   0.872   0.872   0.794   0.872   0.774   0.778   0.913*
+shoppers/lgbm/natural                 0.719   0.894*  0.719   0.719   0.863   0.863   0.819   0.863   0.732   0.750   0.906*
+shoppers/mlp/natural                  0.763   0.958*  0.763   0.763   0.872   0.872   0.758   0.872   0.766   0.780   0.913*
+shoppers/xgb/natural                  0.692   0.854   0.692   0.692   0.783   0.800   0.688   0.783   0.702   0.721   0.878 
+shoppers/catboost/r=10                0.947*  0.965*  0.947*  0.947*  0.926*  0.926*  0.947*  0.926*  0.947*  0.947*  0.926*
+shoppers/lgbm/r=10                    0.886*  0.915*  0.886*  0.886*  0.906*  0.906*  0.878   0.906*  0.886*  0.886*  0.906*
+shoppers/mlp/r=10                     0.898*  0.835   0.898*  0.898*  0.870   0.870   0.898*  0.870   0.907*  0.907*  0.880 
+shoppers/xgb/r=10                     0.820   0.838   0.820   0.820   0.836   0.836   0.820   0.836   0.782   0.801   0.854 
+shoppers/catboost/r=2                 0.929*  0.954*  0.929*  0.929*  0.928*  0.928*  0.929*  0.928*  0.929*  0.935*  0.928*
+shoppers/lgbm/r=2                     0.873   0.933*  0.873   0.873   0.953*  0.953*  0.866   0.953*  0.880   0.893*  0.953*
+shoppers/mlp/r=2                      0.910*  0.890*  0.910*  0.910*  0.883*  0.883*  0.910*  0.883*  0.903*  0.922*  0.883*
+shoppers/xgb/r=2                      0.856   0.922*  0.856   0.856   0.861   0.861   0.856   0.861   0.856   0.850   0.867 
+shoppers/catboost/r=5                 0.931*  0.982*  0.931*  0.931*  0.888*  0.888*  0.921*  0.888*  0.931*  0.931*  0.888*
+shoppers/lgbm/r=5                     0.861   0.882*  0.861   0.861   0.923*  0.923*  0.851   0.923*  0.861   0.869   0.923*
+shoppers/mlp/r=5                      0.886*  0.835   0.886*  0.886*  0.868   0.868   0.886*  0.868   0.886*  0.894*  0.895*
+shoppers/xgb/r=5                      0.868   0.886*  0.868   0.868   0.868   0.868   0.860   0.868   0.840   0.858   0.919*
+
+E9 MEAN COVERAGE AT 90% BY TEMPERATURE (mean over the 32 settings)
+method      T=0.5   T=0.71  T=1     T=1.41  T=2    
+split CP      0.878   0.898   0.907   0.896   0.856
+QTC           0.766   0.823   0.922   0.997   1.000
+ECP-1         0.897   0.928   0.956   0.972   0.982
+ECP-2         0.909   0.946   0.975   0.991   0.998
+PC-ST         0.732   0.764   0.883   0.974   0.994
+WCP           0.870   0.874   0.907   0.928   0.913
+SFCP          0.735   0.746   0.757   0.766   0.771
+oracle        0.918   0.920   0.918   0.918   0.915
+
+CONFIRMATORY PREDICTIONS (pre-registration 2, section 7)
+E5-H1                QTC      (lac   ) n= 48 no cost without shift: settings with coverage >= 0.88 and size <= 1.25 x split: 30 [min coverage 0.869; max size ratio 3.10] | NOT supported
+E5-H1                PC-ST    (margin) n= 48 no cost without shift: settings with coverage >= 0.88 and size <= 1.25 x split: 21 [min coverage 0.750; max size ratio 2.83] | NOT supported
+E5-H1                WCP      (lac   ) n= 48 no cost without shift: settings with coverage >= 0.88 and size <= 1.25 x split: 39 [min coverage 0.832; max size ratio 1.08] | NOT supported
+E5-H2                ECP-1    (lac   ) n= 16 settings with f(u) >= 2 whose size > 1.25 x split: 16 [16 of 16 (100%)] | SUPPORTED
+E5-H2                ECP-2    (lac   ) n= 20 settings with f(u) >= 2 whose size > 1.25 x split: 20 [20 of 20 (100%)] | SUPPORTED
+E5-H3                SFCP     (lac   ) n= 34 settings with accuracy < 0.85 where SFCP coverage < 0.88: 34 [34 of 34] | SUPPORTED
+E6-H1                Mondrian (lac   ) n= 60 synthetic label-shift settings restored: 54 [54 of 60 (needed all)] | NOT supported
+E6-H2                LS-CP    (lac   ) n= 60 synthetic label-shift settings restored: 42 [42 of 60 (needed >= 75%)] | NOT supported
+E6-H3                LS-CP    (lac   ) n=  4 Online Shoppers models restored: 0 [0 of 4] | NOT supported
+E9-H1                QTC      (lac   ) n= 32 mean over settings of Spearman rho(T, coverage): +0.978 [rho > 0 in 32 of 32] | p 0.0005 | Holm 0.002 | SUPPORTED
+E9-H1                ECP-1    (lac   ) n= 32 mean over settings of Spearman rho(T, coverage): +0.973 [rho > 0 in 32 of 32] | p 0.0005 | Holm 0.002 | SUPPORTED
+E9-H1                ECP-2    (lac   ) n= 32 mean over settings of Spearman rho(T, coverage): +0.943 [rho > 0 in 32 of 32] | p 0.0005 | Holm 0.002 | SUPPORTED
+E9-H1                PC-ST    (margin) n= 32 mean over settings of Spearman rho(T, coverage): +0.982 [rho > 0 in 32 of 32] | p 0.0005 | Holm 0.002 | SUPPORTED
+E9 positive control  oracle   (lac   ) n=160 setting-temperature pairs where the oracle is restored: 143 [143 of 160] | NOT supported
+
+SECONDARY AND SENSITIVITY (not confirmatory)
+E5-H1 rule                       QTC      aps    alpha 0.1  n= 48: 37
+E5-H1 rule                       WCP      aps    alpha 0.1  n= 48: 38
+E6 restored (synthetic)          Mondrian aps    alpha 0.1  n= 60: 58
+E6 restored (synthetic)          LS-CP    aps    alpha 0.1  n= 60: 43
+E9-H1 mean rho                   QTC      aps    alpha 0.1  n= 32: +0.986 | p 0.0005
+E5-H1 rule                       QTC      raps   alpha 0.1  n= 48: 36
+E5-H1 rule                       WCP      raps   alpha 0.1  n= 48: 39
+E6 restored (synthetic)          Mondrian raps   alpha 0.1  n= 60: 57
+E6 restored (synthetic)          LS-CP    raps   alpha 0.1  n= 60: 44
+E9-H1 mean rho                   QTC      raps   alpha 0.1  n= 32: +0.986 | p 0.0005
+E5-H1 rule                       QTC      lac    alpha 0.2  n= 48: 36
+E5-H1 rule                       WCP      lac    alpha 0.2  n= 48: 36
+E6 restored (synthetic)          Mondrian lac    alpha 0.2  n= 60: 53
+E6 restored (synthetic)          LS-CP    lac    alpha 0.2  n= 60: 42
+E9-H1 mean rho                   QTC      lac    alpha 0.2  n= 32: +0.987 | p 0.0005
+E5-H1 rule                       QTC      aps    alpha 0.2  n= 48: 38
+E5-H1 rule                       WCP      aps    alpha 0.2  n= 48: 40
+E6 restored (synthetic)          Mondrian aps    alpha 0.2  n= 60: 53
+E6 restored (synthetic)          LS-CP    aps    alpha 0.2  n= 60: 42
+E9-H1 mean rho                   QTC      aps    alpha 0.2  n= 32: +0.995 | p 0.0005
+E5-H1 rule                       QTC      raps   alpha 0.2  n= 48: 37
+E5-H1 rule                       WCP      raps   alpha 0.2  n= 48: 42
+E6 restored (synthetic)          Mondrian raps   alpha 0.2  n= 60: 53
+E6 restored (synthetic)          LS-CP    raps   alpha 0.2  n= 60: 43
+E9-H1 mean rho                   QTC      raps   alpha 0.2  n= 32: +0.996 | p 0.0005
+E9-H1 mean rho                   ECP-1    lac    alpha 0.2  n= 32: +0.752 | p 0.0005
+E9-H1 mean rho                   ECP-2    lac    alpha 0.2  n= 32: +0.961 | p 0.0005
+E9-H1 mean rho                   PC-ST    margin alpha 0.2  n= 32: +0.975 | p 0.0005
+E5-H1 rule, tabular, seed 0      QTC      lac    alpha 0.1  n= 12: 9
+E5-H1 rule, tabular, seed 0      PC-ST    margin alpha 0.1  n= 12: 3
+E5-H1 rule, tabular, seed 0      WCP      lac    alpha 0.1  n= 12: 10
+E6 restored, tabular synthetic, seed 0 Mondrian lac    alpha 0.1  n= 36: 30
+E6 restored, tabular synthetic, seed 0 LS-CP    lac    alpha 0.1  n= 36: 20
+E6 restored, tabular natural, seed 0 LS-CP    lac    alpha 0.1  n=  4: 0
+E9-H1 mean rho, tabular, seed 0  QTC      lac    alpha 0.1  n=  8: +0.978 | p 0.0039
+E9-H1 mean rho, tabular, seed 0  ECP-1    lac    alpha 0.1  n=  8: +0.909 | p 0.0039
+E9-H1 mean rho, tabular, seed 0  ECP-2    lac    alpha 0.1  n=  8: +0.878 | p 0.0039
+E9-H1 mean rho, tabular, seed 0  PC-ST    margin alpha 0.1  n=  8: +0.958 | p 0.0039
+E5-H1 rule, tabular, seeds 1-2   QTC      lac    alpha 0.1  n= 24: 16
+E5-H1 rule, tabular, seeds 1-2   PC-ST    margin alpha 0.1  n= 24: 10
+E5-H1 rule, tabular, seeds 1-2   WCP      lac    alpha 0.1  n= 24: 18
+E6 restored, tabular synthetic, seeds 1-2 Mondrian lac    alpha 0.1  n= 72: 68
+E6 restored, tabular synthetic, seeds 1-2 LS-CP    lac    alpha 0.1  n= 72: 49
+E6 restored, tabular natural, seeds 1-2 LS-CP    lac    alpha 0.1  n=  8: 0
+E9-H1 mean rho, tabular, seeds 1-2 QTC      lac    alpha 0.1  n= 16: +0.975 | p 1.5e-05
+E9-H1 mean rho, tabular, seeds 1-2 ECP-1    lac    alpha 0.1  n= 16: +0.817 | p 3.1e-05
+E9-H1 mean rho, tabular, seeds 1-2 ECP-2    lac    alpha 0.1  n= 16: +0.886 | p 1.5e-05
+E9-H1 mean rho, tabular, seeds 1-2 PC-ST    margin alpha 0.1  n= 16: +0.968 | p 1.5e-05
+E9-H1 dataset level (sign test)  QTC      lac    alpha 0.1  n=  8: +0.978 | p 0.0039
+E9-H1 dataset level (sign test)  ECP-1    lac    alpha 0.1  n=  8: +0.973 | p 0.0039
+E9-H1 dataset level (sign test)  ECP-2    lac    alpha 0.1  n=  8: +0.943 | p 0.0039
+E9-H1 dataset level (sign test)  PC-ST    margin alpha 0.1  n=  8: +0.982 | p 0.0039
+===== END C1 RESULTS =====
+ok   test_end_to_end_and_e4_identity (114.8s)
+ok   test_manifests_and_locate (0.1s)
+ok   test_natural_shoppers_equals_e4_bit_for_bit (0.8s)
+ok   test_no_shift_coverage_is_exact (3.2s)
+ok   test_noshift_parts_and_hard_classes (0.0s)
+all 5 C1 tests passed in 119.0s
+$ python -c "import c_data as D; D.locate(D.needed_files(), ['/kaggle/input'])"
+71 prediction files found and verified against the registered manifests (SHA-256)
+$ python -W ignore c1_analyses.py --input-root /kaggle/input --out-dir results/c1
+71 prediction files found and verified against the registered manifests (SHA-256)
+C1: 456 setting runs (E5, E6, E9), 100 trials each, 4 workers
+[1/456] E9/imagenet/resnet50/T=1: 496s | elapsed 8.3 min
+[2/456] E9/imagenet/resnet50/T=1.41: 526s | elapsed 8.8 min
+[3/456] E9/imagenet/resnet50/T=0.71: 528s | elapsed 8.9 min
+[4/456] E9/imagenet/resnet50/T=0.5: 529s | elapsed 8.9 min
+[5/456] E9/imagenet/resnet50/T=2: 527s | elapsed 17.1 min
+[6/456] E9/imagenet/vit_b_16/T=1: 496s | elapsed 17.2 min
+[7/456] E9/imagenet/vit_b_16/T=0.5: 520s | elapsed 17.5 min
+[8/456] E9/imagenet/vit_b_16/T=0.71: 519s | elapsed 17.5 min
+[9/456] E9/imagenet/vit_b_16/T=2: 525s | elapsed 25.9 min
+[10/456] E9/imagenet/vit_b_16/T=1.41: 527s | elapsed 25.9 min
+[11/456] E9/imagenet/convnext_tiny/T=0.5: 521s | elapsed 26.2 min
+[12/456] E9/imagenet/convnext_tiny/T=0.71: 521s | elapsed 26.2 min
+[13/456] E9/imagenet/convnext_tiny/T=1: 498s | elapsed 34.2 min
+[14/456] E9/imagenet/convnext_tiny/T=1.41: 530s | elapsed 34.8 min
+[15/456] E9/imagenet/convnext_tiny/T=2: 515s | elapsed 34.8 min
+[16/456] E9/imagenet/clip_vit_b16/T=0.5: 532s | elapsed 35.1 min
+[17/456] E9/imagenet/clip_vit_b16/T=0.71: 524s | elapsed 42.9 min
+[18/456] E9/imagenet/clip_vit_b16/T=1: 494s | elapsed 43.0 min
+[19/456] E9/imagenet/clip_vit_b16/T=1.41: 528s | elapsed 43.6 min
+[20/456] E9/imagenet/clip_vit_b16/T=2: 524s | elapsed 43.8 min
+[21/456] E6/imagenet/resnet50/r=10: 765s | elapsed 56.6 min
+[22/456] E6/imagenet/resnet50/r=5: 807s | elapsed 57.0 min
+[23/456] E6/imagenet/resnet50/r=2: 914s | elapsed 58.2 min
+[24/456] E5/imagenet/resnet50/noshift: 1127s | elapsed 61.7 min
+[25/456] E6/imagenet/vit_b_16/r=5: 710s | elapsed 70.1 min
+[26/456] E6/imagenet/vit_b_16/r=2: 873s | elapsed 71.6 min
+[27/456] E6/imagenet/vit_b_16/r=10: 714s | elapsed 73.6 min
+[28/456] E5/imagenet/vit_b_16/noshift: 1118s | elapsed 75.2 min
+[29/456] E6/imagenet/convnext_tiny/r=5: 799s | elapsed 87.0 min
+[30/456] E6/imagenet/convnext_tiny/r=2: 979s | elapsed 87.9 min
+[31/456] E6/imagenet/convnext_tiny/r=10: 807s | elapsed 88.7 min
+[32/456] E5/imagenet/convnext_tiny/noshift: 1268s | elapsed 91.2 min
+[33/456] E6/imagenet/clip_vit_b16/r=5: 851s | elapsed 102.8 min
+[34/456] E6/imagenet/clip_vit_b16/r=10: 825s | elapsed 105.0 min
+[35/456] E6/imagenet/clip_vit_b16/r=2: 1082s | elapsed 105.9 min
+[36/456] E5/imagenet/clip_vit_b16/noshift: 1252s | elapsed 107.8 min
+[37/456] E5/rxrx1_id/erm/noshift: 824s | elapsed 116.6 min
+[38/456] E9/isolet/xgb/T=0.5: 26s | elapsed 117.0 min
+[39/456] E9/isolet/xgb/T=0.71: 26s | elapsed 117.5 min
+[40/456] E9/isolet/xgb/T=1: 26s | elapsed 117.9 min
+[41/456] E9/isolet/xgb/T=1.41: 26s | elapsed 118.3 min
+[42/456] E9/isolet/xgb/T=2: 26s | elapsed 118.8 min
+[43/456] E9/isolet/lgbm/T=0.5: 26s | elapsed 119.2 min
+[44/456] E9/isolet/lgbm/T=0.71: 26s | elapsed 119.6 min
+[45/456] E9/isolet/lgbm/T=1: 26s | elapsed 120.1 min
+[46/456] E5/rxrx1_id/deepcoral/noshift: 920s | elapsed 120.3 min
+[47/456] E9/isolet/lgbm/T=1.41: 25s | elapsed 120.5 min
+[48/456] E5/rxrx1_id/groupdro/noshift: 772s | elapsed 120.7 min
+[49/456] E9/isolet/lgbm/T=2: 26s | elapsed 120.7 min
+[50/456] E9/isolet/mlp/T=0.5: 24s | elapsed 120.9 min
+[51/456] E9/isolet/mlp/T=1: 23s | elapsed 121.1 min
+[52/456] E9/isolet/mlp/T=0.71: 25s | elapsed 121.1 min
+[53/456] E9/isolet/mlp/T=1.41: 24s | elapsed 121.3 min
+[54/456] E9/isolet/catboost/T=0.5: 23s | elapsed 121.5 min
+[55/456] E9/isolet/mlp/T=2: 24s | elapsed 121.5 min
+[56/456] E9/isolet/catboost/T=0.71: 25s | elapsed 121.7 min
+[57/456] E9/isolet/catboost/T=1.41: 23s | elapsed 121.9 min
+[58/456] E9/isolet/catboost/T=1: 24s | elapsed 121.9 min
+[59/456] E9/isolet/catboost/T=2: 24s | elapsed 122.1 min
+[60/456] E9/har/xgb/T=0.71: 33s | elapsed 122.4 min
+[61/456] E9/har/xgb/T=0.5: 34s | elapsed 122.5 min
+[62/456] E9/har/xgb/T=1: 34s | elapsed 122.7 min
+[63/456] E9/har/xgb/T=1.41: 33s | elapsed 123.0 min
+[64/456] E9/har/xgb/T=2: 34s | elapsed 123.0 min
+[65/456] E9/har/lgbm/T=0.5: 33s | elapsed 123.3 min
+[66/456] E9/har/lgbm/T=0.71: 33s | elapsed 123.6 min
+[67/456] E9/har/lgbm/T=1: 33s | elapsed 123.6 min
+[68/456] E9/har/lgbm/T=1.41: 34s | elapsed 123.8 min
+[69/456] E9/har/mlp/T=0.5: 32s | elapsed 124.1 min
+[70/456] E9/har/lgbm/T=2: 34s | elapsed 124.1 min
+[71/456] E9/har/mlp/T=0.71: 34s | elapsed 124.4 min
+[72/456] E9/har/mlp/T=1: 33s | elapsed 124.6 min
+[73/456] E9/har/mlp/T=1.41: 34s | elapsed 124.7 min
+[74/456] E9/har/mlp/T=2: 34s | elapsed 125.0 min
+[75/456] E9/har/catboost/T=0.5: 34s | elapsed 125.2 min
+[76/456] E9/har/catboost/T=0.71: 32s | elapsed 125.2 min
+[77/456] E9/har/catboost/T=1: 34s | elapsed 125.5 min
+[78/456] E9/har/catboost/T=2: 32s | elapsed 125.8 min
+[79/456] E9/har/catboost/T=1.41: 34s | elapsed 125.8 min
+[80/456] E5/isolet/xgb/noshift: 25s | elapsed 125.9 min
+[81/456] E6/isolet/xgb/r=5: 19s | elapsed 126.1 min
+[82/456] E6/isolet/xgb/r=2: 21s | elapsed 126.1 min
+[83/456] E6/isolet/xgb/r=10: 18s | elapsed 126.3 min
+[84/456] E6/isolet/lgbm/r=2: 21s | elapsed 126.5 min
+[85/456] E5/isolet/lgbm/noshift: 24s | elapsed 126.5 min
+[86/456] E6/isolet/lgbm/r=5: 19s | elapsed 126.6 min
+[87/456] E6/isolet/lgbm/r=10: 19s | elapsed 126.8 min
+[88/456] E5/isolet/mlp/noshift: 24s | elapsed 126.9 min
+[89/456] E6/isolet/mlp/r=2: 21s | elapsed 126.9 min
+[90/456] E6/isolet/mlp/r=5: 19s | elapsed 127.1 min
+[91/456] E6/isolet/mlp/r=10: 17s | elapsed 127.2 min
+[92/456] E5/isolet/catboost/noshift: 25s | elapsed 127.3 min
+[93/456] E6/isolet/catboost/r=2: 21s | elapsed 127.5 min
+[94/456] E6/isolet/catboost/r=5: 19s | elapsed 127.5 min
+[95/456] E6/isolet/catboost/r=10: 19s | elapsed 127.7 min
+[96/456] E6/har/xgb/r=2: 29s | elapsed 128.0 min
+[97/456] E5/har/xgb/noshift: 34s | elapsed 128.0 min
+[98/456] E6/har/xgb/r=5: 27s | elapsed 128.1 min
+[99/456] E6/har/xgb/r=10: 24s | elapsed 128.4 min
+[100/456] E5/har/lgbm/noshift: 34s | elapsed 128.6 min
+[101/456] E6/har/lgbm/r=2: 29s | elapsed 128.6 min
+[102/456] E6/har/lgbm/r=5: 27s | elapsed 128.8 min
+[103/456] E6/har/lgbm/r=10: 23s | elapsed 129.0 min
+[104/456] E5/har/mlp/noshift: 35s | elapsed 129.2 min
+[105/456] E6/har/mlp/r=2: 30s | elapsed 129.3 min
+[106/456] E6/har/mlp/r=5: 26s | elapsed 129.4 min
+[107/456] E6/har/mlp/r=10: 24s | elapsed 129.6 min
+[108/456] E6/har/catboost/r=2: 30s | elapsed 129.9 min
+[109/456] E5/har/catboost/noshift: 34s | elapsed 129.9 min
+[110/456] E6/har/catboost/r=5: 25s | elapsed 130.0 min
+[111/456] E6/har/catboost/r=10: 23s | elapsed 130.3 min
+[112/456] E5-seeds/isolet/xgb_s1/noshift: 25s | elapsed 130.3 min
+[113/456] E6-seeds/isolet/xgb_s1/r=2: 22s | elapsed 130.4 min
+[114/456] E5/rxrx1_id/irm/noshift: 1480s | elapsed 130.6 min
+[115/456] E6-seeds/isolet/xgb_s1/r=5: 18s | elapsed 130.6 min
+[116/456] E6-seeds/isolet/xgb_s1/r=10: 19s | elapsed 130.6 min
+[117/456] E9-seeds/isolet/xgb_s1/T=0.5: 24s | elapsed 130.8 min
+[118/456] E9-seeds/isolet/xgb_s1/T=1: 24s | elapsed 131.0 min
+[119/456] E9-seeds/isolet/xgb_s1/T=0.71: 24s | elapsed 131.0 min
+[120/456] E9-seeds/isolet/xgb_s1/T=1.41: 24s | elapsed 131.1 min
+[121/456] E9-seeds/isolet/xgb_s1/T=2: 24s | elapsed 131.2 min
+[122/456] E6-seeds/isolet/lgbm_s1/r=2: 21s | elapsed 131.4 min
+[123/456] E6-seeds/isolet/lgbm_s1/r=5: 19s | elapsed 131.4 min
+[124/456] E5-seeds/isolet/lgbm_s1/noshift: 25s | elapsed 131.4 min
+[125/456] E6-seeds/isolet/lgbm_s1/r=10: 18s | elapsed 131.5 min
+[126/456] E9-seeds/isolet/lgbm_s1/T=0.5: 24s | elapsed 131.8 min
+[127/456] E9-seeds/isolet/lgbm_s1/T=0.71: 24s | elapsed 131.8 min
+[128/456] E9-seeds/isolet/lgbm_s1/T=1: 24s | elapsed 131.8 min
+[129/456] E9-seeds/isolet/lgbm_s1/T=1.41: 24s | elapsed 131.9 min
+[130/456] E9-seeds/isolet/lgbm_s1/T=2: 24s | elapsed 132.2 min
+[131/456] E6-seeds/isolet/mlp_s1/r=2: 22s | elapsed 132.2 min
+[132/456] E5-seeds/isolet/mlp_s1/noshift: 25s | elapsed 132.2 min
+[133/456] E6-seeds/isolet/mlp_s1/r=5: 19s | elapsed 132.2 min
+[134/456] E6-seeds/isolet/mlp_s1/r=10: 19s | elapsed 132.5 min
+[135/456] E9-seeds/isolet/mlp_s1/T=0.5: 24s | elapsed 132.6 min
+[136/456] E9-seeds/isolet/mlp_s1/T=0.71: 24s | elapsed 132.6 min
+[137/456] E9-seeds/isolet/mlp_s1/T=1: 24s | elapsed 132.6 min
+[138/456] E9-seeds/isolet/mlp_s1/T=1.41: 24s | elapsed 132.9 min
+[139/456] E6-seeds/isolet/catboost_s1/r=2: 22s | elapsed 133.0 min
+[140/456] E9-seeds/isolet/mlp_s1/T=2: 24s | elapsed 133.0 min
+[141/456] E5-seeds/isolet/catboost_s1/noshift: 25s | elapsed 133.0 min
+[142/456] E6-seeds/isolet/catboost_s1/r=5: 19s | elapsed 133.2 min
+[143/456] E6-seeds/isolet/catboost_s1/r=10: 19s | elapsed 133.3 min
+[144/456] E9-seeds/isolet/catboost_s1/T=0.5: 25s | elapsed 133.4 min
+[145/456] E9-seeds/isolet/catboost_s1/T=0.71: 25s | elapsed 133.4 min
+[146/456] E9-seeds/isolet/catboost_s1/T=1: 24s | elapsed 133.6 min
+[147/456] E9-seeds/isolet/catboost_s1/T=1.41: 25s | elapsed 133.7 min
+[148/456] E9-seeds/isolet/catboost_s1/T=2: 24s | elapsed 133.8 min
+[149/456] E5-seeds/har/xgb_s1/noshift: 35s | elapsed 134.0 min
+[150/456] E6-seeds/har/xgb_s1/r=2: 31s | elapsed 134.1 min
+[151/456] E6-seeds/har/xgb_s1/r=5: 26s | elapsed 134.1 min
+[152/456] E6-seeds/har/xgb_s1/r=10: 25s | elapsed 134.2 min
+[153/456] E9-seeds/har/xgb_s1/T=0.5: 34s | elapsed 134.6 min
+[154/456] E9-seeds/har/xgb_s1/T=0.71: 34s | elapsed 134.7 min
+[155/456] E9-seeds/har/xgb_s1/T=1: 34s | elapsed 134.7 min
+[156/456] E9-seeds/har/xgb_s1/T=1.41: 34s | elapsed 134.8 min
+[157/456] E9-seeds/har/xgb_s1/T=2: 34s | elapsed 135.1 min
+[158/456] E6-seeds/har/lgbm_s1/r=2: 30s | elapsed 135.2 min
+[159/456] E6-seeds/har/lgbm_s1/r=5: 27s | elapsed 135.3 min
+[160/456] E5-seeds/har/lgbm_s1/noshift: 35s | elapsed 135.3 min
+[161/456] E6-seeds/har/lgbm_s1/r=10: 25s | elapsed 135.6 min
+[162/456] E9-seeds/har/lgbm_s1/T=0.5: 34s | elapsed 135.8 min
+[163/456] E9-seeds/har/lgbm_s1/T=0.71: 34s | elapsed 135.8 min
+[164/456] E9-seeds/har/lgbm_s1/T=1: 34s | elapsed 135.9 min
+[165/456] E9-seeds/har/lgbm_s1/T=1.41: 34s | elapsed 136.1 min
+[166/456] E9-seeds/har/lgbm_s1/T=2: 34s | elapsed 136.3 min
+[167/456] E6-seeds/har/mlp_s1/r=2: 31s | elapsed 136.4 min
+[168/456] E5-seeds/har/mlp_s1/noshift: 35s | elapsed 136.4 min
+[169/456] E6-seeds/har/mlp_s1/r=5: 27s | elapsed 136.6 min
+[170/456] E6-seeds/har/mlp_s1/r=10: 25s | elapsed 136.8 min
+[171/456] E9-seeds/har/mlp_s1/T=0.5: 34s | elapsed 136.9 min
+[172/456] E9-seeds/har/mlp_s1/T=0.71: 34s | elapsed 137.0 min
+[173/456] E9-seeds/har/mlp_s1/T=1: 34s | elapsed 137.2 min
+[174/456] E9-seeds/har/mlp_s1/T=1.41: 34s | elapsed 137.3 min
+[175/456] E9-seeds/har/mlp_s1/T=2: 34s | elapsed 137.5 min
+[176/456] E5-seeds/har/catboost_s1/noshift: 35s | elapsed 137.6 min
+[177/456] E6-seeds/har/catboost_s1/r=2: 31s | elapsed 137.7 min
+[178/456] E6-seeds/har/catboost_s1/r=5: 27s | elapsed 137.8 min
+[179/456] E6-seeds/har/catboost_s1/r=10: 25s | elapsed 137.9 min
+[180/456] E9-seeds/har/catboost_s1/T=0.5: 34s | elapsed 138.1 min
+[181/456] E9-seeds/har/catboost_s1/T=0.71: 34s | elapsed 138.2 min
+[182/456] E9-seeds/har/catboost_s1/T=1: 34s | elapsed 138.4 min
+[183/456] E9-seeds/har/catboost_s1/T=1.41: 34s | elapsed 138.5 min
+[184/456] E5-seeds/isolet/xgb_s2/noshift: 25s | elapsed 138.7 min
+[185/456] E9-seeds/har/catboost_s1/T=2: 34s | elapsed 138.7 min
+[186/456] E6-seeds/isolet/xgb_s2/r=2: 22s | elapsed 138.7 min
+[187/456] E6-seeds/isolet/xgb_s2/r=5: 20s | elapsed 138.8 min
+[188/456] E6-seeds/isolet/xgb_s2/r=10: 19s | elapsed 139.0 min
+[189/456] E9-seeds/isolet/xgb_s2/T=0.5: 24s | elapsed 139.1 min
+[190/456] E9-seeds/isolet/xgb_s2/T=0.71: 24s | elapsed 139.1 min
+[191/456] E9-seeds/isolet/xgb_s2/T=1: 24s | elapsed 139.2 min
+[192/456] E9-seeds/isolet/xgb_s2/T=1.41: 25s | elapsed 139.4 min
+[193/456] E9-seeds/isolet/xgb_s2/T=2: 24s | elapsed 139.5 min
+[194/456] E5-seeds/isolet/lgbm_s2/noshift: 25s | elapsed 139.6 min
+[195/456] E6-seeds/isolet/lgbm_s2/r=2: 21s | elapsed 139.6 min
+[196/456] E6-seeds/isolet/lgbm_s2/r=5: 19s | elapsed 139.7 min
+[197/456] E6-seeds/isolet/lgbm_s2/r=10: 19s | elapsed 139.8 min
+[198/456] E9-seeds/isolet/lgbm_s2/T=0.5: 24s | elapsed 139.9 min
+[199/456] E9-seeds/isolet/lgbm_s2/T=0.71: 24s | elapsed 140.0 min
+[200/456] E9-seeds/isolet/lgbm_s2/T=1: 24s | elapsed 140.1 min
+[201/456] E9-seeds/isolet/lgbm_s2/T=1.41: 24s | elapsed 140.2 min
+[202/456] E9-seeds/isolet/lgbm_s2/T=2: 24s | elapsed 140.4 min
+[203/456] E5-seeds/isolet/mlp_s2/noshift: 25s | elapsed 140.4 min
+[204/456] E6-seeds/isolet/mlp_s2/r=2: 22s | elapsed 140.5 min
+[205/456] E6-seeds/isolet/mlp_s2/r=5: 19s | elapsed 140.5 min
+[206/456] E6-seeds/isolet/mlp_s2/r=10: 18s | elapsed 140.7 min
+[207/456] E9-seeds/isolet/mlp_s2/T=0.5: 24s | elapsed 140.8 min
+[208/456] E9-seeds/isolet/mlp_s2/T=0.71: 24s | elapsed 140.9 min
+[209/456] E9-seeds/isolet/mlp_s2/T=1: 24s | elapsed 140.9 min
+[210/456] E9-seeds/isolet/mlp_s2/T=1.41: 24s | elapsed 141.1 min
+[211/456] E9-seeds/isolet/mlp_s2/T=2: 24s | elapsed 141.2 min
+[212/456] E5-seeds/isolet/catboost_s2/noshift: 25s | elapsed 141.3 min
+[213/456] E6-seeds/isolet/catboost_s2/r=2: 22s | elapsed 141.3 min
+[214/456] E6-seeds/isolet/catboost_s2/r=5: 19s | elapsed 141.4 min
+[215/456] E6-seeds/isolet/catboost_s2/r=10: 18s | elapsed 141.5 min
+[216/456] E9-seeds/isolet/catboost_s2/T=0.5: 24s | elapsed 141.7 min
+[217/456] E9-seeds/isolet/catboost_s2/T=0.71: 24s | elapsed 141.7 min
+[218/456] E9-seeds/isolet/catboost_s2/T=1: 24s | elapsed 141.8 min
+[219/456] E9-seeds/isolet/catboost_s2/T=1.41: 24s | elapsed 141.9 min
+[220/456] E9-seeds/isolet/catboost_s2/T=2: 24s | elapsed 142.1 min
+[221/456] E5-seeds/har/xgb_s2/noshift: 34s | elapsed 142.3 min
+[222/456] E6-seeds/har/xgb_s2/r=2: 30s | elapsed 142.3 min
+[223/456] E6-seeds/har/xgb_s2/r=5: 26s | elapsed 142.4 min
+[224/456] E6-seeds/har/xgb_s2/r=10: 25s | elapsed 142.5 min
+[225/456] E9-seeds/har/xgb_s2/T=0.5: 34s | elapsed 142.9 min
+[226/456] E9-seeds/har/xgb_s2/T=0.71: 33s | elapsed 142.9 min
+[227/456] E9-seeds/har/xgb_s2/T=1: 34s | elapsed 142.9 min
+[228/456] E9-seeds/har/xgb_s2/T=1.41: 33s | elapsed 143.1 min
+[229/456] E9-seeds/har/xgb_s2/T=2: 33s | elapsed 143.4 min
+[230/456] E5-seeds/har/lgbm_s2/noshift: 34s | elapsed 143.4 min
+[231/456] E6-seeds/har/lgbm_s2/r=2: 30s | elapsed 143.4 min
+[232/456] E6-seeds/har/lgbm_s2/r=5: 26s | elapsed 143.5 min
+[233/456] E6-seeds/har/lgbm_s2/r=10: 25s | elapsed 143.8 min
+[234/456] E9-seeds/har/lgbm_s2/T=0.5: 33s | elapsed 144.0 min
+[235/456] E9-seeds/har/lgbm_s2/T=0.71: 34s | elapsed 144.0 min
+[236/456] E9-seeds/har/lgbm_s2/T=1: 34s | elapsed 144.1 min
+[237/456] E9-seeds/har/lgbm_s2/T=1.41: 34s | elapsed 144.4 min
+[238/456] E9-seeds/har/lgbm_s2/T=2: 34s | elapsed 144.5 min
+[239/456] E5-seeds/har/mlp_s2/noshift: 34s | elapsed 144.6 min
+[240/456] E6-seeds/har/mlp_s2/r=2: 30s | elapsed 144.6 min
+[241/456] E6-seeds/har/mlp_s2/r=5: 27s | elapsed 144.8 min
+[242/456] E6-seeds/har/mlp_s2/r=10: 25s | elapsed 145.0 min
+[243/456] E9-seeds/har/mlp_s2/T=0.5: 33s | elapsed 145.1 min
+[244/456] E9-seeds/har/mlp_s2/T=0.71: 33s | elapsed 145.2 min
+[245/456] E9-seeds/har/mlp_s2/T=1: 34s | elapsed 145.4 min
+[246/456] E9-seeds/har/mlp_s2/T=1.41: 34s | elapsed 145.5 min
+[247/456] E9-seeds/har/mlp_s2/T=2: 34s | elapsed 145.7 min
+[248/456] E5-seeds/har/catboost_s2/noshift: 35s | elapsed 145.7 min
+[249/456] E6-seeds/har/catboost_s2/r=2: 30s | elapsed 145.9 min
+[250/456] E6-seeds/har/catboost_s2/r=5: 26s | elapsed 146.0 min
+[251/456] E6-seeds/har/catboost_s2/r=10: 25s | elapsed 146.1 min
+[252/456] E9-seeds/har/catboost_s2/T=0.5: 34s | elapsed 146.3 min
+[253/456] E9-seeds/har/catboost_s2/T=0.71: 34s | elapsed 146.5 min
+[254/456] E9-seeds/har/catboost_s2/T=1: 34s | elapsed 146.6 min
+[255/456] E9-seeds/har/catboost_s2/T=1.41: 33s | elapsed 146.7 min
+[256/456] E9-seeds/har/catboost_s2/T=2: 31s | elapsed 146.8 min
+[257/456] E9/amazon_id/erm/T=0.5: 64s | elapsed 147.6 min
+[258/456] E9/amazon_id/erm/T=0.71: 62s | elapsed 147.6 min
+[259/456] E9/amazon_id/erm/T=1: 59s | elapsed 147.6 min
+[260/456] E9/amazon_id/erm/T=1.41: 61s | elapsed 147.8 min
+[261/456] E9/amazon_id/erm/T=2: 62s | elapsed 148.6 min
+[262/456] E9/amazon_id/deepcoral/T=0.71: 62s | elapsed 148.7 min
+[263/456] E9/amazon_id/deepcoral/T=0.5: 66s | elapsed 148.7 min
+[264/456] E9/amazon_id/deepcoral/T=1: 59s | elapsed 148.8 min
+[265/456] E9/amazon_id/deepcoral/T=1.41: 62s | elapsed 149.6 min
+[266/456] E9/amazon_id/deepcoral/T=2: 61s | elapsed 149.7 min
+[267/456] E9/amazon_id/irm/T=0.5: 64s | elapsed 149.8 min
+[268/456] E9/amazon_id/irm/T=0.71: 62s | elapsed 149.9 min
+[269/456] E9/amazon_id/irm/T=1: 59s | elapsed 150.6 min
+[270/456] E9/amazon_id/irm/T=1.41: 62s | elapsed 150.7 min
+[271/456] E9/amazon_id/irm/T=2: 63s | elapsed 150.8 min
+[272/456] E9/amazon_id/groupdro/T=0.5: 62s | elapsed 150.9 min
+[273/456] E9/amazon_id/groupdro/T=0.71: 61s | elapsed 151.6 min
+[274/456] E9/amazon_id/groupdro/T=1: 59s | elapsed 151.7 min
+[275/456] E9/amazon_id/groupdro/T=1.41: 62s | elapsed 151.8 min
+[276/456] E9/amazon_id/groupdro/T=2: 62s | elapsed 151.9 min
+[277/456] E5/iwildcam_id/erm/noshift: 39s | elapsed 152.3 min
+[278/456] E5/iwildcam_id/deepcoral/noshift: 49s | elapsed 152.5 min
+[279/456] E5/iwildcam_id/groupdro/noshift: 55s | elapsed 152.8 min
+[280/456] E5/iwildcam_id/irm/noshift: 66s | elapsed 152.9 min
+[281/456] E5/amazon_id/erm/noshift: 82s | elapsed 153.7 min
+[282/456] E6/amazon_id/erm/r=2: 75s | elapsed 153.8 min
+[283/456] E6/amazon_id/erm/r=5: 69s | elapsed 154.0 min
+[284/456] E6/amazon_id/erm/r=10: 67s | elapsed 154.1 min
+[285/456] E5/amazon_id/deepcoral/noshift: 79s | elapsed 155.0 min
+[286/456] E6/amazon_id/deepcoral/r=2: 73s | elapsed 155.0 min
+[287/456] E6/amazon_id/deepcoral/r=5: 70s | elapsed 155.1 min
+[288/456] E6/amazon_id/deepcoral/r=10: 68s | elapsed 155.2 min
+[289/456] E6/amazon_id/irm/r=2: 73s | elapsed 156.2 min
+[290/456] E6/amazon_id/irm/r=5: 69s | elapsed 156.3 min
+[291/456] E6/amazon_id/irm/r=10: 67s | elapsed 156.3 min
+[292/456] E5/amazon_id/irm/noshift: 80s | elapsed 156.3 min
+[293/456] E6/amazon_id/groupdro/r=10: 66s | elapsed 157.4 min
+[294/456] E6/amazon_id/groupdro/r=5: 69s | elapsed 157.5 min
+[295/456] E6/amazon_id/groupdro/r=2: 74s | elapsed 157.5 min
+[296/456] E5/amazon_id/groupdro/noshift: 80s | elapsed 157.6 min
+[297/456] E5/civilcomments_val/erm/noshift: 36s | elapsed 158.0 min
+[298/456] E5/civilcomments_val/deepcoral/noshift: 37s | elapsed 158.1 min
+[299/456] E9/mmlu_stem/qwen3_4b_base/T=0.5: 6s | elapsed 158.1 min
+[300/456] E5/civilcomments_val/irm/noshift: 36s | elapsed 158.1 min
+[301/456] E5/civilcomments_val/groupdro/noshift: 36s | elapsed 158.2 min
+[302/456] E9/mmlu_stem/qwen3_4b_base/T=0.71: 7s | elapsed 158.2 min
+[303/456] E9/mmlu_stem/qwen3_4b_base/T=1.41: 6s | elapsed 158.2 min
+[304/456] E9/mmlu_stem/qwen3_4b_base/T=1: 7s | elapsed 158.2 min
+[305/456] E9/mmlu_stem/qwen3_4b_base/T=2: 7s | elapsed 158.3 min
+[306/456] E9/mmlu_stem/qwen3_1p7b_base/T=0.5: 7s | elapsed 158.3 min
+[307/456] E9/mmlu_stem/qwen3_1p7b_base/T=0.71: 7s | elapsed 158.4 min
+[308/456] E9/mmlu_stem/qwen3_1p7b_base/T=1: 6s | elapsed 158.4 min
+[309/456] E9/mmlu_stem/qwen3_1p7b_base/T=1.41: 7s | elapsed 158.4 min
+[310/456] E9/mmlu_stem/qwen3_1p7b_base/T=2: 7s | elapsed 158.4 min
+[311/456] E9/mmlu_stem/phi4_mini_instruct/T=0.71: 6s | elapsed 158.5 min
+[312/456] E9/mmlu_stem/phi4_mini_instruct/T=0.5: 7s | elapsed 158.5 min
+[313/456] E9/mmlu_stem/phi4_mini_instruct/T=1: 7s | elapsed 158.5 min
+[314/456] E9/mmlu_stem/phi4_mini_instruct/T=1.41: 7s | elapsed 158.5 min
+[315/456] E9/mmlu_stem/phi4_mini_instruct/T=2: 7s | elapsed 158.6 min
+[316/456] E9/mmlu_stem/falcon3_3b_base/T=0.5: 7s | elapsed 158.6 min
+[317/456] E9/mmlu_stem/falcon3_3b_base/T=0.71: 7s | elapsed 158.6 min
+[318/456] E9/mmlu_stem/falcon3_3b_base/T=1: 7s | elapsed 158.6 min
+[319/456] E9/mmlu_stem/falcon3_3b_base/T=1.41: 7s | elapsed 158.7 min
+[320/456] E9/mmlu_stem/falcon3_3b_base/T=2: 7s | elapsed 158.7 min
+[321/456] E9/mmlu_humanities/qwen3_4b_base/T=0.5: 8s | elapsed 158.7 min
+[322/456] E9/mmlu_humanities/qwen3_4b_base/T=0.71: 8s | elapsed 158.8 min
+[323/456] E9/mmlu_humanities/qwen3_4b_base/T=1: 7s | elapsed 158.8 min
+[324/456] E9/mmlu_humanities/qwen3_4b_base/T=1.41: 8s | elapsed 158.8 min
+[325/456] E9/mmlu_humanities/qwen3_4b_base/T=2: 8s | elapsed 158.9 min
+[326/456] E9/mmlu_humanities/qwen3_1p7b_base/T=0.5: 8s | elapsed 158.9 min
+[327/456] E9/mmlu_humanities/qwen3_1p7b_base/T=0.71: 8s | elapsed 158.9 min
+[328/456] E9/mmlu_humanities/qwen3_1p7b_base/T=1: 7s | elapsed 158.9 min
+[329/456] E9/mmlu_humanities/qwen3_1p7b_base/T=1.41: 8s | elapsed 159.0 min
+[330/456] E9/mmlu_humanities/qwen3_1p7b_base/T=2: 8s | elapsed 159.0 min
+[331/456] E9/mmlu_humanities/phi4_mini_instruct/T=0.5: 7s | elapsed 159.1 min
+[332/456] E9/mmlu_humanities/phi4_mini_instruct/T=0.71: 8s | elapsed 159.1 min
+[333/456] E9/mmlu_humanities/phi4_mini_instruct/T=1: 7s | elapsed 159.1 min
+[334/456] E9/mmlu_humanities/phi4_mini_instruct/T=1.41: 7s | elapsed 159.1 min
+[335/456] E9/mmlu_humanities/phi4_mini_instruct/T=2: 8s | elapsed 159.2 min
+[336/456] E9/mmlu_humanities/falcon3_3b_base/T=0.5: 8s | elapsed 159.2 min
+[337/456] E9/mmlu_humanities/falcon3_3b_base/T=0.71: 8s | elapsed 159.2 min
+[338/456] E9/mmlu_humanities/falcon3_3b_base/T=1: 7s | elapsed 159.3 min
+[339/456] E9/mmlu_humanities/falcon3_3b_base/T=1.41: 8s | elapsed 159.3 min
+[340/456] E9/mmlu_humanities/falcon3_3b_base/T=2: 8s | elapsed 159.3 min
+[341/456] E9/mmlu_social_sciences/qwen3_4b_base/T=0.5: 7s | elapsed 159.4 min
+[342/456] E9/mmlu_social_sciences/qwen3_4b_base/T=0.71: 7s | elapsed 159.4 min
+[343/456] E9/mmlu_social_sciences/qwen3_4b_base/T=1: 7s | elapsed 159.4 min
+[344/456] E9/mmlu_social_sciences/qwen3_4b_base/T=1.41: 6s | elapsed 159.4 min
+[345/456] E9/mmlu_social_sciences/qwen3_4b_base/T=2: 7s | elapsed 159.5 min
+[346/456] E9/mmlu_social_sciences/qwen3_1p7b_base/T=0.5: 7s | elapsed 159.5 min
+[347/456] E9/mmlu_social_sciences/qwen3_1p7b_base/T=0.71: 7s | elapsed 159.5 min
+[348/456] E9/mmlu_social_sciences/qwen3_1p7b_base/T=1: 7s | elapsed 159.6 min
+[349/456] E9/mmlu_social_sciences/qwen3_1p7b_base/T=1.41: 7s | elapsed 159.6 min
+[350/456] E9/mmlu_social_sciences/qwen3_1p7b_base/T=2: 7s | elapsed 159.6 min
+[351/456] E9/mmlu_social_sciences/phi4_mini_instruct/T=0.71: 6s | elapsed 159.7 min
+[352/456] E9/mmlu_social_sciences/phi4_mini_instruct/T=0.5: 7s | elapsed 159.7 min
+[353/456] E9/mmlu_social_sciences/phi4_mini_instruct/T=1: 6s | elapsed 159.7 min
+[354/456] E9/mmlu_social_sciences/phi4_mini_instruct/T=1.41: 7s | elapsed 159.7 min
+[355/456] E9/mmlu_social_sciences/phi4_mini_instruct/T=2: 7s | elapsed 159.8 min
+[356/456] E9/mmlu_social_sciences/falcon3_3b_base/T=0.5: 7s | elapsed 159.8 min
+[357/456] E9/mmlu_social_sciences/falcon3_3b_base/T=0.71: 7s | elapsed 159.8 min
+[358/456] E9/mmlu_social_sciences/falcon3_3b_base/T=1: 7s | elapsed 159.8 min
+[359/456] E9/mmlu_social_sciences/falcon3_3b_base/T=1.41: 7s | elapsed 159.9 min
+[360/456] E9/mmlu_social_sciences/falcon3_3b_base/T=2: 7s | elapsed 159.9 min
+[361/456] E9/mmlu_other/qwen3_4b_base/T=0.5: 7s | elapsed 159.9 min
+[362/456] E9/mmlu_other/qwen3_4b_base/T=0.71: 7s | elapsed 159.9 min
+[363/456] E9/mmlu_other/qwen3_4b_base/T=1: 7s | elapsed 160.0 min
+[364/456] E9/mmlu_other/qwen3_4b_base/T=1.41: 7s | elapsed 160.0 min
+[365/456] E9/mmlu_other/qwen3_4b_base/T=2: 7s | elapsed 160.0 min
+[366/456] E9/mmlu_other/qwen3_1p7b_base/T=0.5: 7s | elapsed 160.0 min
+[367/456] E9/mmlu_other/qwen3_1p7b_base/T=0.71: 7s | elapsed 160.1 min
+[368/456] E9/mmlu_other/qwen3_1p7b_base/T=1: 7s | elapsed 160.1 min
+[369/456] E9/mmlu_other/qwen3_1p7b_base/T=1.41: 7s | elapsed 160.1 min
+[370/456] E9/mmlu_other/qwen3_1p7b_base/T=2: 7s | elapsed 160.2 min
+[371/456] E9/mmlu_other/phi4_mini_instruct/T=0.5: 7s | elapsed 160.2 min
+[372/456] E9/mmlu_other/phi4_mini_instruct/T=0.71: 7s | elapsed 160.2 min
+[373/456] E9/mmlu_other/phi4_mini_instruct/T=1: 7s | elapsed 160.3 min
+[374/456] E9/mmlu_other/phi4_mini_instruct/T=1.41: 7s | elapsed 160.3 min
+[375/456] E9/mmlu_other/phi4_mini_instruct/T=2: 7s | elapsed 160.3 min
+[376/456] E9/mmlu_other/falcon3_3b_base/T=0.5: 7s | elapsed 160.3 min
+[377/456] E9/mmlu_other/falcon3_3b_base/T=0.71: 7s | elapsed 160.4 min
+[378/456] E9/mmlu_other/falcon3_3b_base/T=1: 7s | elapsed 160.4 min
+[379/456] E9/mmlu_other/falcon3_3b_base/T=1.41: 7s | elapsed 160.5 min
+[380/456] E9/mmlu_other/falcon3_3b_base/T=2: 7s | elapsed 160.5 min
+[381/456] E5/shoppers/xgb/noshift: 8s | elapsed 160.5 min
+[382/456] E6/shoppers/xgb/r=2: 8s | elapsed 160.5 min
+[383/456] E6/shoppers/xgb/r=5: 8s | elapsed 160.6 min
+[384/456] E6/shoppers/xgb/r=10: 7s | elapsed 160.6 min
+[385/456] E5/shoppers/lgbm/noshift: 8s | elapsed 160.6 min
+[386/456] E6/shoppers/lgbm/r=2: 8s | elapsed 160.6 min
+[387/456] E6/shoppers/lgbm/r=5: 7s | elapsed 160.7 min
+[388/456] E6/shoppers/lgbm/r=10: 7s | elapsed 160.7 min
+[389/456] E5/shoppers/mlp/noshift: 8s | elapsed 160.8 min
+[390/456] E6/shoppers/mlp/r=2: 8s | elapsed 160.8 min
+[391/456] E6/shoppers/mlp/r=10: 7s | elapsed 160.8 min
+[392/456] E6/shoppers/mlp/r=5: 7s | elapsed 160.8 min
+[393/456] E5/shoppers/catboost/noshift: 8s | elapsed 160.9 min
+[394/456] E6/shoppers/catboost/r=2: 8s | elapsed 160.9 min
+[395/456] E6/shoppers/catboost/r=10: 7s | elapsed 161.0 min
+[396/456] E6/shoppers/catboost/r=5: 7s | elapsed 161.0 min
+[397/456] E5/mmlu_stem/qwen3_4b_base/noshift: 7s | elapsed 161.0 min
+[398/456] E5/mmlu_stem/qwen3_1p7b_base/noshift: 8s | elapsed 161.0 min
+[399/456] E5/mmlu_stem/phi4_mini_instruct/noshift: 8s | elapsed 161.1 min
+[400/456] E5/mmlu_stem/falcon3_3b_base/noshift: 8s | elapsed 161.1 min
+[401/456] E5/mmlu_humanities/qwen3_4b_base/noshift: 9s | elapsed 161.2 min
+[402/456] E5/mmlu_humanities/qwen3_1p7b_base/noshift: 9s | elapsed 161.2 min
+[403/456] E5/mmlu_humanities/phi4_mini_instruct/noshift: 9s | elapsed 161.2 min
+[404/456] E5/mmlu_humanities/falcon3_3b_base/noshift: 9s | elapsed 161.2 min
+[405/456] E5/mmlu_social_sciences/qwen3_4b_base/noshift: 7s | elapsed 161.3 min
+[406/456] E5/mmlu_social_sciences/qwen3_1p7b_base/noshift: 7s | elapsed 161.3 min
+[407/456] E5/mmlu_social_sciences/phi4_mini_instruct/noshift: 8s | elapsed 161.4 min
+[408/456] E5/mmlu_social_sciences/falcon3_3b_base/noshift: 8s | elapsed 161.4 min
+[409/456] E5/mmlu_other/qwen3_4b_base/noshift: 8s | elapsed 161.4 min
+[410/456] E5/mmlu_other/qwen3_1p7b_base/noshift: 8s | elapsed 161.4 min
+[411/456] E5/mmlu_other/phi4_mini_instruct/noshift: 8s | elapsed 161.5 min
+[412/456] E5/mmlu_other/falcon3_3b_base/noshift: 8s | elapsed 161.5 min
+[413/456] E6/shoppers/xgb/natural: 12s | elapsed 161.6 min
+[414/456] E6/shoppers/lgbm/natural: 12s | elapsed 161.6 min
+[415/456] E6/shoppers/mlp/natural: 12s | elapsed 161.7 min
+[416/456] E6/shoppers/catboost/natural: 12s | elapsed 161.7 min
+[417/456] E5-seeds/shoppers/xgb_s1/noshift: 8s | elapsed 161.8 min
+[418/456] E6-seeds/shoppers/xgb_s1/r=2: 8s | elapsed 161.8 min
+[419/456] E6-seeds/shoppers/xgb_s1/r=5: 7s | elapsed 161.8 min
+[420/456] E6-seeds/shoppers/xgb_s1/r=10: 8s | elapsed 161.8 min
+[421/456] E5-seeds/shoppers/lgbm_s1/noshift: 8s | elapsed 161.9 min
+[422/456] E6-seeds/shoppers/lgbm_s1/r=2: 8s | elapsed 161.9 min
+[423/456] E6-seeds/shoppers/lgbm_s1/r=5: 7s | elapsed 162.0 min
+[424/456] E6-seeds/shoppers/lgbm_s1/r=10: 7s | elapsed 162.0 min
+[425/456] E5-seeds/shoppers/mlp_s1/noshift: 8s | elapsed 162.0 min
+[426/456] E6-seeds/shoppers/mlp_s1/r=2: 8s | elapsed 162.0 min
+[427/456] E6-seeds/shoppers/mlp_s1/r=5: 8s | elapsed 162.1 min
+[428/456] E6-seeds/shoppers/mlp_s1/r=10: 8s | elapsed 162.1 min
+[429/456] E5-seeds/shoppers/catboost_s1/noshift: 8s | elapsed 162.2 min
+[430/456] E6-seeds/shoppers/catboost_s1/r=2: 8s | elapsed 162.2 min
+[431/456] E6-seeds/shoppers/catboost_s1/r=5: 8s | elapsed 162.2 min
+[432/456] E6-seeds/shoppers/catboost_s1/r=10: 7s | elapsed 162.2 min
+[433/456] E5-seeds/shoppers/xgb_s2/noshift: 8s | elapsed 162.3 min
+[434/456] E6-seeds/shoppers/xgb_s2/r=2: 8s | elapsed 162.3 min
+[435/456] E6-seeds/shoppers/xgb_s2/r=5: 7s | elapsed 162.3 min
+[436/456] E6-seeds/shoppers/xgb_s2/r=10: 8s | elapsed 162.4 min
+[437/456] E5-seeds/shoppers/lgbm_s2/noshift: 8s | elapsed 162.4 min
+[438/456] E6-seeds/shoppers/lgbm_s2/r=2: 7s | elapsed 162.4 min
+[439/456] E6-seeds/shoppers/lgbm_s2/r=5: 7s | elapsed 162.5 min
+[440/456] E6-seeds/shoppers/lgbm_s2/r=10: 7s | elapsed 162.5 min
+[441/456] E6-seeds/shoppers/mlp_s2/r=2: 8s | elapsed 162.5 min
+[442/456] E5-seeds/shoppers/mlp_s2/noshift: 8s | elapsed 162.5 min
+[443/456] E6-seeds/shoppers/mlp_s2/r=5: 7s | elapsed 162.6 min
+[444/456] E6-seeds/shoppers/mlp_s2/r=10: 8s | elapsed 162.6 min
+[445/456] E6-seeds/shoppers/catboost_s2/r=2: 8s | elapsed 162.7 min
+[446/456] E5-seeds/shoppers/catboost_s2/noshift: 8s | elapsed 162.7 min
+[447/456] E6-seeds/shoppers/catboost_s2/r=5: 7s | elapsed 162.7 min
+[448/456] E6-seeds/shoppers/catboost_s2/r=10: 8s | elapsed 162.7 min
+[449/456] E6-seeds/shoppers/xgb_s1/natural: 12s | elapsed 162.9 min
+[450/456] E6-seeds/shoppers/xgb_s2/natural: 12s | elapsed 162.9 min
+[451/456] E6-seeds/shoppers/lgbm_s1/natural: 12s | elapsed 162.9 min
+[452/456] E6-seeds/shoppers/lgbm_s2/natural: 12s | elapsed 162.9 min
+[453/456] E6-seeds/shoppers/mlp_s1/natural: 12s | elapsed 163.1 min
+[454/456] E6-seeds/shoppers/mlp_s2/natural: 12s | elapsed 163.1 min
+[455/456] E6-seeds/shoppers/catboost_s1/natural: 11s | elapsed 163.1 min
+[456/456] E6-seeds/shoppers/catboost_s2/natural: 11s | elapsed 163.1 min
+===== C1 RESULTS =====
+C1 (pre-registration 2, osf.io/584gf): E5, E6, E9 | 456 setting runs | 100 trials | alphas [0.1, 0.05, 0.2] | runtime 165 min | 4 workers | numpy 2.1.3
+Conf-OT is not in C1: it enters only after its reproduction gate (section 10); its E5 and E9 numbers come from the run that passes the gate.
+E6 hard classes: lowest coverage of split CP with LAC at alpha 0.1 on the fitting part (primary configuration).
+
+BUILT-IN LIMITS (N1 identities; every trial and alpha; must all be 0)
+  pc_hard_above_accuracy       0 of 136800 trial-alpha pairs
+  sfcp_outside_oracle          0 of 136800 trial-alpha pairs
+  ecp_below_split              0 of 136800 trial-alpha pairs
+  ecp_not_split_at_u_le_1      0 of 136800 trial-alpha pairs
+  PC-hard thresholds that were infinite (too few adaptation points; identity not applicable): 0
+  LS-CP EM runs stopped at 1,000 iterations without reaching 1e-8: 131
+
+E5 THE COST OF RECALIBRATION WITHOUT SHIFT: COVERAGE AT 90% (mean over trials; * = restored, >= 0.88)
+setting                                split     QTC   ECP-1   ECP-2 PC-hard   PC-ST     WCP    SFCP   LS-CP  Mondr.  oracle
+imagenet/clip_vit_b16                 0.899*  0.902*  0.940*  0.967*  0.652   0.965*  0.899*  0.691   0.864   0.918*  0.899*
+imagenet/convnext_tiny                0.900*  0.902*  0.949*  0.975*  0.785   0.979*  0.900*  0.791   0.898*  0.919*  0.899*
+imagenet/resnet50                     0.899*  0.902*  0.925*  0.945*  0.728   0.965*  0.899*  0.746   0.891*  0.918*  0.899*
+imagenet/vit_b_16                     0.900*  0.902*  0.931*  0.955*  0.771   0.977*  0.900*  0.779   0.893*  0.919*  0.900*
+mmlu_humanities/falcon3_3b_base       0.900*  0.908*  0.951*  0.971*  0.452   0.903*  0.899*  0.489   0.890*  0.901*  0.902*
+mmlu_humanities/phi4_mini_instruct    0.902*  0.909*  0.919*  0.932*  0.611   0.903*  0.902*  0.619   0.897*  0.901*  0.901*
+mmlu_humanities/qwen3_1p7b_base       0.901*  0.907*  0.943*  0.969*  0.509   0.903*  0.901*  0.549   0.901*  0.902*  0.900*
+mmlu_humanities/qwen3_4b_base         0.903*  0.910*  0.928*  0.948*  0.597   0.901*  0.902*  0.614   0.894*  0.903*  0.902*
+mmlu_other/falcon3_3b_base            0.900*  0.908*  0.938*  0.963*  0.592   0.903*  0.900*  0.621   0.896*  0.902*  0.903*
+mmlu_other/phi4_mini_instruct         0.902*  0.910*  0.914*  0.924*  0.687   0.904*  0.902*  0.692   0.900*  0.904*  0.903*
+mmlu_other/qwen3_1p7b_base            0.901*  0.908*  0.933*  0.954*  0.640   0.902*  0.901*  0.665   0.900*  0.901*  0.896*
+mmlu_other/qwen3_4b_base              0.903*  0.910*  0.921*  0.937*  0.727   0.907*  0.903*  0.737   0.903*  0.904*  0.902*
+mmlu_social_sciences/falcon3_3b_base  0.898*  0.905*  0.928*  0.952*  0.619   0.899*  0.897*  0.644   0.893*  0.897*  0.899*
+mmlu_social_sciences/phi4_mini_instr  0.900*  0.907*  0.903*  0.905*  0.756   0.907*  0.900*  0.758   0.898*  0.900*  0.902*
+mmlu_social_sciences/qwen3_1p7b_base  0.901*  0.909*  0.920*  0.938*  0.686   0.903*  0.900*  0.706   0.902*  0.900*  0.901*
+mmlu_social_sciences/qwen3_4b_base    0.899*  0.908*  0.907*  0.915*  0.782   0.904*  0.900*  0.789   0.899*  0.900*  0.901*
+mmlu_stem/falcon3_3b_base             0.899*  0.910*  0.942*  0.965*  0.522   0.898*  0.899*  0.565   0.888*  0.903*  0.897*
+mmlu_stem/phi4_mini_instruct          0.901*  0.910*  0.926*  0.947*  0.580   0.902*  0.901*  0.607   0.899*  0.902*  0.900*
+mmlu_stem/qwen3_1p7b_base             0.902*  0.911*  0.942*  0.966*  0.586   0.903*  0.902*  0.630   0.903*  0.904*  0.902*
+mmlu_stem/qwen3_4b_base               0.899*  0.907*  0.925*  0.945*  0.724   0.897*  0.898*  0.736   0.899*  0.900*  0.898*
+har/catboost                          0.899*  0.911*  0.899*  0.899*  0.865   0.918*  0.890*  0.864   0.898*  0.902*  0.903*
+har/lgbm                              0.901*  0.909*  0.901*  0.901*  0.863   0.913*  0.891*  0.861   0.900*  0.905*  0.903*
+har/mlp                               0.904*  0.913*  0.904*  0.904*  0.877   0.925*  0.887*  0.877   0.901*  0.905*  0.908*
+har/xgb                               0.901*  0.910*  0.901*  0.901*  0.868   0.912*  0.890*  0.866   0.901*  0.904*  0.903*
+isolet/catboost                       0.899*  0.911*  0.900*  0.900*  0.887*  0.904*  0.908*  0.887*  0.898*  0.911*  0.901*
+isolet/lgbm                           0.900*  0.910*  0.900*  0.900*  0.881*  0.926*  0.912*  0.880   0.899*  0.912*  0.899*
+isolet/mlp                            0.901*  0.910*  0.901*  0.901*  0.882*  0.913*  0.902*  0.882*  0.897*  0.913*  0.902*
+isolet/xgb                            0.900*  0.909*  0.900*  0.900*  0.880*  0.919*  0.912*  0.881*  0.899*  0.912*  0.901*
+shoppers/catboost                     0.898*  0.911*  0.898*  0.898*  0.866   0.904*  0.895*  0.866   0.898*  0.900*  0.902*
+shoppers/lgbm                         0.898*  0.908*  0.898*  0.898*  0.863   0.904*  0.892*  0.863   0.895*  0.901*  0.901*
+shoppers/mlp                          0.896*  0.909*  0.896*  0.896*  0.855   0.902*  0.904*  0.855   0.879   0.900*  0.901*
+shoppers/xgb                          0.900*  0.913*  0.900*  0.900*  0.864   0.903*  0.893*  0.864   0.898*  0.899*  0.903*
+amazon_id/deepcoral                   0.900*  0.901*  0.900*  0.900*  0.693   0.914*  0.900*  0.694   0.885*  0.900*  0.900*
+amazon_id/erm                         0.900*  0.901*  0.900*  0.900*  0.702   0.921*  0.900*  0.703   0.898*  0.900*  0.900*
+amazon_id/groupdro                    0.900*  0.901*  0.900*  0.900*  0.685   0.913*  0.900*  0.688   0.903*  0.900*  0.900*
+amazon_id/irm                         0.900*  0.902*  0.900*  0.900*  0.689   0.918*  0.900*  0.690   0.895*  0.901*  0.900*
+civilcomments_val/deepcoral           0.900*  0.902*  0.900*  0.900*  0.839   0.904*  0.900*  0.839   0.909*  0.900*  0.900*
+civilcomments_val/erm                 0.901*  0.902*  0.901*  0.901*  0.860   0.903*  0.900*  0.860   0.899*  0.901*  0.900*
+civilcomments_val/groupdro            0.901*  0.903*  0.901*  0.901*  0.857   0.903*  0.901*  0.857   0.907*  0.901*  0.900*
+civilcomments_val/irm                 0.900*  0.903*  0.900*  0.900*  0.834   0.902*  0.900*  0.834   0.906*  0.900*  0.900*
+iwildcam_id/deepcoral                 0.900*  0.905*  0.930*  0.955*  0.753   0.897*  0.900*  0.759   0.889*  0.906*  0.900*
+iwildcam_id/erm                       0.901*  0.905*  0.902*  0.902*  0.762   0.898*  0.901*  0.764   0.863   0.906*  0.902*
+iwildcam_id/groupdro                  0.901*  0.905*  0.927*  0.947*  0.685   0.900*  0.901*  0.697   0.931*  0.905*  0.900*
+iwildcam_id/irm                       0.900*  0.905*  0.929*  0.949*  0.712   0.892*  0.900*  0.748   0.908*  0.906*  0.899*
+rxrx1_id/deepcoral                    0.900*  0.902*  0.935*  0.959*  0.331   0.910*  0.901*  0.374   0.897*  0.929*  0.900*
+rxrx1_id/erm                          0.900*  0.902*  0.924*  0.942*  0.348   0.910*  0.900*  0.377   0.895*  0.929*  0.900*
+rxrx1_id/groupdro                     0.900*  0.903*  0.921*  0.939*  0.274   0.909*  0.900*  0.300   0.896*  0.928*  0.900*
+rxrx1_id/irm                          0.900*  0.903*  0.963*  0.986*  0.091   0.906*  0.900*  0.176   0.805   0.929*  0.900*
+
+E6 COVERAGE UNDER LABEL SHIFT AT 90% (r = 1/keep-rate of the easy classes)
+setting                                split     QTC   ECP-1   ECP-2 PC-hard   PC-ST     WCP    SFCP   LS-CP  Mondr.  oracle
+amazon_id/deepcoral/r=10              0.822   0.906*  0.822   0.822   0.567   0.935*  0.831   0.568   0.893*  0.901*  0.901*
+amazon_id/erm/r=10                    0.815   0.900*  0.815   0.815   0.592   0.966*  0.837   0.595   0.895*  0.901*  0.901*
+amazon_id/groupdro/r=10               0.783   0.868   0.783   0.783   0.563   0.966*  0.824   0.567   0.890*  0.901*  0.902*
+amazon_id/irm/r=10                    0.820   0.907*  0.820   0.820   0.560   0.954*  0.833   0.561   0.892*  0.901*  0.901*
+amazon_id/deepcoral/r=2               0.883*  0.898*  0.883*  0.883*  0.665   0.930*  0.885*  0.666   0.887*  0.900*  0.900*
+amazon_id/erm/r=2                     0.882*  0.895*  0.882*  0.882*  0.679   0.944*  0.887*  0.680   0.897*  0.900*  0.900*
+amazon_id/groupdro/r=2                0.875   0.888*  0.875   0.875   0.659   0.947*  0.884*  0.663   0.898*  0.900*  0.900*
+amazon_id/irm/r=2                     0.883*  0.899*  0.883*  0.883*  0.662   0.943*  0.886*  0.663   0.893*  0.901*  0.900*
+amazon_id/deepcoral/r=5               0.851   0.898*  0.851   0.851   0.613   0.937*  0.857   0.614   0.891*  0.901*  0.901*
+amazon_id/erm/r=5                     0.846   0.893*  0.846   0.846   0.633   0.961*  0.861   0.635   0.897*  0.901*  0.902*
+amazon_id/groupdro/r=5                0.826   0.871   0.826   0.826   0.607   0.960*  0.851   0.612   0.892*  0.901*  0.901*
+amazon_id/irm/r=5                     0.850   0.897*  0.850   0.850   0.608   0.952*  0.858   0.608   0.892*  0.901*  0.901*
+har/catboost/r=10                     0.855   0.901*  0.855   0.855   0.837   0.955*  0.865   0.837   0.897*  0.902*  0.902*
+har/lgbm/r=10                         0.851   0.962*  0.851   0.851   0.832   0.919*  0.865   0.832   0.897*  0.901*  0.901*
+har/mlp/r=10                          0.847   0.912*  0.847   0.847   0.843   0.964*  0.885*  0.843   0.900*  0.906*  0.905*
+har/xgb/r=10                          0.851   0.885*  0.851   0.851   0.838   0.930*  0.871   0.837   0.898*  0.900*  0.900*
+har/catboost/r=2                      0.882*  0.905*  0.882*  0.882*  0.854   0.927*  0.876   0.853   0.901*  0.904*  0.905*
+har/lgbm/r=2                          0.882*  0.919*  0.882*  0.882*  0.856   0.918*  0.885*  0.854   0.900*  0.903*  0.904*
+har/mlp/r=2                           0.880   0.909*  0.880   0.880   0.863   0.948*  0.870   0.862   0.899*  0.904*  0.904*
+har/xgb/r=2                           0.881*  0.901*  0.881*  0.881*  0.859   0.926*  0.876   0.859   0.898*  0.903*  0.904*
+har/catboost/r=5                      0.866   0.902*  0.866   0.866   0.840   0.942*  0.881*  0.839   0.902*  0.906*  0.908*
+har/lgbm/r=5                          0.865   0.945*  0.865   0.865   0.843   0.923*  0.882*  0.842   0.901*  0.905*  0.911*
+har/mlp/r=5                           0.858   0.910*  0.858   0.858   0.847   0.966*  0.866   0.847   0.901*  0.907*  0.907*
+har/xgb/r=5                           0.864   0.892*  0.864   0.864   0.845   0.932*  0.874   0.845   0.901*  0.906*  0.908*
+imagenet/clip_vit_b16/r=10            0.858   0.901*  0.918*  0.956*  0.578   0.991*  0.873   0.630   0.858   0.918*  0.900*
+imagenet/convnext_tiny/r=10           0.870   0.896*  0.933*  0.968*  0.738   0.990*  0.888*  0.752   0.899*  0.918*  0.901*
+imagenet/resnet50/r=10                0.870   0.900*  0.906*  0.933*  0.676   0.988*  0.885*  0.703   0.890*  0.917*  0.900*
+imagenet/vit_b_16/r=10                0.871   0.901*  0.915*  0.947*  0.725   0.989*  0.887*  0.738   0.894*  0.919*  0.899*
+imagenet/clip_vit_b16/r=2             0.882*  0.899*  0.931*  0.962*  0.622   0.988*  0.888*  0.666   0.861   0.918*  0.899*
+imagenet/convnext_tiny/r=2            0.887*  0.897*  0.942*  0.972*  0.765   0.987*  0.894*  0.775   0.899*  0.918*  0.899*
+imagenet/resnet50/r=2                 0.888*  0.901*  0.918*  0.940*  0.708   0.983*  0.894*  0.730   0.891*  0.918*  0.900*
+imagenet/vit_b_16/r=2                 0.888*  0.900*  0.924*  0.952*  0.753   0.987*  0.894*  0.761   0.894*  0.919*  0.899*
+imagenet/clip_vit_b16/r=5             0.866   0.900*  0.922*  0.958*  0.591   0.990*  0.878   0.641   0.858   0.919*  0.900*
+imagenet/convnext_tiny/r=5            0.875   0.895*  0.935*  0.969*  0.747   0.988*  0.889*  0.759   0.899*  0.918*  0.899*
+imagenet/resnet50/r=5                 0.875   0.901*  0.910*  0.936*  0.686   0.987*  0.888*  0.713   0.890*  0.918*  0.900*
+imagenet/vit_b_16/r=5                 0.878   0.901*  0.918*  0.949*  0.734   0.989*  0.890*  0.745   0.895*  0.920*  0.901*
+isolet/catboost/r=10                  0.871   0.920*  0.873   0.874   0.881*  0.916*  0.904*  0.881*  0.903*  0.913*  0.907*
+isolet/lgbm/r=10                      0.881*  0.926*  0.881*  0.881*  0.873   0.954*  0.901*  0.875   0.901*  0.912*  0.901*
+isolet/mlp/r=10                       0.859   0.925*  0.859   0.859   0.865   0.941*  0.877   0.865   0.896*  0.906*  0.900*
+isolet/xgb/r=10                       0.887*  0.920*  0.892*  0.895*  0.880   0.944*  0.902*  0.880*  0.901*  0.917*  0.908*
+isolet/catboost/r=2                   0.886*  0.910*  0.886*  0.886*  0.883*  0.902*  0.900*  0.879   0.897*  0.912*  0.897*
+isolet/lgbm/r=2                       0.892*  0.917*  0.892*  0.892*  0.877   0.935*  0.903*  0.876   0.900*  0.912*  0.900*
+isolet/mlp/r=2                        0.888*  0.921*  0.888*  0.888*  0.880   0.931*  0.896*  0.882*  0.902*  0.914*  0.906*
+isolet/xgb/r=2                        0.893*  0.912*  0.894*  0.895*  0.877   0.923*  0.904*  0.879   0.898*  0.910*  0.898*
+isolet/catboost/r=5                   0.880   0.921*  0.881*  0.881*  0.885*  0.913*  0.901*  0.887*  0.904*  0.916*  0.908*
+isolet/lgbm/r=5                       0.884*  0.923*  0.884*  0.884*  0.874   0.954*  0.902*  0.875   0.899*  0.913*  0.899*
+isolet/mlp/r=5                        0.869   0.921*  0.869   0.869   0.873   0.942*  0.884*  0.873   0.897*  0.910*  0.903*
+isolet/xgb/r=5                        0.888*  0.914*  0.890*  0.891*  0.876   0.932*  0.911*  0.877   0.899*  0.914*  0.905*
+shoppers/catboost/natural             0.820   0.924*  0.820   0.820   0.795   0.839   0.803   0.795   0.827   0.861   0.900*
+shoppers/lgbm/natural                 0.823   0.852   0.823   0.823   0.792   0.835   0.815   0.792   0.824   0.859   0.901*
+shoppers/mlp/natural                  0.822   0.840   0.822   0.822   0.785   0.843   0.816   0.785   0.826   0.853   0.901*
+shoppers/xgb/natural                  0.821   0.850   0.821   0.821   0.791   0.835   0.812   0.791   0.824   0.861   0.901*
+shoppers/catboost/r=10                0.695   0.896*  0.695   0.695   0.704   0.861   0.764   0.704   0.902*  0.899*  0.896*
+shoppers/lgbm/r=10                    0.695   0.889*  0.695   0.695   0.704   0.849   0.769   0.704   0.893*  0.901*  0.899*
+shoppers/mlp/r=10                     0.654   0.857   0.654   0.654   0.646   0.802   0.751   0.646   0.881*  0.901*  0.905*
+shoppers/xgb/r=10                     0.687   0.890*  0.687   0.687   0.701   0.852   0.768   0.701   0.893*  0.899*  0.894*
+shoppers/catboost/r=2                 0.858   0.901*  0.858   0.858   0.837   0.903*  0.861   0.837   0.900*  0.901*  0.904*
+shoppers/lgbm/r=2                     0.857   0.901*  0.857   0.857   0.832   0.897*  0.864   0.832   0.895*  0.901*  0.902*
+shoppers/mlp/r=2                      0.849   0.898*  0.849   0.849   0.819   0.888*  0.852   0.819   0.879   0.905*  0.905*
+shoppers/xgb/r=2                      0.856   0.901*  0.856   0.856   0.831   0.895*  0.861   0.831   0.895*  0.900*  0.903*
+shoppers/catboost/r=5                 0.770   0.887*  0.770   0.770   0.769   0.878   0.801   0.769   0.898*  0.898*  0.905*
+shoppers/lgbm/r=5                     0.769   0.887*  0.769   0.769   0.758   0.873   0.807   0.758   0.894*  0.901*  0.911*
+shoppers/mlp/r=5                      0.740   0.861   0.740   0.740   0.721   0.840   0.787   0.721   0.877   0.900*  0.905*
+shoppers/xgb/r=5                      0.766   0.891*  0.766   0.766   0.762   0.873   0.802   0.762   0.895*  0.902*  0.911*
+
+E9 MEAN COVERAGE AT 90% BY TEMPERATURE (mean over the 32 settings)
+method      T=0.5   T=0.71  T=1     T=1.41  T=2    
+split CP      0.855   0.879   0.900   0.907   0.845
+QTC           0.776   0.824   0.907   0.998   1.000
+ECP-1         0.862   0.891   0.918   0.937   0.941
+ECP-2         0.868   0.901   0.931   0.950   0.960
+PC-ST         0.770   0.815   0.916   0.974   0.990
+WCP           0.823   0.865   0.900   0.918   0.891
+SFCP          0.716   0.720   0.725   0.733   0.740
+oracle        0.901   0.901   0.901   0.901   0.901
+
+CONFIRMATORY PREDICTIONS (pre-registration 2, section 7)
+E5-H1                QTC      (lac   ) n= 48 no cost without shift: settings with coverage >= 0.88 and size <= 1.25 x split: 48 [min coverage 0.901; max size ratio 1.09] | SUPPORTED
+E5-H1                PC-ST    (margin) n= 48 no cost without shift: settings with coverage >= 0.88 and size <= 1.25 x split: 39 [min coverage 0.892; max size ratio 11.48] | NOT supported
+E5-H1                WCP      (lac   ) n= 48 no cost without shift: settings with coverage >= 0.88 and size <= 1.25 x split: 48 [min coverage 0.887; max size ratio 1.23] | SUPPORTED
+E5-H2                ECP-1    (lac   ) n= 11 settings with f(u) >= 2 whose size > 1.25 x split: 10 [10 of 11 (91%)] | SUPPORTED
+E5-H2                ECP-2    (lac   ) n= 11 settings with f(u) >= 2 whose size > 1.25 x split: 11 [11 of 11 (100%)] | SUPPORTED
+E5-H3                SFCP     (lac   ) n= 32 settings with accuracy < 0.85 where SFCP coverage < 0.88: 32 [32 of 32] | SUPPORTED
+E6-H1                Mondrian (lac   ) n= 60 synthetic label-shift settings restored: 60 [60 of 60 (needed all)] | SUPPORTED
+E6-H2                LS-CP    (lac   ) n= 60 synthetic label-shift settings restored: 55 [55 of 60 (needed >= 75%)] | SUPPORTED
+E6-H3                LS-CP    (lac   ) n=  4 Online Shoppers models restored: 0 [0 of 4] | NOT supported
+E9-H1                QTC      (lac   ) n= 32 mean over settings of Spearman rho(T, coverage): +0.986 [rho > 0 in 32 of 32] | p 1e-05 | Holm 4e-05 | SUPPORTED
+E9-H1                ECP-1    (lac   ) n= 32 mean over settings of Spearman rho(T, coverage): +0.537 [rho > 0 in 24 of 32] | p 0.00066 | Holm 0.00066 | SUPPORTED
+E9-H1                ECP-2    (lac   ) n= 32 mean over settings of Spearman rho(T, coverage): +0.666 [rho > 0 in 26 of 32] | p 3e-05 | Holm 6e-05 | SUPPORTED
+E9-H1                PC-ST    (margin) n= 32 mean over settings of Spearman rho(T, coverage): +0.999 [rho > 0 in 32 of 32] | p 1e-05 | Holm 4e-05 | SUPPORTED
+E9 positive control  oracle   (lac   ) n=160 setting-temperature pairs where the oracle is restored: 160 [160 of 160] | SUPPORTED
+
+SECONDARY AND SENSITIVITY (not confirmatory)
+E5-H1 rule                       QTC      aps    alpha 0.1  n= 48: 48
+E5-H1 rule                       WCP      aps    alpha 0.1  n= 48: 46
+E6 restored (synthetic)          Mondrian aps    alpha 0.1  n= 60: 60
+E6 restored (synthetic)          LS-CP    aps    alpha 0.1  n= 60: 57
+E9-H1 mean rho                   QTC      aps    alpha 0.1  n= 32: +0.991 | p 1e-05
+E5-H1 rule                       QTC      raps   alpha 0.1  n= 48: 48
+E5-H1 rule                       WCP      raps   alpha 0.1  n= 48: 48
+E6 restored (synthetic)          Mondrian raps   alpha 0.1  n= 60: 60
+E6 restored (synthetic)          LS-CP    raps   alpha 0.1  n= 60: 57
+E9-H1 mean rho                   QTC      raps   alpha 0.1  n= 32: +0.991 | p 1e-05
+E5-H1 rule                       QTC      lac    alpha 0.05 n= 48: 48
+E5-H1 rule                       WCP      lac    alpha 0.05 n= 48: 44
+E6 restored (synthetic)          Mondrian lac    alpha 0.05 n= 60: 60
+E6 restored (synthetic)          LS-CP    lac    alpha 0.05 n= 60: 57
+E9-H1 mean rho                   QTC      lac    alpha 0.05 n= 32: +0.982 | p 1e-05
+E5-H1 rule                       QTC      aps    alpha 0.05 n= 48: 48
+E5-H1 rule                       WCP      aps    alpha 0.05 n= 48: 44
+E6 restored (synthetic)          Mondrian aps    alpha 0.05 n= 60: 60
+E6 restored (synthetic)          LS-CP    aps    alpha 0.05 n= 60: 60
+E9-H1 mean rho                   QTC      aps    alpha 0.05 n= 32: +0.983 | p 1e-05
+E5-H1 rule                       QTC      raps   alpha 0.05 n= 48: 48
+E5-H1 rule                       WCP      raps   alpha 0.05 n= 48: 44
+E6 restored (synthetic)          Mondrian raps   alpha 0.05 n= 60: 60
+E6 restored (synthetic)          LS-CP    raps   alpha 0.05 n= 60: 57
+E9-H1 mean rho                   QTC      raps   alpha 0.05 n= 32: +0.983 | p 1e-05
+E9-H1 mean rho                   ECP-1    lac    alpha 0.05 n= 32: +0.994 | p 1e-05
+E9-H1 mean rho                   ECP-2    lac    alpha 0.05 n= 32: +0.997 | p 1e-05
+E9-H1 mean rho                   PC-ST    margin alpha 0.05 n= 32: +0.998 | p 1e-05
+E5-H1 rule                       QTC      lac    alpha 0.2  n= 48: 48
+E5-H1 rule                       WCP      lac    alpha 0.2  n= 48: 46
+E6 restored (synthetic)          Mondrian lac    alpha 0.2  n= 60: 60
+E6 restored (synthetic)          LS-CP    lac    alpha 0.2  n= 60: 53
+E9-H1 mean rho                   QTC      lac    alpha 0.2  n= 32: +0.958 | p 1e-05
+E5-H1 rule                       QTC      aps    alpha 0.2  n= 48: 48
+E5-H1 rule                       WCP      aps    alpha 0.2  n= 48: 47
+E6 restored (synthetic)          Mondrian aps    alpha 0.2  n= 60: 60
+E6 restored (synthetic)          LS-CP    aps    alpha 0.2  n= 60: 55
+E9-H1 mean rho                   QTC      aps    alpha 0.2  n= 32: +0.994 | p 1e-05
+E5-H1 rule                       QTC      raps   alpha 0.2  n= 48: 48
+E5-H1 rule                       WCP      raps   alpha 0.2  n= 48: 47
+E6 restored (synthetic)          Mondrian raps   alpha 0.2  n= 60: 60
+E6 restored (synthetic)          LS-CP    raps   alpha 0.2  n= 60: 55
+E9-H1 mean rho                   QTC      raps   alpha 0.2  n= 32: +0.995 | p 1e-05
+E9-H1 mean rho                   ECP-1    lac    alpha 0.2  n= 32: +0.356 | p 0.015
+E9-H1 mean rho                   ECP-2    lac    alpha 0.2  n= 32: +0.519 | p 0.00052
+E9-H1 mean rho                   PC-ST    margin alpha 0.2  n= 32: +0.992 | p 1e-05
+E5-H1 rule, tabular, seed 0      QTC      lac    alpha 0.1  n= 12: 12
+E5-H1 rule, tabular, seed 0      PC-ST    margin alpha 0.1  n= 12: 11
+E5-H1 rule, tabular, seed 0      WCP      lac    alpha 0.1  n= 12: 12
+E6 restored, tabular synthetic, seed 0 Mondrian lac    alpha 0.1  n= 36: 36
+E6 restored, tabular synthetic, seed 0 LS-CP    lac    alpha 0.1  n= 36: 34
+E6 restored, tabular natural, seed 0 LS-CP    lac    alpha 0.1  n=  4: 0
+E9-H1 mean rho, tabular, seed 0  QTC      lac    alpha 0.1  n=  8: +0.968 | p 0.0039
+E9-H1 mean rho, tabular, seed 0  ECP-1    lac    alpha 0.1  n=  8: -0.800 | p 1
+E9-H1 mean rho, tabular, seed 0  ECP-2    lac    alpha 0.1  n=  8: -0.337 | p 0.89
+E9-H1 mean rho, tabular, seed 0  PC-ST    margin alpha 0.1  n=  8: +1.000 | p 0.0039
+E5-H1 rule, tabular, seeds 1-2   QTC      lac    alpha 0.1  n= 24: 24
+E5-H1 rule, tabular, seeds 1-2   PC-ST    margin alpha 0.1  n= 24: 23
+E5-H1 rule, tabular, seeds 1-2   WCP      lac    alpha 0.1  n= 24: 23
+E6 restored, tabular synthetic, seeds 1-2 Mondrian lac    alpha 0.1  n= 72: 72
+E6 restored, tabular synthetic, seeds 1-2 LS-CP    lac    alpha 0.1  n= 72: 72
+E6 restored, tabular natural, seeds 1-2 LS-CP    lac    alpha 0.1  n=  8: 0
+E9-H1 mean rho, tabular, seeds 1-2 QTC      lac    alpha 0.1  n= 16: +0.968 | p 1.5e-05
+E9-H1 mean rho, tabular, seeds 1-2 ECP-1    lac    alpha 0.1  n= 16: -0.844 | p 1
+E9-H1 mean rho, tabular, seeds 1-2 ECP-2    lac    alpha 0.1  n= 16: -0.337 | p 0.97
+E9-H1 mean rho, tabular, seeds 1-2 PC-ST    margin alpha 0.1  n= 16: +0.994 | p 1.5e-05
+E9-H1 dataset level (sign test)  QTC      lac    alpha 0.1  n=  8: +0.986 | p 0.0039
+E9-H1 dataset level (sign test)  ECP-1    lac    alpha 0.1  n=  8: +0.537 | p 0.14
+E9-H1 dataset level (sign test)  ECP-2    lac    alpha 0.1  n=  8: +0.666 | p 0.035
+E9-H1 dataset level (sign test)  PC-ST    margin alpha 0.1  n=  8: +0.999 | p 0.0039
+===== END C1 RESULTS =====

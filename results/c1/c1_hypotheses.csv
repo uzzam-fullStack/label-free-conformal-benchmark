@@ -1,0 +1,15 @@
+hypothesis,method,score,n,statistic,value,detail,supported,p,p_holm
+E5-H1,qtc,lac,48,no cost without shift: settings with coverage >= 0.88 and size <= 1.25 x split,48.0,min coverage 0.901; max size ratio 1.09,True,,
+E5-H1,pc_st,margin,48,no cost without shift: settings with coverage >= 0.88 and size <= 1.25 x split,39.0,min coverage 0.892; max size ratio 11.48,False,,
+E5-H1,wcp,lac,48,no cost without shift: settings with coverage >= 0.88 and size <= 1.25 x split,48.0,min coverage 0.887; max size ratio 1.23,True,,
+E5-H2,ecp1,lac,11,settings with f(u) >= 2 whose size > 1.25 x split,10.0,10 of 11 (91%),True,,
+E5-H2,ecp2,lac,11,settings with f(u) >= 2 whose size > 1.25 x split,11.0,11 of 11 (100%),True,,
+E5-H3,sfcp,lac,32,settings with accuracy < 0.85 where SFCP coverage < 0.88,32.0,32 of 32,True,,
+E6-H1,mondrian,lac,60,synthetic label-shift settings restored,60.0,60 of 60 (needed all),True,,
+E6-H2,lscp,lac,60,synthetic label-shift settings restored,55.0,55 of 60 (needed >= 75%),True,,
+E6-H3,lscp,lac,4,Online Shoppers models restored,0.0,0 of 4,False,,
+E9-H1,qtc,lac,32,"mean over settings of Spearman rho(T, coverage)",0.985716070235126,rho > 0 in 32 of 32,True,9.99990000099999e-06,3.999960000399996e-05
+E9-H1,ecp1,lac,32,"mean over settings of Spearman rho(T, coverage)",0.5375,rho > 0 in 24 of 32,True,0.0006599934000659993,0.0006599934000659993
+E9-H1,ecp2,lac,32,"mean over settings of Spearman rho(T, coverage)",0.6656249999999999,rho > 0 in 26 of 32,True,2.999970000299997e-05,5.999940000599994e-05
+E9-H1,pc_st,margin,32,"mean over settings of Spearman rho(T, coverage)",0.9992087323275278,rho > 0 in 32 of 32,True,9.99990000099999e-06,3.999960000399996e-05
+E9 positive control,oracle,lac,160,setting-temperature pairs where the oracle is restored,160.0,160 of 160,True,,

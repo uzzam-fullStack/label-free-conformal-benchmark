@@ -1,0 +1,100 @@
+{
+ "models": [
+  "alexnet",
+  "shufflenet_v2_x1_0",
+  "resnet18",
+  "vgg16_bn",
+  "mobilenet_v3_large",
+  "densenet121",
+  "vit_b_32",
+  "inception_v3",
+  "efficientnet_b0",
+  "resnet50_v2",
+  "swin_t",
+  "maxvit_t",
+  "regnet_y_16gf_swag_lin",
+  "convnext_base",
+  "efficientnet_v2_s",
+  "vit_b_16_swag_e2e",
+  "clip_rn50",
+  "clip_vit_b32"
+ ],
+ "control": "resnet50",
+ "datasets": [
+  "imagenet_val",
+  "imagenet_v2",
+  "imagenet_a",
+  "imagenet_r",
+  "imagenet_sketch"
+ ],
+ "batch_size": 64,
+ "workers": 4,
+ "prefetch": 2,
+ "time_budget_h": 7.5,
+ "tolerances": {
+  "torchvision": 0.5,
+  "clip": 1.0
+ },
+ "min_control_agreement": 0.995,
+ "control_top1_tol": 0.2,
+ "sources": {
+  "imagenet_v2": {
+   "url": "https://huggingface.co/datasets/vaishaal/ImageNetV2/resolve/d626240be2538720e83103a0e1178d24aca8b12c/imagenetv2-matched-frequency.tar.gz",
+   "sha256": "f0c37fdf925916b19ea1323cd9a2208cdb6959ba2c32eef2a7fc393835c9ca7c",
+   "bytes": 1264079360
+  },
+  "imagenet_sketch": {
+   "url": "https://huggingface.co/datasets/songweig/imagenet_sketch/resolve/0d8b8b5380efe50baae075842505918ad43c88fe/data/ImageNet-Sketch.zip",
+   "sha256": "4d3ce6b82a7c48aabf14aeac105eb533e75707f152cc858f55bfc022031a72ed",
+   "bytes": 7593573012
+  },
+  "imagenet_a": {
+   "url": "https://people.eecs.berkeley.edu/~hendrycks/imagenet-a.tar",
+   "sha256": null,
+   "bytes": null
+  },
+  "imagenet_r": {
+   "url": "https://people.eecs.berkeley.edu/~hendrycks/imagenet-r.tar",
+   "sha256": null,
+   "bytes": null
+  }
+ },
+ "r2_reference": {
+  "imagenet_val": [
+   "ef80af00ca59f9082b20e2af400d4f307adbb36ed1d6b925180e11ce57e36def",
+   104741718
+  ],
+  "imagenet_v2": [
+   "3e01939c22771eca77a55e8daa4aa787346afd6d5ae4735473c4ac8fadd29eaf",
+   22021666
+  ],
+  "imagenet_a": [
+   "7ef88c7b9c7f95fca55706c8be016ed013940952ccdbd91adedfe584094b5a0c",
+   17664946
+  ],
+  "imagenet_r": [
+   "f44c7a8f50086f0f765ccc5fca05a5176618efe32dde1e7ef6ca5f9b8398dc1c",
+   63339898
+  ],
+  "imagenet_sketch": [
+   "0a9b466b9f87d349a45414ec5776fb01c9c1c547c2e007ea978e7968ef1df10a",
+   106806836
+  ]
+ },
+ "versions": {
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "numpy": "2.1.3",
+  "torch": "2.11.0+cu130",
+  "torchvision": "0.26.0+cu130",
+  "open_clip": "4.2.2",
+  "PIL": "13.0.0",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ],
+  "huggingface_hub": "1.33.0",
+  "scipy": "1.16.3"
+ },
+ "runtime_min": 101.1
+}

@@ -1,0 +1,4 @@
+file,kind,digest,bytes,ok
+all/dev-00000-of-00001.parquet,sha256,2b19bde1ed8ca6b482fb283abc90e8e0d9d228947029c0b91795d64b28b3bc3f,76504,True
+all/validation-00000-of-00001.parquet,sha256,66cdf0b090ccb657d18d13cd81e31fdc55c3467da9642ffb178653268a97c8ef,408449,True
+all/test-00000-of-00001.parquet,sha256,74a41822ce7d3def56e1682f958469c04642a5336a5ce912fa375fdb90fb25d7,3504718,True

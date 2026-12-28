@@ -1,0 +1,71 @@
+analysis,method,score,alpha,n,value,p
+E5-H1 rule,qtc,aps,0.1,48,48.0,
+E5-H1 rule,wcp,aps,0.1,48,46.0,
+E6 restored (synthetic),mondrian,aps,0.1,60,60.0,
+E6 restored (synthetic),lscp,aps,0.1,60,57.0,
+E9-H1 mean rho,qtc,aps,0.1,32,0.9912960556028081,9.99990000099999e-06
+E5-H1 rule,qtc,raps,0.1,48,48.0,
+E5-H1 rule,wcp,raps,0.1,48,48.0,
+E6 restored (synthetic),mondrian,raps,0.1,60,60.0,
+E6 restored (synthetic),lscp,raps,0.1,60,57.0,
+E9-H1 mean rho,qtc,raps,0.1,32,0.9912960556028081,9.99990000099999e-06
+E5-H1 rule,qtc,lac,0.05,48,48.0,
+E5-H1 rule,wcp,lac,0.05,48,44.0,
+E6 restored (synthetic),mondrian,lac,0.05,60,60.0,
+E6 restored (synthetic),lscp,lac,0.05,60,57.0,
+E9-H1 mean rho,qtc,lac,0.05,32,0.9818008435331442,9.99990000099999e-06
+E5-H1 rule,qtc,aps,0.05,48,48.0,
+E5-H1 rule,wcp,aps,0.05,48,44.0,
+E6 restored (synthetic),mondrian,aps,0.05,60,60.0,
+E6 restored (synthetic),lscp,aps,0.05,60,60.0,
+E9-H1 mean rho,qtc,aps,0.05,32,0.9833833788780881,9.99990000099999e-06
+E5-H1 rule,qtc,raps,0.05,48,48.0,
+E5-H1 rule,wcp,raps,0.05,48,44.0,
+E6 restored (synthetic),mondrian,raps,0.05,60,60.0,
+E6 restored (synthetic),lscp,raps,0.05,60,57.0,
+E9-H1 mean rho,qtc,raps,0.05,32,0.9833833788780881,9.99990000099999e-06
+E9-H1 mean rho,ecp1,lac,0.05,32,0.9937499999999999,9.99990000099999e-06
+E9-H1 mean rho,ecp2,lac,0.05,32,0.996875,9.99990000099999e-06
+E9-H1 mean rho,pc_st,margin,0.05,32,0.9984174646550559,9.99990000099999e-06
+E5-H1 rule,qtc,lac,0.2,48,48.0,
+E5-H1 rule,wcp,lac,0.2,48,46.0,
+E6 restored (synthetic),mondrian,lac,0.2,60,60.0,
+E6 restored (synthetic),lscp,lac,0.2,60,53.0,
+E9-H1 mean rho,qtc,lac,0.2,32,0.9576105850948249,9.99990000099999e-06
+E5-H1 rule,qtc,aps,0.2,48,48.0,
+E5-H1 rule,wcp,aps,0.2,48,47.0,
+E6 restored (synthetic),mondrian,aps,0.2,60,60.0,
+E6 restored (synthetic),lscp,aps,0.2,60,55.0,
+E9-H1 mean rho,qtc,aps,0.2,32,0.994461126292696,9.99990000099999e-06
+E5-H1 rule,qtc,raps,0.2,48,48.0,
+E5-H1 rule,wcp,raps,0.2,48,47.0,
+E6 restored (synthetic),mondrian,raps,0.2,60,60.0,
+E6 restored (synthetic),lscp,raps,0.2,60,55.0,
+E9-H1 mean rho,qtc,raps,0.2,32,0.995252393965168,9.99990000099999e-06
+E9-H1 mean rho,ecp1,lac,0.2,32,0.35624999999999996,0.014669853301466985
+E9-H1 mean rho,ecp2,lac,0.2,32,0.5187499999999999,0.0005199948000519994
+E9-H1 mean rho,pc_st,margin,0.2,32,0.9920451000933251,9.99990000099999e-06
+"E5-H1 rule, tabular, seed 0",qtc,lac,0.1,12,12.0,
+"E5-H1 rule, tabular, seed 0",pc_st,margin,0.1,12,11.0,
+"E5-H1 rule, tabular, seed 0",wcp,lac,0.1,12,12.0,
+"E6 restored, tabular synthetic, seed 0",mondrian,lac,0.1,36,36.0,
+"E6 restored, tabular synthetic, seed 0",lscp,lac,0.1,36,34.0,
+"E6 restored, tabular natural, seed 0",lscp,lac,0.1,4,0.0,
+"E9-H1 mean rho, tabular, seed 0",qtc,lac,0.1,8,0.9681848464596079,0.00390625
+"E9-H1 mean rho, tabular, seed 0",ecp1,lac,0.1,8,-0.7999999999999999,1.0
+"E9-H1 mean rho, tabular, seed 0",ecp2,lac,0.1,8,-0.3374999999999999,0.890625
+"E9-H1 mean rho, tabular, seed 0",pc_st,margin,0.1,8,0.9999999999999999,0.00390625
+"E5-H1 rule, tabular, seeds 1-2",qtc,lac,0.1,24,24.0,
+"E5-H1 rule, tabular, seeds 1-2",pc_st,margin,0.1,24,23.0,
+"E5-H1 rule, tabular, seeds 1-2",wcp,lac,0.1,24,23.0,
+"E6 restored, tabular synthetic, seeds 1-2",mondrian,lac,0.1,72,72.0,
+"E6 restored, tabular synthetic, seeds 1-2",lscp,lac,0.1,72,72.0,
+"E6 restored, tabular natural, seeds 1-2",lscp,lac,0.1,8,0.0,
+"E9-H1 mean rho, tabular, seeds 1-2",qtc,lac,0.1,16,0.9681848464596079,1.52587890625e-05
+"E9-H1 mean rho, tabular, seeds 1-2",ecp1,lac,0.1,16,-0.8437499999999999,1.0
+"E9-H1 mean rho, tabular, seeds 1-2",ecp2,lac,0.1,16,-0.33749999999999997,0.9678955078125
+"E9-H1 mean rho, tabular, seeds 1-2",pc_st,margin,0.1,16,0.993669858620224,1.52587890625e-05
+E9-H1 dataset level (sign test),qtc,lac,0.1,8,0.9857160702351261,0.00390625
+E9-H1 dataset level (sign test),ecp1,lac,0.1,8,0.5375,0.14453125
+E9-H1 dataset level (sign test),ecp2,lac,0.1,8,0.6656249999999999,0.03515625
+E9-H1 dataset level (sign test),pc_st,margin,0.1,8,0.9992087323275278,0.00390625

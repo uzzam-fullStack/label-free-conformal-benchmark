@@ -1,0 +1,23 @@
+check,result,detail
+MMLU files equal the pinned revision (SHA-256 and size),ok,"cais/mmlu@c30699e8356d: dev-00000-of-00001.parquet 2b19bde1ed8c, validation-00000-of-00001.parquet 66cdf0b090cc, test-00000-of-00001.parquet 74a41822ce7d"
+MMLU split sizes equal the published ones,ok,"{'dev': 285, 'validation': 1531, 'test': 14042}; published {'dev': 285, 'validation': 1531, 'test': 14042}"
+"every split has all subjects, each with its 5 dev shots",ok,"subjects per split {'dev': 57, 'validation': 57, 'test': 57}; dev shots per subject [5]"
+every subject has its category (MMLU categories.py),ok,"STEM 18, other (business, health, misc.) 14, humanities 13, social sciences 12"
+every question has 4 choices and an answer A-D,ok,15573 predicted questions
+qwen3_4b_base: model files equal the pinned revision,ok,"Qwen/Qwen3-4B-Base@906bfd4b4dc7: 10 files, 8.06 GB"
+"qwen3_4b_base: each answer letter is one token, and appending it adds exactly that token",ok,"tokens ['ĠA', 'ĠB', 'ĠC', 'ĠD']; 57 of 57 prompts"
+qwen3_4b_base: every next-token logit finite (float16),ok,0 questions with a non-finite logit
+qwen3_4b_base: test accuracy within 3 points of the published 5-shot MMLU,ok,"73.12 vs 72.99 (+0.13; Qwen3 Technical Report (2025), Table 7: MMLU, 5-shot)"
+phi4_mini_instruct: model files equal the pinned revision,ok,"microsoft/Phi-4-mini-instruct@cfbefacb9925: 11 files, 7.69 GB"
+"phi4_mini_instruct: each answer letter is one token, and appending it adds exactly that token",ok,"tokens ['ĠA', 'ĠB', 'ĠC', 'ĠD']; 57 of 57 prompts"
+phi4_mini_instruct: every next-token logit finite (float16),ok,0 questions with a non-finite logit
+phi4_mini_instruct: test accuracy within 3 points of the published 5-shot MMLU,ok,"68.76 vs 67.30 (+1.46; Phi-4-mini-instruct model card: MMLU, 5-shot)"
+falcon3_3b_base: model files equal the pinned revision,ok,"tiiuae/Falcon3-3B-Base@092c29e3114f: 8 files, 6.47 GB"
+"falcon3_3b_base: each answer letter is one token, and appending it adds exactly that token",ok,"tokens ['ĠA', 'ĠB', 'ĠC', 'ĠD']; 57 of 57 prompts"
+falcon3_3b_base: every next-token logit finite (float16),ok,0 questions with a non-finite logit
+falcon3_3b_base: test accuracy within 3 points of the published 5-shot MMLU,ok,"56.68 vs 55.50 (+1.18; Falcon3-3B-Base model card: MMLU, 5-shot (lm-evaluation-harness, raw))"
+qwen3_1p7b_base: model files equal the pinned revision,ok,"Qwen/Qwen3-1.7B-Base@ea980cb0a6c2: 7 files, 3.45 GB"
+"qwen3_1p7b_base: each answer letter is one token, and appending it adds exactly that token",ok,"tokens ['ĠA', 'ĠB', 'ĠC', 'ĠD']; 57 of 57 prompts"
+qwen3_1p7b_base: every next-token logit finite (float16),ok,0 questions with a non-finite logit
+qwen3_1p7b_base: test accuracy within 3 points of the published 5-shot MMLU,ok,"62.69 vs 62.63 (+0.06; Qwen3 Technical Report (2025), Table 8: MMLU, 5-shot)"
+every model saw the same prompts (SHA-256 of all prompt texts),ok,"qwen3_4b_base fe508cc69fa2, phi4_mini_instruct fe508cc69fa2, falcon3_3b_base fe508cc69fa2, qwen3_1p7b_base fe508cc69fa2"

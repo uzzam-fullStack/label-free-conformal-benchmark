@@ -1,0 +1,457 @@
+model,split,subject,category,n,acc,mean_conf
+qwen3_4b_base,test,abstract_algebra,STEM,100,59.0,0.5776655
+qwen3_4b_base,test,anatomy,"other (business, health, misc.)",135,70.37037037037037,0.75998276
+qwen3_4b_base,test,astronomy,STEM,152,84.86842105263158,0.8561352
+qwen3_4b_base,test,business_ethics,"other (business, health, misc.)",100,78.0,0.78375936
+qwen3_4b_base,test,clinical_knowledge,"other (business, health, misc.)",265,79.62264150943396,0.7900166
+qwen3_4b_base,test,college_biology,STEM,144,86.11111111111111,0.84797657
+qwen3_4b_base,test,college_chemistry,STEM,100,49.0,0.6462007
+qwen3_4b_base,test,college_computer_science,STEM,100,72.0,0.66330725
+qwen3_4b_base,test,college_mathematics,STEM,100,59.0,0.56032515
+qwen3_4b_base,test,college_medicine,"other (business, health, misc.)",173,74.56647398843931,0.7587734
+qwen3_4b_base,test,college_physics,STEM,102,65.68627450980392,0.67868865
+qwen3_4b_base,test,computer_security,STEM,100,82.0,0.816193
+qwen3_4b_base,test,conceptual_physics,STEM,235,82.12765957446808,0.75633883
+qwen3_4b_base,test,econometrics,social sciences,114,67.54385964912281,0.7330028
+qwen3_4b_base,test,electrical_engineering,STEM,145,77.93103448275862,0.7690024
+qwen3_4b_base,test,elementary_mathematics,STEM,378,83.86243386243386,0.8256365
+qwen3_4b_base,test,formal_logic,humanities,126,65.07936507936508,0.6506403
+qwen3_4b_base,test,global_facts,"other (business, health, misc.)",100,46.0,0.48269644
+qwen3_4b_base,test,high_school_biology,STEM,310,91.93548387096774,0.88201237
+qwen3_4b_base,test,high_school_chemistry,STEM,203,74.8768472906404,0.76320386
+qwen3_4b_base,test,high_school_computer_science,STEM,100,85.0,0.80932117
+qwen3_4b_base,test,high_school_european_history,humanities,165,80.60606060606061,0.836681
+qwen3_4b_base,test,high_school_geography,social sciences,198,88.38383838383838,0.8386767
+qwen3_4b_base,test,high_school_government_and_politics,social sciences,193,90.15544041450777,0.8837879
+qwen3_4b_base,test,high_school_macroeconomics,social sciences,390,80.25641025641026,0.83684987
+qwen3_4b_base,test,high_school_mathematics,STEM,270,58.88888888888889,0.59674454
+qwen3_4b_base,test,high_school_microeconomics,social sciences,238,90.75630252100841,0.8858213
+qwen3_4b_base,test,high_school_physics,STEM,151,73.50993377483444,0.7019718
+qwen3_4b_base,test,high_school_psychology,social sciences,545,91.55963302752293,0.8987572
+qwen3_4b_base,test,high_school_statistics,STEM,216,77.77777777777779,0.75027245
+qwen3_4b_base,test,high_school_us_history,humanities,204,85.29411764705883,0.8260736
+qwen3_4b_base,test,high_school_world_history,humanities,237,83.54430379746836,0.84722936
+qwen3_4b_base,test,human_aging,"other (business, health, misc.)",223,70.4035874439462,0.73985296
+qwen3_4b_base,test,human_sexuality,social sciences,131,80.1526717557252,0.7778671
+qwen3_4b_base,test,international_law,humanities,121,80.99173553719008,0.8009596
+qwen3_4b_base,test,jurisprudence,humanities,108,80.55555555555556,0.7705141
+qwen3_4b_base,test,logical_fallacies,humanities,163,83.43558282208589,0.8411191
+qwen3_4b_base,test,machine_learning,STEM,112,65.17857142857143,0.5789626
+qwen3_4b_base,test,management,"other (business, health, misc.)",103,90.29126213592234,0.8636084
+qwen3_4b_base,test,marketing,"other (business, health, misc.)",234,91.02564102564102,0.8668448
+qwen3_4b_base,test,medical_genetics,"other (business, health, misc.)",100,82.0,0.8395517
+qwen3_4b_base,test,miscellaneous,"other (business, health, misc.)",783,83.0140485312899,0.83414274
+qwen3_4b_base,test,moral_disputes,humanities,346,74.85549132947978,0.75032544
+qwen3_4b_base,test,moral_scenarios,humanities,895,40.11173184357542,0.51969886
+qwen3_4b_base,test,nutrition,"other (business, health, misc.)",306,79.08496732026144,0.7895808
+qwen3_4b_base,test,philosophy,humanities,311,73.31189710610933,0.7740928
+qwen3_4b_base,test,prehistory,humanities,324,79.32098765432099,0.7651934
+qwen3_4b_base,test,professional_accounting,"other (business, health, misc.)",282,57.446808510638306,0.60356313
+qwen3_4b_base,test,professional_law,humanities,1534,52.73794002607563,0.54397583
+qwen3_4b_base,test,professional_medicine,"other (business, health, misc.)",272,77.57352941176471,0.73096716
+qwen3_4b_base,test,professional_psychology,social sciences,612,76.63398692810458,0.77297515
+qwen3_4b_base,test,public_relations,social sciences,110,69.0909090909091,0.7172409
+qwen3_4b_base,test,security_studies,social sciences,245,77.55102040816327,0.75574535
+qwen3_4b_base,test,sociology,social sciences,201,86.56716417910447,0.8351144
+qwen3_4b_base,test,us_foreign_policy,social sciences,100,87.0,0.8640451
+qwen3_4b_base,test,virology,"other (business, health, misc.)",166,50.602409638554214,0.77031475
+qwen3_4b_base,test,world_religions,humanities,171,83.04093567251462,0.8559608
+qwen3_4b_base,validation,abstract_algebra,STEM,11,36.36363636363637,0.5964045
+qwen3_4b_base,validation,anatomy,"other (business, health, misc.)",14,78.57142857142857,0.7914408
+qwen3_4b_base,validation,astronomy,STEM,16,75.0,0.7544657
+qwen3_4b_base,validation,business_ethics,"other (business, health, misc.)",11,81.81818181818183,0.7603732
+qwen3_4b_base,validation,clinical_knowledge,"other (business, health, misc.)",29,96.55172413793103,0.7854845
+qwen3_4b_base,validation,college_biology,STEM,16,93.75,0.83566624
+qwen3_4b_base,validation,college_chemistry,STEM,8,62.5,0.6449817
+qwen3_4b_base,validation,college_computer_science,STEM,11,63.63636363636363,0.62717813
+qwen3_4b_base,validation,college_mathematics,STEM,11,45.45454545454545,0.5747346
+qwen3_4b_base,validation,college_medicine,"other (business, health, misc.)",22,90.9090909090909,0.8235001
+qwen3_4b_base,validation,college_physics,STEM,11,72.72727272727273,0.67883
+qwen3_4b_base,validation,computer_security,STEM,11,81.81818181818183,0.6639685
+qwen3_4b_base,validation,conceptual_physics,STEM,26,80.76923076923077,0.732558
+qwen3_4b_base,validation,econometrics,social sciences,12,58.333333333333336,0.70804757
+qwen3_4b_base,validation,electrical_engineering,STEM,16,87.5,0.7503896
+qwen3_4b_base,validation,elementary_mathematics,STEM,41,80.48780487804879,0.8209024
+qwen3_4b_base,validation,formal_logic,humanities,14,71.42857142857143,0.5298886
+qwen3_4b_base,validation,global_facts,"other (business, health, misc.)",10,60.0,0.5106434
+qwen3_4b_base,validation,high_school_biology,STEM,32,71.875,0.8504615
+qwen3_4b_base,validation,high_school_chemistry,STEM,22,77.27272727272727,0.7241487
+qwen3_4b_base,validation,high_school_computer_science,STEM,9,100.0,0.865235
+qwen3_4b_base,validation,high_school_european_history,humanities,18,77.77777777777779,0.8451335
+qwen3_4b_base,validation,high_school_geography,social sciences,22,86.36363636363636,0.8591614
+qwen3_4b_base,validation,high_school_government_and_politics,social sciences,21,85.71428571428571,0.87949663
+qwen3_4b_base,validation,high_school_macroeconomics,social sciences,43,83.72093023255815,0.8358385
+qwen3_4b_base,validation,high_school_mathematics,STEM,29,58.620689655172406,0.6051314
+qwen3_4b_base,validation,high_school_microeconomics,social sciences,26,96.15384615384616,0.89287823
+qwen3_4b_base,validation,high_school_physics,STEM,17,64.70588235294117,0.718658
+qwen3_4b_base,validation,high_school_psychology,social sciences,60,91.66666666666666,0.90149176
+qwen3_4b_base,validation,high_school_statistics,STEM,23,82.6086956521739,0.7262147
+qwen3_4b_base,validation,high_school_us_history,humanities,22,77.27272727272727,0.8235188
+qwen3_4b_base,validation,high_school_world_history,humanities,26,80.76923076923077,0.80256784
+qwen3_4b_base,validation,human_aging,"other (business, health, misc.)",23,73.91304347826086,0.74088943
+qwen3_4b_base,validation,human_sexuality,social sciences,12,75.0,0.7898858
+qwen3_4b_base,validation,international_law,humanities,13,84.61538461538461,0.80518526
+qwen3_4b_base,validation,jurisprudence,humanities,11,72.72727272727273,0.69562715
+qwen3_4b_base,validation,logical_fallacies,humanities,18,72.22222222222221,0.87202233
+qwen3_4b_base,validation,machine_learning,STEM,11,63.63636363636363,0.617079
+qwen3_4b_base,validation,management,"other (business, health, misc.)",11,90.9090909090909,0.94304353
+qwen3_4b_base,validation,marketing,"other (business, health, misc.)",25,92.0,0.824345
+qwen3_4b_base,validation,medical_genetics,"other (business, health, misc.)",11,100.0,0.93970066
+qwen3_4b_base,validation,miscellaneous,"other (business, health, misc.)",86,81.3953488372093,0.8145182
+qwen3_4b_base,validation,moral_disputes,humanities,38,65.78947368421053,0.7308462
+qwen3_4b_base,validation,moral_scenarios,humanities,100,33.0,0.49854738
+qwen3_4b_base,validation,nutrition,"other (business, health, misc.)",33,81.81818181818183,0.81674665
+qwen3_4b_base,validation,philosophy,humanities,34,67.64705882352942,0.7712356
+qwen3_4b_base,validation,prehistory,humanities,35,77.14285714285715,0.7441677
+qwen3_4b_base,validation,professional_accounting,"other (business, health, misc.)",31,58.06451612903226,0.5425789
+qwen3_4b_base,validation,professional_law,humanities,170,47.647058823529406,0.52225226
+qwen3_4b_base,validation,professional_medicine,"other (business, health, misc.)",31,80.64516129032258,0.72642285
+qwen3_4b_base,validation,professional_psychology,social sciences,69,71.01449275362319,0.76645786
+qwen3_4b_base,validation,public_relations,social sciences,12,58.333333333333336,0.7702632
+qwen3_4b_base,validation,security_studies,social sciences,27,85.18518518518519,0.74621016
+qwen3_4b_base,validation,sociology,social sciences,22,86.36363636363636,0.8957312
+qwen3_4b_base,validation,us_foreign_policy,social sciences,11,100.0,0.8782375
+qwen3_4b_base,validation,virology,"other (business, health, misc.)",18,50.0,0.6904323
+qwen3_4b_base,validation,world_religions,humanities,19,84.21052631578947,0.8279926
+phi4_mini_instruct,test,abstract_algebra,STEM,100,39.0,0.51618636
+phi4_mini_instruct,test,anatomy,"other (business, health, misc.)",135,65.18518518518519,0.7691243
+phi4_mini_instruct,test,astronomy,STEM,152,73.68421052631578,0.7908398
+phi4_mini_instruct,test,business_ethics,"other (business, health, misc.)",100,73.0,0.7375554
+phi4_mini_instruct,test,clinical_knowledge,"other (business, health, misc.)",265,75.47169811320755,0.7875629
+phi4_mini_instruct,test,college_biology,STEM,144,83.33333333333334,0.84485734
+phi4_mini_instruct,test,college_chemistry,STEM,100,53.0,0.639148
+phi4_mini_instruct,test,college_computer_science,STEM,100,56.00000000000001,0.625083
+phi4_mini_instruct,test,college_mathematics,STEM,100,46.0,0.51477695
+phi4_mini_instruct,test,college_medicine,"other (business, health, misc.)",173,69.94219653179191,0.7650193
+phi4_mini_instruct,test,college_physics,STEM,102,40.19607843137255,0.5945367
+phi4_mini_instruct,test,computer_security,STEM,100,78.0,0.84655976
+phi4_mini_instruct,test,conceptual_physics,STEM,235,69.36170212765957,0.779683
+phi4_mini_instruct,test,econometrics,social sciences,114,51.75438596491229,0.6688193
+phi4_mini_instruct,test,electrical_engineering,STEM,145,66.89655172413794,0.74315524
+phi4_mini_instruct,test,elementary_mathematics,STEM,378,55.82010582010582,0.6503006
+phi4_mini_instruct,test,formal_logic,humanities,126,48.41269841269841,0.6857183
+phi4_mini_instruct,test,global_facts,"other (business, health, misc.)",100,35.0,0.5439924
+phi4_mini_instruct,test,high_school_biology,STEM,310,81.93548387096774,0.87105477
+phi4_mini_instruct,test,high_school_chemistry,STEM,203,63.54679802955665,0.69533896
+phi4_mini_instruct,test,high_school_computer_science,STEM,100,74.0,0.76113707
+phi4_mini_instruct,test,high_school_european_history,humanities,165,77.57575757575758,0.8249354
+phi4_mini_instruct,test,high_school_geography,social sciences,198,86.86868686868688,0.8673085
+phi4_mini_instruct,test,high_school_government_and_politics,social sciences,193,90.67357512953367,0.907812
+phi4_mini_instruct,test,high_school_macroeconomics,social sciences,390,73.58974358974359,0.8010018
+phi4_mini_instruct,test,high_school_mathematics,STEM,270,38.88888888888889,0.4620309
+phi4_mini_instruct,test,high_school_microeconomics,social sciences,238,85.71428571428571,0.866367
+phi4_mini_instruct,test,high_school_physics,STEM,151,47.682119205298015,0.58920026
+phi4_mini_instruct,test,high_school_psychology,social sciences,545,86.78899082568807,0.90338427
+phi4_mini_instruct,test,high_school_statistics,STEM,216,60.64814814814815,0.7006877
+phi4_mini_instruct,test,high_school_us_history,humanities,204,82.84313725490196,0.8450346
+phi4_mini_instruct,test,high_school_world_history,humanities,237,83.96624472573839,0.86843973
+phi4_mini_instruct,test,human_aging,"other (business, health, misc.)",223,69.50672645739911,0.7817858
+phi4_mini_instruct,test,human_sexuality,social sciences,131,75.57251908396947,0.80789804
+phi4_mini_instruct,test,international_law,humanities,121,88.42975206611571,0.87739843
+phi4_mini_instruct,test,jurisprudence,humanities,108,83.33333333333334,0.84238535
+phi4_mini_instruct,test,logical_fallacies,humanities,163,80.3680981595092,0.8610237
+phi4_mini_instruct,test,machine_learning,STEM,112,55.35714285714286,0.61381805
+phi4_mini_instruct,test,management,"other (business, health, misc.)",103,81.55339805825243,0.86254853
+phi4_mini_instruct,test,marketing,"other (business, health, misc.)",234,91.02564102564102,0.8943258
+phi4_mini_instruct,test,medical_genetics,"other (business, health, misc.)",100,82.0,0.8148246
+phi4_mini_instruct,test,miscellaneous,"other (business, health, misc.)",783,79.43805874840358,0.84814966
+phi4_mini_instruct,test,moral_disputes,humanities,346,76.878612716763,0.80598426
+phi4_mini_instruct,test,moral_scenarios,humanities,895,51.73184357541899,0.60727745
+phi4_mini_instruct,test,nutrition,"other (business, health, misc.)",306,75.81699346405229,0.81463236
+phi4_mini_instruct,test,philosophy,humanities,311,76.84887459807074,0.83538663
+phi4_mini_instruct,test,prehistory,humanities,324,75.0,0.8092971
+phi4_mini_instruct,test,professional_accounting,"other (business, health, misc.)",282,54.25531914893617,0.6228521
+phi4_mini_instruct,test,professional_law,humanities,1534,51.62972620599739,0.6428856
+phi4_mini_instruct,test,professional_medicine,"other (business, health, misc.)",272,66.91176470588235,0.7407885
+phi4_mini_instruct,test,professional_psychology,social sciences,612,75.16339869281046,0.8044759
+phi4_mini_instruct,test,public_relations,social sciences,110,66.36363636363637,0.76224387
+phi4_mini_instruct,test,security_studies,social sciences,245,80.81632653061224,0.8131642
+phi4_mini_instruct,test,sociology,social sciences,201,86.56716417910447,0.89425653
+phi4_mini_instruct,test,us_foreign_policy,social sciences,100,86.0,0.9015119
+phi4_mini_instruct,test,virology,"other (business, health, misc.)",166,51.80722891566265,0.7843521
+phi4_mini_instruct,test,world_religions,humanities,171,80.7017543859649,0.8804171
+phi4_mini_instruct,validation,abstract_algebra,STEM,11,18.181818181818183,0.43972912
+phi4_mini_instruct,validation,anatomy,"other (business, health, misc.)",14,71.42857142857143,0.73944056
+phi4_mini_instruct,validation,astronomy,STEM,16,68.75,0.7296624
+phi4_mini_instruct,validation,business_ethics,"other (business, health, misc.)",11,54.54545454545454,0.8039242
+phi4_mini_instruct,validation,clinical_knowledge,"other (business, health, misc.)",29,75.86206896551724,0.78027916
+phi4_mini_instruct,validation,college_biology,STEM,16,93.75,0.8087057
+phi4_mini_instruct,validation,college_chemistry,STEM,8,50.0,0.67874223
+phi4_mini_instruct,validation,college_computer_science,STEM,11,63.63636363636363,0.6363844
+phi4_mini_instruct,validation,college_mathematics,STEM,11,54.54545454545454,0.49207166
+phi4_mini_instruct,validation,college_medicine,"other (business, health, misc.)",22,77.27272727272727,0.7722982
+phi4_mini_instruct,validation,college_physics,STEM,11,54.54545454545454,0.72353613
+phi4_mini_instruct,validation,computer_security,STEM,11,72.72727272727273,0.67700154
+phi4_mini_instruct,validation,conceptual_physics,STEM,26,61.53846153846154,0.74203485
+phi4_mini_instruct,validation,econometrics,social sciences,12,58.333333333333336,0.7060756
+phi4_mini_instruct,validation,electrical_engineering,STEM,16,62.5,0.6684825
+phi4_mini_instruct,validation,elementary_mathematics,STEM,41,68.29268292682927,0.66211635
+phi4_mini_instruct,validation,formal_logic,humanities,14,42.857142857142854,0.59700555
+phi4_mini_instruct,validation,global_facts,"other (business, health, misc.)",10,40.0,0.6433971
+phi4_mini_instruct,validation,high_school_biology,STEM,32,65.625,0.83995736
+phi4_mini_instruct,validation,high_school_chemistry,STEM,22,72.72727272727273,0.6921022
+phi4_mini_instruct,validation,high_school_computer_science,STEM,9,66.66666666666666,0.81431144
+phi4_mini_instruct,validation,high_school_european_history,humanities,18,77.77777777777779,0.86472166
+phi4_mini_instruct,validation,high_school_geography,social sciences,22,86.36363636363636,0.8911097
+phi4_mini_instruct,validation,high_school_government_and_politics,social sciences,21,85.71428571428571,0.8380883
+phi4_mini_instruct,validation,high_school_macroeconomics,social sciences,43,72.09302325581395,0.804497
+phi4_mini_instruct,validation,high_school_mathematics,STEM,29,34.48275862068966,0.43613273
+phi4_mini_instruct,validation,high_school_microeconomics,social sciences,26,84.61538461538461,0.875969
+phi4_mini_instruct,validation,high_school_physics,STEM,17,17.647058823529413,0.62456596
+phi4_mini_instruct,validation,high_school_psychology,social sciences,60,91.66666666666666,0.9396754
+phi4_mini_instruct,validation,high_school_statistics,STEM,23,69.56521739130434,0.6646165
+phi4_mini_instruct,validation,high_school_us_history,humanities,22,68.18181818181817,0.83824486
+phi4_mini_instruct,validation,high_school_world_history,humanities,26,76.92307692307693,0.749985
+phi4_mini_instruct,validation,human_aging,"other (business, health, misc.)",23,65.21739130434783,0.82400316
+phi4_mini_instruct,validation,human_sexuality,social sciences,12,75.0,0.7438266
+phi4_mini_instruct,validation,international_law,humanities,13,92.3076923076923,0.87146705
+phi4_mini_instruct,validation,jurisprudence,humanities,11,72.72727272727273,0.73795474
+phi4_mini_instruct,validation,logical_fallacies,humanities,18,72.22222222222221,0.9253488
+phi4_mini_instruct,validation,machine_learning,STEM,11,45.45454545454545,0.6544682
+phi4_mini_instruct,validation,management,"other (business, health, misc.)",11,90.9090909090909,0.86565614
+phi4_mini_instruct,validation,marketing,"other (business, health, misc.)",25,92.0,0.84372795
+phi4_mini_instruct,validation,medical_genetics,"other (business, health, misc.)",11,100.0,0.90283436
+phi4_mini_instruct,validation,miscellaneous,"other (business, health, misc.)",86,76.74418604651163,0.8188291
+phi4_mini_instruct,validation,moral_disputes,humanities,38,68.42105263157895,0.7700388
+phi4_mini_instruct,validation,moral_scenarios,humanities,100,56.99999999999999,0.60383505
+phi4_mini_instruct,validation,nutrition,"other (business, health, misc.)",33,72.72727272727273,0.78033066
+phi4_mini_instruct,validation,philosophy,humanities,34,76.47058823529412,0.82127094
+phi4_mini_instruct,validation,prehistory,humanities,35,71.42857142857143,0.8237228
+phi4_mini_instruct,validation,professional_accounting,"other (business, health, misc.)",31,51.61290322580645,0.5955052
+phi4_mini_instruct,validation,professional_law,humanities,170,50.0,0.6429975
+phi4_mini_instruct,validation,professional_medicine,"other (business, health, misc.)",31,64.51612903225806,0.78580433
+phi4_mini_instruct,validation,professional_psychology,social sciences,69,72.46376811594203,0.7647103
+phi4_mini_instruct,validation,public_relations,social sciences,12,58.333333333333336,0.8697123
+phi4_mini_instruct,validation,security_studies,social sciences,27,66.66666666666666,0.7721611
+phi4_mini_instruct,validation,sociology,social sciences,22,95.45454545454545,0.9096949
+phi4_mini_instruct,validation,us_foreign_policy,social sciences,11,90.9090909090909,0.92462194
+phi4_mini_instruct,validation,virology,"other (business, health, misc.)",18,66.66666666666666,0.7982957
+phi4_mini_instruct,validation,world_religions,humanities,19,84.21052631578947,0.8433945
+falcon3_3b_base,test,abstract_algebra,STEM,100,39.0,0.40411362
+falcon3_3b_base,test,anatomy,"other (business, health, misc.)",135,56.2962962962963,0.59411585
+falcon3_3b_base,test,astronomy,STEM,152,67.10526315789474,0.65571195
+falcon3_3b_base,test,business_ethics,"other (business, health, misc.)",100,55.00000000000001,0.6062571
+falcon3_3b_base,test,clinical_knowledge,"other (business, health, misc.)",265,59.24528301886792,0.6008059
+falcon3_3b_base,test,college_biology,STEM,144,66.66666666666666,0.6558664
+falcon3_3b_base,test,college_chemistry,STEM,100,52.0,0.52280635
+falcon3_3b_base,test,college_computer_science,STEM,100,56.00000000000001,0.5124439
+falcon3_3b_base,test,college_mathematics,STEM,100,38.0,0.4084136
+falcon3_3b_base,test,college_medicine,"other (business, health, misc.)",173,58.38150289017341,0.61400056
+falcon3_3b_base,test,college_physics,STEM,102,38.23529411764706,0.50947034
+falcon3_3b_base,test,computer_security,STEM,100,75.0,0.7353139
+falcon3_3b_base,test,conceptual_physics,STEM,235,64.25531914893618,0.66479325
+falcon3_3b_base,test,econometrics,social sciences,114,48.24561403508772,0.5546444
+falcon3_3b_base,test,electrical_engineering,STEM,145,66.89655172413794,0.63678175
+falcon3_3b_base,test,elementary_mathematics,STEM,378,49.2063492063492,0.5691639
+falcon3_3b_base,test,formal_logic,humanities,126,47.61904761904761,0.48361945
+falcon3_3b_base,test,global_facts,"other (business, health, misc.)",100,39.0,0.40634614
+falcon3_3b_base,test,high_school_biology,STEM,310,70.96774193548387,0.7076923
+falcon3_3b_base,test,high_school_chemistry,STEM,203,54.679802955665025,0.578076
+falcon3_3b_base,test,high_school_computer_science,STEM,100,66.0,0.6685661
+falcon3_3b_base,test,high_school_european_history,humanities,165,67.27272727272727,0.68184656
+falcon3_3b_base,test,high_school_geography,social sciences,198,70.70707070707071,0.63209987
+falcon3_3b_base,test,high_school_government_and_politics,social sciences,193,72.53886010362694,0.7155802
+falcon3_3b_base,test,high_school_macroeconomics,social sciences,390,56.15384615384615,0.5900053
+falcon3_3b_base,test,high_school_mathematics,STEM,270,38.88888888888889,0.43283805
+falcon3_3b_base,test,high_school_microeconomics,social sciences,238,69.74789915966386,0.6664724
+falcon3_3b_base,test,high_school_physics,STEM,151,46.35761589403973,0.5104058
+falcon3_3b_base,test,high_school_psychology,social sciences,545,77.43119266055047,0.7486208
+falcon3_3b_base,test,high_school_statistics,STEM,216,54.629629629629626,0.57293963
+falcon3_3b_base,test,high_school_us_history,humanities,204,70.58823529411765,0.66928405
+falcon3_3b_base,test,high_school_world_history,humanities,237,70.46413502109705,0.68111604
+falcon3_3b_base,test,human_aging,"other (business, health, misc.)",223,66.81614349775785,0.629882
+falcon3_3b_base,test,human_sexuality,social sciences,131,65.64885496183206,0.6196273
+falcon3_3b_base,test,international_law,humanities,121,72.72727272727273,0.6968769
+falcon3_3b_base,test,jurisprudence,humanities,108,67.5925925925926,0.6162629
+falcon3_3b_base,test,logical_fallacies,humanities,163,67.48466257668711,0.65920216
+falcon3_3b_base,test,machine_learning,STEM,112,41.964285714285715,0.54239225
+falcon3_3b_base,test,management,"other (business, health, misc.)",103,74.75728155339806,0.6730891
+falcon3_3b_base,test,marketing,"other (business, health, misc.)",234,79.48717948717949,0.75525683
+falcon3_3b_base,test,medical_genetics,"other (business, health, misc.)",100,65.0,0.6717679
+falcon3_3b_base,test,miscellaneous,"other (business, health, misc.)",783,72.15836526181354,0.6961075
+falcon3_3b_base,test,moral_disputes,humanities,346,58.67052023121387,0.5934248
+falcon3_3b_base,test,moral_scenarios,humanities,895,21.11731843575419,0.33804467
+falcon3_3b_base,test,nutrition,"other (business, health, misc.)",306,66.99346405228758,0.5912871
+falcon3_3b_base,test,philosophy,humanities,311,63.344051446945336,0.66923594
+falcon3_3b_base,test,prehistory,humanities,324,60.18518518518518,0.64531976
+falcon3_3b_base,test,professional_accounting,"other (business, health, misc.)",282,43.97163120567376,0.4638555
+falcon3_3b_base,test,professional_law,humanities,1534,37.41851368970013,0.44255772
+falcon3_3b_base,test,professional_medicine,"other (business, health, misc.)",272,54.41176470588235,0.50535727
+falcon3_3b_base,test,professional_psychology,social sciences,612,54.90196078431373,0.6020995
+falcon3_3b_base,test,public_relations,social sciences,110,60.909090909090914,0.62223685
+falcon3_3b_base,test,security_studies,social sciences,245,67.75510204081633,0.64294523
+falcon3_3b_base,test,sociology,social sciences,201,78.60696517412936,0.7430054
+falcon3_3b_base,test,us_foreign_policy,social sciences,100,71.0,0.7383598
+falcon3_3b_base,test,virology,"other (business, health, misc.)",166,46.3855421686747,0.62799585
+falcon3_3b_base,test,world_religions,humanities,171,76.0233918128655,0.6901362
+falcon3_3b_base,validation,abstract_algebra,STEM,11,45.45454545454545,0.40902507
+falcon3_3b_base,validation,anatomy,"other (business, health, misc.)",14,64.28571428571429,0.57422775
+falcon3_3b_base,validation,astronomy,STEM,16,56.25,0.55131304
+falcon3_3b_base,validation,business_ethics,"other (business, health, misc.)",11,54.54545454545454,0.65876514
+falcon3_3b_base,validation,clinical_knowledge,"other (business, health, misc.)",29,51.724137931034484,0.5702551
+falcon3_3b_base,validation,college_biology,STEM,16,56.25,0.60946196
+falcon3_3b_base,validation,college_chemistry,STEM,8,37.5,0.463552
+falcon3_3b_base,validation,college_computer_science,STEM,11,54.54545454545454,0.48278192
+falcon3_3b_base,validation,college_mathematics,STEM,11,63.63636363636363,0.41225508
+falcon3_3b_base,validation,college_medicine,"other (business, health, misc.)",22,63.63636363636363,0.64000875
+falcon3_3b_base,validation,college_physics,STEM,11,45.45454545454545,0.61046183
+falcon3_3b_base,validation,computer_security,STEM,11,81.81818181818183,0.6062205
+falcon3_3b_base,validation,conceptual_physics,STEM,26,57.692307692307686,0.6657277
+falcon3_3b_base,validation,econometrics,social sciences,12,58.333333333333336,0.5915435
+falcon3_3b_base,validation,electrical_engineering,STEM,16,50.0,0.5746238
+falcon3_3b_base,validation,elementary_mathematics,STEM,41,63.41463414634146,0.5602358
+falcon3_3b_base,validation,formal_logic,humanities,14,28.57142857142857,0.43746975
+falcon3_3b_base,validation,global_facts,"other (business, health, misc.)",10,40.0,0.42400712
+falcon3_3b_base,validation,high_school_biology,STEM,32,59.375,0.63183
+falcon3_3b_base,validation,high_school_chemistry,STEM,22,36.36363636363637,0.50967354
+falcon3_3b_base,validation,high_school_computer_science,STEM,9,66.66666666666666,0.71531796
+falcon3_3b_base,validation,high_school_european_history,humanities,18,77.77777777777779,0.700219
+falcon3_3b_base,validation,high_school_geography,social sciences,22,77.27272727272727,0.76778316
+falcon3_3b_base,validation,high_school_government_and_politics,social sciences,21,85.71428571428571,0.7040224
+falcon3_3b_base,validation,high_school_macroeconomics,social sciences,43,65.11627906976744,0.6254288
+falcon3_3b_base,validation,high_school_mathematics,STEM,29,24.137931034482758,0.44250047
+falcon3_3b_base,validation,high_school_microeconomics,social sciences,26,65.38461538461539,0.63497853
+falcon3_3b_base,validation,high_school_physics,STEM,17,23.52941176470588,0.49957925
+falcon3_3b_base,validation,high_school_psychology,social sciences,60,78.33333333333333,0.74653953
+falcon3_3b_base,validation,high_school_statistics,STEM,23,52.17391304347826,0.5120815
+falcon3_3b_base,validation,high_school_us_history,humanities,22,72.72727272727273,0.63863456
+falcon3_3b_base,validation,high_school_world_history,humanities,26,61.53846153846154,0.6538063
+falcon3_3b_base,validation,human_aging,"other (business, health, misc.)",23,65.21739130434783,0.6969927
+falcon3_3b_base,validation,human_sexuality,social sciences,12,58.333333333333336,0.53840095
+falcon3_3b_base,validation,international_law,humanities,13,76.92307692307693,0.68735385
+falcon3_3b_base,validation,jurisprudence,humanities,11,36.36363636363637,0.58062714
+falcon3_3b_base,validation,logical_fallacies,humanities,18,77.77777777777779,0.73760694
+falcon3_3b_base,validation,machine_learning,STEM,11,54.54545454545454,0.5412058
+falcon3_3b_base,validation,management,"other (business, health, misc.)",11,72.72727272727273,0.6459537
+falcon3_3b_base,validation,marketing,"other (business, health, misc.)",25,80.0,0.7595109
+falcon3_3b_base,validation,medical_genetics,"other (business, health, misc.)",11,100.0,0.868743
+falcon3_3b_base,validation,miscellaneous,"other (business, health, misc.)",86,66.27906976744185,0.66847605
+falcon3_3b_base,validation,moral_disputes,humanities,38,50.0,0.595531
+falcon3_3b_base,validation,moral_scenarios,humanities,100,28.999999999999996,0.32962537
+falcon3_3b_base,validation,nutrition,"other (business, health, misc.)",33,66.66666666666666,0.62502277
+falcon3_3b_base,validation,philosophy,humanities,34,61.76470588235294,0.660598
+falcon3_3b_base,validation,prehistory,humanities,35,48.57142857142857,0.58995724
+falcon3_3b_base,validation,professional_accounting,"other (business, health, misc.)",31,32.25806451612903,0.45745674
+falcon3_3b_base,validation,professional_law,humanities,170,33.52941176470588,0.44823653
+falcon3_3b_base,validation,professional_medicine,"other (business, health, misc.)",31,54.83870967741935,0.51045465
+falcon3_3b_base,validation,professional_psychology,social sciences,69,52.17391304347826,0.59411013
+falcon3_3b_base,validation,public_relations,social sciences,12,58.333333333333336,0.66536254
+falcon3_3b_base,validation,security_studies,social sciences,27,66.66666666666666,0.6468063
+falcon3_3b_base,validation,sociology,social sciences,22,77.27272727272727,0.7630057
+falcon3_3b_base,validation,us_foreign_policy,social sciences,11,72.72727272727273,0.718941
+falcon3_3b_base,validation,virology,"other (business, health, misc.)",18,55.55555555555556,0.53427553
+falcon3_3b_base,validation,world_religions,humanities,19,63.1578947368421,0.69793546
+qwen3_1p7b_base,test,abstract_algebra,STEM,100,38.0,0.4984954
+qwen3_1p7b_base,test,anatomy,"other (business, health, misc.)",135,57.77777777777777,0.6623084
+qwen3_1p7b_base,test,astronomy,STEM,152,71.71052631578947,0.7346291
+qwen3_1p7b_base,test,business_ethics,"other (business, health, misc.)",100,66.0,0.71081847
+qwen3_1p7b_base,test,clinical_knowledge,"other (business, health, misc.)",265,71.32075471698113,0.6875715
+qwen3_1p7b_base,test,college_biology,STEM,144,74.30555555555556,0.73007745
+qwen3_1p7b_base,test,college_chemistry,STEM,100,53.0,0.5445556
+qwen3_1p7b_base,test,college_computer_science,STEM,100,57.99999999999999,0.5415334
+qwen3_1p7b_base,test,college_mathematics,STEM,100,49.0,0.44271603
+qwen3_1p7b_base,test,college_medicine,"other (business, health, misc.)",173,68.20809248554913,0.6878678
+qwen3_1p7b_base,test,college_physics,STEM,102,46.07843137254902,0.51492554
+qwen3_1p7b_base,test,computer_security,STEM,100,78.0,0.7758655
+qwen3_1p7b_base,test,conceptual_physics,STEM,235,66.80851063829788,0.6951742
+qwen3_1p7b_base,test,econometrics,social sciences,114,52.63157894736842,0.59851664
+qwen3_1p7b_base,test,electrical_engineering,STEM,145,67.58620689655173,0.6750435
+qwen3_1p7b_base,test,elementary_mathematics,STEM,378,62.43386243386243,0.5806745
+qwen3_1p7b_base,test,formal_logic,humanities,126,54.761904761904766,0.51729894
+qwen3_1p7b_base,test,global_facts,"other (business, health, misc.)",100,32.0,0.40486836
+qwen3_1p7b_base,test,high_school_biology,STEM,310,79.6774193548387,0.79245096
+qwen3_1p7b_base,test,high_school_chemistry,STEM,203,63.54679802955665,0.6277465
+qwen3_1p7b_base,test,high_school_computer_science,STEM,100,72.0,0.6978918
+qwen3_1p7b_base,test,high_school_european_history,humanities,165,75.75757575757575,0.73673147
+qwen3_1p7b_base,test,high_school_geography,social sciences,198,81.81818181818183,0.75532347
+qwen3_1p7b_base,test,high_school_government_and_politics,social sciences,193,80.31088082901555,0.76131284
+qwen3_1p7b_base,test,high_school_macroeconomics,social sciences,390,67.43589743589745,0.67815506
+qwen3_1p7b_base,test,high_school_mathematics,STEM,270,46.2962962962963,0.44426328
+qwen3_1p7b_base,test,high_school_microeconomics,social sciences,238,76.89075630252101,0.7381576
+qwen3_1p7b_base,test,high_school_physics,STEM,151,50.993377483443716,0.5008399
+qwen3_1p7b_base,test,high_school_psychology,social sciences,545,83.6697247706422,0.8382645
+qwen3_1p7b_base,test,high_school_statistics,STEM,216,61.57407407407407,0.6215199
+qwen3_1p7b_base,test,high_school_us_history,humanities,204,73.52941176470588,0.7337127
+qwen3_1p7b_base,test,high_school_world_history,humanities,237,78.05907172995781,0.7477599
+qwen3_1p7b_base,test,human_aging,"other (business, health, misc.)",223,65.91928251121077,0.6653241
+qwen3_1p7b_base,test,human_sexuality,social sciences,131,74.04580152671755,0.6806664
+qwen3_1p7b_base,test,international_law,humanities,121,76.03305785123968,0.67534506
+qwen3_1p7b_base,test,jurisprudence,humanities,108,72.22222222222221,0.6552494
+qwen3_1p7b_base,test,logical_fallacies,humanities,163,70.5521472392638,0.74039274
+qwen3_1p7b_base,test,machine_learning,STEM,112,47.32142857142857,0.51967305
+qwen3_1p7b_base,test,management,"other (business, health, misc.)",103,74.75728155339806,0.76298046
+qwen3_1p7b_base,test,marketing,"other (business, health, misc.)",234,85.47008547008546,0.82475805
+qwen3_1p7b_base,test,medical_genetics,"other (business, health, misc.)",100,73.0,0.74322623
+qwen3_1p7b_base,test,miscellaneous,"other (business, health, misc.)",783,73.81864623243933,0.7431615
+qwen3_1p7b_base,test,moral_disputes,humanities,346,66.1849710982659,0.6038357
+qwen3_1p7b_base,test,moral_scenarios,humanities,895,31.955307262569832,0.3727779
+qwen3_1p7b_base,test,nutrition,"other (business, health, misc.)",306,73.8562091503268,0.6935987
+qwen3_1p7b_base,test,philosophy,humanities,311,67.20257234726688,0.6904713
+qwen3_1p7b_base,test,prehistory,humanities,324,68.20987654320987,0.67427546
+qwen3_1p7b_base,test,professional_accounting,"other (business, health, misc.)",282,46.808510638297875,0.4925699
+qwen3_1p7b_base,test,professional_law,humanities,1534,41.46023468057366,0.48684576
+qwen3_1p7b_base,test,professional_medicine,"other (business, health, misc.)",272,66.91176470588235,0.629062
+qwen3_1p7b_base,test,professional_psychology,social sciences,612,62.091503267973856,0.67299116
+qwen3_1p7b_base,test,public_relations,social sciences,110,60.909090909090914,0.6399147
+qwen3_1p7b_base,test,security_studies,social sciences,245,68.9795918367347,0.69942725
+qwen3_1p7b_base,test,sociology,social sciences,201,79.60199004975125,0.74639994
+qwen3_1p7b_base,test,us_foreign_policy,social sciences,100,82.0,0.7795427
+qwen3_1p7b_base,test,virology,"other (business, health, misc.)",166,48.795180722891565,0.6842521
+qwen3_1p7b_base,test,world_religions,humanities,171,75.43859649122807,0.75598955
+qwen3_1p7b_base,validation,abstract_algebra,STEM,11,18.181818181818183,0.4580034
+qwen3_1p7b_base,validation,anatomy,"other (business, health, misc.)",14,57.14285714285714,0.6238379
+qwen3_1p7b_base,validation,astronomy,STEM,16,68.75,0.6956909
+qwen3_1p7b_base,validation,business_ethics,"other (business, health, misc.)",11,63.63636363636363,0.74501747
+qwen3_1p7b_base,validation,clinical_knowledge,"other (business, health, misc.)",29,72.41379310344827,0.6835261
+qwen3_1p7b_base,validation,college_biology,STEM,16,87.5,0.6406723
+qwen3_1p7b_base,validation,college_chemistry,STEM,8,37.5,0.5376594
+qwen3_1p7b_base,validation,college_computer_science,STEM,11,54.54545454545454,0.5000169
+qwen3_1p7b_base,validation,college_mathematics,STEM,11,45.45454545454545,0.44737437
+qwen3_1p7b_base,validation,college_medicine,"other (business, health, misc.)",22,68.18181818181817,0.7615997
+qwen3_1p7b_base,validation,college_physics,STEM,11,54.54545454545454,0.549993
+qwen3_1p7b_base,validation,computer_security,STEM,11,72.72727272727273,0.5866883
+qwen3_1p7b_base,validation,conceptual_physics,STEM,26,73.07692307692307,0.7391319
+qwen3_1p7b_base,validation,econometrics,social sciences,12,50.0,0.5452861
+qwen3_1p7b_base,validation,electrical_engineering,STEM,16,50.0,0.63742983
+qwen3_1p7b_base,validation,elementary_mathematics,STEM,41,63.41463414634146,0.56012475
+qwen3_1p7b_base,validation,formal_logic,humanities,14,57.14285714285714,0.44940498
+qwen3_1p7b_base,validation,global_facts,"other (business, health, misc.)",10,40.0,0.4275121
+qwen3_1p7b_base,validation,high_school_biology,STEM,32,59.375,0.72102606
+qwen3_1p7b_base,validation,high_school_chemistry,STEM,22,45.45454545454545,0.5804136
+qwen3_1p7b_base,validation,high_school_computer_science,STEM,9,88.88888888888889,0.8115086
+qwen3_1p7b_base,validation,high_school_european_history,humanities,18,77.77777777777779,0.68282926
+qwen3_1p7b_base,validation,high_school_geography,social sciences,22,90.9090909090909,0.8015842
+qwen3_1p7b_base,validation,high_school_government_and_politics,social sciences,21,85.71428571428571,0.7376767
+qwen3_1p7b_base,validation,high_school_macroeconomics,social sciences,43,69.76744186046511,0.7068858
+qwen3_1p7b_base,validation,high_school_mathematics,STEM,29,34.48275862068966,0.42142832
+qwen3_1p7b_base,validation,high_school_microeconomics,social sciences,26,76.92307692307693,0.71510494
+qwen3_1p7b_base,validation,high_school_physics,STEM,17,5.88235294117647,0.4757635
+qwen3_1p7b_base,validation,high_school_psychology,social sciences,60,90.0,0.83544934
+qwen3_1p7b_base,validation,high_school_statistics,STEM,23,60.86956521739131,0.56451803
+qwen3_1p7b_base,validation,high_school_us_history,humanities,22,63.63636363636363,0.73945904
+qwen3_1p7b_base,validation,high_school_world_history,humanities,26,65.38461538461539,0.7023965
+qwen3_1p7b_base,validation,human_aging,"other (business, health, misc.)",23,69.56521739130434,0.72810847
+qwen3_1p7b_base,validation,human_sexuality,social sciences,12,75.0,0.6020337
+qwen3_1p7b_base,validation,international_law,humanities,13,69.23076923076923,0.7523064
+qwen3_1p7b_base,validation,jurisprudence,humanities,11,54.54545454545454,0.6121997
+qwen3_1p7b_base,validation,logical_fallacies,humanities,18,72.22222222222221,0.8318863
+qwen3_1p7b_base,validation,machine_learning,STEM,11,54.54545454545454,0.6007985
+qwen3_1p7b_base,validation,management,"other (business, health, misc.)",11,72.72727272727273,0.81915563
+qwen3_1p7b_base,validation,marketing,"other (business, health, misc.)",25,92.0,0.7515789
+qwen3_1p7b_base,validation,medical_genetics,"other (business, health, misc.)",11,90.9090909090909,0.8910387
+qwen3_1p7b_base,validation,miscellaneous,"other (business, health, misc.)",86,68.6046511627907,0.6967585
+qwen3_1p7b_base,validation,moral_disputes,humanities,38,52.63157894736842,0.59123397
+qwen3_1p7b_base,validation,moral_scenarios,humanities,100,23.0,0.36838377
+qwen3_1p7b_base,validation,nutrition,"other (business, health, misc.)",33,69.6969696969697,0.7313789
+qwen3_1p7b_base,validation,philosophy,humanities,34,64.70588235294117,0.68606937
+qwen3_1p7b_base,validation,prehistory,humanities,35,60.0,0.6463064
+qwen3_1p7b_base,validation,professional_accounting,"other (business, health, misc.)",31,51.61290322580645,0.5089011
+qwen3_1p7b_base,validation,professional_law,humanities,170,37.05882352941177,0.48878443
+qwen3_1p7b_base,validation,professional_medicine,"other (business, health, misc.)",31,70.96774193548387,0.66144806
+qwen3_1p7b_base,validation,professional_psychology,social sciences,69,68.11594202898551,0.67738086
+qwen3_1p7b_base,validation,public_relations,social sciences,12,66.66666666666666,0.7222409
+qwen3_1p7b_base,validation,security_studies,social sciences,27,66.66666666666666,0.7048264
+qwen3_1p7b_base,validation,sociology,social sciences,22,86.36363636363636,0.8053407
+qwen3_1p7b_base,validation,us_foreign_policy,social sciences,11,81.81818181818183,0.735643
+qwen3_1p7b_base,validation,virology,"other (business, health, misc.)",18,33.33333333333333,0.60394996
+qwen3_1p7b_base,validation,world_religions,humanities,19,84.21052631578947,0.7506973
