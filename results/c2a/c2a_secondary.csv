@@ -1,0 +1,21 @@
+analysis,method,score,alpha,n,value,p
+E4b-H1 SFCP at other alpha/score,sfcp,aps,0.1,22,-0.19656906119501907,4.76837158203125e-07
+E4b-H1 SFCP at other alpha/score,sfcp,raps,0.1,22,-0.15704004511359818,4.76837158203125e-07
+E4b-H1 SFCP at other alpha/score,sfcp,lac,0.05,22,-0.05747200104954449,0.028671741485595703
+E4b-H1 SFCP at other alpha/score,sfcp,aps,0.05,22,-0.17123116404340719,4.76837158203125e-07
+E4b-H1 SFCP at other alpha/score,sfcp,raps,0.05,22,-0.12445108987766655,4.76837158203125e-07
+E4b-H1 SFCP at other alpha/score,sfcp,lac,0.2,22,0.06668319050707411,0.017073631286621094
+E4b-H1 SFCP at other alpha/score,sfcp,aps,0.2,22,-0.21115552944886093,4.76837158203125e-07
+E4b-H1 SFCP at other alpha/score,sfcp,raps,0.2,22,-0.18208369193659626,4.76837158203125e-07
+"tabular damaged, seed 0 (lgbm+mlp+xgb): mean delta coverage",sfcp,lac,0.1,6,-0.013251950439010285,0.28125
+"tabular damaged, seed 0 (lgbm+mlp+xgb): mean delta coverage",qtc,lac,0.1,6,0.06016500711155872,0.015625
+"tabular damaged, seed 0 (lgbm+mlp+xgb): mean delta coverage",ecp1,lac,0.1,6,0.0,1.0
+"tabular damaged, seed 0 (lgbm+mlp+xgb): mean delta coverage",ecp2,lac,0.1,6,0.0,1.0
+"tabular damaged, seed 0 (lgbm+mlp+xgb): mean delta coverage",pc_st,margin,0.1,6,0.0684025894457233,0.015625
+"tabular damaged, seed 0 (lgbm+mlp+xgb): mean delta coverage",wcp,lac,0.1,6,-0.009634264334083043,1.0
+"tabular damaged, seeds 1-2 (lgbm+mlp+xgb): mean delta coverage",sfcp,lac,0.1,12,-0.01335517020177455,0.10498046875
+"tabular damaged, seeds 1-2 (lgbm+mlp+xgb): mean delta coverage",qtc,lac,0.1,12,0.06077973848872057,0.000244140625
+"tabular damaged, seeds 1-2 (lgbm+mlp+xgb): mean delta coverage",ecp1,lac,0.1,12,0.0,1.0
+"tabular damaged, seeds 1-2 (lgbm+mlp+xgb): mean delta coverage",ecp2,lac,0.1,12,0.0,1.0
+"tabular damaged, seeds 1-2 (lgbm+mlp+xgb): mean delta coverage",pc_st,margin,0.1,12,0.06670144425604062,0.000244140625
+"tabular damaged, seeds 1-2 (lgbm+mlp+xgb): mean delta coverage",wcp,lac,0.1,12,-0.008502425691340918,0.99755859375

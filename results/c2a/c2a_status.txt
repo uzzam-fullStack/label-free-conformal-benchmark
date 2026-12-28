@@ -1,0 +1,95 @@
+C2a STATUS: COMPLETE | notebook runtime 115 min
+===== C2a RESULTS =====
+C2a (pre-registration 2, osf.io/584gf): E4b | 49 settings | 100 trials | alphas [0.1, 0.05, 0.2] | runtime 112 min | 4 workers | numpy 2.1.3
+Conf-OT is not in C2: it enters after its reproduction gate (section 10), in C4. The Holm adjustment below is provisional, over the tests of this part only; the combined C2 report gives it over all of C2's tests; the E4b family is final when Conf-OT's E4b-H1 test is added (8 tests, or 7 if the gate fails).
+
+BUILT-IN LIMITS (N1 identities; every trial and alpha; must all be 0)
+  pc_hard_above_accuracy       0 of 14700 trial-alpha pairs
+  sfcp_outside_oracle          0 of 14700 trial-alpha pairs
+  ecp_below_split              0 of 14700 trial-alpha pairs
+  ecp_not_split_at_u_le_1      0 of 14700 trial-alpha pairs
+  PC-hard thresholds that were infinite (identity not applicable): 0
+  LS-CP EM runs stopped at 1,000 iterations without reaching 1e-8: 36
+
+DAMAGE (E3's exact test, LAC, alpha 0.1, whole source holdout; Holm within group; group A keeps E4's flags)
+  group A       : 22 damaged of 25
+  group A-seeds : 16 damaged of 24
+
+COVERAGE AT 90% (mean over trials; * = restored, >= 0.88; d = damaged)
+setting                                         split     QTC   ECP-1   ECP-2 PC-hard   PC-ST     WCP    SFCP   LS-CP  Mondr.  oracle
+A:har/lgbm                                  d  0.831   0.948*  0.831   0.831   0.850   0.976*  0.828   0.851   0.830   0.826   0.901*
+A:har/mlp                                   d  0.872   0.924*  0.872   0.872   0.853   0.949*  0.851   0.853   0.868   0.841   0.901*
+A:har/xgb                                   d  0.840   0.956*  0.840   0.840   0.858   0.989*  0.830   0.858   0.838   0.834   0.901*
+A:imagenet/sketch/clip_vit_b16              d  0.759   0.917*  0.860   0.924*  0.461   0.996*  0.824   0.561   0.773   0.735   0.900*
+A:imagenet/sketch/convnext_tiny             d  0.374   0.843   0.505   0.650   0.298   0.948*  0.609   0.372   0.529   0.407   0.900*
+A:imagenet/sketch/resnet50                  d  0.380   0.840   0.485   0.600   0.231   0.965*  0.576   0.296   0.527   0.431   0.900*
+A:imagenet/sketch/vit_b_16                  d  0.389   0.860   0.497   0.631   0.285   0.944*  0.581   0.349   0.504   0.431   0.900*
+A:imagenet/v2/clip_vit_b16                  d  0.856   0.903*  0.916*  0.955*  0.590   0.994*  0.877   0.651   0.819   0.863   0.900*
+A:imagenet/v2/convnext_tiny                 d  0.806   0.886*  0.886*  0.943*  0.685   0.988*  0.849   0.707   0.813   0.822   0.899*
+A:imagenet/v2/resnet50                      d  0.809   0.891*  0.864   0.908*  0.607   0.989*  0.850   0.650   0.803   0.828   0.900*
+A:imagenet/v2/vit_b_16                      d  0.810   0.883*  0.868   0.915*  0.669   0.983*  0.850   0.689   0.807   0.825   0.900*
+A:imagenet-a/clip_vit_b16                   d  0.435   0.979*  0.622   0.755   0.479   0.998*  0.757   0.545   0.436   0.418   0.899*
+A:imagenet-a/convnext_tiny                  d  0.074   0.866   0.274   0.515   0.213   0.910*  0.522   0.304   0.104   0.147   0.900*
+A:imagenet-a/resnet50                       d  0.000   0.997*  0.003   0.023   0.000   0.955*  0.068   0.001   0.001   0.027   0.900*
+A:imagenet-a/vit_b_16                       d  0.094   0.768   0.242   0.426   0.195   0.896*  0.495   0.267   0.126   0.162   0.899*
+A:imagenet-r/clip_vit_b16                   d  0.712   0.921*  0.834   0.900*  0.745   0.999*  0.871   0.777   0.690   0.699   0.900*
+A:imagenet-r/convnext_tiny                  d  0.308   0.797   0.461   0.592   0.440   0.948*  0.611   0.506   0.408   0.346   0.901*
+A:imagenet-r/resnet50                       d  0.294   0.880   0.406   0.504   0.352   0.968*  0.644   0.402   0.364   0.345   0.900*
+A:imagenet-r/vit_b_16                       d  0.325   0.860   0.443   0.556   0.431   0.940*  0.650   0.501   0.381   0.372   0.900*
+A:isolet/lgbm                                  0.904*  0.919*  0.904*  0.904*  0.886*  0.937*  0.894*  0.886*  0.902*  0.912*  0.899*
+A:isolet/mlp                                   0.909*  0.923*  0.909*  0.909*  0.878   0.899*  0.903*  0.880*  0.906*  0.904*  0.899*
+A:isolet/xgb                                   0.908*  0.908*  0.908*  0.908*  0.884*  0.909*  0.901*  0.884*  0.907*  0.915*  0.900*
+A:shoppers/lgbm                             d  0.823   0.852   0.823   0.823   0.792   0.835   0.815   0.792   0.824   0.859   0.901*
+A:shoppers/mlp                              d  0.822   0.840   0.822   0.822   0.785   0.843   0.816   0.785   0.826   0.853   0.901*
+A:shoppers/xgb                              d  0.821   0.850   0.821   0.821   0.791   0.835   0.812   0.791   0.824   0.861   0.901*
+A-seeds:har/catboost_s1                     d  0.818   0.979*  0.818   0.818   0.843   0.999*  0.821   0.845   0.816   0.808   0.901*
+A-seeds:har/catboost_s2                     d  0.821   0.975*  0.821   0.821   0.844   0.999*  0.824   0.846   0.819   0.818   0.900*
+A-seeds:har/lgbm_s1                         d  0.822   0.953*  0.822   0.822   0.848   0.981*  0.824   0.849   0.820   0.825   0.900*
+A-seeds:har/lgbm_s2                         d  0.824   0.951*  0.824   0.824   0.848   0.976*  0.828   0.849   0.822   0.828   0.900*
+A-seeds:har/mlp_s1                          d  0.878   0.904*  0.878   0.878   0.854   0.928*  0.860   0.854   0.877   0.842   0.901*
+A-seeds:har/mlp_s2                          d  0.886*  0.912*  0.886*  0.886*  0.864   0.922*  0.872   0.864   0.884*  0.841   0.901*
+A-seeds:har/xgb_s1                          d  0.843   0.959*  0.843   0.843   0.857   0.987*  0.829   0.857   0.841   0.838   0.901*
+A-seeds:har/xgb_s2                          d  0.839   0.956*  0.839   0.839   0.856   0.991*  0.829   0.857   0.837   0.830   0.901*
+A-seeds:isolet/catboost_s1                     0.902*  0.912*  0.902*  0.902*  0.888*  0.904*  0.914*  0.887*  0.900*  0.909*  0.898*
+A-seeds:isolet/catboost_s2                     0.901*  0.915*  0.901*  0.901*  0.886*  0.902*  0.904*  0.887*  0.900*  0.909*  0.899*
+A-seeds:isolet/lgbm_s1                         0.901*  0.920*  0.901*  0.901*  0.886*  0.941*  0.896*  0.887*  0.900*  0.911*  0.900*
+A-seeds:isolet/lgbm_s2                         0.909*  0.924*  0.909*  0.909*  0.886*  0.919*  0.889*  0.885*  0.908*  0.909*  0.899*
+A-seeds:isolet/mlp_s1                          0.897*  0.909*  0.897*  0.897*  0.878   0.954*  0.893*  0.879   0.889*  0.904*  0.898*
+A-seeds:isolet/mlp_s2                          0.901*  0.912*  0.901*  0.901*  0.881*  0.895*  0.905*  0.880   0.896*  0.905*  0.899*
+A-seeds:isolet/xgb_s1                          0.903*  0.904*  0.903*  0.903*  0.881*  0.905*  0.897*  0.885*  0.902*  0.916*  0.900*
+A-seeds:isolet/xgb_s2                          0.914*  0.911*  0.914*  0.914*  0.884*  0.902*  0.907*  0.887*  0.912*  0.915*  0.899*
+A-seeds:shoppers/catboost_s1                d  0.818   0.885*  0.818   0.818   0.795   0.840   0.801   0.795   0.825   0.864   0.900*
+A-seeds:shoppers/catboost_s2                d  0.819   0.876   0.819   0.819   0.794   0.843   0.803   0.794   0.830   0.860   0.900*
+A-seeds:shoppers/lgbm_s1                    d  0.823   0.842   0.823   0.823   0.792   0.836   0.812   0.792   0.824   0.860   0.901*
+A-seeds:shoppers/lgbm_s2                    d  0.819   0.855   0.819   0.819   0.793   0.834   0.806   0.793   0.823   0.864   0.901*
+A-seeds:shoppers/mlp_s1                     d  0.826   0.848   0.826   0.826   0.786   0.851   0.832   0.786   0.838   0.860   0.901*
+A-seeds:shoppers/mlp_s2                     d  0.824   0.847   0.824   0.824   0.783   0.849   0.812   0.783   0.848   0.859   0.901*
+A-seeds:shoppers/xgb_s1                     d  0.821   0.856   0.821   0.821   0.792   0.838   0.811   0.792   0.824   0.861   0.901*
+A-seeds:shoppers/xgb_s2                     d  0.821   0.874   0.821   0.821   0.790   0.837   0.809   0.790   0.825   0.860   0.901*
+
+CONFIRMATORY PREDICTIONS (pre-registration 2, section 7; E4b)
+E4b-H1  SFCP     (lac   ) n= 22 mean delta coverage vs split CP (two-sided, no predicted direction): +0.0033 | p 0.9 | provisional Holm 0.9 | not significant
+
+SECONDARY AND SENSITIVITY (not confirmatory)
+E4b-H1 SFCP at other alpha/score                     SFCP     aps    alpha 0.1  n= 22: -0.1966 | p 4.8e-07
+E4b-H1 SFCP at other alpha/score                     SFCP     raps   alpha 0.1  n= 22: -0.1570 | p 4.8e-07
+E4b-H1 SFCP at other alpha/score                     SFCP     lac    alpha 0.05 n= 22: -0.0575 | p 0.029
+E4b-H1 SFCP at other alpha/score                     SFCP     aps    alpha 0.05 n= 22: -0.1712 | p 4.8e-07
+E4b-H1 SFCP at other alpha/score                     SFCP     raps   alpha 0.05 n= 22: -0.1245 | p 4.8e-07
+E4b-H1 SFCP at other alpha/score                     SFCP     lac    alpha 0.2  n= 22: +0.0667 | p 0.017
+E4b-H1 SFCP at other alpha/score                     SFCP     aps    alpha 0.2  n= 22: -0.2112 | p 4.8e-07
+E4b-H1 SFCP at other alpha/score                     SFCP     raps   alpha 0.2  n= 22: -0.1821 | p 4.8e-07
+tabular damaged, seed 0 (lgbm+mlp+xgb): mean delta c SFCP     lac    alpha 0.1  n=  6: -0.0133 | p 0.28
+tabular damaged, seed 0 (lgbm+mlp+xgb): mean delta c QTC      lac    alpha 0.1  n=  6: +0.0602 | p 0.016
+tabular damaged, seed 0 (lgbm+mlp+xgb): mean delta c ECP-1    lac    alpha 0.1  n=  6: +0.0000 | p 1
+tabular damaged, seed 0 (lgbm+mlp+xgb): mean delta c ECP-2    lac    alpha 0.1  n=  6: +0.0000 | p 1
+tabular damaged, seed 0 (lgbm+mlp+xgb): mean delta c PC-ST    margin alpha 0.1  n=  6: +0.0684 | p 0.016
+tabular damaged, seed 0 (lgbm+mlp+xgb): mean delta c WCP      lac    alpha 0.1  n=  6: -0.0096 | p 1
+tabular damaged, seeds 1-2 (lgbm+mlp+xgb): mean delt SFCP     lac    alpha 0.1  n= 12: -0.0134 | p 0.1
+tabular damaged, seeds 1-2 (lgbm+mlp+xgb): mean delt QTC      lac    alpha 0.1  n= 12: +0.0608 | p 0.00024
+tabular damaged, seeds 1-2 (lgbm+mlp+xgb): mean delt ECP-1    lac    alpha 0.1  n= 12: +0.0000 | p 1
+tabular damaged, seeds 1-2 (lgbm+mlp+xgb): mean delt ECP-2    lac    alpha 0.1  n= 12: +0.0000 | p 1
+tabular damaged, seeds 1-2 (lgbm+mlp+xgb): mean delt PC-ST    margin alpha 0.1  n= 12: +0.0667 | p 0.00024
+tabular damaged, seeds 1-2 (lgbm+mlp+xgb): mean delt WCP      lac    alpha 0.1  n= 12: -0.0085 | p 1
+===== END C2a RESULTS =====
+

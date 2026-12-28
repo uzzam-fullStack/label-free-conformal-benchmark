@@ -1,0 +1,77 @@
+{
+  "part": "all",
+  "input_root": [
+    "/kaggle/input"
+  ],
+  "out_dir": "results/c3",
+  "n_trials": 100,
+  "alphas": [
+    0.1,
+    0.05,
+    0.2
+  ],
+  "seed": 0,
+  "raps_lambda": 0.01,
+  "raps_kreg": 1,
+  "e12_reps": 1000,
+  "e12_chunk": 250,
+  "seed_models": true,
+  "check_inputs": false,
+  "workers": 4,
+  "exps": [
+    "e8",
+    "e12"
+  ],
+  "tag": "c3",
+  "runtime_seconds": 11118.066581964493,
+  "numpy": "2.1.3",
+  "input_files": {
+    "features_har.npz": "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r1/caches/features_har.npz",
+    "features_shoppers.npz": "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r1/caches/features_shoppers.npz",
+    "har__lgbm.npz": "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r1/caches/har__lgbm.npz",
+    "har__lgbm_s1.npz": "/kaggle/input/notebooks/muhammaduzzam6/r1b-tabular-seeds/caches/har__lgbm_s1.npz",
+    "har__lgbm_s2.npz": "/kaggle/input/notebooks/muhammaduzzam6/r1b-tabular-seeds/caches/har__lgbm_s2.npz",
+    "har__mlp.npz": "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r1/caches/har__mlp.npz",
+    "har__mlp_s1.npz": "/kaggle/input/notebooks/muhammaduzzam6/r1b-tabular-seeds/caches/har__mlp_s1.npz",
+    "har__mlp_s2.npz": "/kaggle/input/notebooks/muhammaduzzam6/r1b-tabular-seeds/caches/har__mlp_s2.npz",
+    "har__xgb.npz": "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r1/caches/har__xgb.npz",
+    "har__xgb_s1.npz": "/kaggle/input/notebooks/muhammaduzzam6/r1b-tabular-seeds/caches/har__xgb_s1.npz",
+    "har__xgb_s2.npz": "/kaggle/input/notebooks/muhammaduzzam6/r1b-tabular-seeds/caches/har__xgb_s2.npz",
+    "imagenet-a__clip_vit_b16.npz": "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r2/caches/imagenet-a__clip_vit_b16.npz",
+    "imagenet-a__convnext_tiny.npz": "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r2/caches/imagenet-a__convnext_tiny.npz",
+    "imagenet-a__resnet50.npz": "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r2/caches/imagenet-a__resnet50.npz",
+    "imagenet-a__vit_b_16.npz": "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r2/caches/imagenet-a__vit_b_16.npz",
+    "imagenet-r__clip_vit_b16.npz": "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r2/caches/imagenet-r__clip_vit_b16.npz",
+    "imagenet-r__convnext_tiny.npz": "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r2/caches/imagenet-r__convnext_tiny.npz",
+    "imagenet-r__resnet50.npz": "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r2/caches/imagenet-r__resnet50.npz",
+    "imagenet-r__vit_b_16.npz": "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r2/caches/imagenet-r__vit_b_16.npz",
+    "imagenet__clip_vit_b16.npz": "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r2/caches/imagenet__clip_vit_b16.npz",
+    "imagenet__convnext_tiny.npz": "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r2/caches/imagenet__convnext_tiny.npz",
+    "imagenet__resnet50.npz": "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r2/caches/imagenet__resnet50.npz",
+    "imagenet__vit_b_16.npz": "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r2/caches/imagenet__vit_b_16.npz",
+    "shoppers__lgbm.npz": "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r1/caches/shoppers__lgbm.npz",
+    "shoppers__lgbm_s1.npz": "/kaggle/input/notebooks/muhammaduzzam6/r1b-tabular-seeds/caches/shoppers__lgbm_s1.npz",
+    "shoppers__lgbm_s2.npz": "/kaggle/input/notebooks/muhammaduzzam6/r1b-tabular-seeds/caches/shoppers__lgbm_s2.npz",
+    "shoppers__mlp.npz": "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r1/caches/shoppers__mlp.npz",
+    "shoppers__mlp_s1.npz": "/kaggle/input/notebooks/muhammaduzzam6/r1b-tabular-seeds/caches/shoppers__mlp_s1.npz",
+    "shoppers__mlp_s2.npz": "/kaggle/input/notebooks/muhammaduzzam6/r1b-tabular-seeds/caches/shoppers__mlp_s2.npz",
+    "shoppers__xgb.npz": "/kaggle/input/notebooks/muhammaduzzam6/predictions-of-runs-r1-and-r2/r1/caches/shoppers__xgb.npz",
+    "shoppers__xgb_s1.npz": "/kaggle/input/notebooks/muhammaduzzam6/r1b-tabular-seeds/caches/shoppers__xgb_s1.npz",
+    "shoppers__xgb_s2.npz": "/kaggle/input/notebooks/muhammaduzzam6/r1b-tabular-seeds/caches/shoppers__xgb_s2.npz"
+  },
+  "e12_fixed": {
+    "dim": 10,
+    "scale": {
+      "2": 0.644,
+      "10": 0.876,
+      "100": 1.45
+    },
+    "n": 2000,
+    "tilt_norm": 1.0,
+    "target_temperature": 0.5,
+    "classifier_temperatures": {
+      "bayes": 1.0,
+      "overconfident": 0.5
+    }
+  }
+}

@@ -1,0 +1,197 @@
+===== C3 RESULTS =====
+C3 (pre-registration 2, osf.io/584gf): E8 and E12 | 100 trials (E8) | 1000 replications (E12) | alphas [0.1, 0.05, 0.2] | runtime 185 min | 4 workers | numpy 2.1.3
+Conf-OT is not in C3: its E8 numbers come with C4, after its reproduction gate (section 10).
+
+E8 BUILT-IN LIMITS (N1 identities; every trial, alpha and m; must all be 0)
+  pc_hard_above_accuracy       25 of 68700 trial-alpha-m triples
+  sfcp_outside_oracle          0 of 68700 trial-alpha-m triples
+  ecp_below_split              0 of 68700 trial-alpha-m triples
+  ecp_not_split_at_u_le_1      0 of 68700 trial-alpha-m triples
+  PC-hard thresholds that were infinite: 0
+  LS-CP EM runs stopped at 1,000 iterations without reaching 1e-8: 2112
+
+E8 SETTINGS: 22 damaged E4 settings; adaptation halves 1,473-25,444 points; evaluation halves unchanged
+  oracle against the exact law (check): |z| > 3 in 6 of 2748 setting-m-alpha-score cells (about 7.4 expected by chance); largest |z| 3.32
+
+E8 CONFIRMATORY PREDICTIONS (pre-registration 2, section 7; counts)
+E8-H1  QTC      (lac   ) 19 of 22; largest |difference| 0.0266 | NOT supported
+E8-H1  ECP-1    (lac   ) 22 of 22; largest |difference| 0.0007 | SUPPORTED
+E8-H1  ECP-2    (lac   ) 22 of 22; largest |difference| 0.0011 | SUPPORTED
+E8-H1  PC-hard  (margin) 22 of 22; largest |difference| 0.0023 | SUPPORTED
+E8-H1  PC-ST    (margin) 22 of 22; largest |difference| 0.0031 | SUPPORTED
+E8-H1  WCP      (lac   ) 15 of 22; largest |difference| 0.0434 | NOT supported
+E8-H1  SFCP     (lac   ) 22 of 22; largest |difference| 0.0016 | SUPPORTED
+E8-H1  LS-CP    (lac   ) 20 of 22; largest |difference| 0.0239 | SUPPORTED
+E8-H1  oracle   (lac   ) 22 of 22; largest |difference| 0.0029 | SUPPORTED
+E8-H2  QTC      (lac   ) median n*_L 30; more than available in 0 of 22 | SUPPORTED
+E8-H2  ECP-1    (lac   ) median n*_L 10; more than available in 0 of 22 | SUPPORTED
+E8-H2  ECP-2    (lac   ) median n*_L 10; more than available in 1 of 22 | SUPPORTED
+E8-H2  PC-hard  (margin) median n*_L 10; more than available in 0 of 22 | SUPPORTED
+E8-H2  PC-ST    (margin) median n*_L 20; more than available in 0 of 22 | SUPPORTED
+E8-H2  WCP      (lac   ) median n*_L 10; more than available in 0 of 22 | SUPPORTED
+E8-H2  SFCP     (lac   ) median n*_L 10; more than available in 0 of 22 | SUPPORTED
+E8-H2  LS-CP    (lac   ) median n*_L 10; more than available in 0 of 22 | SUPPORTED
+
+E8 MEAN COVERAGE, SD OF COVERAGE AND n*_L AGAINST m (medians over the 22 settings; alpha 0.1)
+method                   50               100               200               500              1000              2000               all
+QTC        0.922/0.044 n*20  0.901/0.033 n*25  0.894/0.027 n*30  0.887/0.023 n*30  0.882/0.017 n*30  0.861/0.013 n*30  0.881/0.011 n*30
+ECP-1      0.822/0.007 n*10  0.822/0.006 n*10  0.822/0.005 n*10  0.822/0.004 n*10  0.822/0.004 n*10  0.622/0.004 n*10  0.822/0.004 n*10
+ECP-2      0.822/0.009 n*10  0.822/0.008 n*10  0.822/0.006 n*10  0.822/0.005 n*10  0.822/0.004 n*10  0.755/0.004 n*10  0.822/0.004 n*10
+PC-hard    0.534/0.012 n*10  0.535/0.010 n*10  0.534/0.008 n*10  0.534/0.006 n*10  0.534/0.005 n*10  0.461/0.005 n*10  0.534/0.005 n*10
+PC-ST      0.961/0.021 n*10  0.961/0.013 n*15  0.960/0.007 n*20  0.960/0.005 n*15  0.961/0.004 n*20  0.955/0.002 n*20  0.960/0.003 n*20
+WCP        0.794/0.025 n*10  0.810/0.020 n*10  0.814/0.017 n*10  0.815/0.018 n*10  0.814/0.018 n*10  0.756/0.010 n*10  0.813/0.021 n*10
+SFCP       0.611/0.028 n*10  0.608/0.018 n*10  0.607/0.014 n*10  0.606/0.009 n*10  0.606/0.008 n*10  0.545/0.006 n*10  0.606/0.006 n*10
+LS-CP      0.728/0.027 n*10  0.729/0.023 n*10  0.729/0.018 n*10  0.729/0.014 n*10  0.730/0.012 n*10  0.526/0.011 n*10  0.731/0.011 n*10
+oracle          0.904/0.041       0.902/0.030       0.900/0.022       0.900/0.013       0.901/0.011       0.900/0.008       0.900/0.007
+split CP                                                                                                                    0.736/0.005
+Mondrian                                                                                                                    0.717/0.008
+
+E8 SECONDARY (not confirmatory)
+alpha 0.1, APS                         E8-H1  QTC      (aps   ) 22 of 22; largest |difference| 0.0049 | holds
+alpha 0.1, APS                         E8-H1  WCP      (aps   ) 14 of 22; largest |difference| 0.0729 | does not hold
+alpha 0.1, APS                         E8-H1  SFCP     (aps   ) 22 of 22; largest |difference| 0.0052 | holds
+alpha 0.1, APS                         E8-H1  LS-CP    (aps   ) 21 of 22; largest |difference| 0.0125 | holds
+alpha 0.1, APS                         E8-H1  oracle   (aps   ) 22 of 22; largest |difference| 0.0025 | holds
+alpha 0.1, APS                         E8-H2  QTC      (aps   ) median n*_L 20; more than available in 0 of 22 | holds
+alpha 0.1, APS                         E8-H2  WCP      (aps   ) median n*_L 10; more than available in 0 of 22 | holds
+alpha 0.1, APS                         E8-H2  SFCP     (aps   ) median n*_L 10; more than available in 0 of 22 | holds
+alpha 0.1, APS                         E8-H2  LS-CP    (aps   ) median n*_L 35; more than available in 1 of 22 | holds
+alpha 0.1, RAPS                        E8-H1  QTC      (raps  ) 18 of 22; largest |difference| 0.0288 | does not hold
+alpha 0.1, RAPS                        E8-H1  WCP      (raps  ) 13 of 22; largest |difference| 0.0585 | does not hold
+alpha 0.1, RAPS                        E8-H1  SFCP     (raps  ) 22 of 22; largest |difference| 0.0036 | holds
+alpha 0.1, RAPS                        E8-H1  LS-CP    (raps  ) 22 of 22; largest |difference| 0.0090 | holds
+alpha 0.1, RAPS                        E8-H1  oracle   (raps  ) 22 of 22; largest |difference| 0.0025 | holds
+alpha 0.1, RAPS                        E8-H2  QTC      (raps  ) median n*_L 15; more than available in 1 of 22 | holds
+alpha 0.1, RAPS                        E8-H2  WCP      (raps  ) median n*_L 10; more than available in 0 of 22 | holds
+alpha 0.1, RAPS                        E8-H2  SFCP     (raps  ) median n*_L 10; more than available in 0 of 22 | holds
+alpha 0.1, RAPS                        E8-H2  LS-CP    (raps  ) median n*_L 15; more than available in 1 of 22 | holds
+alpha 0.05, LAC                        E8-H1  QTC      (lac   ) 20 of 22; largest |difference| 0.0205 | holds
+alpha 0.05, LAC                        E8-H1  ECP-1    (lac   ) 22 of 22; largest |difference| 0.0006 | holds
+alpha 0.05, LAC                        E8-H1  ECP-2    (lac   ) 22 of 22; largest |difference| 0.0013 | holds
+alpha 0.05, LAC                        E8-H1  PC-hard  (margin) 22 of 22; largest |difference| 0.0009 | holds
+alpha 0.05, LAC                        E8-H1  PC-ST    (margin) 22 of 22; largest |difference| 0.0019 | holds
+alpha 0.05, LAC                        E8-H1  WCP      (lac   ) 16 of 22; largest |difference| 0.0534 | does not hold
+alpha 0.05, LAC                        E8-H1  SFCP     (lac   ) 22 of 22; largest |difference| 0.0029 | holds
+alpha 0.05, LAC                        E8-H1  LS-CP    (lac   ) 20 of 22; largest |difference| 0.0263 | holds
+alpha 0.05, LAC                        E8-H1  oracle   (lac   ) 22 of 22; largest |difference| 0.0018 | holds
+alpha 0.05, LAC                        E8-H2  QTC      (lac   ) median n*_L 65; more than available in 0 of 22 | holds
+alpha 0.05, LAC                        E8-H2  ECP-1    (lac   ) median n*_L 10; more than available in 0 of 22 | holds
+alpha 0.05, LAC                        E8-H2  ECP-2    (lac   ) median n*_L 10; more than available in 0 of 22 | holds
+alpha 0.05, LAC                        E8-H2  PC-hard  (margin) median n*_L 10; more than available in 0 of 22 | holds
+alpha 0.05, LAC                        E8-H2  PC-ST    (margin) median n*_L 30; more than available in 1 of 22 | holds
+alpha 0.05, LAC                        E8-H2  WCP      (lac   ) median n*_L 10; more than available in 0 of 22 | holds
+alpha 0.05, LAC                        E8-H2  SFCP     (lac   ) median n*_L 10; more than available in 0 of 22 | holds
+alpha 0.05, LAC                        E8-H2  LS-CP    (lac   ) median n*_L 10; more than available in 0 of 22 | holds
+alpha 0.05, APS                        E8-H1  QTC      (aps   ) 22 of 22; largest |difference| 0.0067 | holds
+alpha 0.05, APS                        E8-H1  WCP      (aps   ) 16 of 22; largest |difference| 0.0642 | does not hold
+alpha 0.05, APS                        E8-H1  SFCP     (aps   ) 22 of 22; largest |difference| 0.0065 | holds
+alpha 0.05, APS                        E8-H1  LS-CP    (aps   ) 21 of 22; largest |difference| 0.0104 | holds
+alpha 0.05, APS                        E8-H1  oracle   (aps   ) 22 of 22; largest |difference| 0.0018 | holds
+alpha 0.05, APS                        E8-H2  QTC      (aps   ) median n*_L 35; more than available in 0 of 22 | holds
+alpha 0.05, APS                        E8-H2  WCP      (aps   ) median n*_L 10; more than available in 0 of 22 | holds
+alpha 0.05, APS                        E8-H2  SFCP     (aps   ) median n*_L 10; more than available in 0 of 22 | holds
+alpha 0.05, APS                        E8-H2  LS-CP    (aps   ) median n*_L 35; more than available in 0 of 22 | holds
+alpha 0.05, RAPS                       E8-H1  QTC      (raps  ) 18 of 22; largest |difference| 0.0390 | does not hold
+alpha 0.05, RAPS                       E8-H1  WCP      (raps  ) 17 of 22; largest |difference| 0.0546 | does not hold
+alpha 0.05, RAPS                       E8-H1  SFCP     (raps  ) 22 of 22; largest |difference| 0.0038 | holds
+alpha 0.05, RAPS                       E8-H1  LS-CP    (raps  ) 21 of 22; largest |difference| 0.0135 | holds
+alpha 0.05, RAPS                       E8-H1  oracle   (raps  ) 22 of 22; largest |difference| 0.0022 | holds
+alpha 0.05, RAPS                       E8-H2  QTC      (raps  ) median n*_L 20; more than available in 1 of 22 | holds
+alpha 0.05, RAPS                       E8-H2  WCP      (raps  ) median n*_L 10; more than available in 0 of 22 | holds
+alpha 0.05, RAPS                       E8-H2  SFCP     (raps  ) median n*_L 10; more than available in 0 of 22 | holds
+alpha 0.05, RAPS                       E8-H2  LS-CP    (raps  ) median n*_L 10; more than available in 0 of 22 | holds
+alpha 0.2, LAC                         E8-H1  QTC      (lac   ) 18 of 22; largest |difference| 0.0297 | does not hold
+alpha 0.2, LAC                         E8-H1  ECP-1    (lac   ) 22 of 22; largest |difference| 0.0013 | holds
+alpha 0.2, LAC                         E8-H1  ECP-2    (lac   ) 22 of 22; largest |difference| 0.0021 | holds
+alpha 0.2, LAC                         E8-H1  PC-hard  (margin) 22 of 22; largest |difference| 0.0010 | holds
+alpha 0.2, LAC                         E8-H1  PC-ST    (margin) 22 of 22; largest |difference| 0.0024 | holds
+alpha 0.2, LAC                         E8-H1  WCP      (lac   ) 14 of 22; largest |difference| 0.0349 | does not hold
+alpha 0.2, LAC                         E8-H1  SFCP     (lac   ) 22 of 22; largest |difference| 0.0020 | holds
+alpha 0.2, LAC                         E8-H1  LS-CP    (lac   ) 20 of 22; largest |difference| 0.0192 | holds
+alpha 0.2, LAC                         E8-H1  oracle   (lac   ) 22 of 22; largest |difference| 0.0028 | holds
+alpha 0.2, LAC                         E8-H2  QTC      (lac   ) median n*_L 75; more than available in 0 of 22 | holds
+alpha 0.2, LAC                         E8-H2  ECP-1    (lac   ) median n*_L 10; more than available in 1 of 22 | holds
+alpha 0.2, LAC                         E8-H2  ECP-2    (lac   ) median n*_L 10; more than available in 0 of 22 | holds
+alpha 0.2, LAC                         E8-H2  PC-hard  (margin) median n*_L 10; more than available in 0 of 22 | holds
+alpha 0.2, LAC                         E8-H2  PC-ST    (margin) median n*_L 10; more than available in 0 of 22 | holds
+alpha 0.2, LAC                         E8-H2  WCP      (lac   ) median n*_L 10; more than available in 0 of 22 | holds
+alpha 0.2, LAC                         E8-H2  SFCP     (lac   ) median n*_L 10; more than available in 0 of 22 | holds
+alpha 0.2, LAC                         E8-H2  LS-CP    (lac   ) median n*_L 10; more than available in 0 of 22 | holds
+alpha 0.2, APS                         E8-H1  QTC      (aps   ) 22 of 22; largest |difference| 0.0096 | holds
+alpha 0.2, APS                         E8-H1  WCP      (aps   ) 10 of 22; largest |difference| 0.0902 | does not hold
+alpha 0.2, APS                         E8-H1  SFCP     (aps   ) 22 of 22; largest |difference| 0.0042 | holds
+alpha 0.2, APS                         E8-H1  LS-CP    (aps   ) 21 of 22; largest |difference| 0.0197 | holds
+alpha 0.2, APS                         E8-H1  oracle   (aps   ) 22 of 22; largest |difference| 0.0049 | holds
+alpha 0.2, APS                         E8-H2  QTC      (aps   ) median n*_L 15; more than available in 0 of 22 | holds
+alpha 0.2, APS                         E8-H2  WCP      (aps   ) median n*_L 10; more than available in 0 of 22 | holds
+alpha 0.2, APS                         E8-H2  SFCP     (aps   ) median n*_L 10; more than available in 0 of 22 | holds
+alpha 0.2, APS                         E8-H2  LS-CP    (aps   ) median n*_L 35; more than available in 3 of 22 | holds
+alpha 0.2, RAPS                        E8-H1  QTC      (raps  ) 18 of 22; largest |difference| 0.0439 | does not hold
+alpha 0.2, RAPS                        E8-H1  WCP      (raps  ) 13 of 22; largest |difference| 0.0640 | does not hold
+alpha 0.2, RAPS                        E8-H1  SFCP     (raps  ) 22 of 22; largest |difference| 0.0037 | holds
+alpha 0.2, RAPS                        E8-H1  LS-CP    (raps  ) 21 of 22; largest |difference| 0.0118 | holds
+alpha 0.2, RAPS                        E8-H1  oracle   (raps  ) 22 of 22; largest |difference| 0.0038 | holds
+alpha 0.2, RAPS                        E8-H2  QTC      (raps  ) median n*_L 55; more than available in 0 of 22 | holds
+alpha 0.2, RAPS                        E8-H2  WCP      (raps  ) median n*_L 10; more than available in 0 of 22 | holds
+alpha 0.2, RAPS                        E8-H2  SFCP     (raps  ) median n*_L 10; more than available in 0 of 22 | holds
+alpha 0.2, RAPS                        E8-H2  LS-CP    (raps  ) median n*_L 20; more than available in 3 of 22 | holds
+training seeds 1-2 (HAR, Online Shoppe E8-H1  QTC      (lac   ) 12 of 12; largest |difference| 0.0062 | holds
+training seeds 1-2 (HAR, Online Shoppe E8-H1  ECP-1    (lac   ) 12 of 12; largest |difference| 0.0000 | holds
+training seeds 1-2 (HAR, Online Shoppe E8-H1  ECP-2    (lac   ) 12 of 12; largest |difference| 0.0000 | holds
+training seeds 1-2 (HAR, Online Shoppe E8-H1  PC-hard  (margin) 12 of 12; largest |difference| 0.0023 | holds
+training seeds 1-2 (HAR, Online Shoppe E8-H1  PC-ST    (margin) 12 of 12; largest |difference| 0.0040 | holds
+training seeds 1-2 (HAR, Online Shoppe E8-H1  WCP      (lac   ) 10 of 12; largest |difference| 0.0154 | does not hold
+training seeds 1-2 (HAR, Online Shoppe E8-H1  SFCP     (lac   ) 12 of 12; largest |difference| 0.0016 | holds
+training seeds 1-2 (HAR, Online Shoppe E8-H1  LS-CP    (lac   ) 12 of 12; largest |difference| 0.0011 | holds
+training seeds 1-2 (HAR, Online Shoppe E8-H1  oracle   (lac   ) 12 of 12; largest |difference| 0.0013 | holds
+training seeds 1-2 (HAR, Online Shoppe E8-H2  QTC      (lac   ) median n*_L 20; more than available in 1 of 12 | holds
+training seeds 1-2 (HAR, Online Shoppe E8-H2  ECP-1    (lac   ) median n*_L 10; more than available in 0 of 12 | holds
+training seeds 1-2 (HAR, Online Shoppe E8-H2  ECP-2    (lac   ) median n*_L 10; more than available in 0 of 12 | holds
+training seeds 1-2 (HAR, Online Shoppe E8-H2  PC-hard  (margin) median n*_L 15; more than available in 0 of 12 | holds
+training seeds 1-2 (HAR, Online Shoppe E8-H2  PC-ST    (margin) median n*_L 20; more than available in 0 of 12 | holds
+training seeds 1-2 (HAR, Online Shoppe E8-H2  WCP      (lac   ) median n*_L 10; more than available in 0 of 12 | holds
+training seeds 1-2 (HAR, Online Shoppe E8-H2  SFCP     (lac   ) median n*_L 15; more than available in 0 of 12 | holds
+training seeds 1-2 (HAR, Online Shoppe E8-H2  LS-CP    (lac   ) median n*_L 15; more than available in 0 of 12 | holds
+
+E12 CHECKS (section 7; a failed check is reported as a bug or a wrong derivation)
+  PASS  restored: WCP with the true density ratio, covariate shift: K=2 bayes: 0.9001 (3 SE 0.0013); K=2 overconfident: 0.9001 (3 SE 0.0013); K=10 bayes: 0.9002 (3 SE 0.0013); K=10 overconfident: 0.9002 (3 SE 0.0014); K=100 bayes: 0.9013 (3 SE 0.0016); K=100 overconfident: 0.9013 (3 SE 0.0017)
+  PASS  restored: LS-CP with the true weights, label shift: K=2 bayes: 0.9007 (3 SE 0.0010); K=2 overconfident: 0.9007 (3 SE 0.0010); K=10 bayes: 0.9002 (3 SE 0.0011); K=10 overconfident: 0.9004 (3 SE 0.0011); K=100 bayes: 0.9005 (3 SE 0.0011); K=100 overconfident: 0.9004 (3 SE 0.0011)
+  PASS  restored: Mondrian split CP, label shift: K=2 bayes: 0.9009 (3 SE 0.0010); K=2 overconfident: 0.9009 (3 SE 0.0010); K=10 bayes: 0.9023 (3 SE 0.0011); K=10 overconfident: 0.9023 (3 SE 0.0011); K=100 bayes: 0.9226 (3 SE 0.0010); K=100 overconfident: 0.9224 (3 SE 0.0010)
+  PASS  ECP equals split CP when K = 2 (every replication): 0 differences in 10,000 replication-targets x 2 methods
+  PASS  PC-hard coverage <= top-1 accuracy (every replication): 0 violations in 30,000 replication-targets; 0 infinite thresholds
+  PASS  concept twins: every method but the oracle gives the same sets on both twins (every replication): 0 differences in 72,000 method-replications
+  PASS  concept twins: no label-free method restored on both twins (oracle thresholds differ): oracle thresholds differ in 100.0% of replications; restored on both: none
+
+E12 EVERY METHOD UNDER EVERY SHIFT (mean coverage over 1,000 replications, alpha 0.1; * = restored)
+  K classifier    shift            split CP   oracle      QTC    ECP-1    ECP-2  PC-hard    PC-ST      WCP WCP (tru     SFCP    LS-CP LS-CP (t Mondrian
+  2 bayes         concept_twins (A)   0.901*   0.900*   0.906*   0.901*   0.901*   0.746    0.901*   0.901*        -   0.746    0.901*        -   0.901*
+  2 bayes         concept_twins (B)   0.347    0.901*   0.358    0.347    0.347    0.154    0.347    0.347         -   0.154    0.347         -   0.348 
+  2 bayes         confidence         0.856    0.900*   0.801    0.856    0.856    0.746    0.815    0.856         -   0.746    0.856         -   0.856 
+  2 bayes         covariate          0.901*   0.900*   0.902*   0.901*   0.901*   0.748    0.901*   0.900*   0.900*   0.748    0.901*        -   0.901*
+  2 bayes         label              0.900*   0.900*   0.906*   0.900*   0.900*   0.746    0.901*   0.896         -   0.746    0.901*   0.901*   0.901*
+  2 overconfident concept_twins (A)   0.901*   0.900*   0.906*   0.901*   0.901*   0.746    0.901*   0.901*        -   0.746    0.901*        -   0.901*
+  2 overconfident concept_twins (B)   0.347    0.901*   0.358    0.347    0.347    0.154    0.348    0.347         -   0.154    0.347         -   0.348 
+  2 overconfident confidence         0.856    0.900*   0.801    0.856    0.856    0.746    0.815    0.856         -   0.746    0.856         -   0.856 
+  2 overconfident covariate          0.901*   0.900*   0.902*   0.901*   0.901*   0.748    0.901*   0.900*   0.900*   0.748    0.901*        -   0.901*
+  2 overconfident label              0.900*   0.900*   0.906*   0.900*   0.900*   0.746    0.901*   0.896         -   0.746    0.901*   0.901*   0.901*
+ 10 bayes         concept_twins (A)   0.900*   0.900*   0.904*   0.917*   0.932*   0.757    0.905*   0.900*        -   0.761    0.900*        -   0.902*
+ 10 bayes         concept_twins (B)   0.040    0.900*   0.042    0.049    0.059    0.012    0.048    0.040         -   0.011    0.040         -   0.055 
+ 10 bayes         confidence         0.864    0.900*   0.793    0.864    0.864    0.757    0.759    0.864         -   0.759    0.864         -   0.869 
+ 10 bayes         covariate          0.896    0.900*   0.944*   0.913*   0.927*   0.738    0.862    0.900*   0.900*   0.742    0.915*        -   0.908*
+ 10 bayes         label              0.899*   0.900*   0.917*   0.917*   0.932*   0.756    0.904*   0.896         -   0.760    0.900*   0.900*   0.902*
+ 10 overconfident concept_twins (A)   0.900*   0.900*   0.904*   0.900*   0.900*   0.757    0.909*   0.900*        -   0.759    0.899         -   0.902*
+ 10 overconfident concept_twins (B)   0.041    0.900*   0.043    0.041    0.041    0.012    0.051    0.041         -   0.011    0.040         -   0.055 
+ 10 overconfident confidence         0.858    0.900*   0.802    0.858    0.858    0.757    0.759    0.858         -   0.758    0.857         -   0.863 
+ 10 overconfident covariate          0.894    0.900*   0.942*   0.894    0.894    0.738    0.927*   0.900*   0.900*   0.740    0.911*        -   0.906*
+ 10 overconfident label              0.900*   0.900*   0.917*   0.900*   0.900*   0.756    0.908*   0.897         -   0.758    0.900*   0.900*   0.902*
+100 bayes         concept_twins (A)   0.900*   0.900*   0.905*   0.926*   0.945*   0.760    0.941*   0.900*        -   0.768    0.900*        -   0.922*
+100 bayes         concept_twins (B)   0.006    0.900*   0.006    0.008    0.010    0.002    0.029    0.006         -   0.002    0.006         -   0.018 
+100 bayes         confidence         0.867    0.900*   0.793    0.867    0.867    0.760    0.761    0.867         -   0.763    0.866         -   0.894 
+100 bayes         covariate          0.942*   0.899*   0.891    0.947*   0.953*   0.831    0.843    0.901*   0.901*   0.833    0.916*        -   0.945*
+100 bayes         label              0.899*   0.900*   0.907*   0.925*   0.945*   0.759    0.937*   0.899         -   0.767    0.901*   0.900*   0.923*
+100 overconfident concept_twins (A)   0.900*   0.900*   0.905*   0.900*   0.900*   0.760    0.940*   0.900*        -   0.762    0.899*        -   0.922*
+100 overconfident concept_twins (B)   0.006    1.000*   0.006    0.006    0.006    0.002    0.033    0.006         -   0.002    0.006         -   0.018 
+100 overconfident confidence         0.858    0.900*   0.802    0.858    0.858    0.760    0.761    0.858         -   0.761    0.857         -   0.888 
+100 overconfident covariate          0.939*   0.900*   0.896    0.939*   0.939*   0.831    0.836    0.901*   0.901*   0.832    0.916*        -   0.943*
+100 overconfident label              0.899*   0.900*   0.907*   0.899*   0.899*   0.759    0.938*   0.899         -   0.761    0.900*   0.900*   0.922*
+===== END C3 RESULTS =====

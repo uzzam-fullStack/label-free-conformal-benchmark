@@ -1,0 +1,106 @@
+hypothesis,analysis,method,score,alpha,n,value,detail,supported
+E8-H1,"alpha 0.1, APS",qtc,aps,0.1,22,22.0,22 of 22; largest |difference| 0.0049,True
+E8-H1,"alpha 0.1, APS",wcp,aps,0.1,22,14.0,14 of 22; largest |difference| 0.0729,False
+E8-H1,"alpha 0.1, APS",sfcp,aps,0.1,22,22.0,22 of 22; largest |difference| 0.0052,True
+E8-H1,"alpha 0.1, APS",lscp,aps,0.1,22,21.0,21 of 22; largest |difference| 0.0125,True
+E8-H1,"alpha 0.1, APS",oracle,aps,0.1,22,22.0,22 of 22; largest |difference| 0.0025,True
+E8-H2,"alpha 0.1, APS",qtc,aps,0.1,22,20.0,median n*_L 20; more than available in 0 of 22,True
+E8-H2,"alpha 0.1, APS",wcp,aps,0.1,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,"alpha 0.1, APS",sfcp,aps,0.1,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,"alpha 0.1, APS",lscp,aps,0.1,22,35.0,median n*_L 35; more than available in 1 of 22,True
+E8-H1,"alpha 0.1, RAPS",qtc,raps,0.1,22,18.0,18 of 22; largest |difference| 0.0288,False
+E8-H1,"alpha 0.1, RAPS",wcp,raps,0.1,22,13.0,13 of 22; largest |difference| 0.0585,False
+E8-H1,"alpha 0.1, RAPS",sfcp,raps,0.1,22,22.0,22 of 22; largest |difference| 0.0036,True
+E8-H1,"alpha 0.1, RAPS",lscp,raps,0.1,22,22.0,22 of 22; largest |difference| 0.0090,True
+E8-H1,"alpha 0.1, RAPS",oracle,raps,0.1,22,22.0,22 of 22; largest |difference| 0.0025,True
+E8-H2,"alpha 0.1, RAPS",qtc,raps,0.1,22,15.0,median n*_L 15; more than available in 1 of 22,True
+E8-H2,"alpha 0.1, RAPS",wcp,raps,0.1,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,"alpha 0.1, RAPS",sfcp,raps,0.1,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,"alpha 0.1, RAPS",lscp,raps,0.1,22,15.0,median n*_L 15; more than available in 1 of 22,True
+E8-H1,"alpha 0.05, LAC",qtc,lac,0.05,22,20.0,20 of 22; largest |difference| 0.0205,True
+E8-H1,"alpha 0.05, LAC",ecp1,lac,0.05,22,22.0,22 of 22; largest |difference| 0.0006,True
+E8-H1,"alpha 0.05, LAC",ecp2,lac,0.05,22,22.0,22 of 22; largest |difference| 0.0013,True
+E8-H1,"alpha 0.05, LAC",pc_hard,margin,0.05,22,22.0,22 of 22; largest |difference| 0.0009,True
+E8-H1,"alpha 0.05, LAC",pc_st,margin,0.05,22,22.0,22 of 22; largest |difference| 0.0019,True
+E8-H1,"alpha 0.05, LAC",wcp,lac,0.05,22,16.0,16 of 22; largest |difference| 0.0534,False
+E8-H1,"alpha 0.05, LAC",sfcp,lac,0.05,22,22.0,22 of 22; largest |difference| 0.0029,True
+E8-H1,"alpha 0.05, LAC",lscp,lac,0.05,22,20.0,20 of 22; largest |difference| 0.0263,True
+E8-H1,"alpha 0.05, LAC",oracle,lac,0.05,22,22.0,22 of 22; largest |difference| 0.0018,True
+E8-H2,"alpha 0.05, LAC",qtc,lac,0.05,22,65.0,median n*_L 65; more than available in 0 of 22,True
+E8-H2,"alpha 0.05, LAC",ecp1,lac,0.05,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,"alpha 0.05, LAC",ecp2,lac,0.05,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,"alpha 0.05, LAC",pc_hard,margin,0.05,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,"alpha 0.05, LAC",pc_st,margin,0.05,22,30.0,median n*_L 30; more than available in 1 of 22,True
+E8-H2,"alpha 0.05, LAC",wcp,lac,0.05,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,"alpha 0.05, LAC",sfcp,lac,0.05,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,"alpha 0.05, LAC",lscp,lac,0.05,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H1,"alpha 0.05, APS",qtc,aps,0.05,22,22.0,22 of 22; largest |difference| 0.0067,True
+E8-H1,"alpha 0.05, APS",wcp,aps,0.05,22,16.0,16 of 22; largest |difference| 0.0642,False
+E8-H1,"alpha 0.05, APS",sfcp,aps,0.05,22,22.0,22 of 22; largest |difference| 0.0065,True
+E8-H1,"alpha 0.05, APS",lscp,aps,0.05,22,21.0,21 of 22; largest |difference| 0.0104,True
+E8-H1,"alpha 0.05, APS",oracle,aps,0.05,22,22.0,22 of 22; largest |difference| 0.0018,True
+E8-H2,"alpha 0.05, APS",qtc,aps,0.05,22,35.0,median n*_L 35; more than available in 0 of 22,True
+E8-H2,"alpha 0.05, APS",wcp,aps,0.05,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,"alpha 0.05, APS",sfcp,aps,0.05,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,"alpha 0.05, APS",lscp,aps,0.05,22,35.0,median n*_L 35; more than available in 0 of 22,True
+E8-H1,"alpha 0.05, RAPS",qtc,raps,0.05,22,18.0,18 of 22; largest |difference| 0.0390,False
+E8-H1,"alpha 0.05, RAPS",wcp,raps,0.05,22,17.0,17 of 22; largest |difference| 0.0546,False
+E8-H1,"alpha 0.05, RAPS",sfcp,raps,0.05,22,22.0,22 of 22; largest |difference| 0.0038,True
+E8-H1,"alpha 0.05, RAPS",lscp,raps,0.05,22,21.0,21 of 22; largest |difference| 0.0135,True
+E8-H1,"alpha 0.05, RAPS",oracle,raps,0.05,22,22.0,22 of 22; largest |difference| 0.0022,True
+E8-H2,"alpha 0.05, RAPS",qtc,raps,0.05,22,20.0,median n*_L 20; more than available in 1 of 22,True
+E8-H2,"alpha 0.05, RAPS",wcp,raps,0.05,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,"alpha 0.05, RAPS",sfcp,raps,0.05,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,"alpha 0.05, RAPS",lscp,raps,0.05,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H1,"alpha 0.2, LAC",qtc,lac,0.2,22,18.0,18 of 22; largest |difference| 0.0297,False
+E8-H1,"alpha 0.2, LAC",ecp1,lac,0.2,22,22.0,22 of 22; largest |difference| 0.0013,True
+E8-H1,"alpha 0.2, LAC",ecp2,lac,0.2,22,22.0,22 of 22; largest |difference| 0.0021,True
+E8-H1,"alpha 0.2, LAC",pc_hard,margin,0.2,22,22.0,22 of 22; largest |difference| 0.0010,True
+E8-H1,"alpha 0.2, LAC",pc_st,margin,0.2,22,22.0,22 of 22; largest |difference| 0.0024,True
+E8-H1,"alpha 0.2, LAC",wcp,lac,0.2,22,14.0,14 of 22; largest |difference| 0.0349,False
+E8-H1,"alpha 0.2, LAC",sfcp,lac,0.2,22,22.0,22 of 22; largest |difference| 0.0020,True
+E8-H1,"alpha 0.2, LAC",lscp,lac,0.2,22,20.0,20 of 22; largest |difference| 0.0192,True
+E8-H1,"alpha 0.2, LAC",oracle,lac,0.2,22,22.0,22 of 22; largest |difference| 0.0028,True
+E8-H2,"alpha 0.2, LAC",qtc,lac,0.2,22,75.0,median n*_L 75; more than available in 0 of 22,True
+E8-H2,"alpha 0.2, LAC",ecp1,lac,0.2,22,10.0,median n*_L 10; more than available in 1 of 22,True
+E8-H2,"alpha 0.2, LAC",ecp2,lac,0.2,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,"alpha 0.2, LAC",pc_hard,margin,0.2,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,"alpha 0.2, LAC",pc_st,margin,0.2,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,"alpha 0.2, LAC",wcp,lac,0.2,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,"alpha 0.2, LAC",sfcp,lac,0.2,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,"alpha 0.2, LAC",lscp,lac,0.2,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H1,"alpha 0.2, APS",qtc,aps,0.2,22,22.0,22 of 22; largest |difference| 0.0096,True
+E8-H1,"alpha 0.2, APS",wcp,aps,0.2,22,10.0,10 of 22; largest |difference| 0.0902,False
+E8-H1,"alpha 0.2, APS",sfcp,aps,0.2,22,22.0,22 of 22; largest |difference| 0.0042,True
+E8-H1,"alpha 0.2, APS",lscp,aps,0.2,22,21.0,21 of 22; largest |difference| 0.0197,True
+E8-H1,"alpha 0.2, APS",oracle,aps,0.2,22,22.0,22 of 22; largest |difference| 0.0049,True
+E8-H2,"alpha 0.2, APS",qtc,aps,0.2,22,15.0,median n*_L 15; more than available in 0 of 22,True
+E8-H2,"alpha 0.2, APS",wcp,aps,0.2,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,"alpha 0.2, APS",sfcp,aps,0.2,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,"alpha 0.2, APS",lscp,aps,0.2,22,35.0,median n*_L 35; more than available in 3 of 22,True
+E8-H1,"alpha 0.2, RAPS",qtc,raps,0.2,22,18.0,18 of 22; largest |difference| 0.0439,False
+E8-H1,"alpha 0.2, RAPS",wcp,raps,0.2,22,13.0,13 of 22; largest |difference| 0.0640,False
+E8-H1,"alpha 0.2, RAPS",sfcp,raps,0.2,22,22.0,22 of 22; largest |difference| 0.0037,True
+E8-H1,"alpha 0.2, RAPS",lscp,raps,0.2,22,21.0,21 of 22; largest |difference| 0.0118,True
+E8-H1,"alpha 0.2, RAPS",oracle,raps,0.2,22,22.0,22 of 22; largest |difference| 0.0038,True
+E8-H2,"alpha 0.2, RAPS",qtc,raps,0.2,22,55.0,median n*_L 55; more than available in 0 of 22,True
+E8-H2,"alpha 0.2, RAPS",wcp,raps,0.2,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,"alpha 0.2, RAPS",sfcp,raps,0.2,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,"alpha 0.2, RAPS",lscp,raps,0.2,22,20.0,median n*_L 20; more than available in 3 of 22,True
+E8-H1,"training seeds 1-2 (HAR, Online Shoppers)",qtc,lac,0.1,12,12.0,12 of 12; largest |difference| 0.0062,True
+E8-H1,"training seeds 1-2 (HAR, Online Shoppers)",ecp1,lac,0.1,12,12.0,12 of 12; largest |difference| 0.0000,True
+E8-H1,"training seeds 1-2 (HAR, Online Shoppers)",ecp2,lac,0.1,12,12.0,12 of 12; largest |difference| 0.0000,True
+E8-H1,"training seeds 1-2 (HAR, Online Shoppers)",pc_hard,margin,0.1,12,12.0,12 of 12; largest |difference| 0.0023,True
+E8-H1,"training seeds 1-2 (HAR, Online Shoppers)",pc_st,margin,0.1,12,12.0,12 of 12; largest |difference| 0.0040,True
+E8-H1,"training seeds 1-2 (HAR, Online Shoppers)",wcp,lac,0.1,12,10.0,10 of 12; largest |difference| 0.0154,False
+E8-H1,"training seeds 1-2 (HAR, Online Shoppers)",sfcp,lac,0.1,12,12.0,12 of 12; largest |difference| 0.0016,True
+E8-H1,"training seeds 1-2 (HAR, Online Shoppers)",lscp,lac,0.1,12,12.0,12 of 12; largest |difference| 0.0011,True
+E8-H1,"training seeds 1-2 (HAR, Online Shoppers)",oracle,lac,0.1,12,12.0,12 of 12; largest |difference| 0.0013,True
+E8-H2,"training seeds 1-2 (HAR, Online Shoppers)",qtc,lac,0.1,12,20.0,median n*_L 20; more than available in 1 of 12,True
+E8-H2,"training seeds 1-2 (HAR, Online Shoppers)",ecp1,lac,0.1,12,10.0,median n*_L 10; more than available in 0 of 12,True
+E8-H2,"training seeds 1-2 (HAR, Online Shoppers)",ecp2,lac,0.1,12,10.0,median n*_L 10; more than available in 0 of 12,True
+E8-H2,"training seeds 1-2 (HAR, Online Shoppers)",pc_hard,margin,0.1,12,15.0,median n*_L 15; more than available in 0 of 12,True
+E8-H2,"training seeds 1-2 (HAR, Online Shoppers)",pc_st,margin,0.1,12,20.0,median n*_L 20; more than available in 0 of 12,True
+E8-H2,"training seeds 1-2 (HAR, Online Shoppers)",wcp,lac,0.1,12,10.0,median n*_L 10; more than available in 0 of 12,True
+E8-H2,"training seeds 1-2 (HAR, Online Shoppers)",sfcp,lac,0.1,12,15.0,median n*_L 15; more than available in 0 of 12,True
+E8-H2,"training seeds 1-2 (HAR, Online Shoppers)",lscp,lac,0.1,12,15.0,median n*_L 15; more than available in 0 of 12,True

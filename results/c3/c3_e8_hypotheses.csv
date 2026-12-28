@@ -1,0 +1,18 @@
+hypothesis,analysis,method,score,alpha,n,value,detail,supported
+E8-H1,primary,qtc,lac,0.1,22,19.0,19 of 22; largest |difference| 0.0266,False
+E8-H1,primary,ecp1,lac,0.1,22,22.0,22 of 22; largest |difference| 0.0007,True
+E8-H1,primary,ecp2,lac,0.1,22,22.0,22 of 22; largest |difference| 0.0011,True
+E8-H1,primary,pc_hard,margin,0.1,22,22.0,22 of 22; largest |difference| 0.0023,True
+E8-H1,primary,pc_st,margin,0.1,22,22.0,22 of 22; largest |difference| 0.0031,True
+E8-H1,primary,wcp,lac,0.1,22,15.0,15 of 22; largest |difference| 0.0434,False
+E8-H1,primary,sfcp,lac,0.1,22,22.0,22 of 22; largest |difference| 0.0016,True
+E8-H1,primary,lscp,lac,0.1,22,20.0,20 of 22; largest |difference| 0.0239,True
+E8-H1,primary,oracle,lac,0.1,22,22.0,22 of 22; largest |difference| 0.0029,True
+E8-H2,primary,qtc,lac,0.1,22,30.0,median n*_L 30; more than available in 0 of 22,True
+E8-H2,primary,ecp1,lac,0.1,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,primary,ecp2,lac,0.1,22,10.0,median n*_L 10; more than available in 1 of 22,True
+E8-H2,primary,pc_hard,margin,0.1,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,primary,pc_st,margin,0.1,22,20.0,median n*_L 20; more than available in 0 of 22,True
+E8-H2,primary,wcp,lac,0.1,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,primary,sfcp,lac,0.1,22,10.0,median n*_L 10; more than available in 0 of 22,True
+E8-H2,primary,lscp,lac,0.1,22,10.0,median n*_L 10; more than available in 0 of 22,True

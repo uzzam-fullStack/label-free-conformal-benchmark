@@ -1,0 +1,2 @@
+hypothesis,method,score,n,statistic,value,p,kind,two_sided,p_holm_provisional,supported
+E4b-H1,sfcp,lac,22,"mean delta coverage vs split CP (two-sided, no predicted direction)",0.0032740312673376903,0.9019522666931152,test,True,0.9019522666931152,False

@@ -1,0 +1,8 @@
+check,passed,detail
+"restored: WCP with the true density ratio, covariate shift",True,K=2 bayes: 0.9001 (3 SE 0.0013); K=2 overconfident: 0.9001 (3 SE 0.0013); K=10 bayes: 0.9002 (3 SE 0.0013); K=10 overconfident: 0.9002 (3 SE 0.0014); K=100 bayes: 0.9013 (3 SE 0.0016); K=100 overconfident: 0.9013 (3 SE 0.0017)
+"restored: LS-CP with the true weights, label shift",True,K=2 bayes: 0.9007 (3 SE 0.0010); K=2 overconfident: 0.9007 (3 SE 0.0010); K=10 bayes: 0.9002 (3 SE 0.0011); K=10 overconfident: 0.9004 (3 SE 0.0011); K=100 bayes: 0.9005 (3 SE 0.0011); K=100 overconfident: 0.9004 (3 SE 0.0011)
+"restored: Mondrian split CP, label shift",True,K=2 bayes: 0.9009 (3 SE 0.0010); K=2 overconfident: 0.9009 (3 SE 0.0010); K=10 bayes: 0.9023 (3 SE 0.0011); K=10 overconfident: 0.9023 (3 SE 0.0011); K=100 bayes: 0.9226 (3 SE 0.0010); K=100 overconfident: 0.9224 (3 SE 0.0010)
+ECP equals split CP when K = 2 (every replication),True,"0 differences in 10,000 replication-targets x 2 methods"
+PC-hard coverage <= top-1 accuracy (every replication),True,"0 violations in 30,000 replication-targets; 0 infinite thresholds"
+concept twins: every method but the oracle gives the same sets on both twins (every replication),True,"0 differences in 72,000 method-replications"
+concept twins: no label-free method restored on both twins (oracle thresholds differ),True,oracle thresholds differ in 100.0% of replications; restored on both: none
